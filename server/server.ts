@@ -32,7 +32,6 @@ export function createApp({ dir, now = () => new Date() }: ServerOptions): Serve
     }
     return found;
   };
-  const ids = idsIn(read());
 
   // One copy per day, taken before the first write and again after it if none exists yet, so a first day is covered; the newest 30 stay.
   const backup = (): void => {
@@ -55,7 +54,7 @@ export function createApp({ dir, now = () => new Date() }: ServerOptions): Serve
     const current = read();
     // A crash can leave a last line without its newline; start on a fresh line so it cannot swallow ours.
     const lead = current !== "" && !current.endsWith("\n") ? "\n" : "";
-    const bytes = Buffer.from(lead + lines.map((l) => `${l}\n`).join(""), "utf8");
+    const bytes = Buffer.from(lines.length === 0 ? "" : lead + lines.map((l) => `${l}\n`).join(""), "utf8");
     const fd = openSync(file, "a");
     try {
       // writeSync may write less than asked; keep going until every byte is down, then flush.
@@ -100,8 +99,9 @@ export function createApp({ dir, now = () => new Date() }: ServerOptions): Serve
       if (size > MAX_BODY) {
         tooBig = true;
         chunks.length = 0;
+        // Answer and keep draining without buffering: destroying the socket here can reset it before the 413 arrives.
+        res.setHeader("Connection", "close");
         send(413, '{"error":"body too large"}');
-        req.destroy();
         return;
       }
       chunks.push(c);
@@ -120,7 +120,8 @@ export function createApp({ dir, now = () => new Date() }: ServerOptions): Serve
         if (bad.length > 0) return send(400, JSON.stringify({ error: "invalid lines", issues: bad.map((x) => ({ line: x.i, message: x.d.kind === "bad" ? x.d.message : "" })) }));
         const fresh: { line: string; id: string }[] = [];
         let skipped = 0;
-        const seen = new Set(ids);
+        // The file is the only record of what is stored, so a retry after a partly written batch skips the lines that did land.
+        const seen = idsIn(read());
         for (const x of decoded) {
           if (x.d.kind === "bad") continue;
           if (seen.has(x.d.id)) skipped++;
@@ -132,9 +133,10 @@ export function createApp({ dir, now = () => new Date() }: ServerOptions): Serve
         if (fresh.length > 0) {
           tryBackup();
           append(fresh.map((f) => f.line));
-          // Ids join the index only once the lines are durable, so a failed write can be retried.
-          for (const f of fresh) ids.add(f.id);
           tryBackup();
+        } else if (skipped > 0) {
+          // Lines left by an earlier failed request may not have been flushed; flush before saying they are saved.
+          append([]);
         }
         send(200, JSON.stringify({ appended: fresh.length, skipped }));
       } catch (e) {

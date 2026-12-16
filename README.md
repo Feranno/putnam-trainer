@@ -29,14 +29,18 @@ server/server.ts   ~150-line Node server (the spec said ~100; it also fsyncs, re
 
 ```
 npm install
-npm run server      # appends to ~/Documents/Putnam Trainer/attempts.jsonl (PUTNAM_DATA_DIR, PORT=5179 override; `npm run dev` proxies to the same PORT)
-npm run dev         # debug page; proxies /api to the server, falls back to IndexedDB if the server is down
+npm run server      # appends to ~/Documents/Putnam Trainer/attempts.jsonl (PUTNAM_DATA_DIR; PORT, default 5179)
+npm run dev         # debug page; proxies /api to the server. To use another port, start both with the same PORT=... value
 npm run check       # typecheck and all tests
 ```
 
 The server listens on 127.0.0.1 only, accepts POST only as `application/x-ndjson` from a loopback Host (so a foreign web
 page cannot write), appends and fsyncs, skips events whose id is already stored, copies the log to
-`backups/attempts-YYYY-MM-DD.jsonl` before the first write of each day and keeps the newest 30.
+`backups/attempts-YYYY-MM-DD.jsonl` when it starts and before each day's first write, and again after a write if that day has no copy yet
+(so a first day with one save is covered), and keeps the newest 30.
+
+File mode never switches to another store. If the server is down the page shows an error and nothing is imported or exported;
+start the server and reload. Use `?store=browser` (or `VITE_PROGRESS_STORE=browser`) to choose the IndexedDB store on purpose.
 
 ## Event types
 

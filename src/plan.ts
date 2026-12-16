@@ -109,12 +109,13 @@ function pickInBand(
   band: { min: number; max: number; target: number },
   avoid: ReadonlySet<string>,
   exclude: ReadonlySet<string>,
+  maxMinutes = Infinity,
 ): { problem: Problem; expected: number } | undefined {
   const rating = state.ratings[track].rating;
   let best: { problem: Problem; expected: number; dist: number } | undefined;
   for (const p of Object.values(state.catalog)) {
     if (!p.tracks.includes(track) || state.byProblem[p.id]?.length || exclude.has(p.id)) continue;
-    if (!nodeOpen(state, track, p.level)) continue;
+    if (!nodeOpen(state, track, p.level) || problemMinutes(p) > maxMinutes) continue;
     if (p.techniques.some((t) => avoid.has(t))) continue;
     const expected = expectedScore(rating, p.rating);
     if (expected < band.min || expected > band.max) continue;
@@ -192,13 +193,14 @@ export function plan(state: State, today: Day, settings: Settings = state.settin
 
   // Every pick is checked against what is already planned and the minutes left before it is committed,
   // so no follow-up repeats another item and a blocked one never hides an eligible one behind it.
+  const fits = (p: Problem | undefined): boolean => p !== undefined && problemMinutes(p) <= dayMinutes - total;
   const take = (item: PlanItem, problemId: string | null | undefined): boolean => {
     const ok = add(item);
     if (ok && problemId) planned.add(problemId);
     return ok;
   };
 
-  const rewrite = dueFollowups.find((f) => f.kind === "rewrite" && f.problemId && view.catalog[f.problemId]);
+  const rewrite = dueFollowups.find((f) => f.kind === "rewrite" && f.problemId && fits(view.catalog[f.problemId]));
   const rewriteProblem = rewrite?.problemId ? view.catalog[rewrite.problemId] : undefined;
   if (rewriteProblem) {
     take({ kind: "rewrite", problemId: rewriteProblem.id, minutes: problemMinutes(rewriteProblem), reason: { code: "miss-response", expected: expectedOf(rewriteProblem), track: trackOf(rewriteProblem), detail: "execution miss yesterday: rewrite the solution from scratch" } }, rewriteProblem.id);
@@ -211,7 +213,7 @@ export function plan(state: State, today: Day, settings: Settings = state.settin
   let frontierTech: string[] = [];
   const last = lastPracticeDay(view);
   for (const t of order) {
-    const pick = pickInBand(view, t, FRONTIER_BAND, avoid, planned);
+    const pick = pickInBand(view, t, FRONTIER_BAND, avoid, planned, dayMinutes - total);
     if (!pick) continue;
     frontierTrack = t;
     frontierTech = pick.problem.techniques;
@@ -230,7 +232,7 @@ export function plan(state: State, today: Day, settings: Settings = state.settin
   }
   if (!frontierTrack) notices.push("No unattempted problem sits in the 55-75% band for any open track; add problems or open another node.");
 
-  const knowledge = dueFollowups.find((f) => f.kind === "knowledge" && !(f.problemId && planned.has(f.problemId)));
+  const knowledge = dueFollowups.find((f) => f.kind === "knowledge" && !(f.problemId && planned.has(f.problemId)) && (f.problemId ? fits(view.catalog[f.problemId]) : 10 <= dayMinutes - total));
   if (knowledge) {
     const p = knowledge.problemId ? view.catalog[knowledge.problemId] : undefined;
     take(
@@ -247,27 +249,27 @@ export function plan(state: State, today: Day, settings: Settings = state.settin
 
   const dueResolve = [...view.resolveQueue]
     .sort((a, b) => (a.dueDay < b.dueDay ? -1 : a.dueDay > b.dueDay ? 1 : a.problemId < b.problemId ? -1 : 1))
-    .find((r) => r.dueDay <= today && view.catalog[r.problemId] && !planned.has(r.problemId));
+    .find((r) => r.dueDay <= today && view.catalog[r.problemId] && !planned.has(r.problemId) && fits(view.catalog[r.problemId]));
   const resolveProblem = dueResolve && view.catalog[dueResolve.problemId];
   if (dueResolve && resolveProblem) {
     take({ kind: "resolve", problemId: resolveProblem.id, minutes: problemMinutes(resolveProblem), reason: { code: "resolve-due", expected: expectedOf(resolveProblem), track: trackOf(resolveProblem), detail: `re-solve due since ${dueResolve.dueDay}: you needed help the first time` } }, resolveProblem.id);
   } else if (week >= SESSION_START_WEEK && view.resolveComparisons.length < WEEK8_RESOLVE_NEED) {
     const compared = new Set(view.resolveComparisons.map((c) => c.problemId));
     const p = Object.values(view.catalog)
-      .filter((c) => !planned.has(c.id) && !compared.has(c.id) && firstAttemptInWeek1(view, c.id))
+      .filter((c) => !planned.has(c.id) && !compared.has(c.id) && fits(c) && firstAttemptInWeek1(view, c.id))
       .sort((a, b) => (a.id < b.id ? -1 : 1))[0];
     if (p) take({ kind: "resolve", problemId: p.id, minutes: problemMinutes(p), reason: { code: "resolve-due", expected: expectedOf(p), track: trackOf(p), detail: "then-versus-now: re-solve a week-1 problem and compare time to first idea" } }, p.id);
   }
 
   const stretchDay = view.startDay !== undefined && daysBetween(view.startDay, today) % 2 === 1;
   if (stretchDay) {
-    const weak = weakProof(view, planned);
+    const weak = weakProof(view, planned, fits);
     if (weak) {
-      take({ kind: "rewrite", problemId: weak.problem.id, minutes: problemMinutes(weak.problem), reason: { code: "proof-rewrite", expected: expectedOf(weak.problem), track: trackOf(weak.problem), detail: `proof self-graded ${weak.grade} of 10: rewrite it toward 8 or more` } }, weak.problem.id);
+      take({ kind: "rewrite", problemId: weak.problem.id, minutes: problemMinutes(weak.problem), reason: { code: "proof-rewrite", expected: expectedOf(weak.problem), track: trackOf(weak.problem), detail: weak.completed ? `proof self-graded ${weak.grade} of 10: rewrite it toward 8 or more` : `unfinished proof self-graded ${weak.grade} of 10: finish the write-up` } }, weak.problem.id);
     } else {
       for (const t of order) {
         if (t === frontierTrack) continue;
-        const pick = pickInBand(view, t, STRETCH_BAND, new Set([...avoid, ...frontierTech]), planned);
+        const pick = pickInBand(view, t, STRETCH_BAND, new Set([...avoid, ...frontierTech]), planned, dayMinutes - total);
         if (!pick) continue;
         take({ kind: "stretch", problemId: pick.problem.id, minutes: problemMinutes(pick.problem), reason: { code: "stretch", expected: pick.expected, track: t, detail: "a stretch problem from a different track, harder than your usual" } }, pick.problem.id);
         break;
@@ -276,7 +278,7 @@ export function plan(state: State, today: Day, settings: Settings = state.settin
   }
 
   const parked = view.parked
-    .filter((x) => x.returnOn <= today && view.catalog[x.problemId] && !planned.has(x.problemId))
+    .filter((x) => x.returnOn <= today && view.catalog[x.problemId] && !planned.has(x.problemId) && fits(view.catalog[x.problemId]))
     .sort((a, b) => (a.returnOn < b.returnOn ? -1 : a.returnOn > b.returnOn ? 1 : a.problemId < b.problemId ? -1 : 1))[0];
   const parkedProblem = parked && view.catalog[parked.problemId];
   if (parked && parkedProblem) {
@@ -290,8 +292,8 @@ export function plan(state: State, today: Day, settings: Settings = state.settin
     const taken = new Set(planned);
     let minutes = 0;
     for (const t of order) {
-      const pick = pickInBand(view, t, FRONTIER_BAND, avoid, taken);
-      if (!pick || total + minutes + problemMinutes(pick.problem) > dayMinutes) continue;
+      const pick = pickInBand(view, t, FRONTIER_BAND, avoid, taken, dayMinutes - total - minutes);
+      if (!pick) continue;
       ids.push(pick.problem.id);
       taken.add(pick.problem.id);
       minutes += problemMinutes(pick.problem);
@@ -313,12 +315,12 @@ function firstAttemptInWeek1(state: State, problemId: string): boolean {
   return daysBetween(state.startDay, dayOf(first.startedAt)) < 7;
 }
 
-function weakProof(state: State, planned: ReadonlySet<string>): { problem: Problem; grade: number } | undefined {
-  const weak = state.proofGate.grades.filter((g) => g.bestSolved < 8 && !planned.has(g.problemId));
+function weakProof(state: State, planned: ReadonlySet<string>, fits: (p: Problem | undefined) => boolean): { problem: Problem; grade: number; completed: boolean } | undefined {
+  const weak = state.proofGate.grades.filter((g) => g.bestSolved < 8 && !planned.has(g.problemId) && fits(state.catalog[g.problemId]));
   weak.sort((a, b) => (a.problemId < b.problemId ? -1 : 1));
   const g = weak[0];
   const p = g && state.catalog[g.problemId];
-  return p && g ? { problem: p, grade: g.best } : undefined;
+  return p && g ? { problem: p, grade: g.best, completed: g.bestSolved > 0 } : undefined;
 }
 
 /** Two packets of three from one intact old Putnam half (slots 1-6 of one year's A or B day), newest year first. */

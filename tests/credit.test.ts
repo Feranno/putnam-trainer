@@ -131,3 +131,60 @@ describe("ids that look like object properties", () => {
     expect(replay(log.events, content())).toEqual(s);
   });
 });
+
+// Review findings written-proof-eligibility, partial-proof-placement and rewrite-grade-source.
+describe("proof credit edge cases", () => {
+  it("scores a read-solution proof at 0.1 even when its grade is below 1", () => {
+    const log = new Log();
+    const a = log.attempt("own-proof-01", { outcome: "read-solution", selfGrade: 0, minutes: 25 });
+    expect(log.state().attempts[a]?.score).toBe(0.1);
+  });
+
+  it("keeps an ungraded proof's re-solve follow-up and miss response", () => {
+    const log = new Log();
+    log.attempt("own-proof-01", { outcome: "partial", missType: "execution" });
+    const s = log.state();
+    expect(s.issues.map((i) => i.code)).toEqual(["proof-ungraded"]);
+    expect(s.resolveQueue.map((r) => r.problemId)).toEqual(["own-proof-01"]);
+    expect(s.followups.map((f) => f.kind)).toContain("rewrite");
+  });
+
+  it("does not let a high partial proof raise the placement start node, while recording its result", () => {
+    const log = new Log();
+    log.add("packet.started", { packetId: "pl", kind: "placement", problemIds: ["own-proof-03"] });
+    log.attempt("own-proof-03", { mode: "placement", outcome: "partial", selfGrade: 9, minutes: 20 });
+    const s = log.state();
+    expect(s.placement.results).toMatchObject([{ problemId: "own-proof-03", score: 0.9 }]);
+    expect(s.placement.startNodes["number-theory"]).toBe(1);
+    expect(s.placement.startNodes.combinatorics).toBe(1);
+  });
+
+  it("does not offer a read-solution grade as evidence for a rewrite", () => {
+    const log = new Log();
+    log.attempt("own-proof-01", { outcome: "read-solution", selfGrade: 10, minutes: 25 });
+    log.day("2026-12-08");
+    expect(plan(log.state(), "2026-12-08").items.filter((i) => i.kind === "rewrite")).toEqual([]);
+  });
+
+  it("calls a partial proof unfinished and a completed low-grade proof a rewrite", () => {
+    const log = new Log();
+    log.attempt("own-proof-01", { outcome: "partial", selfGrade: 5 });
+    log.attempt("own-proof-04", { selfGrade: 6 });
+    log.day("2026-12-08");
+    const rewrites = plan(log.state(), "2026-12-08", { ...log.state().settings, weeklyHours: 20 }).items.filter((i) => i.kind === "rewrite");
+    expect(rewrites.map((r) => r.reason.detail)).toEqual([expect.stringContaining("finish the write-up")]);
+  });
+});
+
+// Review finding plan-followup-admission: a follow-up that does not fit never hides one that does.
+describe("plan admission by remaining minutes", () => {
+  it("offers a short due re-solve when an earlier-due one is too long for the day", () => {
+    const log = new Log().settings({ weeklyHours: 4.5 }); // 45 minutes a day
+    log.addProblem({ id: "own-long", label: "Long", tracks: ["algebra"], level: 4, rating: 1900 });
+    log.addProblem({ id: "own-short", label: "Short", tracks: ["algebra"], level: 1, rating: 1100 });
+    log.attempt("own-long", { outcome: "read-solution", minutes: 60 });
+    log.attempt("own-short", { outcome: "read-solution", minutes: 12 });
+    const items = plan(log.state(), "2026-12-22").items.filter((i) => i.kind === "resolve");
+    expect(items.map((i) => i.problemId)).toEqual(["own-short"]);
+  });
+});

@@ -1,17 +1,34 @@
-import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { expect, it } from "vitest";
+import { build } from "vite";
+import { afterAll, expect, it } from "vitest";
 
-// Captain's privacy choice: private statement caches are never bundled. This file imports nothing that
-// loads content first, so the bundle's file list is built after the probe file exists.
-const dir = join(process.cwd(), "content", "private");
-mkdirSync(dir, { recursive: true });
-writeFileSync(join(dir, "probe.yaml"), "private: true\n");
-const names = Object.keys((await import("../src/bundledContent.ts")).bundledContentFiles());
-rmSync(dir, { recursive: true, force: true });
+// Captain's privacy choice: a private statement cache is never bundled. The build runs on a disposable
+// copy of the sources, so the real content/private folder is never read, written or deleted.
+const root = mkdtempSync(join(tmpdir(), "putnam-bundle-"));
+afterAll(() => rmSync(root, { recursive: true, force: true }));
 
-it("ships the roadmap, techniques and problems files but not a private cache", () => {
-  expect(names).toContain("/content/roadmap.yaml");
-  expect(names).toContain("/content/problems/putnam.yaml");
-  expect(names.filter((n) => n.includes("private"))).toEqual([]);
-});
+it("bundles the public content files and leaves a private cache out", async () => {
+  cpSync(join(process.cwd(), "src"), join(root, "src"), { recursive: true });
+  symlinkSync(join(process.cwd(), "node_modules"), join(root, "node_modules"));
+  for (const dir of ["content/problems", "content/private"]) mkdirSync(join(root, dir), { recursive: true });
+  writeFileSync(join(root, "content/roadmap.yaml"), "public-roadmap-marker: 1\n");
+  writeFileSync(join(root, "content/techniques.yaml"), "public-techniques-marker: 1\n");
+  writeFileSync(join(root, "content/problems/a.yaml"), "public-problems-marker: 1\n");
+  writeFileSync(join(root, "content/private/statements.yaml"), "private-statement-marker: 1\n");
+  writeFileSync(join(root, "content/problems/private.yaml.bak"), "bak-marker: 1\n");
+
+  const out = (await build({
+    root,
+    logLevel: "silent",
+    configFile: false,
+    build: { write: false, minify: false, lib: { entry: join(root, "src/bundledContent.ts"), formats: ["es"] } },
+  })) as { output: { type: string; code?: string }[] }[];
+  const code = out.flatMap((o) => o.output).map((c) => c.code ?? "").join("\n");
+  expect(code).toContain("public-roadmap-marker");
+  expect(code).toContain("public-techniques-marker");
+  expect(code).toContain("public-problems-marker");
+  expect(code).not.toContain("private-statement-marker");
+  expect(code).not.toContain("bak-marker");
+}, 60_000);

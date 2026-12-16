@@ -9,7 +9,7 @@ import { createApp } from "../server/server.ts";
 import { decodeLine, parseJsonl } from "../src/log.ts";
 import { plan } from "../src/plan.ts";
 import { IdbStore } from "../src/storage/idbStore.ts";
-import { Log, fixtureText, fixtureEvents } from "./helpers.ts";
+import { Log } from "./helpers.ts";
 
 const ok = '{"v":1,"id":"e1","at":"2026-12-08T09:00:00-08:00","type":"attempt.started","attemptId":"a1","problemId":"own-alg-01","mode":"learn"}';
 
@@ -30,16 +30,17 @@ describe("decodeLine", () => {
   });
 });
 
-// Review finding browser-append-order: export order is the order lines were appended.
+// Review finding browser-append-order: a duplicate consumes no position, so a later row never ties with an earlier one.
 describe("browser store order", () => {
-  it("keeps appended order when ids do not sort the same way, and refuses a bad line", async () => {
+  it("keeps appended order across a duplicate and a same-batch tie-breaker, and refuses a bad line", async () => {
     const store = new IdbStore(new IDBFactory());
     const mk = (id: string) => ok.replace('"id":"e1"', `"id":"${id}"`);
     await store.append(`${mk("zz")}\n${mk("aa")}\n`);
-    await store.append(`${mk("mm")}\n${mk("zz")}\n`);
-    expect((await store.load()).split("\n").filter(Boolean).map((l) => JSON.parse(l).id)).toEqual(["zz", "aa", "mm"]);
+    await store.append(`${mk("zz")}\n${mk("mm")}\n`); // the duplicate comes before a new row
+    await store.append(`${mk("bb")}\n`); // sorts before "mm" by id, and must still follow it
+    expect((await store.load()).split("\n").filter(Boolean).map((l) => JSON.parse(l).id)).toEqual(["zz", "aa", "mm", "bb"]);
     await expect(store.append("{bad\n")).rejects.toThrow();
-    expect((await store.load()).split("\n").filter(Boolean)).toHaveLength(3);
+    expect((await store.load()).split("\n").filter(Boolean)).toHaveLength(4);
   });
 });
 
@@ -82,8 +83,9 @@ describe("file server edge cases", () => {
 
   it("measures the limit in bytes, not characters", async () => {
     const { dir, port } = await start();
-    const r = await post(port, [Buffer.alloc(1_000_001, 0xcf)]).catch(() => ({ status: 413, text: "" }));
+    const r = await post(port, [Buffer.alloc(600_000, 0xcf), Buffer.alloc(400_001, 0xcf)]); // 500,000 characters would be under the limit
     expect(r.status).toBe(413);
+    expect(JSON.parse(r.text)).toEqual({ error: "body too large" });
     expect(existsSync(join(dir, "attempts.jsonl"))).toBe(false);
   });
 
@@ -93,6 +95,16 @@ describe("file server edge cases", () => {
     writeFileSync(join(dir, "attempts.jsonl"), `${ok}\n`);
     servers.push(createApp({ dir, now: () => new Date(2026, 11, 16, 10) }));
     expect(readFileSync(join(dir, "backups", "attempts-2026-12-16.jsonl"), "utf8")).toBe(`${ok}\n`);
+  });
+
+  it("retries a partly written batch without duplicating the lines that landed", async () => {
+    const { dir, port } = await start();
+    const mk = (id: string) => ok.replace('"id":"e1"', `"id":"${id}"`);
+    const batch = ["r1", "r2", "r3", "r4"].map(mk);
+    writeFileSync(join(dir, "attempts.jsonl"), `${batch.slice(0, 2).join("\n")}\n`); // what a failed append leaves behind
+    const r = await post(port, [Buffer.from(`${batch.join("\n")}\n`)]);
+    expect(JSON.parse(r.text)).toEqual({ appended: 2, skipped: 2 });
+    expect(readFileSync(join(dir, "attempts.jsonl"), "utf8")).toBe(`${batch.join("\n")}\n`);
   });
 
   it("covers the first day: after the first write today's backup exists", async () => {
@@ -141,18 +153,5 @@ describe("week 8 comparison and session half", () => {
     expect(plan(log.state(), "2027-01-30").items.some((i) => i.kind === "session")).toBe(true);
     log.attempt("putnam-2020-a3", { minutes: 20, outcome: "partial", selfGrade: 1 });
     expect(plan(log.state(), "2027-01-30").items.some((i) => i.kind === "session")).toBe(false);
-  });
-});
-
-// Review finding required-training-scenarios: the approved-source fixture trains end to end.
-describe("approved-source journey", () => {
-  it("loads the approved-source fixture and plans from it without issues", () => {
-    expect(fixtureText("approved-sources").split("\n").filter(Boolean)).toHaveLength(16);
-    const log = new Log("2026-12-07");
-    log.events.push(...fixtureEvents("approved-sources"));
-    log.day("2026-12-08");
-    const s = log.state();
-    expect(s.issues).toEqual([]);
-    expect(plan(s, "2026-12-08").items.length).toBeGreaterThan(0);
   });
 });

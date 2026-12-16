@@ -56,11 +56,8 @@ export function scoreOf(
   hints: 0 | 1 | 2 | 3,
   selfGrade: number | undefined,
 ): number {
-  if (problem.kind === "proof" && selfGrade !== undefined) {
-    const s = selfGrade / 10;
-    return outcome === "read-solution" ? Math.min(s, READ_SOLUTION_SCORE) : s;
-  }
   if (outcome === "read-solution") return READ_SOLUTION_SCORE;
+  if (problem.kind === "proof" && selfGrade !== undefined) return selfGrade / 10;
   const full = HINT_SCORE[hints];
   return outcome === "partial" ? full * PARTIAL_FACTOR : full;
 }
@@ -273,23 +270,23 @@ function onFinish(s: State, e: EventOf<"attempt.finished">): void {
     if (open.reasons.includes("stuck-line")) issue(s, "solution-without-stuck-line", "solution opened without naming where you were stuck", e.id);
   }
 
-  // A written proof earns credit from its self-grade; without one it is not scored (reading the solution still scores 0.1).
-  if (problem.kind === "proof" && e.selfGrade === undefined && e.outcome !== "read-solution") {
-    issue(s, "proof-ungraded", `proof attempt ${a.id} has no self-grade, so it earns no rating or solve credit`, e.id);
-    return;
-  }
-  const score = scoreOf(problem, e.outcome, a.hints, e.selfGrade);
-  a.score = score;
-  for (const track of problem.tracks) {
-    const t = s.ratings[track];
-    const expected = expectedScore(t.rating, problem.rating);
-    const k = kFactor(t.attempts);
-    const before = t.rating;
-    t.rating = before + k * (score - expected);
-    t.attempts++;
-    const update: RatingUpdate = { track, before, after: t.rating, expected, k, score };
-    a.updates.push(update);
-    s.ratingHistory.push({ track, at: e.at, rating: t.rating, attemptId: a.id });
+  // A written proof earns grading credit from its self-grade; without one only the credit is withheld, the follow-ups still happen.
+  const graded = !(problem.kind === "proof" && e.selfGrade === undefined && e.outcome !== "read-solution");
+  if (!graded) issue(s, "proof-ungraded", `proof attempt ${a.id} has no self-grade, so it earns no rating or solve credit`, e.id);
+  const score = graded ? scoreOf(problem, e.outcome, a.hints, e.selfGrade) : undefined;
+  if (score !== undefined) {
+    a.score = score;
+    for (const track of problem.tracks) {
+      const t = s.ratings[track];
+      const expected = expectedScore(t.rating, problem.rating);
+      const k = kFactor(t.attempts);
+      const before = t.rating;
+      t.rating = before + k * (score - expected);
+      t.attempts++;
+      const update: RatingUpdate = { track, before, after: t.rating, expected, k, score };
+      a.updates.push(update);
+      s.ratingHistory.push({ track, at: e.at, rating: t.rating, attemptId: a.id });
+    }
   }
 
   if (e.outcome === "solved" && a.hints === 0) {
@@ -300,7 +297,7 @@ function onFinish(s: State, e: EventOf<"attempt.finished">): void {
 
   if (e.missType) missResponse(s, a, problem, e.missType, day, e.at);
 
-  if (a.packetId !== undefined && a.packetId === s.placement.packetId && !s.placement.done) {
+  if (score !== undefined && a.packetId !== undefined && a.packetId === s.placement.packetId && !s.placement.done) {
     const rest = s.placement.results.filter((r) => r.problemId !== a.problemId);
     rest.push({ problemId: a.problemId, attemptId: a.id, score });
     s.placement.results = rest;
@@ -309,9 +306,9 @@ function onFinish(s: State, e: EventOf<"attempt.finished">): void {
 
   if (isSolve(a, problem)) {
     if (problem.source === "putnam" && !s.putnam.solved.includes(problem.id)) s.putnam.solved.push(problem.id);
-    if (score >= UNLOCK_SCORE) countSolve(s, problem, score);
+    if (score !== undefined && score >= UNLOCK_SCORE) countSolve(s, problem, score);
   }
-  if (problem.kind === "proof" && e.selfGrade !== undefined) updateGate(s, problem.id, e.selfGrade, e.outcome === "solved");
+  if (problem.kind === "proof" && e.selfGrade !== undefined && e.outcome !== "read-solution") updateGate(s, problem.id, e.selfGrade, e.outcome === "solved");
   if (a.mode === "resolve") recordComparison(s, a, problem);
 }
 
@@ -326,15 +323,27 @@ function countSolve(s: State, p: Problem, score: number): void {
   }
 }
 
+/** Counts kept beside the state so each source event updates them in place instead of rescanning history. */
+const tallies = new WeakMap<State, { gradeOf: Record<string, State["proofGate"]["grades"][number]>; sessions: number }>();
+const tallyOf = (s: State): { gradeOf: Record<string, State["proofGate"]["grades"][number]>; sessions: number } => {
+  let t = tallies.get(s);
+  if (!t) tallies.set(s, (t = { gradeOf: dict(), sessions: 0 }));
+  return t;
+};
+
 function updateGate(s: State, problemId: string, grade: number, solved: boolean): void {
-  const g = s.proofGate.grades.find((x) => x.problemId === problemId);
-  if (g) {
-    g.best = Math.max(g.best, grade);
-    if (solved) g.bestSolved = Math.max(g.bestSolved, grade);
-  } else s.proofGate.grades.push({ problemId, best: grade, bestSolved: solved ? grade : 0 });
-  const have = s.proofGate.grades.filter((x) => x.bestSolved >= PROOF_GATE_GRADE).length;
-  s.proofGate.have = have;
-  s.proofGate.open = s.proofGate.open || have >= PROOF_GATE_PROOFS;
+  const { gradeOf } = tallyOf(s);
+  let g = gradeOf[problemId];
+  if (!g) {
+    g = { problemId, best: 0, bestSolved: 0 };
+    gradeOf[problemId] = g;
+    s.proofGate.grades.push(g);
+  }
+  const wasQualified = g.bestSolved >= PROOF_GATE_GRADE;
+  g.best = Math.max(g.best, grade);
+  if (solved) g.bestSolved = Math.max(g.bestSolved, grade);
+  if (!wasQualified && g.bestSolved >= PROOF_GATE_GRADE) s.proofGate.have++;
+  s.proofGate.open = s.proofGate.open || s.proofGate.have >= PROOF_GATE_PROOFS;
 }
 
 function defaultStartNodes(nodes: NodeState[]): Record<Track, Level> {
@@ -347,7 +356,8 @@ function startNodesFrom(s: State): Record<Track, Level> {
     let level = firstPresentLevel(t, s.nodes);
     for (const r of s.placement.results) {
       const p = s.catalog[r.problemId];
-      if (p && r.score !== undefined && r.score >= UNLOCK_SCORE && p.tracks.includes(t) && p.level > level) level = p.level;
+      const at = r.attemptId ? s.attempts[r.attemptId] : undefined;
+      if (p && at && isSolve(at, p) && r.score !== undefined && r.score >= UNLOCK_SCORE && p.tracks.includes(t) && p.level > level) level = p.level;
     }
     out[t] = level;
   }
@@ -457,6 +467,7 @@ function onPacketStart(s: State, e: EventOf<"packet.started">): void {
 function onPacketFinish(s: State, e: EventOf<"packet.finished">): void {
   const p = s.packets[e.packetId];
   if (!p) return issue(s, "unknown-attempt", `no packet ${e.packetId}`, e.id);
+  if (p.kind === "session" && !p.finishedAt) tallyOf(s).sessions++;
   p.finishedAt = e.at;
   if (e.minutes !== undefined) p.minutes = e.minutes;
   if (p.kind === "placement" && s.placement.packetId === p.id) s.placement.done = true;
@@ -513,7 +524,7 @@ function evaluateNodes(s: State, at: string): void {
 }
 
 function evaluateMilestones(s: State, at: string): void {
-  const sessions = Object.values(s.packets).filter((p) => p.kind === "session" && p.finishedAt).length;
+  const sessions = tallyOf(s).sessions;
   const putnamSolved = s.putnam.solved.length;
   const defs: [string, string, number, number][] = [
     ["placement-done", "Placement map complete", s.placement.done ? 1 : 0, 1],
