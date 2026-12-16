@@ -54,12 +54,17 @@ ignored, not reported.
 
 - A new track starts at rating 1300 (an AIME-level start; lower starts leave no level-1 problem in the 55-75% band).
   `settings.changed` with `startRatings` overrides it for a track that has no attempts yet.
-- Outcomes: `solved`, `partial` (half the score of a solve at the same hint depth), `read-solution`, `parked`
+- Outcomes: `solved`, `partial` (half the score of a solve at the same hint depth; for a written proof the score is the self-grade divided by 10, whatever the outcome), `read-solution` (always 0.1), `parked`
   (no rating change; returns after 7 days).
 - A re-solve is due 14 days after any finish that was not a clean solve; any later attempt on the problem answers it.
-- Placement: the highest level at which a placement problem scored 0.6 or more becomes that track's start node.
-- The week-8 then-versus-now milestone needs six week-1 problems re-solved with a first-idea time on both attempts.
+- Placement: the highest level at which a placement problem was completed as a solve (finished as solved, and for a proof graded 6 or more) scoring 0.6 or more becomes that track's start node. A partial result is recorded but sets no node.
+- The week-8 then-versus-now milestone needs six week-1 problems successfully re-solved from week 8 on with a first-idea time on both attempts.
 - Level windows for a problem's rating prior: L1 1075-1300, L2 1300-1600, L3 1600-1825, L4 1825-2000, L5 2000-2150, L6 2150-2300.
 - Statements are optional and never stored for Putnam problems; the private statement cache belongs to the import part.
+- A written proof without a self-grade earns no rating or solve credit and is reported, but its re-solve and miss follow-ups still happen.
+- Analysis and linear algebra have only level 3 practice (no contest source below it). When placement finishes, their rating rises to the middle of their start level's window (1712.5 at level 3) if it is lower, so the free level 3 problems are in the frontier band.
+- From week 8 the weekly session waits until the proof gate is open (four proofs graded 8 or more) and the plan says how many are missing; a session already started is resumed regardless.
+- Once a Putnam problem is unlocked but none is within the stretch band, and none has been tried, the plan adds one optional `putnam-intro` item (untimed, hints allowed, outside the day's minutes).
+- The weekly session is one recorded packet of six problems from one old Putnam half. After its first attempt the plan keeps offering the unattempted ones until the packet is finished; a packet id or finish is recorded once.
 - The page uses the file server by default; if it is down the page shows an error and keeps trying the file, never switching progress to another store. The browser store is opt-in (`?store=browser` or `VITE_PROGRESS_STORE=browser`).
 - Only the roadmap, techniques and `content/problems/*.yaml` are bundled; `content/private/` is never built into the page.

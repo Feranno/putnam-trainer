@@ -9,6 +9,7 @@ import {
   TRACKS,
   WEEK8_RESOLVE_NEED,
   expectedScore,
+  PROOF_GATE_GRADE,
   type Track,
 } from "./rules.ts";
 import type { Problem } from "./content.ts";
@@ -22,7 +23,8 @@ export type ReasonCode =
   | "parked-return"
   | "miss-response"
   | "recall"
-  | "session";
+  | "session"
+  | "putnam-intro";
 
 export interface PlanReason {
   code: ReasonCode;
@@ -33,8 +35,10 @@ export interface PlanReason {
 }
 
 export interface PlanItem {
-  kind: "recall" | "frontier" | "stretch" | "resolve" | "parked" | "rewrite" | "knowledge" | "timed-packet" | "session";
+  kind: "recall" | "frontier" | "stretch" | "resolve" | "parked" | "rewrite" | "knowledge" | "timed-packet" | "session" | "putnam-intro";
   minutes: number;
+  /** The learner may skip it; its minutes are not part of the day's budget. */
+  optional?: boolean;
   reason: PlanReason;
   problemId?: string | null;
   problemIds?: string[];
@@ -170,12 +174,15 @@ export function plan(state: State, today: Day, settings: Settings = state.settin
 
   const sessionDone = Object.values(view.packets).some((p) => p.kind === "session" && p.finishedAt && dayOf(p.finishedAt) >= mondayOf(today));
   if (week >= SESSION_START_WEEK && !sessionDone && weekdayMon0(today) >= settings.sessionDay) {
-    const packets = sessionPackets(view);
-    if (packets) {
+    const resumed = openSession(view);
+    const packets = resumed ?? (view.proofGate.open ? sessionPackets(view) : undefined);
+    if (resumed && resumed[0].length + resumed[1].length === 0) {
+      notices.push("Every problem of this week's session has an attempt; finish the session to record it.");
+    } else if (packets) {
       add(
         {
           kind: "session",
-          minutes: SESSION_MINUTES,
+          minutes: Math.round((SESSION_MINUTES * (packets[0].length + packets[1].length)) / 6),
           packets,
           problemIds: [...packets[0], ...packets[1]],
           reason: { code: "session", expected: null, track: null, detail: "weekly 90-minute session: two packets of three" },
@@ -183,8 +190,11 @@ export function plan(state: State, today: Day, settings: Settings = state.settin
         true,
       );
       return { date: today, week, dayMinutes, items, notices };
+    } else if (!view.proofGate.open) {
+      notices.push(`The weekly session waits for the proof gate: ${view.proofGate.have} of ${view.proofGate.need} written proofs are graded ${PROOF_GATE_GRADE} or more.`);
+    } else {
+      notices.push("The weekly session needs one old Putnam half (six problems, none attempted yet) in content; none is intact.");
     }
-    notices.push("The weekly session needs one old Putnam half (six problems, none attempted yet) in content; none is intact.");
   }
 
   if (!view.placement.done && view.attemptOrder.length === 0) notices.push("Placement has not started: the first packet sets your starting nodes.");
@@ -200,37 +210,47 @@ export function plan(state: State, today: Day, settings: Settings = state.settin
     return ok;
   };
 
-  const rewrite = dueFollowups.find((f) => f.kind === "rewrite" && f.problemId && fits(view.catalog[f.problemId]));
-  const rewriteProblem = rewrite?.problemId ? view.catalog[rewrite.problemId] : undefined;
-  if (rewriteProblem) {
-    take({ kind: "rewrite", problemId: rewriteProblem.id, minutes: problemMinutes(rewriteProblem), reason: { code: "miss-response", expected: expectedOf(rewriteProblem), track: trackOf(rewriteProblem), detail: "execution miss yesterday: rewrite the solution from scratch" } }, rewriteProblem.id);
-  }
-
   // Frontier: the least recently practised track with a problem in the band.
   const avoid = recentTechniques(view, today);
   const order = trackOrder(view);
   let frontierTrack: Track | undefined;
   let frontierTech: string[] = [];
   const last = lastPracticeDay(view);
-  for (const t of order) {
-    const pick = pickInBand(view, t, FRONTIER_BAND, avoid, planned, dayMinutes - total);
-    if (!pick) continue;
-    frontierTrack = t;
-    frontierTech = pick.problem.techniques;
-    planned.add(pick.problem.id);
-    const since = last[t];
-    add(
-      {
-        kind: "frontier",
-        problemId: pick.problem.id,
-        minutes: problemMinutes(pick.problem),
-        reason: { code: "least-recent-track", expected: pick.expected, track: t, detail: since ? `${t} was last practised on ${since}` : `${t} has not been practised yet` },
-      },
-      true,
-    );
-    break;
+  // The daily frontier is picked before any optional follow-up can use the minutes. It prefers one that fits, and
+  // is still served when none does, because it is added regardless of the budget (recall may already fill it).
+  for (const budget of [dayMinutes - total, Infinity]) {
+    for (const t of order) {
+      const pick = pickInBand(view, t, FRONTIER_BAND, avoid, planned, budget);
+      if (!pick) continue;
+      frontierTrack = t;
+      frontierTech = pick.problem.techniques;
+      planned.add(pick.problem.id);
+      const since = last[t];
+      add(
+        {
+          kind: "frontier",
+          problemId: pick.problem.id,
+          minutes: problemMinutes(pick.problem),
+          reason: { code: "least-recent-track", expected: pick.expected, track: t, detail: since ? `${t} was last practised on ${since}` : `${t} has not been practised yet` },
+        },
+        true,
+      );
+      break;
+    }
+    if (frontierTrack) break;
   }
   if (!frontierTrack) notices.push("No unattempted problem sits in the 55-75% band for any open track; add problems or open another node.");
+
+  const rewrite = dueFollowups.find((f) => f.kind === "rewrite" && f.problemId && fits(view.catalog[f.problemId]));
+  const rewriteProblem = rewrite?.problemId ? view.catalog[rewrite.problemId] : undefined;
+  if (rewriteProblem) {
+    if (take({ kind: "rewrite", problemId: rewriteProblem.id, minutes: problemMinutes(rewriteProblem), reason: { code: "miss-response", expected: expectedOf(rewriteProblem), track: trackOf(rewriteProblem), detail: "execution miss yesterday: rewrite the solution from scratch" } }, rewriteProblem.id)) {
+      // It is picked after the frontier so it cannot starve it, but it is shown first: it answers yesterday.
+      const added = items.pop();
+      const at = items.findIndex((i) => i.kind === "frontier");
+      if (added) items.splice(at < 0 ? items.length : at, 0, added);
+    }
+  }
 
   const knowledge = dueFollowups.find((f) => f.kind === "knowledge" && !(f.problemId && planned.has(f.problemId)) && (f.problemId ? fits(view.catalog[f.problemId]) : 10 <= dayMinutes - total));
   if (knowledge) {
@@ -305,7 +325,31 @@ export function plan(state: State, today: Day, settings: Settings = state.settin
     }
   }
 
+  const intro = putnamIntro(view, planned);
+  if (intro) items.push(intro);
+
   return { date: today, week, dayMinutes, items, notices };
+}
+
+/**
+ * One optional, hint-enabled first Putnam problem, offered only once a Putnam problem is unlocked and none of the
+ * unlocked ones reaches the stretch band, so the planner would otherwise never show one. It costs no budget minutes.
+ */
+function putnamIntro(state: State, planned: ReadonlySet<string>): PlanItem | undefined {
+  if (state.putnam.tried.length > 0) return undefined;
+  const open = Object.values(state.catalog).filter((p) => p.source === "putnam" && !state.byProblem[p.id]?.length && p.tracks.some((t) => nodeOpen(state, t, p.level)));
+  if (open.length === 0 || open.some((p) => planned.has(p.id))) return undefined;
+  const chance = (p: Problem): number => Math.max(...p.tracks.filter((t) => nodeOpen(state, t, p.level)).map((t) => expectedScore(state.ratings[t].rating, p.rating)));
+  if (open.some((p) => chance(p) >= STRETCH_BAND.min)) return undefined;
+  const pick = [...open].sort((a, b) => a.rating - b.rating || (a.id < b.id ? -1 : 1))[0] as Problem;
+  const track = pick.tracks.find((t) => nodeOpen(state, t, pick.level)) ?? pick.tracks[0] ?? "algebra";
+  return {
+    kind: "putnam-intro",
+    problemId: pick.id,
+    minutes: problemMinutes(pick),
+    optional: true,
+    reason: { code: "putnam-intro", expected: chance(pick), track, detail: "optional: a first Putnam problem, untimed with hints allowed; it is harder than your usual range" },
+  };
 }
 
 function firstAttemptInWeek1(state: State, problemId: string): boolean {
@@ -320,7 +364,17 @@ function weakProof(state: State, planned: ReadonlySet<string>, fits: (p: Problem
   weak.sort((a, b) => (a.problemId < b.problemId ? -1 : 1));
   const g = weak[0];
   const p = g && state.catalog[g.problemId];
-  return p && g ? { problem: p, grade: g.best, completed: g.bestSolved > 0 } : undefined;
+  return p && g ? { problem: p, grade: g.completed ? g.bestSolved : g.best, completed: g.completed } : undefined;
+}
+
+/** The recorded session that is not finished, with the problems still unattempted, so a reload resumes it instead of picking another half. */
+function openSession(state: State): [string[], string[]] | undefined {
+  const open = Object.values(state.packets)
+    .filter((p) => p.kind === "session" && !p.finishedAt && p.problemIds.length === 6)
+    .sort((a, b) => (a.startedAt < b.startedAt ? 1 : -1))[0];
+  if (!open) return undefined;
+  const left = (ids: string[]): string[] => ids.filter((id) => !state.byProblem[id]?.length);
+  return [left(open.problemIds.slice(0, 3)), left(open.problemIds.slice(3))];
 }
 
 /** Two packets of three from one intact old Putnam half (slots 1-6 of one year's A or B day), newest year first. */

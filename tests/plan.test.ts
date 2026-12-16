@@ -25,10 +25,13 @@ describe("today's plan targets the solve-chance band", () => {
     expect(f?.reason.expected).toBeCloseTo(e, 10);
   });
 
+  // Placement lifts analysis and linear algebra to level 3's middle, where a frontier costs 30 minutes and leaves no room
+  // for a stretch; this learner focuses on the four contest tracks.
+  const roomy = { ...state.settings, trackFocus: ["algebra" as const, "number-theory" as const, "combinatorics" as const, "geometry" as const] };
   it("adds a stretch problem every other day, from a different track than the frontier, in 35-50%", () => {
-    const withStretch = days.filter((d) => stretch(plan(state, d).items));
+    const withStretch = days.filter((d) => stretch(plan(state, d, roomy).items));
     expect(withStretch).toEqual(["2026-12-10", "2026-12-12", "2026-12-14"]);
-    const items = plan(state, "2026-12-12").items;
+    const items = plan(state, "2026-12-12", roomy).items;
     const s = stretch(items);
     expect(s?.reason.track).not.toBe(frontier(items)?.reason.track);
     expect(s?.reason.expected).toBeGreaterThanOrEqual(0.35);
@@ -59,14 +62,14 @@ describe("today's plan targets the solve-chance band", () => {
 
 describe("track interleaving", () => {
   it("starts with the least recently practised track that has a problem in band, then moves on", () => {
-    const first = plan(week2State(), "2026-12-11");
-    expect(frontier(first.items)?.reason).toMatchObject({ code: "least-recent-track", track: "geometry" });
+    const first = plan(week2State(), "2026-12-11"); // analysis has never been practised
+    expect(frontier(first.items)?.reason).toMatchObject({ code: "least-recent-track", track: "analysis" });
     const log = new Log().day("2026-12-11", 19);
     const events = [...fixtureEvents("added-problems"), ...fixtureEvents("week2"), ...log.events];
     log.attempt(frontier(first.items)?.problemId ?? "", { minutes: 15 });
     const after = replay([...events, ...log.events], content());
     const next = frontier(plan(after, "2026-12-12").items)?.reason.track;
-    expect(next).not.toBe("geometry");
+    expect(next).not.toBe("analysis");
     expect(next).toBeTruthy();
   });
 
@@ -156,7 +159,7 @@ describe("no streaks or speed", () => {
 describe("reasons", () => {
   it("attaches a coded reason with expected chance and track to every item", () => {
     const s = week2State();
-    const items = plan(s, "2026-12-10").items;
+    const items = plan(s, "2026-12-10", { ...s.settings, trackFocus: ["algebra", "number-theory", "combinatorics", "geometry"] }).items;
     expect(items.map((i) => i.reason.code)).toEqual(["recall", "miss-response", "least-recent-track", "stretch"]);
     for (const i of items) expect(i.reason.detail.length).toBeGreaterThan(10);
     expect(items[1]).toMatchObject({ kind: "rewrite", problemId: "own-proof-04", reason: { code: "miss-response", track: "algebra" } });
@@ -186,6 +189,7 @@ describe("weekly 90-minute session", () => {
   const withPutnamHalf = (): Log => {
     const log = new Log("2026-12-07");
     log.attempt("own-alg-01", { minutes: 5 });
+    log.openProofGate();
     for (let slot = 1; slot <= 6; slot++) {
       const rating = slot <= 2 ? 1900 : slot <= 4 ? 2050 : 2200;
       log.addProblem({ id: `putnam-2020-a${slot}`, source: "putnam", label: `Putnam 2020 A${slot}`, kind: "proof", tracks: ["algebra"], level: slot <= 2 ? 4 : slot <= 4 ? 5 : 6, rating });
@@ -211,6 +215,18 @@ describe("weekly 90-minute session", () => {
       reason: { code: "session" },
     });
     expect(plan(s, "2027-01-30").week).toBe(8);
+  });
+
+  it("waits for the proof gate and says how many qualifying proofs are missing", () => {
+    const log = new Log("2026-12-07");
+    log.attempt("own-alg-01", { minutes: 5 });
+    log.attempt("own-proof-01", { selfGrade: 8, minutes: 20 });
+    for (let slot = 1; slot <= 6; slot++) log.addProblem({ id: `putnam-2020-a${slot}`, source: "putnam", label: `Putnam 2020 A${slot}`, kind: "proof", tracks: ["algebra"], level: 4, rating: 1900 });
+    const p = plan(log.state(), "2027-01-30");
+    expect(p.items.some((i) => i.kind === "session")).toBe(false);
+    expect(p.notices).toContain("The weekly session waits for the proof gate: 1 of 4 written proofs are graded 8 or more.");
+    log.openProofGate();
+    expect(plan(log.state(), "2027-01-30").items.some((i) => i.kind === "session")).toBe(true);
   });
 
   it("is not offered again in a week where a session already finished", () => {

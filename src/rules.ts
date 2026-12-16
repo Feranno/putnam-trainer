@@ -100,6 +100,9 @@ export const SESSION_START_WEEK = 8;
 export const WEEK8_RESOLVE_NEED = 6;
 export const TRICK_MILESTONES = [10, 25, 50, 100] as const;
 
+/** Tracks with no AMC or AIME practice before level 3: placement lifts their rating to the middle of the start node's window. */
+export const CALIBRATED_TRACKS = ["analysis", "linear-algebra"] as const;
+
 /** Rating window each level's problems may sit in (the prior is editable per problem inside it). */
 export const LEVEL_RATING_WINDOW: Record<Level, readonly [number, number]> = {
   1: [1075, 1300],

@@ -188,3 +188,146 @@ describe("plan admission by remaining minutes", () => {
     expect(items.map((i) => i.problemId)).toEqual(["own-short"]);
   });
 });
+
+// Review findings weekly-session-resume and session-packet-idempotence: one session, two packets, recorded once.
+describe("weekly session resume", () => {
+  const ids = (year: number) => [1, 2, 3, 4, 5, 6].map((n) => `putnam-${year}-a${n}`);
+  const setup = (): Log => {
+    const log = new Log("2026-12-07");
+    log.attempt("own-alg-01", { minutes: 5 });
+    log.openProofGate();
+    for (const year of [2019, 2020]) for (const [i, id] of ids(year).entries()) log.addProblem({ id, source: "putnam", label: `P ${id}`, kind: "proof", tracks: ["algebra"], level: 4, rating: 1900 + i });
+    log.day("2027-01-30");
+    return log;
+  };
+  const session = (log: Log, today: string) => plan(log.state(), today).items.find((i) => i.kind === "session");
+
+  it("keeps offering the recorded half's unattempted problems after packet one, even with another intact half", () => {
+    const log = setup();
+    expect(session(log, "2027-01-30")?.problemIds).toEqual(ids(2020)); // newest year first
+    log.add("packet.started", { packetId: "s1", kind: "session", problemIds: ids(2020) });
+    for (const id of ids(2020).slice(0, 3)) log.attempt(id, { mode: "session", minutes: 15, outcome: "partial", selfGrade: 2 });
+    expect(session(log, "2027-01-30")).toMatchObject({ packets: [[], ids(2020).slice(3)], minutes: 45 });
+  });
+
+  it("does not reoffer the session in its week after the packet is finished, though another half is intact", () => {
+    const log = setup();
+    log.add("packet.started", { packetId: "s1", kind: "session", problemIds: ids(2020) });
+    for (const id of ids(2020)) log.attempt(id, { mode: "session", minutes: 15, outcome: "partial", selfGrade: 2 });
+    log.add("packet.finished", { packetId: "s1", minutes: 90 });
+    expect(session(log, "2027-01-31")).toBeUndefined();
+  });
+
+  it("records a session once when its start and finish are written again with new event ids", () => {
+    const log = setup();
+    log.add("packet.started", { packetId: "s1", kind: "session", problemIds: ids(2020) });
+    log.attempt(ids(2020)[0] as string, { mode: "session", minutes: 15, outcome: "partial", selfGrade: 2 });
+    log.add("packet.finished", { packetId: "s1", minutes: 90 });
+    const finishedAt = log.state().packets["s1"]?.finishedAt;
+    log.day("2027-02-09");
+    log.add("packet.started", { packetId: "s1", kind: "session", problemIds: ids(2019) });
+    log.add("packet.finished", { packetId: "s1", minutes: 90 });
+    const s = log.state();
+    expect(s.packets["s1"]).toMatchObject({ problemIds: ids(2020), finishedAt });
+    expect(s.milestones.find((m) => m.id === "first-session")?.have).toBe(1);
+  });
+});
+
+// Review finding rewrite-grade-source: cite the grade of the work the learner is asked to revise.
+describe("rewrite evidence", () => {
+  const rewrite = (log: Log) => {
+    log.day("2026-12-08");
+    return plan(log.state(), "2026-12-08", { ...log.state().settings, weeklyHours: 20 }).items.find((i) => i.kind === "rewrite");
+  };
+  it("cites the completed grade, not an earlier higher partial grade", () => {
+    const log = new Log();
+    log.attempt("own-proof-01", { outcome: "partial", selfGrade: 9 });
+    log.attempt("own-proof-01", { selfGrade: 6 });
+    expect(rewrite(log)?.reason.detail).toBe("proof self-graded 6 of 10: rewrite it toward 8 or more");
+  });
+  it("treats a completed zero as completed, and an unfinished proof as unfinished", () => {
+    const done = new Log();
+    done.attempt("own-proof-01", { selfGrade: 0 });
+    expect(rewrite(done)?.reason.detail).toBe("proof self-graded 0 of 10: rewrite it toward 8 or more");
+    const draft = new Log();
+    draft.attempt("own-proof-01", { outcome: "partial", selfGrade: 4 });
+    expect(rewrite(draft)?.reason.detail).toBe("unfinished proof self-graded 4 of 10: finish the write-up");
+  });
+});
+
+// Review finding frontier-budget-priority: an optional follow-up never uses the minutes the daily frontier needs.
+describe("daily frontier priority", () => {
+  it("keeps the frontier when a rewrite follow-up would use a 30-minute day's minutes", () => {
+    const log = new Log().settings({ weeklyHours: 3 }); // 30 minutes a day
+    log.attempt("own-alg-01", { minutes: 5, missType: "execution" });
+    log.day("2026-12-08");
+    const p = plan(log.state(), "2026-12-08");
+    expect(p.items.map((i) => i.kind)).toContain("frontier");
+    expect(p.notices.join(" ")).not.toContain("No unattempted problem");
+  });
+});
+
+// Captain's choice "free-bridge": analysis and linear algebra have only level 3 practice, so placement lifts their rating.
+describe("rating after placement for analysis and linear algebra", () => {
+  const placed = (solved: boolean): Log => {
+    const log = new Log();
+    log.add("packet.started", { packetId: "pl", kind: "placement", problemIds: ["own-alg-01", "own-ana-01"] });
+    log.attempt("own-alg-01", { mode: "placement", minutes: 10 });
+    log.attempt("own-ana-01", { mode: "placement", minutes: 20, outcome: solved ? "solved" : "read-solution" });
+    log.add("packet.finished", { packetId: "pl", minutes: 40 });
+    return log;
+  };
+
+  it("lifts both tracks to the middle of their start level's window and records it in the history", () => {
+    const s = placed(true).state();
+    expect(s.placement.startNodes.analysis).toBe(3);
+    expect(s.ratings["linear-algebra"].rating).toBe(1712.5); // (1600 + 1825) / 2
+    expect(s.ratings.analysis.rating).toBeGreaterThanOrEqual(1712.5);
+    expect(s.ratingHistory.filter((p) => p.attemptId === undefined).map((p) => p.track)).toContain("linear-algebra");
+  });
+
+  it("leaves the other four tracks on the ordinary rating", () => {
+    expect(placed(true).state().ratings["number-theory"]).toEqual({ rating: 1300, attempts: 0 });
+  });
+
+  it("makes the free level 3 practice a frontier problem after placement", () => {
+    const log = placed(true);
+    log.day("2026-12-09");
+    const items = plan(log.state(), "2026-12-09", { ...log.state().settings, trackFocus: ["linear-algebra"] }).items;
+    expect(items.find((i) => i.kind === "frontier")?.problemId).toMatch(/^own-la-0[12]$/);
+  });
+});
+
+// Captain's choice "offer-optional-introduction": one optional hint-enabled Putnam problem when none fits.
+describe("first Putnam introduction", () => {
+  const level4 = (algebraStart?: number): Log => {
+    const log = new Log().settings(algebraStart ? { startRatings: { algebra: algebraStart } } : {}).openProofGate();
+    for (const n of [1, 2, 3]) log.addProblem({ id: `own-l3-${n}`, label: `L3 ${n}`, tracks: ["algebra"], level: 3, rating: 1700 });
+    for (const id of ["own-l3-1", "own-l3-2", "own-l3-3"]) log.attempt(id, { minutes: 15 });
+    log.addProblem({ id: "putnam-2014-a1", source: "putnam", label: "Putnam 2014 A1", kind: "proof", tracks: ["algebra"], level: 4, rating: 1900 });
+    log.addProblem({ id: "putnam-2014-a2", source: "putnam", label: "Putnam 2014 A2", kind: "proof", tracks: ["algebra"], level: 4, rating: 1950 });
+    log.day("2026-12-30");
+    return log;
+  };
+  const intro = (log: Log) => plan(log.state(), "2026-12-30", { ...log.state().settings, weeklyHours: 20 }).items.filter((i) => i.kind === "putnam-intro");
+
+  it("offers the easiest unlocked Putnam problem as optional, outside the day's minutes, when it is out of reach", () => {
+    const log = level4();
+    expect(log.state().ratings.algebra.rating).toBeLessThan(1700);
+    expect(intro(log)).toMatchObject([{ problemId: "putnam-2014-a1", optional: true, reason: { code: "putnam-intro", track: "algebra" } }]);
+  });
+
+  it("offers nothing when an unlocked Putnam problem is already within the stretch band", () => {
+    const log = level4(1900); // a problem rated 1900 is a 50% chance: stretch band, though a non-stretch day plans none
+    expect(plan(log.state(), "2026-12-31", { ...log.state().settings, weeklyHours: 20 }).items.map((i) => i.kind)).not.toContain("putnam-intro");
+  });
+
+  it("offers nothing before a Putnam node is unlocked, and nothing once one has been tried", () => {
+    const early = new Log();
+    early.addProblem({ id: "putnam-2014-a1", source: "putnam", label: "P", kind: "proof", tracks: ["algebra"], level: 4, rating: 1900 });
+    expect(intro(early)).toEqual([]);
+    const log = level4();
+    log.attempt("putnam-2014-a1", { selfGrade: 3, minutes: 60 });
+    expect(intro(log)).toEqual([]);
+  });
+});

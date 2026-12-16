@@ -85,6 +85,11 @@ export class Log {
     this.clock += 5 * 60_000;
     return id;
   }
+  /** Four completed proofs graded 8: the gate that L4 and the weekly session wait for. */
+  openProofGate(): this {
+    for (const p of ["own-proof-01", "own-proof-02", "own-proof-03", "own-proof-04"]) this.attempt(p, { selfGrade: 8, minutes: 20 });
+    return this;
+  }
   journal(attemptId: string, memoryTag: string, firstMove = "Try small cases"): this {
     this.add("journal.saved", { attemptId, firstMove, failedIdea: "none", keyLemma: "none", tool: "none", memoryTag, explainIt: "explained" });
     return this;

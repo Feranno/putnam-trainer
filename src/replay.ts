@@ -2,7 +2,9 @@ import { createEmptyCard, fsrs, generatorParameters, type Grade } from "ts-fsrs"
 import { checkProblem, nodeKey, resolveProblem, ABSENT_NODES, type Content, type Problem } from "./content.ts";
 import { addDays, dayAtOffset, dayOf, daysBetween, offsetMinutes } from "./dates.ts";
 import {
+  CALIBRATED_TRACKS,
   DEFAULT_START_RATING,
+  LEVEL_RATING_WINDOW,
   HINT_SCORE,
   LEVELS,
   SESSION_START_WEEK,
@@ -335,13 +337,16 @@ function updateGate(s: State, problemId: string, grade: number, solved: boolean)
   const { gradeOf } = tallyOf(s);
   let g = gradeOf[problemId];
   if (!g) {
-    g = { problemId, best: 0, bestSolved: 0 };
+    g = { problemId, best: 0, completed: false, bestSolved: 0 };
     gradeOf[problemId] = g;
     s.proofGate.grades.push(g);
   }
   const wasQualified = g.bestSolved >= PROOF_GATE_GRADE;
   g.best = Math.max(g.best, grade);
-  if (solved) g.bestSolved = Math.max(g.bestSolved, grade);
+  if (solved) {
+    g.completed = true;
+    g.bestSolved = Math.max(g.bestSolved, grade);
+  }
   if (!wasQualified && g.bestSolved >= PROOF_GATE_GRADE) s.proofGate.have++;
   s.proofGate.open = s.proofGate.open || s.proofGate.have >= PROOF_GATE_PROOFS;
 }
@@ -458,6 +463,8 @@ function onReview(s: State, e: EventOf<"review.graded">): void {
 }
 
 function onPacketStart(s: State, e: EventOf<"packet.started">): void {
+  // A packet is started once; a later start with the same packet id must not reset a recorded packet or its tally.
+  if (s.packets[e.packetId]) return;
   s.packets[e.packetId] = { id: e.packetId, kind: e.kind, problemIds: e.problemIds, startedAt: e.at };
   if (e.kind === "placement") {
     s.placement = { packetId: e.packetId, problemIds: e.problemIds, done: false, results: [], startNodes: defaultStartNodes(s.nodes) };
@@ -467,10 +474,22 @@ function onPacketStart(s: State, e: EventOf<"packet.started">): void {
 function onPacketFinish(s: State, e: EventOf<"packet.finished">): void {
   const p = s.packets[e.packetId];
   if (!p) return issue(s, "unknown-attempt", `no packet ${e.packetId}`, e.id);
-  if (p.kind === "session" && !p.finishedAt) tallyOf(s).sessions++;
+  if (p.finishedAt) return;
+  if (p.kind === "session") tallyOf(s).sessions++;
   p.finishedAt = e.at;
   if (e.minutes !== undefined) p.minutes = e.minutes;
-  if (p.kind === "placement" && s.placement.packetId === p.id) s.placement.done = true;
+  if (p.kind === "placement" && s.placement.packetId === p.id) {
+    s.placement.done = true;
+    // Their start level has no contest practice below it, so a default rating would make every problem there a long shot.
+    for (const t of CALIBRATED_TRACKS) {
+      const [lo, hi] = LEVEL_RATING_WINDOW[s.placement.startNodes[t]];
+      const target = (lo + hi) / 2;
+      if (s.ratings[t].rating < target) {
+        s.ratings[t].rating = target;
+        s.ratingHistory.push({ track: t, at: e.at, rating: target });
+      }
+    }
+  }
   if (p.kind === "timed") s.followups = s.followups.filter((f) => f.kind !== "timed-packet");
 }
 

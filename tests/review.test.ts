@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, fsyncSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { request } from "node:http";
 import type { AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
@@ -107,6 +107,22 @@ describe("file server edge cases", () => {
     expect(readFileSync(join(dir, "attempts.jsonl"), "utf8")).toBe(`${batch.join("\n")}\n`);
   });
 
+  it("takes the first day's backup on a retry that only has to flush lines a failed flush left behind", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "putnam-review-"));
+    dirs.push(dir);
+    let failFlush = true;
+    const s = createApp({ dir, now: () => new Date(2026, 11, 16, 10), flush: (fd) => { if (failFlush) throw new Error("disk full"); fsyncSync(fd); } });
+    servers.push(s);
+    await new Promise<void>((r) => s.listen(0, "127.0.0.1", r));
+    const port = (s.address() as AddressInfo).port;
+    const body = Buffer.from(`${ok}\n`);
+    expect((await post(port, [body])).status).toBe(500);
+    expect(readFileSync(join(dir, "attempts.jsonl"), "utf8")).toBe(`${ok}\n`); // written, not flushed
+    failFlush = false;
+    expect(JSON.parse((await post(port, [body])).text)).toEqual({ appended: 0, skipped: 1 });
+    expect(readFileSync(join(dir, "backups", "attempts-2026-12-16.jsonl"), "utf8")).toBe(`${ok}\n`);
+  });
+
   it("covers the first day: after the first write today's backup exists", async () => {
     const { dir, port } = await start();
     expect(readdirSync(join(dir, "backups"))).toEqual([]);
@@ -129,6 +145,18 @@ describe("placement ownership", () => {
   });
 });
 
+describe("placement packet replacement", () => {
+  it("does not credit an attempt of an earlier placement packet to a newer one", () => {
+    const log = new Log();
+    log.add("packet.started", { packetId: "pl1", kind: "placement", problemIds: ["own-alg-01"] });
+    const a = log.add("attempt.started", { problemId: "own-alg-01", mode: "placement" });
+    log.add("packet.started", { packetId: "pl2", kind: "placement", problemIds: ["own-alg-01"] });
+    log.tick(10);
+    log.add("attempt.finished", { attemptId: a, outcome: "solved" });
+    expect(log.state().placement.results).toEqual([]);
+  });
+});
+
 // Review findings week-eight-comparison and weekly-session-half.
 describe("week 8 comparison and session half", () => {
   it("records a re-solve only when it is solved, from week 8, and has first-idea times", () => {
@@ -147,6 +175,7 @@ describe("week 8 comparison and session half", () => {
   it("offers only a full, untouched Putnam half", () => {
     const log = new Log("2026-12-07");
     log.attempt("own-alg-01", { minutes: 5 });
+    log.openProofGate();
     for (let n = 1; n <= 5; n++) log.addProblem({ id: `putnam-2020-a${n}`, source: "putnam", label: `P ${n}`, kind: "proof", tracks: ["algebra"], level: 4, rating: 1900 });
     expect(plan(log.state(), "2027-01-30").items.some((i) => i.kind === "session")).toBe(false);
     log.addProblem({ id: "putnam-2020-a6", source: "putnam", label: "P 6", kind: "proof", tracks: ["algebra"], level: 4, rating: 1900 });

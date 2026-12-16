@@ -15,9 +15,11 @@ const localDay = (d: Date): string => `${d.getFullYear()}-${String(d.getMonth() 
 export interface ServerOptions {
   dir: string;
   now?: () => Date;
+  /** Replaced only by tests, to make the flush after a complete write fail. */
+  flush?: (fd: number) => void;
 }
 
-export function createApp({ dir, now = () => new Date() }: ServerOptions): Server {
+export function createApp({ dir, now = () => new Date(), flush = fsyncSync }: ServerOptions): Server {
   const file = join(dir, "attempts.jsonl");
   const backups = join(dir, "backups");
   mkdirSync(backups, { recursive: true });
@@ -59,7 +61,7 @@ export function createApp({ dir, now = () => new Date() }: ServerOptions): Serve
     try {
       // writeSync may write less than asked; keep going until every byte is down, then flush.
       for (let off = 0; off < bytes.length; ) off += writeSync(fd, bytes, off);
-      fsyncSync(fd);
+      flush(fd);
     } finally {
       closeSync(fd);
     }
@@ -137,6 +139,7 @@ export function createApp({ dir, now = () => new Date() }: ServerOptions): Serve
         } else if (skipped > 0) {
           // Lines left by an earlier failed request may not have been flushed; flush before saying they are saved.
           append([]);
+          tryBackup();
         }
         send(200, JSON.stringify({ appended: fresh.length, skipped }));
       } catch (e) {

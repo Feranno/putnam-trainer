@@ -67,7 +67,8 @@ export interface RatingPoint {
   track: Track;
   at: string;
   rating: number;
-  attemptId: string;
+  /** Absent for the calibration that follows placement. */
+  attemptId?: string;
 }
 
 export interface NodeState {
@@ -163,7 +164,8 @@ export interface ProofGate {
   need: number;
   open: boolean;
   /** Distinct proof problems: the best grade on any finished written attempt, and on completed solves only. */
-  grades: { problemId: string; best: number; bestSolved: number }[];
+  /** `best` is the top grade on any proof attempt; `completed` and `bestSolved` follow finished-as-solved attempts only. */
+  grades: { problemId: string; best: number; completed: boolean; bestSolved: number }[];
 }
 
 export interface Settings {
