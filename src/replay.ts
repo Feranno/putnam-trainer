@@ -202,9 +202,10 @@ function onStart(s: State, e: EventOf<"attempt.started">): void {
   // Only an attempt begun while the placement packet is open, on one of its problems, counts toward placement.
   const pl = s.placement;
   if (e.mode === "placement" && pl.packetId && !pl.done && pl.problemIds.includes(e.problemId)) rec.packetId = pl.packetId;
-  // Likewise an attempt begun on a problem of the open session belongs to that session, whatever its mode or time offset.
+  // Only a session-mode attempt on a problem of the open session belongs to it, whatever its time offset; learn-mode
+  // practice and placement attempts of the same problem keep their own ownership.
   const open = tallyOf(s).openSession;
-  if (open && s.packets[open]?.problemIds.includes(e.problemId)) rec.packetId = open;
+  if (e.mode === "session" && open && s.packets[open]?.problemIds.includes(e.problemId)) rec.packetId = open;
   s.attempts[e.id] = rec;
   s.attemptOrder.push(e.id);
   (s.byProblem[e.problemId] ??= []).push(e.id);
@@ -335,6 +336,9 @@ const tallyOf = (s: State): { gradeOf: Record<string, State["proofGate"]["grades
   if (!t) tallies.set(s, (t = { gradeOf: dict(), sessions: 0 }));
   return t;
 };
+
+/** The session that replay tags attempts for, so the planner resumes exactly the packet the engine counts. */
+export const activeSessionId = (s: State): string | undefined => tallyOf(s).openSession;
 
 function updateGate(s: State, problemId: string, grade: number, solved: boolean): void {
   const { gradeOf } = tallyOf(s);
@@ -469,7 +473,7 @@ function onPacketStart(s: State, e: EventOf<"packet.started">): void {
   // A packet is started once; a later start with the same packet id must not reset a recorded packet or its tally.
   if (s.packets[e.packetId]) return;
   s.packets[e.packetId] = { id: e.packetId, kind: e.kind, problemIds: e.problemIds, startedAt: e.at };
-  if (e.kind === "session") tallyOf(s).openSession = e.packetId;
+  if (e.kind === "session" && e.problemIds.length === 6) tallyOf(s).openSession = e.packetId;
   if (e.kind === "placement") {
     s.placement = { packetId: e.packetId, problemIds: e.problemIds, done: false, results: [], startNodes: defaultStartNodes(s.nodes) };
   }

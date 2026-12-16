@@ -12,6 +12,7 @@ import {
   PROOF_GATE_GRADE,
   type Track,
 } from "./rules.ts";
+import { activeSessionId } from "./replay.ts";
 import type { Problem } from "./content.ts";
 import type { Settings, State } from "./state.ts";
 
@@ -176,7 +177,7 @@ export function plan(state: State, today: Day, settings: Settings = state.settin
 
   // A recorded session stays on the plan until its packet is finished, whatever the week or weekday, so a reload or a
   // return on another day continues it; only a new session waits for the week and weekday.
-  const resumed = openSession(view);
+  const resumed = openSession(state);
   if (resumed) {
     const left = resumed.packets[0].length + resumed.packets[1].length;
     add(
@@ -349,8 +350,9 @@ export function plan(state: State, today: Day, settings: Settings = state.settin
 }
 
 /**
- * One optional, hint-enabled first Putnam problem, offered only once a Putnam problem is unlocked and none of the
- * unlocked ones reaches the stretch band, so the planner would otherwise never show one. It costs no budget minutes.
+ * One optional, hint-enabled first Putnam problem, offered only once a Putnam problem is unlocked, none has been tried
+ * and no unlocked one is in the stretch or frontier band of an unlocking track, so the planner would otherwise never
+ * show one. With no hinted candidate it offers nothing. It costs no budget minutes.
  */
 function putnamIntro(state: State, planned: ReadonlySet<string>): PlanItem | undefined {
   if (state.putnam.tried.length > 0) return undefined;
@@ -367,7 +369,7 @@ function putnamIntro(state: State, planned: ReadonlySet<string>): PlanItem | und
     problemId: pick.p.id,
     minutes: problemMinutes(pick.p),
     optional: true,
-    reason: { code: "putnam-intro", expected: pick.chance, track: pick.track, detail: pick.chance < STRETCH_BAND.min ? "optional: a first Putnam problem, untimed with hints allowed; it is harder than your usual range" : "optional: a first Putnam problem, untimed with hints allowed; it sits between your usual practice bands" },
+    reason: { code: "putnam-intro", expected: pick.chance, track: pick.track, detail: `optional: a first Putnam problem, untimed with hints allowed; ${pick.chance < STRETCH_BAND.min ? "it is harder than your usual range" : pick.chance > FRONTIER_BAND.max ? "it is easier than your usual range" : "it falls outside your usual practice bands"}` },
   };
 }
 
@@ -388,9 +390,8 @@ function weakProof(state: State, planned: ReadonlySet<string>, fits: (p: Problem
 
 /** The unfinished recorded session and the problems with no finished attempt of its own, so a reload resumes it instead of picking another half. */
 function openSession(state: State): { id: string; packets: [string[], string[]] } | undefined {
-  const open = Object.values(state.packets)
-    .filter((p) => p.kind === "session" && !p.finishedAt && p.problemIds.length === 6)
-    .sort((a, b) => (a.startedAt < b.startedAt ? 1 : -1))[0];
+  const id = activeSessionId(state);
+  const open = id === undefined ? undefined : state.packets[id];
   if (!open) return undefined;
   // Replay tags each attempt begun inside the session with its packet id; one still running keeps its problem listed.
   const left = (ids: string[]): string[] =>

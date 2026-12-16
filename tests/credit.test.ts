@@ -219,13 +219,20 @@ describe("weekly session resume", () => {
     expect(session(log, "2027-02-08")).toMatchObject({ packetId: "s1", packets: [ids(2020).slice(1, 3), ids(2020).slice(3)] });
   });
 
-  it("counts a learn-mode attempt begun inside the session, and ignores an earlier one, even across time offsets", () => {
+  it("counts a session-mode attempt across time offsets but not a learn-mode or placement attempt of the same problems", () => {
     const log = setup();
     // The packet starts at 01:00 UTC on 30 Jan; an attempt at 08:00 -08:00 (16:00 UTC) is later, though its text sorts earlier.
     log.raw({ id: "p1", at: "2027-01-30T10:00:00+09:00", type: "packet.started", packetId: "s1", kind: "session", problemIds: ids(2020) });
-    log.raw({ id: "a1", at: "2027-01-30T08:00:00-08:00", type: "attempt.started", problemId: ids(2020)[0], mode: "learn" });
+    log.raw({ id: "a1", at: "2027-01-30T08:00:00-08:00", type: "attempt.started", problemId: ids(2020)[0], mode: "session" });
     log.raw({ id: "a2", at: "2027-01-30T08:30:00-08:00", type: "attempt.finished", attemptId: "a1", outcome: "partial", selfGrade: 3 });
-    log.raw({ id: "a3", at: "2027-01-30T08:40:00-08:00", type: "attempt.started", problemId: ids(2020)[1], mode: "learn" }); // still running
+    log.raw({ id: "a3", at: "2027-01-30T08:40:00-08:00", type: "attempt.started", problemId: ids(2020)[1], mode: "learn" });
+    log.raw({ id: "a4", at: "2027-01-30T08:50:00-08:00", type: "attempt.finished", attemptId: "a3", outcome: "partial", selfGrade: 3 });
+    log.raw({ id: "a5", at: "2027-01-30T09:00:00-08:00", type: "attempt.started", problemId: ids(2020)[2], mode: "placement" });
+    log.raw({ id: "a6", at: "2027-01-30T09:10:00-08:00", type: "attempt.finished", attemptId: "a5", outcome: "partial", selfGrade: 3 });
+    const s = log.state();
+    expect(s.attempts["a1"]?.packetId).toBe("s1");
+    expect(s.attempts["a3"]?.packetId).toBeUndefined();
+    expect(s.attempts["a5"]?.packetId).toBeUndefined();
     expect(session(log, "2027-02-08")?.packets).toEqual([ids(2020).slice(1, 3), ids(2020).slice(3)]);
   });
 
@@ -365,7 +372,18 @@ describe("first Putnam introduction", () => {
     expect(item?.problemId).toBe("putnam-2014-a3");
     expect(item?.reason.track).toBe("algebra");
     expect(item?.reason.expected).toBeCloseTo(0.52, 2);
-    expect(item?.reason.detail).toContain("between your usual practice bands");
+    expect(item?.reason.detail).toContain("falls outside your usual practice bands");
+  });
+
+  it("calls a candidate above the frontier band easier than usual, not harder", () => {
+    const log = new Log().settings({ startRatings: { algebra: 2300 } }).openProofGate();
+    for (const n of [1, 2, 3]) log.addProblem({ id: `own-l3-${n}`, label: `L3 ${n}`, tracks: ["algebra"], level: 3, rating: 1700 });
+    for (const id of ["own-l3-1", "own-l3-2", "own-l3-3"]) log.attempt(id, { minutes: 15 });
+    log.day("2026-12-30");
+    log.addProblem({ id: "putnam-2014-a3", source: "putnam", label: "P3", kind: "proof", tracks: ["algebra"], level: 4, rating: 1900, hints: ["h1", "h2", "h3"] });
+    const [item] = plan(log.state(), "2026-12-31", { ...log.state().settings, weeklyHours: 20 }).items.filter((i) => i.kind === "putnam-intro");
+    expect(item?.reason.expected).toBeGreaterThan(0.75);
+    expect(item?.reason.detail).toContain("easier than your usual range");
   });
 
   it("offers nothing when an unlocked Putnam problem is already within the stretch band", () => {
