@@ -12,7 +12,6 @@ import {
   PROOF_GATE_GRADE,
   type Track,
 } from "./rules.ts";
-import { activeSessionId } from "./replay.ts";
 import type { Problem } from "./content.ts";
 import type { Settings, State } from "./state.ts";
 
@@ -390,7 +389,7 @@ function weakProof(state: State, planned: ReadonlySet<string>, fits: (p: Problem
 
 /** The unfinished recorded session and the problems with no finished attempt of its own, so a reload resumes it instead of picking another half. */
 function openSession(state: State): { id: string; packets: [string[], string[]] } | undefined {
-  const id = activeSessionId(state);
+  const id = state.openSessionId;
   const open = id === undefined ? undefined : state.packets[id];
   if (!open) return undefined;
   // Replay tags each attempt begun inside the session with its packet id; one still running keeps its problem listed.

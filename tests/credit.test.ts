@@ -202,6 +202,16 @@ describe("weekly session resume", () => {
   };
   const session = (log: Log, today: string) => plan(log.state(), today).items.find((i) => i.kind === "session");
 
+  it("resumes the same packet from an equivalent copy of the state", () => {
+    const log = setup();
+    log.add("packet.started", { packetId: "s1", kind: "session", problemIds: ids(2020) });
+    log.attempt(ids(2020)[0] as string, { mode: "session", minutes: 15, outcome: "partial", selfGrade: 2 });
+    const s = log.state();
+    const copy = structuredClone(s);
+    expect(plan(copy, "2027-02-08").items.find((i) => i.kind === "session")).toEqual(plan(s, "2027-02-08").items.find((i) => i.kind === "session"));
+    expect(plan(copy, "2027-02-08").items.find((i) => i.kind === "session")).toMatchObject({ packetId: "s1" });
+  });
+
   it("keeps offering the recorded half's unattempted problems after packet one, even with another intact half", () => {
     const log = setup();
     expect(session(log, "2027-01-30")?.problemIds).toEqual(ids(2020)); // newest year first

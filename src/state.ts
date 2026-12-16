@@ -204,5 +204,7 @@ export interface State {
   milestones: Milestone[];
   resolveComparisons: ResolveComparison[];
   packets: Record<string, PacketRecord>;
+  /** The session packet replay tags attempts for until it finishes; kept in the state so a copy plans the same session. */
+  openSessionId?: string;
   issues: Issue[];
 }

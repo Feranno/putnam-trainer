@@ -204,7 +204,7 @@ function onStart(s: State, e: EventOf<"attempt.started">): void {
   if (e.mode === "placement" && pl.packetId && !pl.done && pl.problemIds.includes(e.problemId)) rec.packetId = pl.packetId;
   // Only a session-mode attempt on a problem of the open session belongs to it, whatever its time offset; learn-mode
   // practice and placement attempts of the same problem keep their own ownership.
-  const open = tallyOf(s).openSession;
+  const open = s.openSessionId;
   if (e.mode === "session" && open && s.packets[open]?.problemIds.includes(e.problemId)) rec.packetId = open;
   s.attempts[e.id] = rec;
   s.attemptOrder.push(e.id);
@@ -330,15 +330,12 @@ function countSolve(s: State, p: Problem, score: number): void {
 }
 
 /** Counts kept beside the state so each source event updates them in place instead of rescanning history. */
-const tallies = new WeakMap<State, { gradeOf: Record<string, State["proofGate"]["grades"][number]>; sessions: number; openSession?: string }>();
-const tallyOf = (s: State): { gradeOf: Record<string, State["proofGate"]["grades"][number]>; sessions: number; openSession?: string } => {
+const tallies = new WeakMap<State, { gradeOf: Record<string, State["proofGate"]["grades"][number]>; sessions: number }>();
+const tallyOf = (s: State): { gradeOf: Record<string, State["proofGate"]["grades"][number]>; sessions: number } => {
   let t = tallies.get(s);
   if (!t) tallies.set(s, (t = { gradeOf: dict(), sessions: 0 }));
   return t;
 };
-
-/** The session that replay tags attempts for, so the planner resumes exactly the packet the engine counts. */
-export const activeSessionId = (s: State): string | undefined => tallyOf(s).openSession;
 
 function updateGate(s: State, problemId: string, grade: number, solved: boolean): void {
   const { gradeOf } = tallyOf(s);
@@ -473,7 +470,7 @@ function onPacketStart(s: State, e: EventOf<"packet.started">): void {
   // A packet is started once; a later start with the same packet id must not reset a recorded packet or its tally.
   if (s.packets[e.packetId]) return;
   s.packets[e.packetId] = { id: e.packetId, kind: e.kind, problemIds: e.problemIds, startedAt: e.at };
-  if (e.kind === "session" && e.problemIds.length === 6) tallyOf(s).openSession = e.packetId;
+  if (e.kind === "session" && e.problemIds.length === 6) s.openSessionId = e.packetId;
   if (e.kind === "placement") {
     s.placement = { packetId: e.packetId, problemIds: e.problemIds, done: false, results: [], startNodes: defaultStartNodes(s.nodes) };
   }
@@ -485,7 +482,7 @@ function onPacketFinish(s: State, e: EventOf<"packet.finished">): void {
   if (p.finishedAt) return;
   if (p.kind === "session") {
     tallyOf(s).sessions++;
-    if (tallyOf(s).openSession === p.id) delete tallyOf(s).openSession;
+    if (s.openSessionId === p.id) delete s.openSessionId;
   }
   p.finishedAt = e.at;
   if (e.minutes !== undefined) p.minutes = e.minutes;
