@@ -42,6 +42,8 @@ export interface PlanItem {
   reason: PlanReason;
   problemId?: string | null;
   problemIds?: string[];
+  /** The recorded session this item continues, so it can be finished by id. */
+  packetId?: string;
   cardIds?: string[];
   techniqueIds?: string[];
   /** Two packets of three problems for a 90-minute session. */
@@ -172,17 +174,32 @@ export function plan(state: State, today: Day, settings: Settings = state.settin
     );
   }
 
+  // A recorded session stays on the plan until its packet is finished, whatever the week or weekday, so a reload or a
+  // return on another day continues it; only a new session waits for the week and weekday.
+  const resumed = openSession(view);
+  if (resumed) {
+    const left = resumed.packets[0].length + resumed.packets[1].length;
+    add(
+      {
+        kind: "session",
+        packetId: resumed.id,
+        minutes: Math.round((SESSION_MINUTES * left) / 6),
+        packets: resumed.packets,
+        problemIds: [...resumed.packets[0], ...resumed.packets[1]],
+        reason: { code: "session", expected: null, track: null, detail: left === 0 ? "every problem of the weekly session is finished: record the session as finished" : "weekly 90-minute session in progress: the problems still to finish" },
+      },
+      true,
+    );
+    return { date: today, week, dayMinutes, items, notices };
+  }
   const sessionDone = Object.values(view.packets).some((p) => p.kind === "session" && p.finishedAt && dayOf(p.finishedAt) >= mondayOf(today));
   if (week >= SESSION_START_WEEK && !sessionDone && weekdayMon0(today) >= settings.sessionDay) {
-    const resumed = openSession(view);
-    const packets = resumed ?? (view.proofGate.open ? sessionPackets(view) : undefined);
-    if (resumed && resumed[0].length + resumed[1].length === 0) {
-      notices.push("Every problem of this week's session has an attempt; finish the session to record it.");
-    } else if (packets) {
+    const packets = view.proofGate.open ? sessionPackets(view) : undefined;
+    if (packets) {
       add(
         {
           kind: "session",
-          minutes: Math.round((SESSION_MINUTES * (packets[0].length + packets[1].length)) / 6),
+          minutes: SESSION_MINUTES,
           packets,
           problemIds: [...packets[0], ...packets[1]],
           reason: { code: "session", expected: null, track: null, detail: "weekly 90-minute session: two packets of three" },
@@ -190,7 +207,8 @@ export function plan(state: State, today: Day, settings: Settings = state.settin
         true,
       );
       return { date: today, week, dayMinutes, items, notices };
-    } else if (!view.proofGate.open) {
+    }
+    if (!view.proofGate.open) {
       notices.push(`The weekly session waits for the proof gate: ${view.proofGate.have} of ${view.proofGate.need} written proofs are graded ${PROOF_GATE_GRADE} or more.`);
     } else {
       notices.push("The weekly session needs one old Putnam half (six problems, none attempted yet) in content; none is intact.");
@@ -218,26 +236,25 @@ export function plan(state: State, today: Day, settings: Settings = state.settin
   const last = lastPracticeDay(view);
   // The daily frontier is picked before any optional follow-up can use the minutes. It prefers one that fits, and
   // is still served when none does, because it is added regardless of the budget (recall may already fill it).
-  for (const budget of [dayMinutes - total, Infinity]) {
-    for (const t of order) {
-      const pick = pickInBand(view, t, FRONTIER_BAND, avoid, planned, budget);
-      if (!pick) continue;
-      frontierTrack = t;
-      frontierTech = pick.problem.techniques;
-      planned.add(pick.problem.id);
-      const since = last[t];
-      add(
-        {
-          kind: "frontier",
-          problemId: pick.problem.id,
-          minutes: problemMinutes(pick.problem),
-          reason: { code: "least-recent-track", expected: pick.expected, track: t, detail: since ? `${t} was last practised on ${since}` : `${t} has not been practised yet` },
-        },
-        true,
-      );
-      break;
-    }
-    if (frontierTrack) break;
+  for (const t of order) {
+    // The least recently practised track with any candidate wins; within it a problem that fits the day is preferred,
+    // and the frontier is still served when none fits because it is mandatory.
+    const pick = pickInBand(view, t, FRONTIER_BAND, avoid, planned, dayMinutes - total) ?? pickInBand(view, t, FRONTIER_BAND, avoid, planned);
+    if (!pick) continue;
+    frontierTrack = t;
+    frontierTech = pick.problem.techniques;
+    planned.add(pick.problem.id);
+    const since = last[t];
+    add(
+      {
+        kind: "frontier",
+        problemId: pick.problem.id,
+        minutes: problemMinutes(pick.problem),
+        reason: { code: "least-recent-track", expected: pick.expected, track: t, detail: since ? `${t} was last practised on ${since}` : `${t} has not been practised yet` },
+      },
+      true,
+    );
+    break;
   }
   if (!frontierTrack) notices.push("No unattempted problem sits in the 55-75% band for any open track; add problems or open another node.");
 
@@ -338,17 +355,19 @@ export function plan(state: State, today: Day, settings: Settings = state.settin
 function putnamIntro(state: State, planned: ReadonlySet<string>): PlanItem | undefined {
   if (state.putnam.tried.length > 0) return undefined;
   const open = Object.values(state.catalog).filter((p) => p.source === "putnam" && !state.byProblem[p.id]?.length && p.tracks.some((t) => nodeOpen(state, t, p.level)));
-  if (open.length === 0 || open.some((p) => planned.has(p.id))) return undefined;
-  const chance = (p: Problem): number => Math.max(...p.tracks.filter((t) => nodeOpen(state, t, p.level)).map((t) => expectedScore(state.ratings[t].rating, p.rating)));
-  if (open.some((p) => chance(p) >= STRETCH_BAND.min)) return undefined;
-  const pick = [...open].sort((a, b) => a.rating - b.rating || (a.id < b.id ? -1 : 1))[0] as Problem;
-  const track = pick.tracks.find((t) => nodeOpen(state, t, pick.level)) ?? pick.tracks[0] ?? "algebra";
+  if (open.some((p) => planned.has(p.id))) return undefined;
+  // One entry per unlocked track, so the chance and the track named on the item always belong together.
+  const options = open.flatMap((p) => p.tracks.filter((t) => nodeOpen(state, t, p.level)).map((track) => ({ p, track, chance: expectedScore(state.ratings[track].rating, p.rating) })));
+  const inBand = (c: number): boolean => (c >= STRETCH_BAND.min && c <= STRETCH_BAND.max) || (c >= FRONTIER_BAND.min && c <= FRONTIER_BAND.max);
+  if (options.some((o) => inBand(o.chance))) return undefined;
+  const pick = options.filter((o) => o.p.hints !== undefined).sort((a, b) => a.p.rating - b.p.rating || (a.p.id === b.p.id ? 0 : a.p.id < b.p.id ? -1 : 1) || b.chance - a.chance)[0];
+  if (!pick) return undefined;
   return {
     kind: "putnam-intro",
-    problemId: pick.id,
-    minutes: problemMinutes(pick),
+    problemId: pick.p.id,
+    minutes: problemMinutes(pick.p),
     optional: true,
-    reason: { code: "putnam-intro", expected: chance(pick), track, detail: "optional: a first Putnam problem, untimed with hints allowed; it is harder than your usual range" },
+    reason: { code: "putnam-intro", expected: pick.chance, track: pick.track, detail: "optional: a first Putnam problem, untimed with hints allowed; it is harder than your usual range" },
   };
 }
 
@@ -368,13 +387,18 @@ function weakProof(state: State, planned: ReadonlySet<string>, fits: (p: Problem
 }
 
 /** The recorded session that is not finished, with the problems still unattempted, so a reload resumes it instead of picking another half. */
-function openSession(state: State): [string[], string[]] | undefined {
+function openSession(state: State): { id: string; packets: [string[], string[]] } | undefined {
   const open = Object.values(state.packets)
     .filter((p) => p.kind === "session" && !p.finishedAt && p.problemIds.length === 6)
     .sort((a, b) => (a.startedAt < b.startedAt ? 1 : -1))[0];
   if (!open) return undefined;
-  const left = (ids: string[]): string[] => ids.filter((id) => !state.byProblem[id]?.length);
-  return [left(open.problemIds.slice(0, 3)), left(open.problemIds.slice(3))];
+  // Only an attempt finished since the session began counts; one still running keeps its problem on the list.
+  const left = (ids: string[]): string[] =>
+    ids.filter((id) => !(state.byProblem[id] ?? []).some((aid) => {
+      const a = state.attempts[aid];
+      return a?.finishedAt !== undefined && a.startedAt >= open.startedAt;
+    }));
+  return { id: open.id, packets: [left(open.problemIds.slice(0, 3)), left(open.problemIds.slice(3))] };
 }
 
 /** Two packets of three from one intact old Putnam half (slots 1-6 of one year's A or B day), newest year first. */

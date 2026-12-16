@@ -26,13 +26,13 @@ describe("approved-source journey", () => {
     expect(s.issues).toEqual([]);
     expect(s.placement.startNodes.algebra).toBe(3);
     expect(s.nodes.find((n) => n.track === "algebra" && n.level === 3)?.status).toBe("unlocked");
-    // Leave only approved-source problems in the learner's other tracks, so the plan can only pick from them.
-    const approvedIds = new Set(fixtureEvents("approved-sources").map((e) => (e as unknown as { problem: { id: string } }).problem.id));
-    for (const p of Object.values(log.state().catalog)) if (!approvedIds.has(p.id) && !log.state().byProblem[p.id]?.length) log.attempt(p.id, { minutes: 3, ...(p.kind === "proof" ? { selfGrade: 8 } : {}) });
-    log.day("2026-12-20");
-    const planned = plan(log.state(), "2026-12-20").items.flatMap((i) => (i.problemId ? [i.problemId] : i.problemIds ?? []));
-    expect(planned.length).toBeGreaterThan(0);
-    for (const id of planned) expect(approvedIds.has(id), id).toBe(true);
+    log.day("2026-12-08");
+    const settings = { ...log.state().settings, weeklyHours: 20 };
+    // Number theory is the first never-practised track, and its first level-1 approved problem is the frontier.
+    expect(plan(log.state(), "2026-12-08", settings).items.find((i) => i.kind === "frontier")?.problemId).toBe("amc12a-2020-13");
+    // Placement also made the free level 3 practice for linear algebra reachable.
+    const la = plan(log.state(), "2026-12-08", { ...settings, trackFocus: ["linear-algebra"] }).items.find((i) => i.kind === "frontier");
+    expect(la?.problemId).toBe("own-la-01");
   });
 
   it("accepts a level 3 solution only after 30 working minutes and a stuck line", () => {
@@ -77,15 +77,19 @@ describe("approved-source journey", () => {
   it("takes a learner from a closed gate, with no level 4 Putnam problem planned, to an open gate and a first Putnam solve", () => {
     const log = approved();
     log.addProblem({ id: "putnam-2014-a1", source: "putnam", label: "Putnam 2014 A1", kind: "proof", tracks: ["algebra"], level: 4, rating: 1900 });
+    log.addProblem({ id: "putnam-2014-a2", source: "putnam", label: "Putnam 2014 A2", kind: "proof", tracks: ["algebra"], level: 4, rating: 1950, hints: ["h1", "h2", "h3"] });
     for (const n of [2, 3]) log.addProblem({ id: `aime-extra-${n}`, source: "aime", label: `Extra ${n}`, tracks: ["algebra"], level: 3, rating: 1700 });
     for (const id of ["aime-2021-i-11", "aime-extra-2", "aime-extra-3"]) log.attempt(id, { minutes: 15 });
     log.day("2026-12-21");
     const planned = (): string[] => plan(log.state(), "2026-12-21").items.flatMap((i) => (i.problemId ? [i.problemId] : i.problemIds ?? []));
-    expect(planned()).not.toContain("putnam-2014-a1");
+    expect(planned()).not.toContain("putnam-2014-a2");
+    expect(plan(log.state(), "2026-12-21").items.map((i) => i.kind)).not.toContain("putnam-intro");
     expect(log.state().milestones.find((m) => m.id === "first-putnam-solve")?.achievedAt).toBeUndefined();
     for (const p of ["own-proof-01", "own-proof-02", "own-proof-03", "own-proof-04"]) log.attempt(p, { selfGrade: 8 });
     expect(log.state().nodes.find((n) => n.track === "algebra" && n.level === 4)?.status).toBe("unlocked");
-    log.attempt("putnam-2014-a1", { selfGrade: 7, minutes: 60 });
+    const intro = plan(log.state(), "2026-12-21", { ...log.state().settings, weeklyHours: 20 }).items.find((i) => i.kind === "putnam-intro");
+    expect(intro).toMatchObject({ problemId: "putnam-2014-a2", optional: true }); // the hinted problem, though a1 is easier
+    log.attempt(intro?.problemId ?? "", { selfGrade: 7, minutes: 60, hints: [[1, 10]] });
     expect(log.state().milestones.find((m) => m.id === "first-putnam-solve")?.achievedAt).toBeDefined();
   });
 });

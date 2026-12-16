@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { canOpenSolution, canRevealHint } from "../src/rules.ts";
 import { plan } from "../src/plan.ts";
 import { replay } from "../src/replay.ts";
-import { content, Log } from "./helpers.ts";
+import { content, Log, week2State } from "./helpers.ts";
 
 const node = (log: Log, track: string, level: number) => log.state().nodes.find((n) => n.track === track && n.level === level);
 
@@ -210,6 +210,24 @@ describe("weekly session resume", () => {
     expect(session(log, "2027-01-30")).toMatchObject({ packets: [[], ids(2020).slice(3)], minutes: 45 });
   });
 
+  it("keeps the recorded session on the plan on another day and week, with an unfinished attempt still listed", () => {
+    const log = setup();
+    log.add("packet.started", { packetId: "s1", kind: "session", problemIds: ids(2020) });
+    log.attempt(ids(2020)[0] as string, { mode: "session", minutes: 15, outcome: "partial", selfGrade: 2 });
+    log.add("attempt.started", { problemId: ids(2020)[1] as string, mode: "session" }); // started, not finished
+    log.day("2027-02-08"); // the next Monday, before the session day
+    expect(session(log, "2027-02-08")).toMatchObject({ packetId: "s1", packets: [ids(2020).slice(1, 3), ids(2020).slice(3)] });
+  });
+
+  it("keeps a finish action when every problem is finished but the session is not", () => {
+    const log = setup();
+    log.add("packet.started", { packetId: "s1", kind: "session", problemIds: ids(2020) });
+    for (const id of ids(2020)) log.attempt(id, { mode: "session", minutes: 15, outcome: "partial", selfGrade: 2 });
+    expect(session(log, "2027-02-08")).toMatchObject({ packetId: "s1", packets: [[], []], minutes: 0 });
+    log.add("packet.finished", { packetId: "s1", minutes: 90 });
+    expect(session(log, "2027-02-09")).toBeUndefined();
+  });
+
   it("does not reoffer the session in its week after the packet is finished, though another half is intact", () => {
     const log = setup();
     log.add("packet.started", { packetId: "s1", kind: "session", problemIds: ids(2020) });
@@ -305,16 +323,38 @@ describe("first Putnam introduction", () => {
     for (const n of [1, 2, 3]) log.addProblem({ id: `own-l3-${n}`, label: `L3 ${n}`, tracks: ["algebra"], level: 3, rating: 1700 });
     for (const id of ["own-l3-1", "own-l3-2", "own-l3-3"]) log.attempt(id, { minutes: 15 });
     log.addProblem({ id: "putnam-2014-a1", source: "putnam", label: "Putnam 2014 A1", kind: "proof", tracks: ["algebra"], level: 4, rating: 1900 });
-    log.addProblem({ id: "putnam-2014-a2", source: "putnam", label: "Putnam 2014 A2", kind: "proof", tracks: ["algebra"], level: 4, rating: 1950 });
+    log.addProblem({ id: "putnam-2014-a2", source: "putnam", label: "Putnam 2014 A2", kind: "proof", tracks: ["algebra"], level: 4, rating: 1950, hints: ["h1", "h2", "h3"] });
     log.day("2026-12-30");
     return log;
   };
   const intro = (log: Log) => plan(log.state(), "2026-12-30", { ...log.state().settings, weeklyHours: 20 }).items.filter((i) => i.kind === "putnam-intro");
 
-  it("offers the easiest unlocked Putnam problem as optional, outside the day's minutes, when it is out of reach", () => {
+  it("offers the easiest unlocked Putnam problem that has hints, ahead of a lower-rated unhinted one", () => {
     const log = level4();
     expect(log.state().ratings.algebra.rating).toBeLessThan(1700);
-    expect(intro(log)).toMatchObject([{ problemId: "putnam-2014-a1", optional: true, reason: { code: "putnam-intro", track: "algebra" } }]);
+    expect(intro(log)).toMatchObject([{ problemId: "putnam-2014-a2", optional: true, reason: { code: "putnam-intro", track: "algebra" } }]);
+  });
+
+  it("offers nothing when no unlocked Putnam problem has hints", () => {
+    const log = new Log().openProofGate();
+    for (const n of [1, 2, 3]) log.addProblem({ id: `own-l3-${n}`, label: `L3 ${n}`, tracks: ["algebra"], level: 3, rating: 1700 });
+    for (const id of ["own-l3-1", "own-l3-2", "own-l3-3"]) log.attempt(id, { minutes: 15 });
+    log.addProblem({ id: "putnam-2014-a1", source: "putnam", label: "P", kind: "proof", tracks: ["algebra"], level: 4, rating: 1900 });
+    log.day("2026-12-30");
+    expect(intro(log)).toEqual([]);
+  });
+
+  it("offers one at a 52% chance, which lies between the stretch and frontier bands, and names the same track and chance", () => {
+    const log = new Log().settings({ startRatings: { algebra: 1900 } }).openProofGate();
+    for (const n of [1, 2, 3]) log.addProblem({ id: `own-l3-${n}`, label: `L3 ${n}`, tracks: ["algebra"], level: 3, rating: 1700 });
+    for (const id of ["own-l3-1", "own-l3-2", "own-l3-3"]) log.attempt(id, { minutes: 15 });
+    log.day("2026-12-30");
+    const r = log.state().ratings.algebra.rating;
+    log.addProblem({ id: "putnam-2014-a3", source: "putnam", label: "P3", kind: "proof", tracks: ["algebra"], level: 4, rating: Math.round(r - 14), hints: ["h1", "h2", "h3"] });
+    const [item] = plan(log.state(), "2026-12-31", { ...log.state().settings, weeklyHours: 20 }).items.filter((i) => i.kind === "putnam-intro");
+    expect(item?.problemId).toBe("putnam-2014-a3");
+    expect(item?.reason.track).toBe("algebra");
+    expect(item?.reason.expected).toBeCloseTo(0.52, 2);
   });
 
   it("offers nothing when an unlocked Putnam problem is already within the stretch band", () => {
@@ -329,5 +369,16 @@ describe("first Putnam introduction", () => {
     const log = level4();
     log.attempt("putnam-2014-a1", { selfGrade: 3, minutes: 60 });
     expect(intro(log)).toEqual([]);
+  });
+});
+
+// Review finding frontier-rotation-budget: the least recently practised track keeps its turn when its problem is long.
+describe("frontier rotation under a tight budget", () => {
+  it("serves the never-practised 30-minute analysis frontier over a recently practised 20-minute track", () => {
+    const s = week2State();
+    const p = plan(s, "2026-12-11", { ...s.settings, weeklyHours: 3 });
+    const f = p.items.find((i) => i.kind === "frontier");
+    expect(f?.reason.track).toBe("analysis");
+    expect(f?.minutes).toBe(30);
   });
 });
