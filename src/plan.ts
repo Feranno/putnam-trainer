@@ -367,7 +367,7 @@ function putnamIntro(state: State, planned: ReadonlySet<string>): PlanItem | und
     problemId: pick.p.id,
     minutes: problemMinutes(pick.p),
     optional: true,
-    reason: { code: "putnam-intro", expected: pick.chance, track: pick.track, detail: "optional: a first Putnam problem, untimed with hints allowed; it is harder than your usual range" },
+    reason: { code: "putnam-intro", expected: pick.chance, track: pick.track, detail: pick.chance < STRETCH_BAND.min ? "optional: a first Putnam problem, untimed with hints allowed; it is harder than your usual range" : "optional: a first Putnam problem, untimed with hints allowed; it sits between your usual practice bands" },
   };
 }
 
@@ -386,17 +386,17 @@ function weakProof(state: State, planned: ReadonlySet<string>, fits: (p: Problem
   return p && g ? { problem: p, grade: g.completed ? g.bestSolved : g.best, completed: g.completed } : undefined;
 }
 
-/** The recorded session that is not finished, with the problems still unattempted, so a reload resumes it instead of picking another half. */
+/** The unfinished recorded session and the problems with no finished attempt of its own, so a reload resumes it instead of picking another half. */
 function openSession(state: State): { id: string; packets: [string[], string[]] } | undefined {
   const open = Object.values(state.packets)
     .filter((p) => p.kind === "session" && !p.finishedAt && p.problemIds.length === 6)
     .sort((a, b) => (a.startedAt < b.startedAt ? 1 : -1))[0];
   if (!open) return undefined;
-  // Only an attempt finished since the session began counts; one still running keeps its problem on the list.
+  // Replay tags each attempt begun inside the session with its packet id; one still running keeps its problem listed.
   const left = (ids: string[]): string[] =>
     ids.filter((id) => !(state.byProblem[id] ?? []).some((aid) => {
       const a = state.attempts[aid];
-      return a?.finishedAt !== undefined && a.startedAt >= open.startedAt;
+      return a?.packetId === open.id && a.finishedAt !== undefined;
     }));
   return { id: open.id, packets: [left(open.problemIds.slice(0, 3)), left(open.problemIds.slice(3))] };
 }

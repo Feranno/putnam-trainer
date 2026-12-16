@@ -219,6 +219,16 @@ describe("weekly session resume", () => {
     expect(session(log, "2027-02-08")).toMatchObject({ packetId: "s1", packets: [ids(2020).slice(1, 3), ids(2020).slice(3)] });
   });
 
+  it("counts a learn-mode attempt begun inside the session, and ignores an earlier one, even across time offsets", () => {
+    const log = setup();
+    // The packet starts at 01:00 UTC on 30 Jan; an attempt at 08:00 -08:00 (16:00 UTC) is later, though its text sorts earlier.
+    log.raw({ id: "p1", at: "2027-01-30T10:00:00+09:00", type: "packet.started", packetId: "s1", kind: "session", problemIds: ids(2020) });
+    log.raw({ id: "a1", at: "2027-01-30T08:00:00-08:00", type: "attempt.started", problemId: ids(2020)[0], mode: "learn" });
+    log.raw({ id: "a2", at: "2027-01-30T08:30:00-08:00", type: "attempt.finished", attemptId: "a1", outcome: "partial", selfGrade: 3 });
+    log.raw({ id: "a3", at: "2027-01-30T08:40:00-08:00", type: "attempt.started", problemId: ids(2020)[1], mode: "learn" }); // still running
+    expect(session(log, "2027-02-08")?.packets).toEqual([ids(2020).slice(1, 3), ids(2020).slice(3)]);
+  });
+
   it("keeps a finish action when every problem is finished but the session is not", () => {
     const log = setup();
     log.add("packet.started", { packetId: "s1", kind: "session", problemIds: ids(2020) });
@@ -332,7 +342,7 @@ describe("first Putnam introduction", () => {
   it("offers the easiest unlocked Putnam problem that has hints, ahead of a lower-rated unhinted one", () => {
     const log = level4();
     expect(log.state().ratings.algebra.rating).toBeLessThan(1700);
-    expect(intro(log)).toMatchObject([{ problemId: "putnam-2014-a2", optional: true, reason: { code: "putnam-intro", track: "algebra" } }]);
+    expect(intro(log)).toMatchObject([{ problemId: "putnam-2014-a2", optional: true, reason: { code: "putnam-intro", track: "algebra", detail: expect.stringContaining("harder than your usual range") } }]);
   });
 
   it("offers nothing when no unlocked Putnam problem has hints", () => {
@@ -355,6 +365,7 @@ describe("first Putnam introduction", () => {
     expect(item?.problemId).toBe("putnam-2014-a3");
     expect(item?.reason.track).toBe("algebra");
     expect(item?.reason.expected).toBeCloseTo(0.52, 2);
+    expect(item?.reason.detail).toContain("between your usual practice bands");
   });
 
   it("offers nothing when an unlocked Putnam problem is already within the stretch band", () => {

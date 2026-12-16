@@ -202,6 +202,9 @@ function onStart(s: State, e: EventOf<"attempt.started">): void {
   // Only an attempt begun while the placement packet is open, on one of its problems, counts toward placement.
   const pl = s.placement;
   if (e.mode === "placement" && pl.packetId && !pl.done && pl.problemIds.includes(e.problemId)) rec.packetId = pl.packetId;
+  // Likewise an attempt begun on a problem of the open session belongs to that session, whatever its mode or time offset.
+  const open = tallyOf(s).openSession;
+  if (open && s.packets[open]?.problemIds.includes(e.problemId)) rec.packetId = open;
   s.attempts[e.id] = rec;
   s.attemptOrder.push(e.id);
   (s.byProblem[e.problemId] ??= []).push(e.id);
@@ -326,8 +329,8 @@ function countSolve(s: State, p: Problem, score: number): void {
 }
 
 /** Counts kept beside the state so each source event updates them in place instead of rescanning history. */
-const tallies = new WeakMap<State, { gradeOf: Record<string, State["proofGate"]["grades"][number]>; sessions: number }>();
-const tallyOf = (s: State): { gradeOf: Record<string, State["proofGate"]["grades"][number]>; sessions: number } => {
+const tallies = new WeakMap<State, { gradeOf: Record<string, State["proofGate"]["grades"][number]>; sessions: number; openSession?: string }>();
+const tallyOf = (s: State): { gradeOf: Record<string, State["proofGate"]["grades"][number]>; sessions: number; openSession?: string } => {
   let t = tallies.get(s);
   if (!t) tallies.set(s, (t = { gradeOf: dict(), sessions: 0 }));
   return t;
@@ -466,6 +469,7 @@ function onPacketStart(s: State, e: EventOf<"packet.started">): void {
   // A packet is started once; a later start with the same packet id must not reset a recorded packet or its tally.
   if (s.packets[e.packetId]) return;
   s.packets[e.packetId] = { id: e.packetId, kind: e.kind, problemIds: e.problemIds, startedAt: e.at };
+  if (e.kind === "session") tallyOf(s).openSession = e.packetId;
   if (e.kind === "placement") {
     s.placement = { packetId: e.packetId, problemIds: e.problemIds, done: false, results: [], startNodes: defaultStartNodes(s.nodes) };
   }
@@ -475,7 +479,10 @@ function onPacketFinish(s: State, e: EventOf<"packet.finished">): void {
   const p = s.packets[e.packetId];
   if (!p) return issue(s, "unknown-attempt", `no packet ${e.packetId}`, e.id);
   if (p.finishedAt) return;
-  if (p.kind === "session") tallyOf(s).sessions++;
+  if (p.kind === "session") {
+    tallyOf(s).sessions++;
+    if (tallyOf(s).openSession === p.id) delete tallyOf(s).openSession;
+  }
   p.finishedAt = e.at;
   if (e.minutes !== undefined) p.minutes = e.minutes;
   if (p.kind === "placement" && s.placement.packetId === p.id) {
