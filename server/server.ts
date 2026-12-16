@@ -5,7 +5,7 @@ import { createServer, type Server } from "node:http";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { parseJsonl } from "../src/log.ts";
+import { decodeLine } from "../src/log.ts";
 
 const KEEP_BACKUPS = 30;
 const MAX_BODY = 1_000_000;
@@ -23,21 +23,18 @@ export function createApp({ dir, now = () => new Date() }: ServerOptions): Serve
   mkdirSync(backups, { recursive: true });
 
   const read = (): string => (existsSync(file) ? readFileSync(file, "utf8") : "");
+  // Only lines the app can read count as stored, so a malformed line never blocks a corrected line with the same id.
   const idsIn = (text: string): Set<string> => {
-    const ids = new Set<string>();
+    const found = new Set<string>();
     for (const l of text.split("\n")) {
-      try {
-        const id = (JSON.parse(l) as { id?: unknown }).id;
-        if (typeof id === "string") ids.add(id);
-      } catch {
-        // a bad line is reported by the app on load; it holds no id to remember
-      }
+      const d = l.trim() === "" ? undefined : decodeLine(l);
+      if (d && d.kind !== "bad") found.add(d.id);
     }
-    return ids;
+    return found;
   };
   const ids = idsIn(read());
 
-  // One copy per day, taken before the first write of that day; the newest 30 stay.
+  // One copy per day, taken before the first write and again after it if none exists yet, so a first day is covered; the newest 30 stay.
   const backup = (): void => {
     if (!existsSync(file)) return;
     const target = join(backups, `attempts-${localDay(now())}.jsonl`);
@@ -45,62 +42,104 @@ export function createApp({ dir, now = () => new Date() }: ServerOptions): Serve
     const all = readdirSync(backups).filter((f) => /^attempts-\d{4}-\d{2}-\d{2}\.jsonl$/.test(f)).sort();
     for (const old of all.slice(0, Math.max(0, all.length - KEEP_BACKUPS))) unlinkSync(join(backups, old));
   };
+  const tryBackup = (): void => {
+    try {
+      backup();
+    } catch (e) {
+      // A failed copy must not block saving progress; the next write tries again.
+      console.error("backup failed:", (e as Error).message);
+    }
+  };
 
   const append = (lines: string[]): void => {
     const current = read();
+    // A crash can leave a last line without its newline; start on a fresh line so it cannot swallow ours.
+    const lead = current !== "" && !current.endsWith("\n") ? "\n" : "";
+    const bytes = Buffer.from(lead + lines.map((l) => `${l}\n`).join(""), "utf8");
     const fd = openSync(file, "a");
     try {
-      // A crash can leave a last line without its newline; start on a fresh line so it cannot swallow ours.
-      const lead = current !== "" && !current.endsWith("\n") ? "\n" : "";
-      writeSync(fd, lead + lines.map((l) => `${l}\n`).join(""));
+      // writeSync may write less than asked; keep going until every byte is down, then flush.
+      for (let off = 0; off < bytes.length; ) off += writeSync(fd, bytes, off);
       fsyncSync(fd);
     } finally {
       closeSync(fd);
     }
   };
 
-  backup();
+  tryBackup();
   return createServer((req, res) => {
     const send = (status: number, body: string, type = "application/json"): void => {
+      if (res.headersSent) return;
       res.writeHead(status, { "Content-Type": type });
       res.end(body);
     };
+    const fail = (e: unknown): void => send(500, JSON.stringify({ error: `server error: ${(e as Error).message}` }));
     // Reject requests whose Host is not this machine's loopback name, which blocks DNS rebinding.
     const host = (req.headers.host ?? "").replace(/:\d+$/, "");
     if (host !== "127.0.0.1" && host !== "localhost") return send(403, '{"error":"forbidden host"}');
     if (req.url !== "/api/events") return send(404, '{"error":"not found"}');
 
-    if (req.method === "GET") return send(200, read(), "application/x-ndjson");
+    if (req.method === "GET") {
+      try {
+        return send(200, read(), "application/x-ndjson");
+      } catch (e) {
+        return fail(e);
+      }
+    }
     if (req.method !== "POST") return send(405, '{"error":"method not allowed"}');
     // Only non-simple content types force a browser preflight, so a foreign web page cannot post here.
     if (!(req.headers["content-type"] ?? "").startsWith("application/x-ndjson")) return send(415, '{"error":"send application/x-ndjson"}');
 
-    let body = "";
+    // Count bytes as they arrive and decode once at the end: a UTF-8 character can straddle two chunks.
+    const chunks: Buffer[] = [];
+    let size = 0;
     let tooBig = false;
     req.on("data", (c: Buffer) => {
-      body += c.toString("utf8");
-      if (body.length > MAX_BODY) tooBig = true;
+      if (tooBig) return;
+      size += c.length;
+      if (size > MAX_BODY) {
+        tooBig = true;
+        chunks.length = 0;
+        send(413, '{"error":"body too large"}');
+        req.destroy();
+        return;
+      }
+      chunks.push(c);
     });
+    req.on("error", fail);
     req.on("end", () => {
-      if (tooBig) return send(413, '{"error":"body too large"}');
-      const parsed = parseJsonl(body);
-      if (parsed.issues.length > 0) return send(400, JSON.stringify({ error: "invalid lines", issues: parsed.issues.map((i) => ({ line: i.line, message: i.message })) }));
-      const fresh: string[] = [];
-      let skipped = 0;
-      for (const l of body.split("\n")) {
-        if (!l.trim()) continue;
-        const id = (JSON.parse(l) as { id: string }).id;
-        if (ids.has(id)) skipped++;
-        else {
-          ids.add(id);
-          fresh.push(l);
+      if (tooBig) return;
+      try {
+        const body = Buffer.concat(chunks).toString("utf8");
+        const decoded = body
+          .split("\n")
+          .map((line, i) => ({ line, i: i + 1 }))
+          .filter((x) => x.line.trim() !== "")
+          .map((x) => ({ ...x, d: decodeLine(x.line) }));
+        const bad = decoded.filter((x) => x.d.kind === "bad");
+        if (bad.length > 0) return send(400, JSON.stringify({ error: "invalid lines", issues: bad.map((x) => ({ line: x.i, message: x.d.kind === "bad" ? x.d.message : "" })) }));
+        const fresh: { line: string; id: string }[] = [];
+        let skipped = 0;
+        const seen = new Set(ids);
+        for (const x of decoded) {
+          if (x.d.kind === "bad") continue;
+          if (seen.has(x.d.id)) skipped++;
+          else {
+            seen.add(x.d.id);
+            fresh.push({ line: x.line, id: x.d.id });
+          }
         }
+        if (fresh.length > 0) {
+          tryBackup();
+          append(fresh.map((f) => f.line));
+          // Ids join the index only once the lines are durable, so a failed write can be retried.
+          for (const f of fresh) ids.add(f.id);
+          tryBackup();
+        }
+        send(200, JSON.stringify({ appended: fresh.length, skipped }));
+      } catch (e) {
+        fail(e);
       }
-      if (fresh.length > 0) {
-        backup();
-        append(fresh);
-      }
-      send(200, JSON.stringify({ appended: fresh.length, skipped }));
     });
   });
 }

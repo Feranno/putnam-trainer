@@ -1,6 +1,9 @@
 import { defineConfig } from "vitest/config";
 
+// The proxy follows the same PORT the file server reads, so a documented override still reaches it.
+const apiPort = process.env.PORT ?? "5179";
+
 export default defineConfig({
-  server: { proxy: { "/api": "http://127.0.0.1:5179" } },
+  server: { proxy: { "/api": `http://127.0.0.1:${apiPort}` } },
   test: { include: ["tests/**/*.test.ts"] },
 });

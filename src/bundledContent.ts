@@ -1,6 +1,7 @@
 import { loadContent, type Content } from "./content.ts";
 
-const files = import.meta.glob("/content/**/*.yaml", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
+// An allowlist, not a recursive glob: a private statement cache under content/private/ must never reach a build.
+const files = import.meta.glob(["/content/roadmap.yaml", "/content/techniques.yaml", "/content/problems/*.yaml"], { query: "?raw", import: "default", eager: true }) as Record<string, string>;
 
 /** Content shipped in the repo, validated when first read. */
 export function bundledContent(): Content {

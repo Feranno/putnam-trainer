@@ -183,20 +183,25 @@ export function plan(state: State, today: Day, settings: Settings = state.settin
       );
       return { date: today, week, dayMinutes, items, notices };
     }
-    notices.push("The weekly session needs six unattempted Putnam-level problems in content; none are available yet.");
+    notices.push("The weekly session needs one old Putnam half (six problems, none attempted yet) in content; none is intact.");
   }
 
   if (!view.placement.done && view.attemptOrder.length === 0) notices.push("Placement has not started: the first packet sets your starting nodes.");
 
   const dueFollowups = view.followups.filter((f) => f.dueDay <= today).sort((a, b) => (a.dueDay < b.dueDay ? -1 : a.dueDay > b.dueDay ? 1 : a.id < b.id ? -1 : 1));
 
-  const rewrite = dueFollowups.find((f) => f.kind === "rewrite");
-  if (rewrite?.problemId) {
-    const p = view.catalog[rewrite.problemId];
-    if (p) {
-      planned.add(p.id);
-      add({ kind: "rewrite", problemId: p.id, minutes: problemMinutes(p), reason: { code: "miss-response", expected: expectedOf(p), track: trackOf(p), detail: "execution miss yesterday: rewrite the solution from scratch" } });
-    }
+  // Every pick is checked against what is already planned and the minutes left before it is committed,
+  // so no follow-up repeats another item and a blocked one never hides an eligible one behind it.
+  const take = (item: PlanItem, problemId: string | null | undefined): boolean => {
+    const ok = add(item);
+    if (ok && problemId) planned.add(problemId);
+    return ok;
+  };
+
+  const rewrite = dueFollowups.find((f) => f.kind === "rewrite" && f.problemId && view.catalog[f.problemId]);
+  const rewriteProblem = rewrite?.problemId ? view.catalog[rewrite.problemId] : undefined;
+  if (rewriteProblem) {
+    take({ kind: "rewrite", problemId: rewriteProblem.id, minutes: problemMinutes(rewriteProblem), reason: { code: "miss-response", expected: expectedOf(rewriteProblem), track: trackOf(rewriteProblem), detail: "execution miss yesterday: rewrite the solution from scratch" } }, rewriteProblem.id);
   }
 
   // Frontier: the least recently practised track with a problem in the band.
@@ -225,78 +230,76 @@ export function plan(state: State, today: Day, settings: Settings = state.settin
   }
   if (!frontierTrack) notices.push("No unattempted problem sits in the 55-75% band for any open track; add problems or open another node.");
 
-  const knowledge = dueFollowups.find((f) => f.kind === "knowledge");
+  const knowledge = dueFollowups.find((f) => f.kind === "knowledge" && !(f.problemId && planned.has(f.problemId)));
   if (knowledge) {
     const p = knowledge.problemId ? view.catalog[knowledge.problemId] : undefined;
-    if (p) planned.add(p.id);
-    add({
-      kind: "knowledge",
-      problemId: p?.id ?? null,
-      techniqueIds: knowledge.techniqueIds,
-      minutes: p ? problemMinutes(p) : 10,
-      reason: { code: "miss-response", expected: p ? expectedOf(p) : null, track: p ? trackOf(p) : null, detail: "knowledge miss: read the technique card, then a level-1 ladder problem" },
-    });
+    take(
+      {
+        kind: "knowledge",
+        problemId: p?.id ?? null,
+        techniqueIds: knowledge.techniqueIds,
+        minutes: p ? problemMinutes(p) : 10,
+        reason: { code: "miss-response", expected: p ? expectedOf(p) : null, track: p ? trackOf(p) : null, detail: "knowledge miss: read the technique card, then a level-1 ladder problem" },
+      },
+      p?.id,
+    );
   }
 
-  const dueResolve = [...view.resolveQueue].sort((a, b) => (a.dueDay < b.dueDay ? -1 : a.dueDay > b.dueDay ? 1 : a.problemId < b.problemId ? -1 : 1)).find((r) => r.dueDay <= today);
-  if (dueResolve) {
-    const p = view.catalog[dueResolve.problemId];
-    if (p && !planned.has(p.id)) {
-      planned.add(p.id);
-      add({ kind: "resolve", problemId: p.id, minutes: problemMinutes(p), reason: { code: "resolve-due", expected: expectedOf(p), track: trackOf(p), detail: `re-solve due since ${dueResolve.dueDay}: you needed help the first time` } });
-    }
+  const dueResolve = [...view.resolveQueue]
+    .sort((a, b) => (a.dueDay < b.dueDay ? -1 : a.dueDay > b.dueDay ? 1 : a.problemId < b.problemId ? -1 : 1))
+    .find((r) => r.dueDay <= today && view.catalog[r.problemId] && !planned.has(r.problemId));
+  const resolveProblem = dueResolve && view.catalog[dueResolve.problemId];
+  if (dueResolve && resolveProblem) {
+    take({ kind: "resolve", problemId: resolveProblem.id, minutes: problemMinutes(resolveProblem), reason: { code: "resolve-due", expected: expectedOf(resolveProblem), track: trackOf(resolveProblem), detail: `re-solve due since ${dueResolve.dueDay}: you needed help the first time` } }, resolveProblem.id);
   } else if (week >= SESSION_START_WEEK && view.resolveComparisons.length < WEEK8_RESOLVE_NEED) {
     const compared = new Set(view.resolveComparisons.map((c) => c.problemId));
     const p = Object.values(view.catalog)
       .filter((c) => !planned.has(c.id) && !compared.has(c.id) && firstAttemptInWeek1(view, c.id))
       .sort((a, b) => (a.id < b.id ? -1 : 1))[0];
-    if (p) {
-      planned.add(p.id);
-      add({ kind: "resolve", problemId: p.id, minutes: problemMinutes(p), reason: { code: "resolve-due", expected: expectedOf(p), track: trackOf(p), detail: "then-versus-now: re-solve a week-1 problem and compare time to first idea" } });
-    }
+    if (p) take({ kind: "resolve", problemId: p.id, minutes: problemMinutes(p), reason: { code: "resolve-due", expected: expectedOf(p), track: trackOf(p), detail: "then-versus-now: re-solve a week-1 problem and compare time to first idea" } }, p.id);
   }
 
   const stretchDay = view.startDay !== undefined && daysBetween(view.startDay, today) % 2 === 1;
   if (stretchDay) {
     const weak = weakProof(view, planned);
     if (weak) {
-      planned.add(weak.problem.id);
-      add({ kind: "rewrite", problemId: weak.problem.id, minutes: problemMinutes(weak.problem), reason: { code: "proof-rewrite", expected: expectedOf(weak.problem), track: trackOf(weak.problem), detail: `proof self-graded ${weak.grade} of 10: rewrite it toward 8 or more` } });
+      take({ kind: "rewrite", problemId: weak.problem.id, minutes: problemMinutes(weak.problem), reason: { code: "proof-rewrite", expected: expectedOf(weak.problem), track: trackOf(weak.problem), detail: `proof self-graded ${weak.grade} of 10: rewrite it toward 8 or more` } }, weak.problem.id);
     } else {
       for (const t of order) {
         if (t === frontierTrack) continue;
         const pick = pickInBand(view, t, STRETCH_BAND, new Set([...avoid, ...frontierTech]), planned);
         if (!pick) continue;
-        planned.add(pick.problem.id);
-        add({ kind: "stretch", problemId: pick.problem.id, minutes: problemMinutes(pick.problem), reason: { code: "stretch", expected: pick.expected, track: t, detail: "a stretch problem from a different track, harder than your usual" } });
+        take({ kind: "stretch", problemId: pick.problem.id, minutes: problemMinutes(pick.problem), reason: { code: "stretch", expected: pick.expected, track: t, detail: "a stretch problem from a different track, harder than your usual" } }, pick.problem.id);
         break;
       }
     }
   }
 
-  const parked = view.parked.filter((x) => x.returnOn <= today).sort((a, b) => (a.returnOn < b.returnOn ? -1 : 1))[0];
-  if (parked) {
-    const p = view.catalog[parked.problemId];
-    if (p && !planned.has(p.id)) {
-      planned.add(p.id);
-      add({ kind: "parked", problemId: p.id, minutes: problemMinutes(p), reason: { code: "parked-return", expected: expectedOf(p), track: trackOf(p), detail: `parked on ${parked.since}: you said you would come back` } });
-    }
+  const parked = view.parked
+    .filter((x) => x.returnOn <= today && view.catalog[x.problemId] && !planned.has(x.problemId))
+    .sort((a, b) => (a.returnOn < b.returnOn ? -1 : a.returnOn > b.returnOn ? 1 : a.problemId < b.problemId ? -1 : 1))[0];
+  const parkedProblem = parked && view.catalog[parked.problemId];
+  if (parked && parkedProblem) {
+    take({ kind: "parked", problemId: parkedProblem.id, minutes: problemMinutes(parkedProblem), reason: { code: "parked-return", expected: expectedOf(parkedProblem), track: trackOf(parkedProblem), detail: `parked on ${parked.since}: you said you would come back` } }, parkedProblem.id);
   }
 
   const timed = dueFollowups.find((f) => f.kind === "timed-packet");
   if (timed) {
+    // Fill the packet only up to the minutes still free, so it is never built too big to fit and dropped.
     const ids: string[] = [];
+    const taken = new Set(planned);
+    let minutes = 0;
     for (const t of order) {
-      const pick = pickInBand(view, t, FRONTIER_BAND, avoid, planned);
-      if (pick) {
-        ids.push(pick.problem.id);
-        planned.add(pick.problem.id);
-      }
+      const pick = pickInBand(view, t, FRONTIER_BAND, avoid, taken);
+      if (!pick || total + minutes + problemMinutes(pick.problem) > dayMinutes) continue;
+      ids.push(pick.problem.id);
+      taken.add(pick.problem.id);
+      minutes += problemMinutes(pick.problem);
       if (ids.length === 3) break;
     }
     if (ids.length > 0) {
-      const limit = ids.reduce((sum, id) => sum + problemMinutes(view.catalog[id] as Problem), 0);
-      add({ kind: "timed-packet", problemIds: ids, minutes: limit, reason: { code: "miss-response", expected: null, track: null, detail: "triage miss: a timed packet to practise choosing what to attempt" } });
+      for (const id of ids) planned.add(id);
+      add({ kind: "timed-packet", problemIds: ids, minutes, reason: { code: "miss-response", expected: null, track: null, detail: "triage miss: a timed packet to practise choosing what to attempt" } });
     }
   }
 
@@ -311,27 +314,26 @@ function firstAttemptInWeek1(state: State, problemId: string): boolean {
 }
 
 function weakProof(state: State, planned: ReadonlySet<string>): { problem: Problem; grade: number } | undefined {
-  const weak = state.proofGate.grades.filter((g) => g.best < 8 && !planned.has(g.problemId));
+  const weak = state.proofGate.grades.filter((g) => g.bestSolved < 8 && !planned.has(g.problemId));
   weak.sort((a, b) => (a.problemId < b.problemId ? -1 : 1));
   const g = weak[0];
   const p = g && state.catalog[g.problemId];
   return p && g ? { problem: p, grade: g.best } : undefined;
 }
 
-/** Two packets of three from one old Putnam half where possible, otherwise the easiest unattempted Putnam-level problems. */
+/** Two packets of three from one intact old Putnam half (slots 1-6 of one year's A or B day), newest year first. */
 function sessionPackets(state: State): [string[], string[]] | undefined {
-  const pool = Object.values(state.catalog).filter((p) => p.level >= 4 && !state.byProblem[p.id]?.length);
-  const halves = new Map<string, Problem[]>();
-  for (const p of pool) {
-    const m = /^putnam-(\d{4})-([ab])\d$/.exec(p.id);
-    if (!m) continue;
+  const halves = new Map<string, Map<number, Problem>>();
+  for (const p of Object.values(state.catalog)) {
+    const m = /^putnam-(\d{4})-([ab])([1-6])$/.exec(p.id);
+    if (p.source !== "putnam" || !m || state.byProblem[p.id]?.length) continue;
     const key = `${m[1]}-${m[2]}`;
-    halves.set(key, [...(halves.get(key) ?? []), p]);
+    const slots = halves.get(key) ?? new Map<number, Problem>();
+    slots.set(Number(m[3]), p);
+    halves.set(key, slots);
   }
-  const full = [...halves.entries()].filter(([, ps]) => ps.length === 6).sort(([a], [b]) => (a < b ? 1 : -1))[0];
-  const six = (full ? full[1] : [...pool].sort((a, b) => a.rating - b.rating || (a.id < b.id ? -1 : 1)).slice(0, 6)).sort((a, b) => (a.id < b.id ? -1 : 1));
-  if (six.length < 6) return undefined;
-  const ids = six.map((p) => p.id);
+  const intact = [...halves.entries()].filter(([, slots]) => slots.size === 6).sort(([a], [b]) => (a < b ? 1 : -1))[0];
+  if (!intact) return undefined;
+  const ids = [1, 2, 3, 4, 5, 6].map((n) => (intact[1].get(n) as Problem).id);
   return [ids.slice(0, 3), ids.slice(3, 6)];
 }
-

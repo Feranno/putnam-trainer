@@ -13,6 +13,9 @@ export interface Issue {
     | "invalid-problem"
     | "attempt-already-finished"
     | "hint-too-early"
+    | "solution-too-early"
+    | "solution-without-stuck-line"
+    | "proof-ungraded"
     | "problem-exists";
   message: string;
   eventId: string;
@@ -31,6 +34,8 @@ export interface AttemptRecord {
   id: string;
   problemId: string;
   mode: "learn" | "placement" | "session" | "resolve" | "review";
+  /** The placement packet that was open when this attempt started, if it counts toward placement. */
+  packetId?: string;
   startedAt: string;
   finishedAt?: string;
   outcome?: "solved" | "partial" | "read-solution" | "parked";
@@ -157,8 +162,8 @@ export interface ProofGate {
   have: number;
   need: number;
   open: boolean;
-  /** Distinct proof problems with the best self-grade each. */
-  grades: { problemId: string; best: number }[];
+  /** Distinct proof problems: the best grade on any finished written attempt, and on completed solves only. */
+  grades: { problemId: string; best: number; bestSolved: number }[];
 }
 
 export interface Settings {
@@ -183,6 +188,10 @@ export interface State {
   /** Attempt ids per problem, oldest first. */
   byProblem: Record<string, string[]>;
   nodes: NodeState[];
+  /** Best score of each problem solved with a score of 0.6 or more; these are the node solves. */
+  solved: Record<string, number>;
+  /** Distinct Putnam problems tried and solved, kept as the log is replayed. */
+  putnam: { tried: string[]; solved: string[] };
   proofGate: ProofGate;
   placement: PlacementState;
   cards: Record<string, RecallCard>;

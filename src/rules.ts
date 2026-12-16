@@ -65,6 +65,19 @@ export function solutionUnlockMinutes(level: number): number {
   return 2 * hintUnlockMinutes(level);
 }
 
+/** Whether a hint may open yet: working minutes, not wall-clock time, must reach the level's unlock time. */
+export function canRevealHint(level: number, workingMinutes: number): boolean {
+  return workingMinutes + 1e-9 >= hintUnlockMinutes(level);
+}
+
+/** The solution opens only after twice the hint time and one line naming where you are stuck. */
+export function canOpenSolution(level: number, workingMinutes: number, stuckOn: string | undefined): { allowed: boolean; reasons: ("time" | "stuck-line")[] } {
+  const reasons: ("time" | "stuck-line")[] = [];
+  if (workingMinutes + 1e-9 < solutionUnlockMinutes(level)) reasons.push("time");
+  if (!stuckOn || stuckOn.trim() === "") reasons.push("stuck-line");
+  return { allowed: reasons.length === 0, reasons };
+}
+
 export const UNLOCK_SOLVES = 3;
 export const UNLOCK_SCORE = 0.6;
 export const PASS_SOLVES = 5;

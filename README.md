@@ -22,14 +22,14 @@ src/log.ts         parseJsonl: bad lines skipped and reported, unknown event typ
 src/replay.ts      replay(): ratings, nodes, proof gate, placement, recall cards, queues, tricks, milestones
 src/plan.ts        plan(): recall, frontier, stretch, rewrite, re-solve, parked, session
 src/storage/       FileStore (local server client), IdbStore (IndexedDB) with JSONL import
-server/server.ts   ~110-line Node server: GET/POST /api/events
+server/server.ts   ~150-line Node server (the spec said ~100; it also fsyncs, recovers a torn last line and backs up on start): GET/POST /api/events
 ```
 
 ## Run
 
 ```
 npm install
-npm run server      # appends to ~/Documents/Putnam Trainer/attempts.jsonl (PUTNAM_DATA_DIR, PORT=5179 override)
+npm run server      # appends to ~/Documents/Putnam Trainer/attempts.jsonl (PUTNAM_DATA_DIR, PORT=5179 override; `npm run dev` proxies to the same PORT)
 npm run dev         # debug page; proxies /api to the server, falls back to IndexedDB if the server is down
 npm run check       # typecheck and all tests
 ```
@@ -57,3 +57,5 @@ ignored, not reported.
 - The week-8 then-versus-now milestone needs six week-1 problems re-solved with a first-idea time on both attempts.
 - Level windows for a problem's rating prior: L1 1075-1300, L2 1300-1600, L3 1600-1825, L4 1825-2000, L5 2000-2150, L6 2150-2300.
 - Statements are optional and never stored for Putnam problems; the private statement cache belongs to the import part.
+- The page uses the file server by default; if it is down the page shows an error and keeps trying the file, never switching progress to another store. The browser store is opt-in (`?store=browser` or `VITE_PROGRESS_STORE=browser`).
+- Only the roadmap, techniques and `content/problems/*.yaml` are bundled; `content/private/` is never built into the page.

@@ -1,4 +1,4 @@
-import { envelopeSchema } from "../schema.ts";
+import { decodeLine } from "../log.ts";
 import type { EventStore } from "./store.ts";
 
 const DB = "putnam-trainer";
@@ -46,28 +46,31 @@ export class IdbStore implements EventStore {
   }
 
   async append(jsonl: string): Promise<void> {
+    const lines = jsonl.split("\n").filter((l) => l.trim() !== "");
+    const decoded = lines.map((line) => ({ line, d: decodeLine(line) }));
+    const bad = decoded.find((x) => x.d.kind === "bad");
+    if (bad && bad.d.kind === "bad") throw new Error(`refusing to store an invalid line: ${bad.d.message}`);
     const db = await open(this.factory);
-    const tx = db.transaction(STORE, "readwrite");
-    const os = tx.objectStore(STORE);
-    const count = await new Promise<number>((resolve, reject) => {
-      const r = os.count();
-      r.onsuccess = () => resolve(r.result);
-      r.onerror = () => reject(r.error);
-    });
-    let seq = count;
-    for (const line of jsonl.split("\n")) {
-      if (!line.trim()) continue;
-      const ev = envelopeSchema.safeParse(JSON.parse(line));
-      if (!ev.success) throw new Error(`refusing to store a line that is not an event: ${ev.error.issues[0]?.message}`);
-      // add() fails on a duplicate id. Stopping the error before it reaches the transaction keeps retries idempotent.
-      const req = os.add({ id: ev.data.id, seq: seq++, line } satisfies Row);
-      req.onerror = (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-      };
+    try {
+      const tx = db.transaction(STORE, "readwrite");
+      const os = tx.objectStore(STORE);
+      const rows = await new Promise<Row[]>((resolve, reject) => {
+        const r = os.getAll();
+        r.onsuccess = () => resolve(r.result as Row[]);
+        r.onerror = () => reject(r.error);
+      });
+      // Insertion order continues after the highest stored row, so rows never tie after duplicates or imports.
+      const have = new Set(rows.map((r) => r.id));
+      let seq = rows.reduce((m, r) => Math.max(m, r.seq), -1) + 1;
+      for (const { line, d } of decoded) {
+        if (d.kind === "bad" || have.has(d.id)) continue;
+        have.add(d.id);
+        os.add({ id: d.id, seq: seq++, line } satisfies Row);
+      }
+      await done(tx);
+    } finally {
+      db.close();
     }
-    await done(tx);
-    db.close();
   }
 }
 
@@ -78,12 +81,8 @@ export async function importJsonl(store: EventStore, text: string): Promise<{ ad
   let skipped = 0;
   for (const line of text.split("\n")) {
     if (!line.trim()) continue;
-    try {
-      if (envelopeSchema.safeParse(JSON.parse(line)).success) good.push(line);
-      else skipped++;
-    } catch {
-      skipped++;
-    }
+    if (decodeLine(line).kind === "bad") skipped++;
+    else good.push(line);
   }
   if (good.length > 0) await store.append(`${good.join("\n")}\n`);
   const after = (await store.load()).split("\n").filter(Boolean).length;

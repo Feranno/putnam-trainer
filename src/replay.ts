@@ -5,6 +5,7 @@ import {
   DEFAULT_START_RATING,
   HINT_SCORE,
   LEVELS,
+  SESSION_START_WEEK,
   PARKED_DAYS,
   PARTIAL_FACTOR,
   PASS_SOLVES,
@@ -18,9 +19,12 @@ import {
   UNLOCK_SCORE,
   UNLOCK_SOLVES,
   WEEK8_RESOLVE_NEED,
-  expectedScore,
+  canOpenSolution,
+  canRevealHint,
   hintUnlockMinutes,
+  expectedScore,
   kFactor,
+  solutionUnlockMinutes,
   type Level,
   type Track,
 } from "./rules.ts";
@@ -61,14 +65,13 @@ export function scoreOf(
   return outcome === "partial" ? full * PARTIAL_FACTOR : full;
 }
 
-export function bestScoreOf(state: State, problemId: string): number | undefined {
-  let best: number | undefined;
-  for (const id of state.byProblem[problemId] ?? []) {
-    const s = state.attempts[id]?.score;
-    if (s !== undefined && (best === undefined || s > best)) best = s;
-  }
-  return best;
+/** A completed solve: finished as solved, and for a proof graded 6 or more. */
+export function isSolve(a: AttemptRecord, p: Problem): boolean {
+  return a.outcome === "solved" && a.score !== undefined && (p.kind === "answer" || a.score >= UNLOCK_SCORE);
 }
+
+/** Dictionaries keyed by ids from the log have no prototype, so an id like "constructor" is just a key. */
+const dict = <T>(): Record<string, T> => Object.create(null) as Record<string, T>;
 
 export const normalizeTag = (t: string): string => t.trim().toLowerCase().replace(/\s+/g, " ");
 
@@ -89,24 +92,26 @@ export function emptyState(content: Content): State {
   const ratings = Object.fromEntries(TRACKS.map((t) => [t, { rating: DEFAULT_START_RATING, attempts: 0 }])) as State["ratings"];
   return {
     content,
-    catalog: Object.fromEntries(content.problems.map((p) => [p.id, p])),
+    catalog: Object.assign(dict<Problem>(), Object.fromEntries(content.problems.map((p) => [p.id, p]))),
     settings: { ...DEFAULT_SETTINGS, trackFocus: [], startRatings: {} },
     ratings,
     ratingHistory: [],
-    attempts: {},
+    attempts: dict(),
     attemptOrder: [],
-    byProblem: {},
+    byProblem: dict(),
     nodes,
+    solved: dict(),
+    putnam: { tried: [], solved: [] },
     proofGate: { have: 0, need: PROOF_GATE_PROOFS, open: false, grades: [] },
     placement: { problemIds: [], done: false, results: [], startNodes },
-    cards: {},
+    cards: dict(),
     resolveQueue: [],
     parked: [],
     followups: [],
     tricks: [],
     milestones: [],
     resolveComparisons: [],
-    packets: {},
+    packets: dict(),
     issues: [],
   };
 }
@@ -181,9 +186,10 @@ function openAttempt(s: State, e: { id: string; attemptId: string }): AttemptRec
 }
 
 function onStart(s: State, e: EventOf<"attempt.started">): void {
-  if (!s.catalog[e.problemId]) return issue(s, "unknown-problem", `no problem ${e.problemId}`, e.id);
+  const problem = s.catalog[e.problemId];
+  if (!problem) return issue(s, "unknown-problem", `no problem ${e.problemId}`, e.id);
   if (s.attempts[e.id]) return;
-  s.attempts[e.id] = {
+  const rec: AttemptRecord = {
     id: e.id,
     problemId: e.problemId,
     mode: e.mode,
@@ -194,8 +200,13 @@ function onStart(s: State, e: EventOf<"attempt.started">): void {
     workedMs: 0,
     workStartedMs: Date.parse(e.at),
   };
+  // Only an attempt begun while the placement packet is open, on one of its problems, counts toward placement.
+  const pl = s.placement;
+  if (e.mode === "placement" && pl.packetId && !pl.done && pl.problemIds.includes(e.problemId)) rec.packetId = pl.packetId;
+  s.attempts[e.id] = rec;
   s.attemptOrder.push(e.id);
   (s.byProblem[e.problemId] ??= []).push(e.id);
+  if (problem.source === "putnam" && !s.putnam.tried.includes(problem.id)) s.putnam.tried.push(problem.id);
   // Starting a problem again answers a due re-solve, a parked return and a pending rewrite.
   s.resolveQueue = s.resolveQueue.filter((r) => r.problemId !== e.problemId);
   s.parked = s.parked.filter((p) => p.problemId !== e.problemId);
@@ -226,7 +237,7 @@ function onHint(s: State, e: EventOf<"hint.revealed">): void {
   if (!a) return;
   const minutes = workingMinutes(a, Date.parse(e.at));
   const level = s.catalog[a.problemId]?.level ?? 1;
-  if (minutes + 1e-9 < hintUnlockMinutes(level)) {
+  if (!canRevealHint(level, minutes)) {
     issue(s, "hint-too-early", `hint ${e.level} opened after ${minutes.toFixed(1)} working minutes; level ${level} unlocks at ${hintUnlockMinutes(level)}`, e.id);
   }
   a.hintAtMinutes[e.level] ??= minutes;
@@ -255,6 +266,18 @@ function onFinish(s: State, e: EventOf<"attempt.finished">): void {
     return;
   }
 
+  if (e.outcome === "read-solution") {
+    // The log is the record of what happened, so an early or unexplained look is reported, not erased.
+    const open = canOpenSolution(problem.level, a.minutes, e.stuckOn);
+    if (open.reasons.includes("time")) issue(s, "solution-too-early", `solution opened after ${a.minutes.toFixed(1)} working minutes; level ${problem.level} unlocks at ${solutionUnlockMinutes(problem.level)}`, e.id);
+    if (open.reasons.includes("stuck-line")) issue(s, "solution-without-stuck-line", "solution opened without naming where you were stuck", e.id);
+  }
+
+  // A written proof earns credit from its self-grade; without one it is not scored (reading the solution still scores 0.1).
+  if (problem.kind === "proof" && e.selfGrade === undefined && e.outcome !== "read-solution") {
+    issue(s, "proof-ungraded", `proof attempt ${a.id} has no self-grade, so it earns no rating or solve credit`, e.id);
+    return;
+  }
   const score = scoreOf(problem, e.outcome, a.hints, e.selfGrade);
   a.score = score;
   for (const track of problem.tracks) {
@@ -277,14 +300,41 @@ function onFinish(s: State, e: EventOf<"attempt.finished">): void {
 
   if (e.missType) missResponse(s, a, problem, e.missType, day, e.at);
 
-  if (a.mode === "placement" && s.placement.problemIds.includes(a.problemId)) {
+  if (a.packetId !== undefined && a.packetId === s.placement.packetId && !s.placement.done) {
     const rest = s.placement.results.filter((r) => r.problemId !== a.problemId);
     rest.push({ problemId: a.problemId, attemptId: a.id, score });
     s.placement.results = rest;
     s.placement.startNodes = startNodesFrom(s);
   }
 
-  if (a.mode === "resolve") recordComparison(s, a);
+  if (isSolve(a, problem)) {
+    if (problem.source === "putnam" && !s.putnam.solved.includes(problem.id)) s.putnam.solved.push(problem.id);
+    if (score >= UNLOCK_SCORE) countSolve(s, problem, score);
+  }
+  if (problem.kind === "proof" && e.selfGrade !== undefined) updateGate(s, problem.id, e.selfGrade, e.outcome === "solved");
+  if (a.mode === "resolve") recordComparison(s, a, problem);
+}
+
+/** A problem counts once toward each of its nodes, the first time any attempt on it is a solve scoring 0.6 or more. */
+function countSolve(s: State, p: Problem, score: number): void {
+  const had = s.solved[p.id] !== undefined;
+  s.solved[p.id] = Math.max(s.solved[p.id] ?? 0, score);
+  if (had) return;
+  for (const t of p.tracks) {
+    const n = s.nodes.find((x) => x.track === t && x.level === p.level);
+    if (n) n.solves++;
+  }
+}
+
+function updateGate(s: State, problemId: string, grade: number, solved: boolean): void {
+  const g = s.proofGate.grades.find((x) => x.problemId === problemId);
+  if (g) {
+    g.best = Math.max(g.best, grade);
+    if (solved) g.bestSolved = Math.max(g.bestSolved, grade);
+  } else s.proofGate.grades.push({ problemId, best: grade, bestSolved: solved ? grade : 0 });
+  const have = s.proofGate.grades.filter((x) => x.bestSolved >= PROOF_GATE_GRADE).length;
+  s.proofGate.have = have;
+  s.proofGate.open = s.proofGate.open || have >= PROOF_GATE_PROOFS;
 }
 
 function defaultStartNodes(nodes: NodeState[]): Record<Track, Level> {
@@ -304,10 +354,12 @@ function startNodesFrom(s: State): Record<Track, Level> {
   return out;
 }
 
-function recordComparison(s: State, now: AttemptRecord): void {
+function recordComparison(s: State, now: AttemptRecord, p: Problem): void {
   const firstId = s.byProblem[now.problemId]?.[0];
   const first = firstId ? s.attempts[firstId] : undefined;
   if (!first || first.id === now.id || s.startDay === undefined) return;
+  // The milestone measures a successful re-solve from week 8 on, not any other encounter with the problem.
+  if (!isSolve(now, p) || daysBetween(s.startDay, dayOf(now.startedAt)) < (SESSION_START_WEEK - 1) * 7) return;
   if (daysBetween(s.startDay, dayOf(first.startedAt)) >= 7) return;
   if (first.firstIdeaMinutes === undefined || now.firstIdeaMinutes === undefined) return;
   s.resolveComparisons = s.resolveComparisons.filter((c) => c.problemId !== now.problemId);
@@ -435,36 +487,17 @@ function onSettings(s: State, e: EventOf<"settings.changed">): void {
 }
 
 // ---------- derived views, re-evaluated after every event ----------
+// Solve counts, the proof gate and the Putnam sets are kept as their source events arrive,
+// so these passes only latch states and read counters.
 
 function evaluate(s: State, at: string): void {
-  evaluateGate(s);
   evaluateNodes(s, at);
   evaluateMilestones(s, at);
 }
 
-function evaluateGate(s: State): void {
-  const best = new Map<string, number>();
-  for (const id of s.attemptOrder) {
-    const a = s.attempts[id];
-    const p = a && s.catalog[a.problemId];
-    if (!a || !p || p.kind !== "proof" || a.selfGrade === undefined || a.outcome === undefined || a.outcome === "parked") continue;
-    best.set(p.id, Math.max(best.get(p.id) ?? 0, a.selfGrade));
-  }
-  const grades = [...best].map(([problemId, b]) => ({ problemId, best: b }));
-  const have = grades.filter((g) => g.best >= PROOF_GATE_GRADE).length;
-  s.proofGate = { have, need: PROOF_GATE_PROOFS, open: s.proofGate.open || have >= PROOF_GATE_PROOFS, grades };
-}
-
 function evaluateNodes(s: State, at: string): void {
-  const solveCount = new Map<string, number>();
-  for (const p of Object.values(s.catalog)) {
-    const best = bestScoreOf(s, p.id);
-    if (best === undefined || best < UNLOCK_SCORE) continue;
-    for (const t of p.tracks) solveCount.set(nodeKey(t, p.level), (solveCount.get(nodeKey(t, p.level)) ?? 0) + 1);
-  }
   for (const n of s.nodes) {
     if (n.status === "absent") continue;
-    n.solves = solveCount.get(nodeKey(n.track, n.level)) ?? 0;
     const first = firstPresentLevel(n.track, s.nodes);
     const left = s.nodes.find((x) => x.track === n.track && x.level === n.level - 1);
     const viaLeft = !!left && left.status !== "absent" && left.solves >= UNLOCK_SOLVES;
@@ -480,27 +513,15 @@ function evaluateNodes(s: State, at: string): void {
 }
 
 function evaluateMilestones(s: State, at: string): void {
-  const solvedPutnam = new Set<string>();
-  const triedPutnam = new Set<string>();
-  const solvedAll = new Set<string>();
-  for (const id of s.attemptOrder) {
-    const a = s.attempts[id];
-    const p = a && s.catalog[a.problemId];
-    if (!a || !p) continue;
-    if (p.source === "putnam") {
-      triedPutnam.add(p.id);
-      if (a.outcome === "solved") solvedPutnam.add(p.id);
-    }
-    if (a.outcome === "solved") solvedAll.add(p.id);
-  }
   const sessions = Object.values(s.packets).filter((p) => p.kind === "session" && p.finishedAt).length;
+  const putnamSolved = s.putnam.solved.length;
   const defs: [string, string, number, number][] = [
     ["placement-done", "Placement map complete", s.placement.done ? 1 : 0, 1],
     ...TRICK_MILESTONES.map((n): [string, string, number, number] => [`tricks-${n}`, `${n} tricks in your book`, s.tricks.length, n]),
-    ["first-proof-8", "First proof graded 8 or more", s.proofGate.grades.filter((g) => g.best >= PROOF_GATE_GRADE).length, 1],
-    ["first-putnam-attempt", "First Putnam attempt", triedPutnam.size, 1],
-    ["first-putnam-solve", "First Putnam solve", solvedPutnam.size, 1],
-    ["putnam-solves-10", "10 Putnam solves", solvedPutnam.size, 10],
+    ["first-proof-8", "First proof graded 8 or more", s.proofGate.have, 1],
+    ["first-putnam-attempt", "First Putnam attempt", s.putnam.tried.length, 1],
+    ["first-putnam-solve", "First Putnam solve", putnamSolved, 1],
+    ["putnam-solves-10", "10 Putnam solves", putnamSolved, 10],
     ["first-session", "First 90-minute session", sessions, 1],
     ["week8-resolve", "Re-solve of week-1 problems, then versus now", s.resolveComparisons.length, WEEK8_RESOLVE_NEED],
   ];

@@ -1,0 +1,158 @@
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { request } from "node:http";
+import type { AddressInfo } from "node:net";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { IDBFactory } from "fake-indexeddb";
+import { afterEach, describe, expect, it } from "vitest";
+import { createApp } from "../server/server.ts";
+import { decodeLine, parseJsonl } from "../src/log.ts";
+import { plan } from "../src/plan.ts";
+import { IdbStore } from "../src/storage/idbStore.ts";
+import { Log, fixtureText, fixtureEvents } from "./helpers.ts";
+
+const ok = '{"v":1,"id":"e1","at":"2026-12-08T09:00:00-08:00","type":"attempt.started","attemptId":"a1","problemId":"own-alg-01","mode":"learn"}';
+
+// Review finding canonical-log-decoder: replay, server and browser store read a line the same way.
+describe("decodeLine", () => {
+  it("classifies a known event, a future event and a bad line", () => {
+    expect(decodeLine(ok)).toMatchObject({ kind: "event", id: "e1" });
+    expect(decodeLine('{"v":1,"id":"f1","at":"2026-12-08T09:00:00-08:00","type":"coach.noted"}')).toEqual({ kind: "future", id: "f1" });
+    expect(decodeLine('{"v":2,"id":"f2","at":"2026-12-08T09:00:00-08:00","type":"attempt.started"}')).toEqual({ kind: "future", id: "f2" });
+    expect(decodeLine("{nope")).toMatchObject({ kind: "bad", code: "malformed-json" });
+    expect(decodeLine(ok.replace('"mode":"learn"', '"mode":"zzz"'))).toMatchObject({ kind: "bad", code: "malformed-event" });
+  });
+  it("counts a future line as ignored and not as an issue", () => {
+    const p = parseJsonl(`${ok}\n{"v":1,"id":"f1","at":"2026-12-08T09:00:00-08:00","type":"coach.noted"}\n{bad\n`);
+    expect(p.events).toHaveLength(1);
+    expect(p.ignored).toBe(1);
+    expect(p.issues.map((i) => i.line)).toEqual([3]);
+  });
+});
+
+// Review finding browser-append-order: export order is the order lines were appended.
+describe("browser store order", () => {
+  it("keeps appended order when ids do not sort the same way, and refuses a bad line", async () => {
+    const store = new IdbStore(new IDBFactory());
+    const mk = (id: string) => ok.replace('"id":"e1"', `"id":"${id}"`);
+    await store.append(`${mk("zz")}\n${mk("aa")}\n`);
+    await store.append(`${mk("mm")}\n${mk("zz")}\n`);
+    expect((await store.load()).split("\n").filter(Boolean).map((l) => JSON.parse(l).id)).toEqual(["zz", "aa", "mm"]);
+    await expect(store.append("{bad\n")).rejects.toThrow();
+    expect((await store.load()).split("\n").filter(Boolean)).toHaveLength(3);
+  });
+});
+
+// Review findings file-request-bytes and initial-daily-backup.
+describe("file server edge cases", () => {
+  const dirs: string[] = [];
+  const servers: ReturnType<typeof createApp>[] = [];
+  afterEach(async () => {
+    await Promise.all(servers.splice(0).map((s) => new Promise((r) => s.close(r))));
+    for (const d of dirs.splice(0)) rmSync(d, { recursive: true, force: true });
+  });
+  const start = async (): Promise<{ dir: string; port: number }> => {
+    const dir = mkdtempSync(join(tmpdir(), "putnam-review-"));
+    dirs.push(dir);
+    const s = createApp({ dir, now: () => new Date(2026, 11, 16, 10) });
+    servers.push(s);
+    await new Promise<void>((r) => s.listen(0, "127.0.0.1", r));
+    return { dir, port: (s.address() as AddressInfo).port };
+  };
+  const post = (port: number, chunks: Buffer[]): Promise<{ status: number; text: string }> =>
+    new Promise((resolve, reject) => {
+      const req = request({ host: "127.0.0.1", port, path: "/api/events", method: "POST", headers: { Host: `127.0.0.1:${port}`, "Content-Type": "application/x-ndjson" } }, (res) => {
+        let text = "";
+        res.on("data", (c: Buffer) => (text += c.toString()));
+        res.on("end", () => resolve({ status: res.statusCode ?? 0, text }));
+      });
+      req.on("error", reject);
+      for (const c of chunks) req.write(c);
+      req.end();
+    });
+
+  it("keeps a multi-byte character that arrives split across two chunks", async () => {
+    const { dir, port } = await start();
+    const line = Buffer.from(ok.replace('"mode":"learn"', '"mode":"learn","note":"π"'), "utf8");
+    const cut = line.indexOf(0xcf) + 1; // between the two bytes of the character
+    const r = await post(port, [line.subarray(0, cut), Buffer.concat([line.subarray(cut), Buffer.from("\n")])]);
+    expect(r.status).toBe(200);
+    expect(readFileSync(join(dir, "attempts.jsonl"), "utf8")).toContain("π");
+  });
+
+  it("measures the limit in bytes, not characters", async () => {
+    const { dir, port } = await start();
+    const r = await post(port, [Buffer.alloc(1_000_001, 0xcf)]).catch(() => ({ status: 413, text: "" }));
+    expect(r.status).toBe(413);
+    expect(existsSync(join(dir, "attempts.jsonl"))).toBe(false);
+  });
+
+  it("backs up an existing log when the server starts, before any write", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "putnam-review-"));
+    dirs.push(dir);
+    writeFileSync(join(dir, "attempts.jsonl"), `${ok}\n`);
+    servers.push(createApp({ dir, now: () => new Date(2026, 11, 16, 10) }));
+    expect(readFileSync(join(dir, "backups", "attempts-2026-12-16.jsonl"), "utf8")).toBe(`${ok}\n`);
+  });
+
+  it("covers the first day: after the first write today's backup exists", async () => {
+    const { dir, port } = await start();
+    expect(readdirSync(join(dir, "backups"))).toEqual([]);
+    await post(port, [Buffer.from(`${ok}\n`)]);
+    expect(readFileSync(join(dir, "backups", "attempts-2026-12-16.jsonl"), "utf8")).toBe(`${ok}\n`);
+  });
+});
+
+// Review finding placement-packet-ownership: only attempts inside the open placement packet feed placement.
+describe("placement ownership", () => {
+  it("ignores a placement-mode attempt made outside the packet and after it closes", () => {
+    const log = new Log();
+    log.attempt("own-alg-02", { mode: "placement", minutes: 10 }); // no packet yet
+    log.add("packet.started", { packetId: "pl", kind: "placement", problemIds: ["own-alg-01", "own-alg-02"] });
+    log.attempt("own-alg-01", { mode: "placement", minutes: 10 });
+    log.add("packet.finished", { packetId: "pl", minutes: 20 });
+    log.attempt("own-alg-02", { mode: "placement", minutes: 10 }); // after it closed
+    const s = log.state();
+    expect(s.placement.results.map((r) => r.problemId)).toEqual(["own-alg-01"]);
+  });
+});
+
+// Review findings week-eight-comparison and weekly-session-half.
+describe("week 8 comparison and session half", () => {
+  it("records a re-solve only when it is solved, from week 8, and has first-idea times", () => {
+    const log = new Log("2026-12-07");
+    log.attempt("own-alg-01", { idea: 5, minutes: 8 });
+    log.day("2027-01-05"); // week 5: too early
+    log.attempt("own-alg-01", { mode: "resolve", idea: 2, minutes: 4 });
+    expect(log.state().resolveComparisons).toHaveLength(0);
+    log.day("2027-01-30"); // week 8
+    log.attempt("own-alg-01", { mode: "resolve", idea: 2, minutes: 10, outcome: "read-solution" });
+    expect(log.state().resolveComparisons).toHaveLength(0);
+    log.attempt("own-alg-01", { mode: "resolve", idea: 2, minutes: 4 });
+    expect(log.state().resolveComparisons).toMatchObject([{ problemId: "own-alg-01", thenMinutes: 5, nowMinutes: 2 }]);
+  });
+
+  it("offers only a full, untouched Putnam half", () => {
+    const log = new Log("2026-12-07");
+    log.attempt("own-alg-01", { minutes: 5 });
+    for (let n = 1; n <= 5; n++) log.addProblem({ id: `putnam-2020-a${n}`, source: "putnam", label: `P ${n}`, kind: "proof", tracks: ["algebra"], level: 4, rating: 1900 });
+    expect(plan(log.state(), "2027-01-30").items.some((i) => i.kind === "session")).toBe(false);
+    log.addProblem({ id: "putnam-2020-a6", source: "putnam", label: "P 6", kind: "proof", tracks: ["algebra"], level: 4, rating: 1900 });
+    expect(plan(log.state(), "2027-01-30").items.some((i) => i.kind === "session")).toBe(true);
+    log.attempt("putnam-2020-a3", { minutes: 20, outcome: "partial", selfGrade: 1 });
+    expect(plan(log.state(), "2027-01-30").items.some((i) => i.kind === "session")).toBe(false);
+  });
+});
+
+// Review finding required-training-scenarios: the approved-source fixture trains end to end.
+describe("approved-source journey", () => {
+  it("loads the approved-source fixture and plans from it without issues", () => {
+    expect(fixtureText("approved-sources").split("\n").filter(Boolean)).toHaveLength(16);
+    const log = new Log("2026-12-07");
+    log.events.push(...fixtureEvents("approved-sources"));
+    log.day("2026-12-08");
+    const s = log.state();
+    expect(s.issues).toEqual([]);
+    expect(plan(s, "2026-12-08").items.length).toBeGreaterThan(0);
+  });
+});
