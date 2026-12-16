@@ -1,0 +1,169 @@
+import { z } from "zod";
+import { MISS_TYPES, SOURCES, TRACKS } from "./rules.ts";
+
+export const trackSchema = z.enum(TRACKS);
+export const levelSchema = z.union([
+  z.literal(1),
+  z.literal(2),
+  z.literal(3),
+  z.literal(4),
+  z.literal(5),
+  z.literal(6),
+]);
+export const sourceSchema = z.enum(SOURCES);
+export const missTypeSchema = z.enum(MISS_TYPES);
+
+const id = z.string().regex(/^[a-z0-9][a-z0-9-]*$/, "ids are lowercase letters, digits and hyphens");
+
+// ---------- content ----------
+
+export const problemSchema = z
+  .object({
+    id,
+    source: sourceSchema,
+    label: z.string().min(1),
+    where: z.string().min(1),
+    kind: z.enum(["answer", "proof"]),
+    answer: z.string().min(1).optional(),
+    tracks: z.array(trackSchema).min(1),
+    level: levelSchema,
+    difficulty: z.number().min(1).max(10).optional(),
+    rating: z.number().optional(),
+    techniques: z.array(id).default([]),
+    hints: z.tuple([z.string().min(1), z.string().min(1), z.string().min(1)]).optional(),
+    solutionUrl: z.url().optional(),
+    statement: z.string().min(1).optional(),
+  })
+  .refine((p) => p.rating !== undefined || p.difficulty !== undefined, {
+    message: "give a rating prior or an AoPS difficulty to derive it from",
+  })
+  .refine((p) => p.kind === "answer" || p.answer === undefined, {
+    message: "a proof problem has no auto-check answer",
+  });
+export type ProblemInput = z.input<typeof problemSchema>;
+export type ProblemDef = z.output<typeof problemSchema>;
+
+export const problemFileSchema = z.object({
+  source: sourceSchema,
+  problems: z.array(problemSchema),
+});
+
+export const techniqueSchema = z.object({
+  id,
+  name: z.string().min(1),
+  trigger: z.string().min(10),
+  tracks: z.array(trackSchema).min(1),
+  ladder: z.object({
+    apply: z.array(id),
+    choose: z.array(id),
+    combine: z.array(id),
+    hidden: z.array(id),
+  }),
+  sources: z.array(z.object({ title: z.string().min(1), url: z.url().optional() })).default([]),
+});
+export type Technique = z.output<typeof techniqueSchema>;
+export const techniqueFileSchema = z.object({ techniques: z.array(techniqueSchema) });
+
+export const roadmapSchema = z.object({
+  tracks: z.array(z.object({ id: trackSchema, name: z.string().min(1) })),
+  levels: z.array(
+    z.object({
+      level: levelSchema,
+      label: z.string().min(1),
+      contest: z.string().min(1),
+      difficulty: z.tuple([z.number(), z.number()]),
+      threshold: z.number(),
+    }),
+  ),
+  nodes: z.array(
+    z.object({
+      track: trackSchema,
+      level: levelSchema,
+      absent: z.boolean().optional(),
+      title: z.string().min(1).optional(),
+      focus: z.string().min(1).optional(),
+    }),
+  ),
+});
+export type Roadmap = z.output<typeof roadmapSchema>;
+
+export const settingsSchema = z.object({
+  weeklyHours: z.number().min(1).max(40).optional(),
+  trackFocus: z.array(trackSchema).optional(),
+  sessionDay: z.number().int().min(0).max(6).optional(),
+  startRatings: z.partialRecord(trackSchema, z.number()).optional(),
+});
+export type SettingsPatch = z.output<typeof settingsSchema>;
+
+// ---------- events ----------
+
+const at = z.iso.datetime({ offset: true });
+const base = { id, at, v: z.literal(1) };
+const attemptId = id;
+const grade = z.number().min(0).max(10);
+
+export const journalFieldsSchema = z.object({
+  firstMove: z.string(),
+  failedIdea: z.string(),
+  keyLemma: z.string(),
+  tool: z.string(),
+  memoryTag: z.string(),
+  explainIt: z.string(),
+});
+
+export const eventSchema = z.discriminatedUnion("type", [
+  z.object({
+    ...base,
+    type: z.literal("attempt.started"),
+    problemId: id,
+    mode: z.enum(["learn", "placement", "session", "resolve", "review"]).default("learn"),
+  }),
+  z.object({ ...base, type: z.literal("attempt.paused"), attemptId }),
+  z.object({ ...base, type: z.literal("attempt.resumed"), attemptId }),
+  z.object({ ...base, type: z.literal("idea.marked"), attemptId }),
+  z.object({
+    ...base,
+    type: z.literal("hint.revealed"),
+    attemptId,
+    level: z.union([z.literal(1), z.literal(2), z.literal(3)]),
+  }),
+  z.object({
+    ...base,
+    type: z.literal("attempt.finished"),
+    attemptId,
+    outcome: z.enum(["solved", "partial", "read-solution", "parked"]),
+    minutes: z.number().min(0).optional(),
+    selfGrade: grade.optional(),
+    missType: missTypeSchema.optional(),
+    stuckOn: z.string().optional(),
+  }),
+  z.object({ ...base, type: z.literal("journal.saved"), attemptId, ...journalFieldsSchema.shape }),
+  z.object({
+    ...base,
+    type: z.literal("review.graded"),
+    cardId: z.string().min(1),
+    rating: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4)]),
+  }),
+  z.object({
+    ...base,
+    type: z.literal("packet.started"),
+    packetId: id,
+    kind: z.enum(["placement", "session", "timed", "practice"]),
+    problemIds: z.array(id).min(1),
+  }),
+  z.object({ ...base, type: z.literal("packet.finished"), packetId: id, minutes: z.number().min(0).optional() }),
+  z.object({ ...base, type: z.literal("problem.added"), problem: problemSchema }),
+  z.object({ ...base, type: z.literal("settings.changed"), settings: settingsSchema }),
+]);
+export type AttemptEvent = z.output<typeof eventSchema>;
+export type EventType = AttemptEvent["type"];
+export type EventOf<T extends EventType> = Extract<AttemptEvent, { type: T }>;
+
+export const KNOWN_EVENT_TYPES: ReadonlySet<string> = new Set(
+  eventSchema.options.map((o) => o.shape.type.value),
+);
+
+/** Any well-formed log line: later app versions may add event types this version ignores. */
+export const envelopeSchema = z.object({ id, at, v: z.number().int().min(1), type: z.string().min(1) }).loose();
+export type Envelope = z.output<typeof envelopeSchema>;
+
