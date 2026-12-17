@@ -6,6 +6,7 @@ import { xpOf } from "../../xp.ts";
 import { openAttemptFor, startAttempt } from "../actions.ts";
 import { Button, Link, levelWord, minutesText, pct, techName, TRACK_NAME, useNow } from "../common.tsx";
 import { act, makeEvent, model, newId } from "../model.ts";
+import { clock } from "../clock.ts";
 import { go } from "../router.ts";
 import { Placement, PlacementReport, placementSkipped } from "./placement.tsx";
 import { NextStage } from "./stages.tsx";
@@ -40,36 +41,43 @@ export function opensText(state: State, item: PlanItem, problemId: string | null
 }
 
 /** A triage-miss packet: the problems and minutes recorded when it started stay fixed, however the plan changes after work begins. */
-function TimedPacket({ item, state, today }: { item: PlanItem; state: State; today: string }) {
-  const id = `timed-${today}`;
-  const rec = state.packets[id];
+function TimedPacket({ item, state, packetId }: { item: PlanItem; state: State; packetId: string }) {
+  const rec = state.packets[packetId];
   const now = useNow(1000);
-  if (!rec) return <div class="row"><Button onClick={() => act([makeEvent("packet.started", { packetId: id, kind: "timed", problemIds: item.problemIds ?? [] })])}>Start the packet</Button></div>;
+  if (!rec) return <div class="row"><Button onClick={() => act([makeEvent("packet.started", { packetId, kind: "timed", problemIds: item.problemIds ?? [] })])}>Start the packet</Button></div>;
   const startedMs = Date.parse(rec.startedAt);
   const planned = rec.problemIds.reduce((n, pid) => n + problemMinutes(state.catalog[pid]?.level ?? 1), 0);
   const elapsed = Math.max(0, (now - startedMs) / 60_000);
-  // Work begun before the packet cannot count toward it, so only attempts begun after it are continued.
-  const attemptIn = (pid: string) => (state.byProblem[pid] ?? []).map((a) => state.attempts[a]).find((a) => a && Date.parse(a.startedAt) >= startedMs);
+  const timeUp = !rec.finishedAt && elapsed >= planned;
+  // Only ordinary practice begun after the packet counts: quiz, session and placement work belongs to its own activity.
+  const own = (pid: string) => (state.byProblem[pid] ?? []).map((a) => state.attempts[a]).find((a) => a && a.mode === "learn" && a.activity !== "quiz" && a.packetId === undefined && Date.parse(a.startedAt) >= startedMs);
+  // The deadline is read when the button is pressed, not from the last render.
+  const begin = async (pid: string): Promise<void> => {
+    const st = model.value?.loaded.state;
+    const r = st?.packets[packetId];
+    if (!st || !r || r.finishedAt || (clock.now().getTime() - Date.parse(r.startedAt)) / 60_000 >= planned) return;
+    await startAttempt(st, pid, "learn", "today", { since: Date.parse(r.startedAt) });
+  };
   return (
     <div>
-      <p class="clock-line" aria-label="Packet time">{minutesText(elapsed)} of {planned} planned minutes{rec.finishedAt ? "" : elapsed > planned ? ". The planned time is spent; finish the packet when you are ready." : ""}</p>
+      <p class="clock-line" aria-label="Packet time">{minutesText(elapsed)} of {planned} planned minutes{timeUp ? ". The planned time is spent: no new problem starts; finish the packet." : ""}</p>
       <ul class="list">
         {rec.problemIds.map((pid) => {
-          const a = attemptIn(pid);
+          const a = own(pid);
           return (
             <li key={pid} class="row between">
               <span>{state.catalog[pid]?.label ?? pid}</span>
-              {a?.finishedAt ? <small class="muted">done</small> : rec.finishedAt ? null : <Button kind="ghost" onClick={async () => { const open = a && !a.finishedAt ? a.id : newId("a"); if (!a) await act([makeEvent("attempt.started", { problemId: pid, mode: "learn" }, open)]); go(`problem/${open}?from=today`); }}>{a ? "Continue" : "Start"}</Button>}
+              {a?.finishedAt ? <small class="muted">done</small> : rec.finishedAt ? null : <Button kind="ghost" disabled={timeUp} onClick={() => begin(pid)}>{a ? "Continue" : "Start"}</Button>}
             </li>
           );
         })}
       </ul>
-      {rec.finishedAt ? <p class="muted">Packet finished.</p> : <Button onClick={() => act([makeEvent("packet.finished", { packetId: id })])}>Finish the packet</Button>}
+      {rec.finishedAt ? <p class="muted">Packet finished.</p> : <Button onClick={() => act([makeEvent("packet.finished", { packetId })])}>Finish the packet</Button>}
     </div>
   );
 }
 
-function ItemCard({ item, index, state, today }: { item: PlanItem; index: number; state: State; today: string }) {
+function ItemCard({ item, index, state, timedId }: { item: PlanItem; index: number; state: State; timedId: string }) {
   const [swapped, setSwapped] = useState(false);
   const alt = item.alternate;
   const problemId = swapped && alt ? alt.problemId : item.problemId;
@@ -122,7 +130,7 @@ function ItemCard({ item, index, state, today }: { item: PlanItem; index: number
       </p>
       <p class="why">{item.reason.detail}</p>
       {opens ? <p class="opens">{opens}</p> : null}
-      {item.kind === "timed-packet" ? <TimedPacket item={item} state={state} today={today} /> : null}
+      {item.kind === "timed-packet" ? <TimedPacket item={item} state={state} packetId={timedId} /> : null}
       <div class="row">
         {item.kind === "timed-packet" ? null : <Button onClick={start}>{verb}</Button>}
         {alt && item.problemId ? (
@@ -144,8 +152,10 @@ export function Today() {
   // An open placement stays reachable however many other tasks have been started since.
   const showPlacement = !state.placement.done && (!!state.placement.packetId || (!placementSkipped.value && state.attemptOrder.filter((id) => state.attempts[id]?.mode !== "placement").length === 0));
   // A started packet stays listed until it is finished, even if the plan would no longer build it.
-  const open = state.packets[`timed-${m.today}`];
-  const items = open && !open.finishedAt && !m.plan.items.some((i) => i.kind === "timed-packet")
+  // An open recorded packet stays reachable after midnight and keeps its own id; a new one is named for today.
+  const open = Object.values(state.packets).filter((p) => p.kind === "timed" && p.id.startsWith("timed-") && !p.finishedAt).at(-1);
+  const timedId = open?.id ?? `timed-${m.today}`;
+  const items = open && !m.plan.items.some((i) => i.kind === "timed-packet")
     ? [...m.plan.items, { kind: "timed-packet" as const, problemIds: open.problemIds, minutes: open.problemIds.reduce((n, pid) => n + problemMinutes(state.catalog[pid]?.level ?? 1), 0), reason: { code: "miss-response" as const, expected: null, track: null, detail: "triage miss: a timed packet to practise choosing what to attempt" } }]
     : m.plan.items;
   return (
@@ -161,7 +171,7 @@ export function Today() {
         {showPlacement ? <Placement /> : null}
         {state.placement.done && state.placement.results.length > 0 && state.attemptOrder.length <= state.placement.results.length + 1 ? <PlacementReport /> : null}
         <ul class="tasks">
-          {items.map((it, i) => <ItemCard today={m.today} key={`${it.kind}-${it.problemId ?? it.packetId ?? it.techniqueIds?.join(",") ?? i}`} item={it} index={i} state={state} />)}
+          {items.map((it, i) => <ItemCard timedId={timedId} key={`${it.kind}-${it.problemId ?? it.packetId ?? it.techniqueIds?.join(",") ?? i}`} item={it} index={i} state={state} />)}
         </ul>
         {items.length === 0 && !showPlacement ? <p class="muted">Nothing is planned today. Any past problem is open from the <Link to="map" kind="plain">Level map</Link>.</p> : null}
         {m.plan.notices.map((n) => <p key={n} class="notice">{n}</p>)}

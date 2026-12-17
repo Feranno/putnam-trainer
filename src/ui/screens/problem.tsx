@@ -4,13 +4,13 @@ import { workingMinutes } from "../../replay.ts";
 import { canOpenSolution, canRevealHint, hintUnlockMinutes, MISS_TYPES, solutionUnlockMinutes, type MissType } from "../../rules.ts";
 import type { AttemptRecord } from "../../state.ts";
 import { Button, Link, levelWord, Md, minutesText, SafeLink, techName, TRACK_NAME, useNow } from "../common.tsx";
-import { clock } from "../clock.ts";
+import { clock, localIso } from "../clock.ts";
 import { act, makeEvent, model } from "../model.ts";
 import { prefs, setPref } from "../prefs.ts";
 import { go } from "../router.ts";
 import { pendingProofEvent, ProofEditor, ProofHistory } from "./proof.tsx";
 import { quizLeftMs } from "./quiz.tsx";
-import { sessionTimeUp } from "./session.tsx";
+import { sessionCutoffMs, sessionTimeUp } from "./session.tsx";
 
 const norm = (s: string): string => s.trim().toLowerCase().replace(/\s+/g, "").replace(/\$/g, "");
 
@@ -33,7 +33,7 @@ function afterFinish(a: AttemptRecord, outcome: string, from: string | null): st
   return outcome === "solved" || outcome === "partial" ? `journal/${a.id}` : "today";
 }
 
-function Finish({ a, p, grade, stuck, answerOk, onDone }: { a: AttemptRecord; p: Problem; grade: number | null; stuck: string; answerOk: boolean; onDone: (outcome: string) => void }) {
+function Finish({ a, p, grade, stuck, answerOk, locked, onDone }: { a: AttemptRecord; p: Problem; grade: number | null; stuck: string; answerOk: boolean; locked: () => boolean; onDone: (outcome: string) => void }) {
   const m = model.value!;
   const [outcome, setOutcome] = useState<"solved" | "partial" | "read-solution" | "parked">("solved");
   const [miss, setMiss] = useState<MissType | "">("");
@@ -47,6 +47,7 @@ function Finish({ a, p, grade, stuck, answerOk, onDone }: { a: AttemptRecord; p:
     (outcome === "read-solution" && !canRead) ||
     (outcome !== "solved" && miss === "" && outcome !== "parked");
   const submit = async (): Promise<void> => {
+    if (locked()) return;
     const stuckOn = stuck.trim();
     // Typed proof text not yet saved as a version is saved with the finish, so no draft is lost.
     const pending = p.kind === "proof" ? pendingProofEvent(a.id) : undefined;
@@ -123,23 +124,35 @@ export function ProblemScreen({ attemptId, from }: { attemptId: string; from: st
 
   // The same rule the visible controls follow: a quiz or a session gives no hints, and a problem with none written has none to reveal.
   const noHints = !!a && (a.activity === "quiz" || a.mode === "session");
+  // Read from the current log and clock when an action runs, not from the last render, so a screen left open past a deadline takes no late work.
+  const lockedNow = (): boolean => {
+    const st = model.value?.loaded.state;
+    const cur = st?.attempts[attemptId];
+    if (!st || !cur || cur.finishedAt) return false;
+    const at = clock.now().getTime();
+    if (cur.activity === "quiz") return !!st.packets[cur.packetId ?? ""]?.finishedAt || quizLeftMs(st, cur.packetId ?? "", at) === 0;
+    return cur.mode === "session" && sessionTimeUp(st, cur, at);
+  };
   const hint = async (level: 1 | 2 | 3): Promise<void> => {
     if (!a || a.finishedAt || a.hints !== level - 1 || !p || noHints || !p.hints?.[level - 1]) return;
     if (!canRevealHint(p.level, workingMinutes(a, clock.now().getTime()))) return;
     await act([makeEvent("hint.revealed", { attemptId: a.id, level })]);
   };
   const idea = async (): Promise<void> => {
-    if (a && !a.finishedAt && a.firstIdeaMinutes === undefined) await act([makeEvent("idea.marked", { attemptId: a.id })]);
+    if (a && !a.finishedAt && a.firstIdeaMinutes === undefined && !lockedNow()) await act([makeEvent("idea.marked", { attemptId: a.id })]);
   };
   const toggle = async (): Promise<void> => {
     if (!a || a.finishedAt) return;
     const evs = [];
+    const locked = lockedNow();
+    if (locked && paused) return;
+    // A pause after the cutoff is stamped at the cutoff, so replay never credits the minutes past it.
+    const at = locked && a.mode === "session" ? { at: localIso(new Date(sessionCutoffMs(model.value!.loaded.state, a))) } : {};
     if (paused && a.mode === "session") {
-      // A session packet has one clock: resuming here pauses the problem that was running, and nothing resumes after the 45 minutes.
-      if (sessionTimeUp(model.value!.loaded.state, a, clock.now().getTime())) return;
+      // A session packet has one clock: resuming here pauses the problem that was running.
       for (const o of Object.values(model.value!.loaded.state.attempts)) if (o.id !== a.id && o.packetId === a.packetId && o.mode === "session" && !o.finishedAt && o.workStartedMs !== null) evs.push(makeEvent("attempt.paused", { attemptId: o.id }));
     }
-    await act([...evs, makeEvent(paused ? "attempt.resumed" : "attempt.paused", { attemptId: a.id })]);
+    await act([...evs, makeEvent(paused ? "attempt.resumed" : "attempt.paused", { attemptId: a.id, ...at })]);
   };
   useEffect(() => {
     const on = (e: KeyboardEvent): void => {
@@ -166,6 +179,8 @@ export function ProblemScreen({ attemptId, from }: { attemptId: string; from: st
   const quizLeft = a.activity === "quiz" && packet && !packet.finishedAt ? quizLeftMs(m.loaded.state, a.packetId ?? "", now) : undefined;
   // Past the limit, or once the quiz is finished, no new answer or proof work counts; the quiz's own Finish records unfinished work as missed.
   const quizClosed = a.activity === "quiz" && !a.finishedAt && (!!packet?.finishedAt || quizLeft === 0);
+  const sessionClosed = a.mode === "session" && !a.finishedAt && sessionTimeUp(m.loaded.state, a, now);
+  const closedView = quizClosed || sessionClosed;
   const solution = canOpenSolution(p.level, mins, stuck);
   const layout = prefs.value.problemLayout;
   const unlock = hintUnlockMinutes(p.level);
@@ -179,8 +194,8 @@ export function ProblemScreen({ attemptId, from }: { attemptId: string; from: st
         <p class="muted">{paused ? "Paused" : finished ? "Finished" : "Working time; the clock keeps running when hidden."}</p>
         {!finished ? (
           <div class="row">
-            <Button kind="ghost" onClick={toggle}>{paused ? "Resume" : "Pause"} <kbd>space</kbd></Button>
-            <Button kind="ghost" onClick={idea} disabled={a.firstIdeaMinutes !== undefined}>{a.firstIdeaMinutes !== undefined ? `First idea at ${a.firstIdeaMinutes.toFixed(0)} min` : "Mark first idea"} <kbd>i</kbd></Button>
+            <Button kind="ghost" onClick={toggle} disabled={closedView && paused}>{paused ? "Resume" : "Pause"} <kbd>space</kbd></Button>
+            <Button kind="ghost" onClick={idea} disabled={a.firstIdeaMinutes !== undefined || closedView}>{a.firstIdeaMinutes !== undefined ? `First idea at ${a.firstIdeaMinutes.toFixed(0)} min` : "Mark first idea"} <kbd>i</kbd></Button>
           </div>
         ) : null}
         <Button kind="ghost" onClick={() => setPref("clock", prefs.value.clock === "min" ? "hidden" : "min")}>{prefs.value.clock === "min" ? "Hide clock" : "Show clock"}</Button>
@@ -230,16 +245,16 @@ export function ProblemScreen({ attemptId, from }: { attemptId: string; from: st
         <section class="panel statement" aria-label="Problem statement">
           {statement ? <Md text={statement} /> : <p>The statement is not stored for this problem. Open it from its source: <SafeLink url={p.where}>{p.label}</SafeLink>.</p>}
         </section>
-        {p.kind === "answer" && !finished && !quizClosed ? (
-          <form class="row" onSubmit={(e) => { e.preventDefault(); setChecked(p.answer ? (norm(answer) === norm(p.answer) ? "ok" : "no") : undefined); }}>
+        {p.kind === "answer" && !finished && !closedView ? (
+          <form class="row" onSubmit={(e) => { e.preventDefault(); if (lockedNow()) return; setChecked(p.answer ? (norm(answer) === norm(p.answer) ? "ok" : "no") : undefined); }}>
             <label>Answer <input value={answer} onInput={(e) => { setAnswer((e.target as HTMLInputElement).value); setChecked(undefined); }} /></label>
             <Button type="submit" kind="ghost">Check</Button>
             {checked === "ok" ? <span class="ok" role="status">Correct.</span> : checked === "no" ? <span class="muted" role="status">Not yet. Nothing is recorded for a wrong answer.</span> : null}
           </form>
         ) : null}
-        {p.kind === "proof" && !finished && !quizClosed ? (
+        {p.kind === "proof" && !finished && !closedView ? (
           <>
-            <ProofEditor attemptId={a.id} problem={p} assessment={a.activity === "quiz"} />
+            <ProofEditor attemptId={a.id} problem={p} assessment={a.activity === "quiz"} closed={lockedNow} />
             <section class="panel" aria-label="Self-grade">
               <span class="eyebrow">Self-grade on the Putnam scale</span>
               <div class="row">
@@ -255,7 +270,7 @@ export function ProblemScreen({ attemptId, from }: { attemptId: string; from: st
         ) : quizClosed ? (
           <section class="panel"><p>This quiz is closed for new work.</p><Link to={`quiz/${a.packetId ?? ""}`} kind="primary">Back to the quiz</Link></section>
         ) : !finished ? (
-          <Finish a={a} p={p} grade={grade} stuck={stuck} answerOk={checked === "ok"} onDone={(o) => go(afterFinish(a, o, from))} />
+          <Finish a={a} p={p} grade={grade} stuck={stuck} answerOk={checked === "ok"} locked={lockedNow} onDone={(o) => go(afterFinish(a, o, from))} />
         ) : (
           <section class="panel">
             <h3>Finished: {a.outcome}</h3>

@@ -33,7 +33,7 @@ function quizLog(): { text: string; ids: string[] } {
 
 describe("resuming an attempt", () => {
   it("starts a fresh quiz attempt rather than resuming an older open attempt that replay would not credit to the quiz", async () => {
-    h = await mount({ text: quizLog().text, content: graphContent(), hash: "#/quiz/quiz-1" });
+    h = await mount({ text: quizLog().text, content: graphContent(), hash: "#/quiz/quiz-1", now: "2026-12-21T18:00:30-08:00" });
     await h.click("Start");
     expect(events().filter((e) => e.type === "attempt.started" && e.problemId === "own-q-1")).toHaveLength(2);
     const attempts = Object.values(model.value!.loaded.state.attempts).filter((a) => a.problemId === "own-q-1");
@@ -99,9 +99,13 @@ describe("a quiz is checked, hint-free and bounded by its time", () => {
     const starts = buttons().filter((b) => b.textContent === "Start");
     expect(starts).toHaveLength(3);
     expect(starts.every((b) => b.disabled)).toBe(true);
-    expect(buttons().find((b) => b.textContent === "Continue")?.disabled).toBe(false);
-    // Continuing opens the problem, but it takes no answer and no Finish: the quiz's own Finish records it as missed.
+    expect(buttons().find((b) => b.textContent === "Continue")?.disabled).toBe(true);
+    const before = events().length;
     await h.click("Continue");
+    expect(events().length).toBe(before);
+    // A bookmarked problem route is closed too: no answer and no Finish attempt, only the way back.
+    const id = Object.keys(model.value!.loaded.state.attempts).at(-1)!;
+    await h.go(`#/problem/${id}`);
     expect(h.text()).toContain("This quiz is closed for new work");
     expect(h.root.querySelector("form input")).toBeNull();
     await h.go("#/quiz/quiz-1");
@@ -446,7 +450,7 @@ describe("a triage packet on Today", () => {
   };
 
   it("keeps the problems recorded when it started, shows its timer, and begins a new attempt rather than resuming one from before the packet", async () => {
-    h = await mount({ text: packetLog().text(), now: "2026-12-08T10:00:00-08:00", hash: "#/today" });
+    h = await mount({ text: packetLog().text(), now: "2026-12-08T09:20:00-08:00", hash: "#/today" });
     expect(h.text()).toContain("planned minutes");
     const card = [...h.root.querySelectorAll("li.task")].find((li) => li.textContent?.includes("Timed packet"))!;
     expect([...card.querySelectorAll("ul.list li span")].map((s) => s.textContent)).toEqual([model.value!.loaded.state.catalog["own-alg-01"]!.label, model.value!.loaded.state.catalog["own-nt-01"]!.label]);
@@ -471,5 +475,146 @@ describe("the review's daily drills", () => {
     await h.click("Check");
     await h.click("Done");
     expect(names()).toEqual(before.slice(1));
+  });
+});
+
+// Intent (PUT-21 review of 2937342): deadlines hold when an action runs, replay credits no time past the cutoff, and the
+// graph, Today and Review name one next step.
+
+describe("deadlines are enforced when the action runs", () => {
+  it("records nothing from a quiz screen left open past the limit: no Start, no late proof, no Finish attempt", async () => {
+    const l = log();
+    l.addProblem({ id: "own-qp-1", label: "Proof quiz", tracks: ["number-theory"], level: 4, rating: 1900, kind: "proof", techniques: ["am-gm"] });
+    l.addProblem({ id: "own-qp-2", label: "Second", tracks: ["algebra"], level: 1, rating: 1200, answer: "1", techniques: ["am-gm"] });
+    l.add("packet.started", { packetId: "quiz-1", kind: "timed", problemIds: ["own-qp-1", "own-qp-2"] });
+    h = await mount({ text: l.text(), content: graphContent(), hash: "#/quiz/quiz-1", now: "2026-12-21T18:20:00-08:00" });
+    await h.click("Start");
+    await h.type("Your proof", "Written in time.");
+    advance(30);
+    const before = events().length;
+    await h.click(/^Mark first idea/);
+    expect(events().length).toBe(before);
+    await h.type("Your proof", "Written after the limit.");
+    await h.click("8");
+    await h.click("Finish attempt");
+    expect(events().length).toBe(before);
+    expect((h.root.querySelector("textarea") as HTMLTextAreaElement).value).not.toContain("after the limit");
+    // The quiz screen's own stale Start is refused as well.
+    await h.go("#/quiz/quiz-1");
+    advance(0);
+    const startOther = [...h.root.querySelectorAll("button")].find((b) => b.textContent === "Start") as HTMLButtonElement | undefined;
+    if (startOther) await h.click("Start");
+    expect(events().filter((e) => e.type === "attempt.started" && e.problemId === "own-qp-2")).toEqual([]);
+  });
+
+  it("offers no notation snippets in a quiz proof", async () => {
+    const l = log();
+    l.addProblem({ id: "own-qp-1", label: "Proof quiz", tracks: ["number-theory"], level: 4, rating: 1900, kind: "proof", techniques: ["am-gm"] });
+    l.add("packet.started", { packetId: "quiz-1", kind: "timed", problemIds: ["own-qp-1"] });
+    h = await mount({ text: l.text(), content: graphContent(), hash: "#/quiz/quiz-1", now: "2026-12-21T18:20:00-08:00" });
+    await h.click("Start");
+    expect(h.root.querySelector(".proof")).not.toBeNull();
+    expect(h.root.querySelector(".snippets")).toBeNull();
+  });
+});
+
+describe("a session's 45 minutes in replay", () => {
+  const six = (): string => {
+    const l = log();
+    const ids = [1, 2, 3, 4, 5, 6].map((n) => `own-s-${n}`);
+    ids.forEach((id, i) => l.addProblem({ id, label: `Session ${i + 1}`, tracks: ["number-theory"], level: 4, rating: 1900, kind: "proof", techniques: [] }));
+    l.add("packet.started", { packetId: "session-1", kind: "session", problemIds: ids });
+    return l.text();
+  };
+
+  it("credits a problem left running for 80 minutes with 45 working minutes, in the replayed state, not only in a field", async () => {
+    h = await mount({ text: six(), hash: "#/session/session-1" });
+    await h.click("Start packet 1");
+    advance(80);
+    await h.go("#/today");
+    await h.go("#/session/session-1");
+    for (const n of [1, 2, 3]) await h.click("8", h.root.querySelector(`[aria-label="Grade for Session ${n}"]`) as HTMLElement);
+    await h.click("Finish packet 1");
+    const credited = Object.values(model.value!.loaded.state.attempts).map((a) => a.minutes ?? 0);
+    expect(credited.reduce((a, b) => a + b, 0)).toBeCloseTo(45, 1);
+  });
+
+  it("stamps a pause taken after the cutoff at the cutoff and accepts no proof text after it", async () => {
+    h = await mount({ text: six(), hash: "#/session/session-1" });
+    await h.click("Start packet 1");
+    const [a1] = Object.values(model.value!.loaded.state.attempts);
+    await h.go(`#/problem/${a1!.id}`);
+    advance(70);
+    await h.click(/^Pause/);
+    expect(model.value!.loaded.state.attempts[a1!.id]!.workedMs / 60_000).toBeCloseTo(45, 1);
+    await h.go("#/today");
+    await h.go(`#/problem/${a1!.id}`);
+    expect(h.root.querySelector("textarea")).toBeNull();
+  });
+});
+
+describe("a triage packet's planned time", () => {
+  it("closes Start once the planned minutes are spent but keeps Finish the packet", async () => {
+    const l = new Log("2026-12-07", 19);
+    l.attempt("own-alg-02", { missType: "triage", outcome: "partial" });
+    l.day("2026-12-08", 9);
+    l.add("packet.started", { packetId: "timed-2026-12-08", kind: "timed", problemIds: ["own-alg-01", "own-nt-01"] });
+    h = await mount({ text: l.text(), now: "2026-12-08T13:00:00-08:00", hash: "#/today" });
+    const card = [...h.root.querySelectorAll("li.task")].find((li) => li.textContent?.includes("Timed packet"))!;
+    expect(card.textContent).toContain("The planned time is spent");
+    const starts = [...card.querySelectorAll("ul.list button")] as HTMLButtonElement[];
+    expect(starts.length).toBe(2);
+    expect(starts.every((b) => b.disabled)).toBe(true);
+    expect([...card.querySelectorAll("button")].some((b) => b.textContent === "Finish the packet")).toBe(true);
+  });
+
+  it("refuses a Start pressed on a screen rendered before the planned time ran out", async () => {
+    const l = new Log("2026-12-07", 19);
+    l.attempt("own-alg-02", { missType: "triage", outcome: "partial" });
+    l.day("2026-12-08", 9);
+    l.add("packet.started", { packetId: "timed-2026-12-08", kind: "timed", problemIds: ["own-alg-01", "own-nt-01"] });
+    h = await mount({ text: l.text(), now: "2026-12-08T09:20:00-08:00", hash: "#/today" });
+    advance(300);
+    const card = [...h.root.querySelectorAll("li.task")].find((li) => li.textContent?.includes("Timed packet"))!;
+    await h.click("Start", card);
+    expect(events().filter((e) => e.type === "attempt.started" && e.problemId === "own-alg-01")).toEqual([]);
+  });
+
+  it("stays reachable on the next day under its own id", async () => {
+    const l = new Log("2026-12-07", 19);
+    l.attempt("own-alg-02", { missType: "triage", outcome: "partial" });
+    l.day("2026-12-08", 21);
+    l.add("packet.started", { packetId: "timed-2026-12-08", kind: "timed", problemIds: ["own-alg-01", "own-nt-01"] });
+    h = await mount({ text: l.text(), now: "2026-12-09T09:00:00-08:00", hash: "#/today" });
+    expect(h.text()).toContain("Timed packet");
+    await h.click("Finish the packet");
+    expect(events().find((e) => e.type === "packet.finished")).toMatchObject({ packetId: "timed-2026-12-08" });
+  });
+});
+
+describe("a proof too large to store", () => {
+  it("is held on this device, says so, and a shorter save then reaches the log; a pending version is not called saved", async () => {
+    const l = log();
+    const id = l.add("attempt.started", { problemId: "own-proof-01", mode: "learn" });
+    h = await mount({ text: l.text(), hash: `#/problem/${id}` });
+    h.store.failAppend = true;
+    await h.type("Your proof", "Short proof.");
+    await h.click(/^Save version/);
+    expect(h.text()).toContain("kept on this device");
+    h.store.failAppend = false;
+    await (await import("../src/ui/model.ts")).retry();
+    await flush();
+    expect(h.text()).toContain("Version 1 saved.");
+  });
+});
+
+describe("one next step for a missing prerequisite", () => {
+  it("makes the graph name the lesson Today lists", async () => {
+    h = await mount({ text: log().text(), content: graphContent(), hash: "#/graph?node=smoothing" });
+    const lesson = model.value!.plan.items.find((i) => i.kind === "lesson")!;
+    expect(lesson.techniqueIds).toEqual(["am-gm"]);
+    expect(h.text()).toContain("It is on Today's list");
+    await h.click(/^Learn /);
+    expect(location.hash).toBe("#/lesson/am-gm");
   });
 });

@@ -2,6 +2,7 @@ import { QUIZ_MAX_PROBLEMS } from "../../rules.ts";
 import type { State } from "../../state.ts";
 import { startAttempt } from "../actions.ts";
 import { Button, Link, techName, useNow } from "../common.tsx";
+import { clock } from "../clock.ts";
 import { act, makeEvent, model, newId } from "../model.ts";
 import { prefs } from "../prefs.ts";
 import { go } from "../router.ts";
@@ -36,7 +37,7 @@ export function QuizScreen({ packetId }: { packetId: string }) {
           return (
             <li key={pid} class="task row between">
               <span>{i + 1}. {state.catalog[pid]?.label ?? pid} {a?.finishedAt ? <small class="muted">{a.outcome}</small> : null}</span>
-              {!finished && !a?.finishedAt ? <Button disabled={!a && left === 0} onClick={() => startAttempt(state, pid, "learn", `quiz/${packetId}`, { activity: "quiz", packetId })}>{a ? "Continue" : "Start"}</Button> : null}
+              {!finished && !a?.finishedAt ? <Button disabled={left === 0} onClick={() => { const st = model.value?.loaded.state; if (!st || st.packets[packetId]?.finishedAt || quizLeftMs(st, packetId, clock.now().getTime()) === 0) return; void startAttempt(st, pid, "learn", `quiz/${packetId}`, { activity: "quiz", packetId }); }}>{a ? "Continue" : "Start"}</Button> : null}
             </li>
           );
         })}

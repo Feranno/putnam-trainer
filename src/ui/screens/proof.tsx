@@ -4,7 +4,7 @@ import { Button, Link } from "../common.tsx";
 import { Markdown } from "../markdown.tsx";
 import { mathRuns } from "../mathRuns.ts";
 import { braceNote, drillReady, drillsForProblem, normalizedMathml } from "../latex.ts";
-import { act, getStore, makeEvent, model, type RawEvent } from "../model.ts";
+import { act, getStore, makeEvent, model, pendingIds, unsaved, type RawEvent } from "../model.ts";
 
 /** Errors are shown at the command that causes them and never block saving. */
 export function mathProblems(text: string): { at: number; tex: string; message: string }[] {
@@ -70,8 +70,8 @@ export function ProofHistory({ attemptId }: { attemptId: string }) {
   );
 }
 
-/** In a quiz the editor offers no study aids: no notation drill and no earlier attempt's proof. */
-export function ProofEditor({ attemptId, problem, assessment = false }: { attemptId: string; problem: Problem; assessment?: boolean }) {
+/** In a quiz the editor offers no study aids: no notation drill, notation snippets or earlier attempt's proof. `closed` is checked when text changes or is saved, so a stale screen cannot add late work. */
+export function ProofEditor({ attemptId, problem, assessment = false, closed }: { attemptId: string; problem: Problem; assessment?: boolean; closed?: () => boolean }) {
   const m = model.value;
   const drafts = m?.extras.drafts[attemptId] ?? [];
   const last = drafts[drafts.length - 1];
@@ -80,6 +80,7 @@ export function ProofEditor({ attemptId, problem, assessment = false }: { attemp
   const [dismissed, setDismissed] = useState(false);
   if (!m) return null;
   const setText = (t: string | ((x: string) => string)): void => {
+    if (closed?.()) return;
     const next = typeof t === "function" ? t(text) : t;
     localStorage.setItem(draftKey(attemptId), next);
     setTextState(next);
@@ -90,6 +91,7 @@ export function ProofEditor({ attemptId, problem, assessment = false }: { attemp
   const problems = mathProblems(text);
   const insert = (tex: string): void => setText((t) => `${t}${t && !t.endsWith(" ") && !t.endsWith("\n") ? " " : ""}$${tex}$`);
   const save = async (): Promise<void> => {
+    if (closed?.()) return;
     const version = (drafts[drafts.length - 1]?.version ?? 0) + 1;
     await act([makeEvent("proof.saved", { attemptId, version, markdown: text })]);
     setSavedAt(version);
@@ -107,10 +109,12 @@ export function ProofEditor({ attemptId, problem, assessment = false }: { attemp
           </span>
         </div>
       ) : null}
-      <div class="snippets" aria-label="Notation">
-        {todo.flatMap((d) => d.snippets).map((s) => <button type="button" key={s.label} class="chip" onClick={() => insert(s.tex)} title={s.tex}>{s.label}</button>)}
-        {todo.length === 0 ? <span class="muted">You have mastered the notation this problem uses.</span> : null}
-      </div>
+      {assessment ? null : (
+        <div class="snippets" aria-label="Notation">
+          {todo.flatMap((d) => d.snippets).map((s) => <button type="button" key={s.label} class="chip" onClick={() => insert(s.tex)} title={s.tex}>{s.label}</button>)}
+          {todo.length === 0 ? <span class="muted">You have mastered the notation this problem uses.</span> : null}
+        </div>
+      )}
       <div class="split">
         <label>
           <span class="eyebrow">Your proof (Markdown, math between dollar signs)</span>
@@ -128,7 +132,7 @@ export function ProofEditor({ attemptId, problem, assessment = false }: { attemp
       ) : null}
       <div class="row">
         <Button onClick={save} disabled={text.trim() === ""}>Save version {(drafts[drafts.length - 1]?.version ?? 0) + 1}</Button>
-        <small class="muted">{savedAt && text === last?.markdown ? `Version ${savedAt} saved.` : "Not saved yet; finishing saves it for you."} The notation never affects your grade.</small>
+        <small class="muted">{savedAt && text === last?.markdown ? (unsaved.value > 0 && pendingIds().has(last.id) ? `Version ${savedAt} is kept on this device and is stored when the server answers.` : `Version ${savedAt} saved.`) : "Not saved yet; finishing saves it for you."} The notation never affects your grade.</small>
       </div>
       {previous ? (
         <details>

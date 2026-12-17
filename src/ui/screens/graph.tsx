@@ -59,11 +59,20 @@ export function nextStep(state: State, id: string, plan: TodayPlan): { text: str
   const lessonable = (x: Technique): boolean => x.ladder.apply.some((p) => state.catalog[p] && !state.byProblem[p]?.length);
   if (sk?.status === "locked") {
     const gaps = [...ancestorDepths(state.content.techniques, id).entries()].filter(([q]) => state.skills[q]?.status !== "mastered").sort((a, b) => b[1] - a[1]);
-    // Today's planner already chose which gap to close first; the graph offers that same step when it is one of these gaps.
-    const planned = plan?.items.find((i) => i.kind === "lesson" && i.techniqueIds?.some((q) => gaps.some(([g]) => g === q)));
-    const plannedId = planned?.techniqueIds?.find((q) => gaps.some(([g]) => g === q));
-    const ready = (plannedId ? state.content.techniques.find((x) => x.id === plannedId) : undefined) ?? gaps.map(([q]) => state.content.techniques.find((x) => x.id === q)).find((x): x is Technique => !!x && state.skills[x.id]?.status !== "locked");
-    if (ready && lessonable(ready)) return { text: `Missing ${gaps.map(([q]) => techName(state, q)).join(", ")}. Start with ${ready.name}.${plannedId === ready.id ? " It is on Today's list." : " Today's plan has not scheduled it, but its lesson is open."}`, to: `lesson/${ready.id}`, label: `Learn ${ready.name}` };
+    // Today's planner already chose the step: its lesson, or its review of a prerequisite. The graph offers that same step first.
+    const gapIds = gaps.map(([g]) => g);
+    const planned = plan?.items.find((i) => (i.kind === "lesson" || i.kind === "skill-review" || i.kind === "knowledge") && i.techniqueIds?.some((q) => gapIds.includes(q)));
+    const plannedId = planned?.techniqueIds?.find((q) => gapIds.includes(q));
+    const missing = gaps.map(([q]) => techName(state, q)).join(", ");
+    if (planned && plannedId) {
+      const name = techName(state, plannedId);
+      return planned.kind === "skill-review"
+        ? { text: `Missing ${missing}. Today's plan reviews ${name} first.`, to: "review", label: `Review ${name}` }
+        : { text: `Missing ${missing}. Start with ${name}. It is on Today's list.`, to: `lesson/${plannedId}`, label: `Learn ${name}` };
+    }
+    // Nothing is scheduled: any gap with unused practice is open anyway, and only when none has any is the content missing.
+    const ready = gaps.map(([q]) => state.content.techniques.find((x) => x.id === q)).find((x): x is Technique => !!x && state.skills[x.id]?.status !== "locked" && lessonable(x));
+    if (ready) return { text: `Missing ${missing}. Today's plan has not scheduled it, but ${ready.name} has practice ready.`, to: `lesson/${ready.id}`, label: `Learn ${ready.name}` };
     const nearest = state.content.techniques.find((x) => state.skills[x.id]?.status === "ready" && lessonable(x));
     return { text: `Missing ${gaps.map(([q]) => techName(state, q)).join(", ") || "a prerequisite"}. The content has no practice for it yet.${nearest ? ` The nearest ready technique is ${nearest.name}.` : ""}`, ...(nearest ? { to: `lesson/${nearest.id}`, label: `Learn ${nearest.name}` } : {}) };
   }

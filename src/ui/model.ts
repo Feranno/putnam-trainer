@@ -93,13 +93,25 @@ const storedIds = (text: string): Set<string> => {
 let sending: Promise<void> = Promise.resolve();
 const exclusive = (fn: () => Promise<void>): Promise<void> => (sending = sending.then(fn, fn));
 
-/** Set when one event alone is larger than the server accepts, so it can never be stored; it stays queued and its text stays on screen. */
+/** Set when one event alone is larger than the server accepts: it can never be stored, so it is moved out of the queue. */
 export const sendIssue = signal<string | undefined>(undefined);
 /** The server rejects bodies over 1 MB (server/server.ts); batches stay below it. */
 const BATCH_BYTES = 900_000;
 
+/** Events too large to store are kept here, in this browser, so nothing is lost and the queue behind them is not blocked. */
+const heldKey = (): string => `putnam.held.${store.kind}`;
+const hold = (line: string): void => {
+  try {
+    localStorage.setItem(heldKey(), JSON.stringify([...(JSON.parse(localStorage.getItem(heldKey()) ?? "[]") as string[]), line]));
+  } catch {
+    // Storage full: the proof editor still holds the typed text in its own draft.
+  }
+};
+
+/** Ids of events written here and not yet acknowledged by the server. */
+export const pendingIds = (): Set<string> => new Set(readOutbox().map((l) => idOf(l) ?? ""));
+
 async function flushNow(): Promise<void> {
-  sendIssue.value = undefined;
   for (;;) {
     const queued = readOutbox();
     const batch: string[] = [];
@@ -107,7 +119,10 @@ async function flushNow(): Promise<void> {
     for (const l of queued) {
       const size = new TextEncoder().encode(l).length + 1;
       if (size > BATCH_BYTES) {
-        sendIssue.value = "One saved item is too large for the server to store. It is kept here and has not been saved; shorten the proof text it came from.";
+        hold(l);
+        const id = idOf(l);
+        writeOutbox(readOutbox().filter((x) => idOf(x) !== id));
+        sendIssue.value = "A saved proof was too large for the server to store, so it is not saved. Its text is still in the proof editor on this device: shorten it and save again.";
         continue;
       }
       if (bytes + size > BATCH_BYTES) break;

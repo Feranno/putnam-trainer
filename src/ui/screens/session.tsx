@@ -2,7 +2,7 @@ import { useState } from "preact/hooks";
 import { workingMinutes } from "../../replay.ts";
 import type { AttemptRecord, State } from "../../state.ts";
 import { Button, Link, levelWord, useNow } from "../common.tsx";
-import { clock } from "../clock.ts";
+import { clock, localIso } from "../clock.ts";
 import { act, makeEvent, model, newId, type RawEvent } from "../model.ts";
 import { go } from "../router.ts";
 import { pendingProofEvent } from "./proof.tsx";
@@ -16,11 +16,12 @@ const total = (list: AttemptRecord[]): number => list.reduce((n, a) => n + grade
 const attemptsOf = (state: State, packetId: string, ids: string[]): AttemptRecord[] =>
   ids.flatMap((pid) => (state.byProblem[pid] ?? []).map((id) => state.attempts[id]).filter((a): a is AttemptRecord => !!a && a.mode === "session" && a.packetId === packetId));
 
-/** True once 45 minutes have passed since the packet's first problem was started. */
-export function sessionTimeUp(state: State, a: AttemptRecord, nowMs: number): boolean {
+/** The instant a packet's 45 minutes end: counted from its first problem still open. Work is credited only up to it. */
+export function sessionCutoffMs(state: State, a: AttemptRecord): number {
   const start = Math.min(...Object.values(state.attempts).filter((o) => o.packetId === a.packetId && o.mode === "session" && !o.finishedAt).map((o) => Date.parse(o.startedAt)));
-  return nowMs - start >= PACKET_MINUTES * 60_000;
+  return start + PACKET_MINUTES * 60_000;
 }
+export const sessionTimeUp = (state: State, a: AttemptRecord, nowMs: number): boolean => nowMs >= sessionCutoffMs(state, a);
 
 function phase(elapsedMin: number): string {
   if (elapsedMin < 5) return "Read all three problems (5 min)";
@@ -78,22 +79,17 @@ export function SessionScreen({ packetId }: { packetId: string }) {
   const finishHalf = async (): Promise<void> => {
     if (!graded) return;
     const nowMs = clock.now().getTime();
-    // The packet has 45 minutes in all: work past them is not counted, in whichever order the problems were worked.
-    let room = PACKET_MINUTES;
-    const counted = new Map<string, number>();
-    for (const a of open) {
-      const mins = Math.min(Math.max(room, 0), Math.round(workingMinutes(a, nowMs) * 100) / 100);
-      counted.set(a.id, mins);
-      room -= mins;
-    }
-    const minutesOf = (a: AttemptRecord): number => counted.get(a.id) ?? a.minutes ?? 0;
+    // Replay credits time between the logged timestamps, so late finishes are stamped at the cutoff and later work is never credited.
+    const cutoff = open[0] ? sessionCutoffMs(state, open[0]) : nowMs;
+    const finishAt = Math.min(nowMs, cutoff);
+    const minutesOf = (a: AttemptRecord): number => Math.round(workingMinutes(a, finishAt) * 100) / 100;
     // Each problem is finished with its own grade and its own working minutes.
     const evs: RawEvent[] = open.flatMap((a) => {
       const g = grades[a.id] as number;
       const p = state.catalog[a.problemId];
       // Proof text left in the editor is saved with the finish, as on the problem screen.
       const saved = p?.kind === "proof" ? pendingProofEvent(a.id) : undefined;
-      return [...(saved ? [saved] : []), makeEvent("attempt.finished", { attemptId: a.id, outcome: g >= 8 ? "solved" : "partial", minutes: minutesOf(a), ...(p?.kind === "proof" ? { selfGrade: g } : {}), ...(g < 8 ? { missType: "execution" } : {}) })];
+      return [...(saved ? [saved] : []), makeEvent("attempt.finished", { at: localIso(new Date(finishAt)), attemptId: a.id, outcome: g >= 8 ? "solved" : "partial", minutes: minutesOf(a), ...(p?.kind === "proof" ? { selfGrade: g } : {}), ...(g < 8 ? { missType: "execution" } : {}) })];
     });
     // packet.finished carries the whole session's working time: this half's open attempts plus the first half's finished ones.
     const all = [...att[0], ...att[1]];

@@ -128,7 +128,8 @@ describe("a quiz", () => {
     expect(h.text()).toContain("missed");
     expect(h.text()).toContain("come back as reviews tomorrow");
     const tomorrow = plan(state, "2026-12-22");
-    expect(tomorrow.items.some((i) => i.techniqueIds?.includes("am-gm") || i.reason.code.includes("miss"))).toBe(true);
+    // The missed technique returns as the first thing tomorrow, as a review the learner can open.
+    expect(tomorrow.items[0]).toMatchObject({ kind: "skill-review", techniqueIds: ["am-gm"] });
   });
 });
 
@@ -327,7 +328,7 @@ describe("the outage", () => {
     expect(idea(h.store)).toBe(1);
   });
 
-  it("sends a queue larger than the server's body limit in ordered batches and reports, without discarding it, a single event that can never fit", async () => {
+  it("sends a queue larger than the server's body limit in ordered batches and holds aside, rather than discarding, a single event that can never fit", async () => {
     const { text, attemptId } = withOpenAttempt();
     h = await mount({ text, hash: `#/problem/${attemptId}` });
     const mk = (id: string, pad: number): string => JSON.stringify({ v: 1, id, at: "2026-12-21T18:30:00-08:00", type: "idea.marked", attemptId, pad: "x".repeat(pad) });
@@ -336,7 +337,8 @@ describe("the outage", () => {
     h.store.down = false;
     await retry();
     expect(h.store.events().map((e) => e.id).filter((i) => i.startsWith("e-"))).toEqual(["e-a", "e-b", "e-c", "e-d"]);
-    expect(JSON.parse(localStorage.getItem(outboxKey())!).map((l: string) => JSON.parse(l).id)).toEqual(["e-huge"]);
+    expect(localStorage.getItem(outboxKey())).toBeNull();
+    expect(JSON.parse(localStorage.getItem("putnam.held.file")!).map((l: string) => JSON.parse(l).id)).toEqual(["e-huge"]);
     expect(sendIssue.value).toContain("too large");
   });
 
