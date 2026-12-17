@@ -199,6 +199,24 @@ function blockText(state: State, blockedBy: string | undefined, level: number): 
   return `needs ${UNLOCK_SOLVES} solves in L${level - 1}${rank}`;
 }
 
+const LEVEL_SCENE_BASE = (typeof import.meta !== "undefined" && import.meta.env?.BASE_URL) || "/";
+
+/** One scene picture above each level column. Decoration only: it changes no unlock rule. */
+function SceneRow({ state }: { state: State }) {
+  const open = (l: number): boolean => state.nodes.some((n) => n.level === l && (n.status === "unlocked" || n.status === "passed"));
+  const here = Math.max(0, ...LEVELS.filter(open));
+  return (
+    <div role="row" class="map-row scenes">
+      <span role="presentation" />
+      {LEVELS.map((l) => (
+        <span role="presentation" key={l} class={`scene ${open(l) ? "" : "locked"} ${l === here ? "here" : ""}`}>
+          <img src={`${LEVEL_SCENE_BASE}scenes/level-${l}.jpg`} alt="" />
+        </span>
+      ))}
+    </div>
+  );
+}
+
 function LevelMap({ state, plan, cell }: { state: State; plan: TodayPlan; cell: string | null }) {
   const gate = state.proofGate;
   const [selT, selL] = (cell ?? "").split(":");
@@ -209,6 +227,7 @@ function LevelMap({ state, plan, cell }: { state: State; plan: TodayPlan; cell: 
   return (
     <div>
       <div class="map" role="table" aria-label="Level map">
+        <SceneRow state={state} />
         <div role="row" class="map-row head">
           <span role="columnheader" />
           {LEVELS.map((l) => <span role="columnheader" key={l} class={l === PROOF_GATE_LEVEL ? "gate-col" : ""}>{levelWord(l)}</span>)}
