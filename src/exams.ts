@@ -61,17 +61,23 @@ export function examOnTime(state: State, packet: PacketRecord, attempt: AttemptR
   const startedMs = Date.parse(attempt.startedAt);
   if (startedMs > packetMs + PUTNAM_SITTING_DAYS * 86_400_000) return false;
   const index = packet.problemIds.indexOf(attempt.problemId);
-  const starts = (from: number, to: number): number[] =>
-    packet.problemIds.slice(from, to).flatMap((pid) => (state.byProblem[pid] ?? []).map((id) => state.attempts[id]).filter((a) => a?.packetId === packet.id).map((a) => Date.parse((a as AttemptRecord).startedAt)));
-  const firstStart = (from: number, to: number): number => Math.min(Infinity, ...starts(from, to));
-  const lastStart = (from: number, to: number): number => Math.max(-Infinity, ...starts(from, to));
+  const inHalf = (from: number, to: number): AttemptRecord[] =>
+    packet.problemIds.slice(from, to).flatMap((pid) => (state.byProblem[pid] ?? []).map((id) => state.attempts[id]).filter((a): a is AttemptRecord => a?.packetId === packet.id));
+  const firstStart = (from: number, to: number): number => Math.min(Infinity, ...inHalf(from, to).map((a) => Date.parse(a.startedAt)));
   const half = Math.floor(index / 6) * 6;
   const quarter = Math.floor(index / 3) * 3;
   const halfStart = firstStart(half, half + 6);
   const halfMs = CONTEST_MINUTES.putnam * 60_000;
-  // A half is judged by one format: four 90-minute sittings once any of its problems began after its 180 minutes, else one 180-minute sitting.
-  const quarters = Math.max(startedMs, lastStart(half, half + 6)) > halfStart + halfMs;
-  const deadline = quarters ? firstStart(quarter, quarter + 3) + PUTNAM_QUARTER_MINUTES * 60_000 : halfStart + halfMs;
+  const quarterMs = PUTNAM_QUARTER_MINUTES * 60_000;
+  const overQuarter = (a: AttemptRecord, endMs: number): boolean => {
+    const q = Math.floor(packet.problemIds.indexOf(a.problemId) / 3) * 3;
+    return endMs > firstStart(q, q + 3) + quarterMs;
+  };
+  // A half takes one format, fixed by the first event that tells them apart, in log order: an answer ending past its quarter's 90 minutes
+  // makes it one 180-minute sitting, and a problem begun past the half's 180 minutes, with no such answer before it, makes it quarter sittings.
+  const longAnswer = overQuarter(attempt, finishMs) || inHalf(half, half + 6).some((a) => a.id !== attempt.id && a.finishedAt !== undefined && overQuarter(a, Date.parse(a.finishedAt)));
+  const quarters = !longAnswer && startedMs > halfStart + halfMs;
+  const deadline = quarters ? firstStart(quarter, quarter + 3) + quarterMs : halfStart + halfMs;
   return finishMs <= deadline + 1;
 }
 

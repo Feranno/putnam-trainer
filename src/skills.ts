@@ -91,7 +91,7 @@ export function nodeOpenFor(s: State, t: Technique): boolean {
 export function lockReason(s: State, t: Technique): { kind: "prerequisite"; techniqueId: string } | { kind: "node"; track: Track; level: number } | undefined {
   const missing = t.prerequisites.find((q) => s.skills[q]?.status !== "mastered");
   if (missing) return { kind: "prerequisite", techniqueId: missing };
-  if (s.skills[t.id]?.status === "locked") return { kind: "node", track: t.tracks[0] as Track, level: t.level };
+  if (!nodeOpenFor(s, t)) return { kind: "node", track: t.tracks[0] as Track, level: t.level };
   return undefined;
 }
 

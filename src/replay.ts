@@ -210,9 +210,9 @@ function onStart(s: State, e: EventOf<"attempt.started">): void {
   const exam = Object.values(s.packets).find((p) => p.kind === "exam" && p.finishedAt === undefined);
   if (problem.exam && e.mode !== "exam") return issue(s, "exam-attempt-outside-exam", `${e.problemId} is an exam problem and can only be attempted in an exam`, e.id);
   if (e.mode === "exam" && !(exam && exam.problemIds.includes(e.problemId))) return issue(s, "exam-attempt-outside-exam", `no open exam holds ${e.problemId}`, e.id);
-  // An exam problem takes one answer: a second attempt after a finished one would let a revealed key be guessed until right.
-  if (e.mode === "exam" && exam && (s.byProblem[e.problemId] ?? []).some((id) => s.attempts[id]?.packetId === exam.id && s.attempts[id]?.finishedAt !== undefined)) {
-    return issue(s, "exam-invalid", `${e.problemId} was already answered in exam ${exam.id}`, e.id);
+  // An exam problem takes one answer: a second attempt, even one started before the first finishes, would let a revealed key be guessed until right.
+  if (e.mode === "exam" && exam && (s.byProblem[e.problemId] ?? []).some((id) => s.attempts[id]?.packetId === exam.id)) {
+    return issue(s, "exam-invalid", `${e.problemId} already has an attempt in exam ${exam.id}`, e.id);
   }
   const rec: AttemptRecord = {
     id: e.id,

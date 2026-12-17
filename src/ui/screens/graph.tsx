@@ -1,5 +1,6 @@
 import { ancestorDepths, hasGraph } from "../../graph.ts";
 import { HAT_NAME, LEVELS, PASS_SOLVES, PROOF_GATE_LEVEL, TRACKS, UNLOCK_SOLVES, hatForLevel, type Track } from "../../rules.ts";
+import { lockReason } from "../../skills.ts";
 import type { State } from "../../state.ts";
 import type { Technique } from "../../schema.ts";
 import type { TodayPlan } from "../../plan.ts";
@@ -58,6 +59,11 @@ export function nextStep(state: State, id: string, plan: TodayPlan): { text: str
   if (!t) return { text: "Unknown technique." };
   const lessonable = (x: Technique): boolean => x.ladder.apply.some((p) => state.catalog[p] && !state.byProblem[p]?.length);
   if (sk?.status === "locked") {
+    const why = lockReason(state, t);
+    if (why?.kind === "node") {
+      const node = state.nodes.find((n) => n.track === why.track && n.level === why.level);
+      return { text: `Locked until the ${TRACK_NAME[why.track]} level ${why.level} node opens${node?.blockedBy ? ` (${blockText(node.blockedBy, why.level)})` : ""}.` };
+    }
     const gaps = [...ancestorDepths(state.content.techniques, id).entries()].filter(([q]) => state.skills[q]?.status !== "mastered").sort((a, b) => b[1] - a[1]);
     // Today's planner already chose the step, possibly on a prerequisite that is already mastered (a review after a miss).
     // The graph opens exactly what Today opens for that item.
@@ -161,6 +167,8 @@ function SkillGraph({ state, today, plan, selected }: { state: State; today: str
 
 /** The planner's own step toward a locked node: the plan item whose problem sits in the node it waits on, or a proof for the gate. */
 function unlockItem(state: State, plan: TodayPlan, t: Track, level: number, blockedBy: string | undefined) {
+  // Only the node to the left or the proof gate is closed by solving: more solves cannot open a node a rank exam or core level 5 waits on.
+  if (blockedBy === "hat" || blockedBy === "core-level-5") return undefined;
   return plan.items.find((i) => {
     const p = i.problemId ? state.catalog[i.problemId] : undefined;
     if (!p) return false;

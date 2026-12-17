@@ -329,9 +329,13 @@ describe("exams", () => {
     log.tick(1);
     log.add("attempt.finished", { attemptId: first, outcome: "partial" });
     const again = log.add("attempt.started", { problemId: paper?.problemIds[0], mode: "exam" });
+    const open = log.add("attempt.started", { problemId: paper?.problemIds[1], mode: "exam" });
+    const overlap = log.add("attempt.started", { problemId: paper?.problemIds[1], mode: "exam" });
     const s = log.state();
     expect(s.attempts[again]).toBeUndefined();
-    expect(s.issues.filter((i) => i.code === "exam-invalid")).toHaveLength(1);
+    expect(s.attempts[open]).toBeDefined();
+    expect(s.attempts[overlap]).toBeUndefined();
+    expect(s.issues.filter((i) => i.code === "exam-invalid")).toHaveLength(2);
     const other = new Log().placeAt(2);
     const b = content().exams.find((p) => p.id === "exam-amc8-b");
     other.add("packet.started", { packetId: "exam-b", kind: "exam", hat: "genin", paperId: "exam-amc8-b", problemIds: b?.problemIds });
@@ -368,10 +372,10 @@ describe("exams", () => {
       log.add("attempt.finished", { attemptId: id, outcome: "solved", selfGrade: 10 });
       return id;
     };
-    const a = solve(0, 100); // first half, one 180-minute sitting
+    const a = solve(0, 100); // 100 minutes on the first quarter: past its 90, so the half is one 180-minute sitting
     const b = solve(1, 70);
     log.day("2026-12-09");
-    const c = solve(3, 40); // the half's second quarter, taken a day later as its own 90-minute sitting
+    const c = solve(3, 40); // the half's second quarter a day later: past the 180 minutes, and the half is not in quarters
     const d = solve(4, 40);
     log.day("2026-12-10");
     const e = solve(6, 100); // the second half is one 180-minute sitting here, 100 of its minutes
@@ -380,8 +384,26 @@ describe("exams", () => {
     const g = solve(9, 40); // began 175 minutes in, so the half is one sitting and 215 minutes is late, though a quarter's 90 would have held
     const f = solve(2, 10); // first quarter again a day after its sitting ended: late
     const s = log.state();
-    expect([a, b, c, d, e, e2, e3].map((id) => s.attempts[id]?.late)).toEqual([undefined, undefined, undefined, undefined, undefined, undefined, undefined]);
-    expect([g, f].map((id) => [s.attempts[id]?.late, s.attempts[id]?.score])).toEqual([[true, 0], [true, 0]]);
+    expect([a, b, e, e2, e3].map((id) => s.attempts[id]?.late)).toEqual([undefined, undefined, undefined, undefined, undefined]);
+    expect([c, d, g, f].map((id) => [s.attempts[id]?.late, s.attempts[id]?.score])).toEqual([[true, 0], [true, 0], [true, 0], [true, 0]]);
+  });
+
+  it("takes a Putnam half as four 90-minute sittings when each quarter ends inside its 90 minutes", () => {
+    const log = new Log().placeAt(8);
+    const paper = content().exams.find((p) => p.id === "exam-putnam-a");
+    log.add("packet.started", { packetId: "exam-q", kind: "exam", hat: "kage", paperId: "exam-putnam-a", problemIds: paper?.problemIds });
+    const solve = (i: number, minutes: number): string => {
+      const id = log.add("attempt.started", { problemId: paper?.problemIds[i], mode: "exam" });
+      log.tick(minutes);
+      log.add("attempt.finished", { attemptId: id, outcome: "solved", selfGrade: 10 });
+      return id;
+    };
+    const first = [solve(0, 40), solve(1, 40), solve(2, 5)];
+    log.day("2026-12-09");
+    const second = [solve(3, 40), solve(4, 40), solve(5, 100)];
+    const s = log.state();
+    expect([...first, ...second.slice(0, 2)].map((id) => s.attempts[id]?.late)).toEqual([undefined, undefined, undefined, undefined, undefined]);
+    expect(s.attempts[second[2] as string]).toMatchObject({ late: true, score: 0 });
   });
 });
 

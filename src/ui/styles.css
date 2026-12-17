@@ -113,7 +113,7 @@ th, td { text-align: left; padding: 5px 10px; border-bottom: 1px solid var(--lin
 .edge { stroke: var(--muted); stroke-width: 1.3; color: var(--muted); }
 .col-label { font-size: 11px; fill: var(--muted); }
 .map { display: grid; gap: 4px; overflow-x: auto; }
-.map-row { display: grid; grid-template-columns: 130px repeat(6, minmax(110px, 1fr)); gap: 4px; align-items: stretch; }
+.map-row { display: grid; grid-template-columns: 130px repeat(9, minmax(110px, 1fr)); gap: 4px; align-items: stretch; }
 .map-row.head span { font-weight: 700; }
 .cell { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; display: grid; gap: 1px; font-size: 13px; }
 .cell b { text-transform: capitalize; }
