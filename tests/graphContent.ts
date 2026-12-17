@@ -18,7 +18,10 @@ export function graphContent(): Content {
       t.ladder.apply = ["own-fx-1", "own-fx-2"];
       t.ladder.choose = ["own-fx-1"];
     }
-    if (t.id === "smoothing") t.prerequisites = ["am-gm"];
+    if (t.id === "smoothing") {
+      t.prerequisites = ["am-gm"];
+      t.ladder.apply = ["own-fx-1", "own-fx-2"];
+    }
   }
   files[key] = stringify(doc);
   const fx = {

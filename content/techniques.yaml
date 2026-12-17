@@ -29,7 +29,7 @@ techniques:
     url: https://web.evanchen.cc/excerpts.html
 - id: extremal-choice
   name: Extremal choice
-  level: 2
+  level: 4
   trigger: Pick the largest, smallest or closest object in the configuration and show it forces a contradiction or a structure.
   tracks: [combinatorics, algebra, geometry]
   prerequisites: [induction-minimal-counterexample]
@@ -53,7 +53,7 @@ techniques:
     url: https://ocw.mit.edu/courses/18-a34-mathematical-problem-solving-putnam-seminar-fall-2018/pages/assignments/
 - id: pigeonhole-partial-sums
   name: Pigeonhole on partial sums
-  level: 2
+  level: 3
   trigger: Form the partial sums of the sequence and compare their remainders to find a block with the property.
   tracks: [combinatorics, number-theory]
   prerequisites: [residues-and-orders]
@@ -79,7 +79,7 @@ techniques:
   name: Induction and minimal counterexample
   level: 4
   trigger: Strengthen the statement for induction, or take the smallest counterexample and shrink it.
-  tracks: [algebra, number-theory, combinatorics]
+  tracks: [number-theory, algebra, combinatorics]
   prerequisites: []
   teach:
     title: Vojta, Three types of induction (Berkeley)
@@ -174,7 +174,7 @@ techniques:
     url: https://putnam.math.northwestern.edu/training_problems-2023.pdf
 - id: vieta
   name: Vieta's formulas
-  level: 2
+  level: 4
   trigger: Replace the unknowns by roots of a polynomial and read their symmetric sums from its coefficients.
   tracks: [algebra]
   prerequisites: [polynomial-remainder]
@@ -198,7 +198,7 @@ techniques:
     url: https://web.evanchen.cc/excerpts.html
 - id: roots-of-unity
   name: Roots of unity
-  level: 3
+  level: 4
   trigger: Sum over the roots of unity to filter terms by residue class or to factor x^n - 1.
   tracks: [algebra, combinatorics, number-theory]
   prerequisites: [vieta, residues-and-orders]
@@ -222,7 +222,7 @@ techniques:
     url: https://ocw.mit.edu/courses/18-a34-mathematical-problem-solving-putnam-seminar-fall-2018/pages/assignments/
 - id: interpolation
   name: Interpolation
-  level: 3
+  level: 4
   trigger: Fix a polynomial by its values at enough points, then compare it with a second polynomial that agrees there.
   tracks: [algebra]
   prerequisites: [polynomial-remainder]
@@ -366,7 +366,7 @@ techniques:
     url: https://ocw.mit.edu/courses/18-a34-mathematical-problem-solving-putnam-seminar-fall-2018/pages/assignments/
 - id: inclusion-exclusion
   name: Inclusion-exclusion
-  level: 2
+  level: 3
   trigger: Add the sizes of the single sets, subtract the overlaps, and alternate to count a union.
   tracks: [combinatorics, number-theory]
   prerequisites: [double-counting]
@@ -414,7 +414,7 @@ techniques:
     url: https://ocw.mit.edu/courses/18-a34-mathematical-problem-solving-putnam-seminar-fall-2018/pages/assignments/
 - id: recurrences
   name: Recurrences
-  level: 3
+  level: 4
   trigger: Split the objects by their last step to write a recurrence, then solve or iterate it.
   tracks: [combinatorics, algebra]
   prerequisites: [induction-minimal-counterexample]
@@ -488,7 +488,7 @@ techniques:
   name: Complex numbers in geometry
   level: 3
   trigger: Put the figure in the complex plane so rotations and cyclic conditions become algebra.
-  tracks: [geometry, algebra]
+  tracks: [algebra, geometry]
   prerequisites: [coordinates-and-vectors]
   teach:
     title: Evan Chen, Bashing Geometry with Complex Numbers
@@ -632,7 +632,7 @@ techniques:
   name: Parity
   level: 2
   trigger: Track evenness through the process to rule out an outcome or to split the cases.
-  tracks: [combinatorics, number-theory]
+  tracks: [number-theory, combinatorics]
   prerequisites: []
   teach:
     title: Cornell Putnam seminar, Parity

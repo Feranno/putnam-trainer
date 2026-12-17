@@ -474,6 +474,8 @@ function missResponse(s: State, a: AttemptRecord, p: Problem, miss: NonNullable<
       let ladderProblem: string | null = null;
       for (const tid of p.techniques) {
         const t = s.content.techniques.find((x) => x.id === tid);
+        // A locked technique has no lesson yet, so its exercises are not offered through a miss either.
+        if (s.skills[tid]?.status === "locked") continue;
         const pick = t?.ladder.apply.find((id) => id !== p.id && s.catalog[id] && problemReached(s, s.catalog[id] as Problem));
         if (pick) {
           ladderProblem = pick;

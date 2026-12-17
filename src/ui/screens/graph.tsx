@@ -67,6 +67,7 @@ export function nextStep(state: State, id: string, plan: TodayPlan): { text: str
       const node = state.nodes.find((n) => n.track === why.track && n.level === why.level);
       return { text: `Locked until the ${TRACK_NAME[why.track]} level ${why.level} node opens${node?.blockedBy ? ` (${blockText(state, node.blockedBy, why.level)})` : ""}.` };
     }
+    if (why?.kind === "exercises") return { text: "Locked until two of its exercises are on levels you have opened, on their own tracks." };
     const gaps = [...ancestorDepths(state.content.techniques, id).entries()].filter(([q]) => state.skills[q]?.status !== "mastered").sort((a, b) => b[1] - a[1]);
     // Today's planner already chose the step, possibly on a prerequisite that is already mastered (a review after a miss).
     // The graph opens exactly what Today opens for that item.

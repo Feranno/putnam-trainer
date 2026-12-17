@@ -264,7 +264,7 @@ export function ProblemScreen({ attemptId, from }: { attemptId: string; from: st
           )}
         </section>
         {p.kind === "answer" && !finished && !closedView ? (
-          <form class="row" onSubmit={(e) => { e.preventDefault(); if (lockedNow()) return; setChecked(p.answer ? (norm(answer) === norm(p.answer) ? "ok" : "no") : undefined); }}>
+          <form class="row" onSubmit={(e) => { e.preventDefault(); if (lockedNow()) return; setChecked(p.answer ? ([p.answer, ...(p.alsoAccepted ?? [])].some((a) => norm(answer) === norm(a)) ? "ok" : "no") : undefined); }}>
             <label>Answer <input value={answer} onInput={(e) => { setAnswer((e.target as HTMLInputElement).value); setChecked(undefined); }} /></label>
             <Button type="submit" kind="ghost">Check</Button>
             {checked === "ok" ? <span class="ok" role="status">Correct.</span> : checked === "no" ? <span class="muted" role="status">Not yet. Nothing is recorded for a wrong answer.</span> : null}

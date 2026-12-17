@@ -424,4 +424,26 @@ describe("links and locks", () => {
     expect(listed.filter((p) => text.includes(p.label)).length).toBeGreaterThan(0);
     for (const p of hidden) expect(text, p.id).not.toContain(p.label);
   });
+
+  // Source: PUT-30's review: the contest accepted both D and E on AMC 12B 2012 #12, so the checker takes both and still rejects another choice.
+  it("accepts either official answer of AMC 12B 2012 #12 and rejects another choice", async () => {
+    const l = log();
+    const id = l.add("attempt.started", { problemId: "amc12b-2012-12", mode: "learn" });
+    h = await mount({ text: l.text(), hash: `#/problem/${id}` });
+    for (const [answer, shown] of [["E", "Correct."], ["d", "Correct."], ["A", "Not yet"]] as const) {
+      await h.type("Answer", answer);
+      await h.click("Check");
+      expect(h.text(), answer).toContain(shown);
+    }
+  });
+
+  // Source: PUT-30's review: a retired problem named by an old record is never begun as new practice.
+  it("starts no attempt on a retired problem and sends the learner back to Today", async () => {
+    h = await mount({ text: log().text(), hash: "#/review" });
+    const before = h.store.events().length;
+    const { startAttempt } = await import("../src/ui/actions.ts");
+    await startAttempt(model.value!.loaded.state, "own-la-01", "learn");
+    expect(h.store.events().length).toBe(before);
+    expect(location.hash).toBe("#/today");
+  });
 });

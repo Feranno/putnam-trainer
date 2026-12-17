@@ -87,6 +87,15 @@ export function nodeOpenFor(s: State, t: Technique): boolean {
   return n?.status === "unlocked" || n?.status === "passed";
 }
 
+/**
+ * A lesson needs the exercises it teaches with: as many of its apply problems as mastery takes in a row must already be reached, each on its own
+ * track's node. The level numbers alone do not say so, because a technique's exercises can sit on tracks whose node is still closed.
+ */
+export function exercisesReached(s: State, t: Technique): boolean {
+  const reached = t.ladder.apply.filter((id) => s.catalog[id] && problemReached(s, s.catalog[id] as Problem)).length;
+  return reached >= Math.min(MASTERY_STREAK, t.ladder.apply.length);
+}
+
 /** New work may only be a live practice problem: exam papers and retired stubs stay readable in history but are never queued or offered again. */
 export function offerable(p: Problem | undefined): p is Problem {
   return p !== undefined && !p.exam && p.source !== "retired";
@@ -98,10 +107,11 @@ export function problemReached(s: State, p: Problem): boolean {
 }
 
 /** What keeps a technique locked, in one condition: a prerequisite not mastered yet, or its level's node not open. */
-export function lockReason(s: State, t: Technique): { kind: "prerequisite"; techniqueId: string } | { kind: "node"; track: Track; level: number } | undefined {
+export function lockReason(s: State, t: Technique): { kind: "prerequisite"; techniqueId: string } | { kind: "node"; track: Track; level: number } | { kind: "exercises" } | undefined {
   const missing = t.prerequisites.find((q) => s.skills[q]?.status !== "mastered");
   if (missing) return { kind: "prerequisite", techniqueId: missing };
   if (!nodeOpenFor(s, t)) return { kind: "node", track: t.tracks[0] as Track, level: t.level };
+  if (!exercisesReached(s, t)) return { kind: "exercises" };
   return undefined;
 }
 
@@ -129,7 +139,7 @@ export function evaluateSkills(s: State, at: string): void {
     if (!skill) continue;
     if (skill.status !== "mastered") {
       const open = t.prerequisites.every((q) => s.skills[q]?.status === "mastered");
-      skill.status = !open ? "locked" : skill.uses > 0 ? "learning" : nodeOpenFor(s, t) ? "ready" : "locked";
+      skill.status = !open ? "locked" : skill.uses > 0 ? "learning" : nodeOpenFor(s, t) && exercisesReached(s, t) ? "ready" : "locked";
     }
     const card = s.cards[techniqueCardId(t.id)];
     skill.cardId = card?.id ?? null;

@@ -29,6 +29,8 @@ export const problemSchema = z
     where: z.string().min(1),
     kind: z.enum(["answer", "proof"]),
     answer: z.string().min(1).optional(),
+    /** Other answers the contest also accepted for this problem (AMC 12B 2012 #12 accepted D and E). */
+    alsoAccepted: z.array(z.string().min(1)).optional(),
     tracks: z.array(trackSchema).min(1),
     level: levelSchema,
     difficulty: z.number().min(1).max(10).optional(),

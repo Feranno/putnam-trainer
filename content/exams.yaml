@@ -152,36 +152,36 @@ papers:
   - amc12b-2024-23
   - amc12b-2024-24
   - amc12b-2024-25
-- id: amc12-2025a
+- id: amc12-2025b
   hat: chunin
   contest: amc12
   minutes: 75
   problemIds:
-  - amc12a-2025-1
-  - amc12a-2025-2
-  - amc12a-2025-3
-  - amc12a-2025-4
-  - amc12a-2025-5
-  - amc12a-2025-6
-  - amc12a-2025-7
-  - amc12a-2025-8
-  - amc12a-2025-9
-  - amc12a-2025-10
-  - amc12a-2025-11
-  - amc12a-2025-12
-  - amc12a-2025-13
-  - amc12a-2025-14
-  - amc12a-2025-15
-  - amc12a-2025-16
-  - amc12a-2025-17
-  - amc12a-2025-18
-  - amc12a-2025-19
-  - amc12a-2025-20
-  - amc12a-2025-21
-  - amc12a-2025-22
-  - amc12a-2025-23
-  - amc12a-2025-24
-  - amc12a-2025-25
+  - amc12b-2025-1
+  - amc12b-2025-2
+  - amc12b-2025-3
+  - amc12b-2025-4
+  - amc12b-2025-5
+  - amc12b-2025-6
+  - amc12b-2025-7
+  - amc12b-2025-8
+  - amc12b-2025-9
+  - amc12b-2025-10
+  - amc12b-2025-11
+  - amc12b-2025-12
+  - amc12b-2025-13
+  - amc12b-2025-14
+  - amc12b-2025-15
+  - amc12b-2025-16
+  - amc12b-2025-17
+  - amc12b-2025-18
+  - amc12b-2025-19
+  - amc12b-2025-20
+  - amc12b-2025-21
+  - amc12b-2025-22
+  - amc12b-2025-23
+  - amc12b-2025-24
+  - amc12b-2025-25
 - id: aime-2024i
   hat: jonin
   contest: aime

@@ -2,14 +2,14 @@
 // Po-Shen Loh's contest pages. Two independent readings are used:
 //   scripts/answer-readings.json  the AoPS Wiki "Answer Key" page of each sitting (AMC 8, AMC 10A/B, AMC 12A/B, AIME I/II), read in a browser
 //                                 because the wiki answers scripts with 403; sitting id -> list of answers in problem order;
-//   Hugging Face datasets         AIME only: di-zhang-fdu/AIME_1983_2024, Maxwell-Jia/AIME_2024 and opencompass/AIME2025.
+//   Hugging Face datasets         AIME only, each a reading of its own: di-zhang-fdu/AIME_1983_2024, Maxwell-Jia/AIME_2024 and opencompass/AIME2025.
 // Run by hand when content changes; it needs the network for the datasets and is not part of `npm run check`.
 //
 //   node scripts/verify-keys.ts > key-check.txt
 //
-// FLAWED lists a key the wiki records as having no correct choice; it is reported, never counted as agreement.
-// Exit 0: every key is covered by at least one reading and no reading disagrees. Exit 1: some reading disagrees with a committed key, or two
-// readings disagree with each other (both are printed, neither is preferred). Exit 2: no mismatch, but some keys have no reading, so the check is incomplete.
+// FLAWED lists a key a reading records as having no correct choice; a committed exam or practice key must not be one.
+// Exit 0: every key is covered by at least one reading and no reading disagrees. Exit 1: some reading disagrees with a committed key, two
+// readings disagree with each other (both are printed, neither is preferred), or a key is flawed. Exit 2: no mismatch, but some keys have no reading, so the check is incomplete.
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -48,16 +48,18 @@ const reading = (name: string): Map<string, string> => {
 const wiki = JSON.parse(readFileSync(fileURLToPath(new URL("./answer-readings.json", import.meta.url)), "utf8")) as Record<string, string[]>;
 for (const [sitting, answers] of Object.entries(wiki)) answers.forEach((a, i) => reading("AoPS Wiki answer key").set(`${sitting}-${i + 1}`, a));
 
-const datasets = reading("AIME datasets");
+const hand = JSON.parse(readFileSync(fileURLToPath(new URL("./hand-readings.json", import.meta.url)), "utf8")) as Record<string, { answer: string }>;
+for (const [id, h] of Object.entries(hand)) reading("worked from the statement").set(id, h.answer);
+
 for (const r of await rows<{ Year: number; "Problem Number": number; Answer: string; Part: string }>("di-zhang-fdu/AIME_1983_2024", "default", "train")) {
-  if (r.Year >= 2000) datasets.set(`aime-${r.Year}-${r.Part.toLowerCase()}-${r["Problem Number"]}`, integer(r.Answer));
+  if (r.Year >= 2000) reading("AIME_1983_2024 dataset").set(`aime-${r.Year}-${r.Part.toLowerCase()}-${r["Problem Number"]}`, integer(r.Answer));
 }
 for (const r of await rows<{ ID: string; Answer: number }>("Maxwell-Jia/AIME_2024", "default", "train")) {
   const [year, part, n] = r.ID.split("-");
-  datasets.set(`aime-${year}-${part?.toLowerCase()}-${n}`, integer(String(r.Answer)));
+  reading("AIME_2024 dataset").set(`aime-${year}-${part?.toLowerCase()}-${n}`, integer(String(r.Answer)));
 }
 for (const part of ["I", "II"]) {
-  (await rows<{ answer: string }>("opencompass/AIME2025", `AIME2025-${part}`, "test")).forEach((r, i) => datasets.set(`aime-2025-${part.toLowerCase()}-${i + 1}`, integer(r.answer)));
+  (await rows<{ answer: string }>("opencompass/AIME2025", `AIME2025-${part}`, "test")).forEach((r, i) => reading("AIME2025 dataset").set(`aime-2025-${part.toLowerCase()}-${i + 1}`, integer(r.answer)));
 }
 
 const sittingOf = (id: string): string => id.replace(/-\d+$/, "");
@@ -110,4 +112,4 @@ for (const m of mismatches) console.log(`MISMATCH ${m}`);
 for (const f of flawed) console.log(`FLAWED ${f}`);
 for (const c of conflicts) console.log(`CONFLICT ${c}`);
 for (const u of uncovered) console.log(`UNCOVERED ${u}`);
-process.exit(mismatches.length > 0 || conflicts.length > 0 ? 1 : uncovered.length > 0 ? 2 : 0);
+process.exit(mismatches.length > 0 || conflicts.length > 0 || flawed.length > 0 ? 1 : uncovered.length > 0 ? 2 : 0);

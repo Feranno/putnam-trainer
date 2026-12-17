@@ -1,0 +1,8 @@
+{
+  "lerma-train-calc-8-2": { "answer": "2", "how": "L = sqrt(2+L) gives L^2 - L - 2 = 0; the positive root is 2." },
+  "lerma-train-tele-10-1": { "answer": "9", "how": "The statement itself asserts the sum equals 9; rationalising each term telescopes it to sqrt(100) - 1." },
+  "lerma-train-6-6": { "answer": "2997", "how": "Digit strings of length 6 summing to 10: C(15,5) = 3003 minus the 6 strings holding a digit of 10." },
+  "lerma-train-3-26": { "answer": "8", "how": "By Lucas' theorem C(100,k) is odd for k whose binary digits sit inside those of 100 = 1100100: 2^3 = 8." },
+  "lerma-train-13-7": { "answer": "3", "how": "The three pieces of a rod broken at two random points have equal expected length: 9/3 = 3." },
+  "loh26-linear-08": { "answer": "1", "how": "Matrix [C(n+i, j)] for i, j = 0..k: n=2,k=1 gives det 1; n=3,k=2 gives det 1; Pascal row differences make it unitriangular." }
+}

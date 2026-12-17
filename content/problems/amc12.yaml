@@ -968,6 +968,7 @@ problems:
   where: https://live.poshenloh.com/past-contests/amc12/2012B/problem/12
   kind: answer
   answer: E
+  alsoAccepted: [D]
   tracks: [combinatorics]
   level: 3
   rating: 1271
@@ -3176,205 +3177,220 @@ problems:
   techniques: []
   solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_12B_Problems/Problem_25
   exam: true
-- id: amc12a-2025-1
+- id: amc12b-2025-1
   source: amc12
-  label: AMC 12A 2025 · Problem 1
-  where: https://live.poshenloh.com/past-contests/amc12/2025A/problem/1
+  label: AMC 12B 2025 · Problem 1
+  where: https://live.poshenloh.com/past-contests/amc12/2025B/problem/1
   kind: answer
-  answer: E
-  tracks: [geometry, algebra]
+  answer: B
+  tracks: [algebra]
   level: 1
   rating: 1019
   loh:
     rating: 880
     read: '2026-12-16'
   techniques: []
-  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12A_Problems/Problem_1
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12B_Problems/Problem_1
   exam: true
-- id: amc12a-2025-2
+- id: amc12b-2025-2
   source: amc12
-  label: AMC 12A 2025 · Problem 2
-  where: https://live.poshenloh.com/past-contests/amc12/2025A/problem/2
+  label: AMC 12B 2025 · Problem 2
+  where: https://live.poshenloh.com/past-contests/amc12/2025B/problem/2
   kind: answer
-  answer: B
-  tracks: [algebra]
+  answer: D
+  tracks: [number-theory]
   level: 1
   rating: 1042
   loh:
     rating: 1000
     read: '2026-12-16'
   techniques: []
-  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12A_Problems/Problem_2
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12B_Problems/Problem_2
   exam: true
-- id: amc12a-2025-3
+- id: amc12b-2025-3
   source: amc12
-  label: AMC 12A 2025 · Problem 3
-  where: https://live.poshenloh.com/past-contests/amc12/2025A/problem/3
-  kind: answer
-  answer: A
-  tracks: [algebra]
-  level: 1
-  rating: 1069
-  loh:
-    rating: 1140
-    read: '2026-12-16'
-  techniques: []
-  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12A_Problems/Problem_3
-  exam: true
-- id: amc12a-2025-4
-  source: amc12
-  label: AMC 12A 2025 · Problem 4
-  where: https://live.poshenloh.com/past-contests/amc12/2025A/problem/4
-  kind: answer
-  answer: B
-  tracks: [combinatorics]
-  level: 2
-  rating: 1096
-  loh:
-    rating: 1280
-    read: '2026-12-16'
-  techniques: []
-  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12A_Problems/Problem_4
-  exam: true
-- id: amc12a-2025-5
-  source: amc12
-  label: AMC 12A 2025 · Problem 5
-  where: https://live.poshenloh.com/past-contests/amc12/2025A/problem/5
+  label: AMC 12B 2025 · Problem 3
+  where: https://live.poshenloh.com/past-contests/amc12/2025B/problem/3
   kind: answer
   answer: D
-  tracks: [geometry]
+  tracks: [algebra]
+  level: 1
+  rating: 1067
+  loh:
+    rating: 1130
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12B_Problems/Problem_3
+  exam: true
+- id: amc12b-2025-4
+  source: amc12
+  label: AMC 12B 2025 · Problem 4
+  where: https://live.poshenloh.com/past-contests/amc12/2025B/problem/4
+  kind: answer
+  answer: A
+  tracks: [number-theory]
+  level: 1
+  rating: 1073
+  loh:
+    rating: 1160
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12B_Problems/Problem_4
+  exam: true
+- id: amc12b-2025-5
+  source: amc12
+  label: AMC 12B 2025 · Problem 5
+  where: https://live.poshenloh.com/past-contests/amc12/2025B/problem/5
+  kind: answer
+  answer: E
+  tracks: [number-theory]
+  level: 2
+  rating: 1098
+  loh:
+    rating: 1290
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12B_Problems/Problem_5
+  exam: true
+- id: amc12b-2025-6
+  source: amc12
+  label: AMC 12B 2025 · Problem 6
+  where: https://live.poshenloh.com/past-contests/amc12/2025B/problem/6
+  kind: answer
+  answer: C
+  tracks: [number-theory]
+  level: 2
+  rating: 1113
+  loh:
+    rating: 1370
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12B_Problems/Problem_6
+  exam: true
+- id: amc12b-2025-7
+  source: amc12
+  label: AMC 12B 2025 · Problem 7
+  where: https://live.poshenloh.com/past-contests/amc12/2025B/problem/7
+  kind: answer
+  answer: C
+  tracks: [algebra]
   level: 2
   rating: 1123
   loh:
     rating: 1420
     read: '2026-12-16'
   techniques: []
-  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12A_Problems/Problem_5
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12B_Problems/Problem_7
   exam: true
-- id: amc12a-2025-6
+- id: amc12b-2025-8
   source: amc12
-  label: AMC 12A 2025 · Problem 6
-  where: https://live.poshenloh.com/past-contests/amc12/2025A/problem/6
-  kind: answer
-  answer: B
-  tracks: [combinatorics]
-  level: 2
-  rating: 1135
-  loh:
-    rating: 1480
-    read: '2026-12-16'
-  techniques: []
-  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12A_Problems/Problem_6
-  exam: true
-- id: amc12a-2025-7
-  source: amc12
-  label: AMC 12A 2025 · Problem 7
-  where: https://live.poshenloh.com/past-contests/amc12/2025A/problem/7
+  label: AMC 12B 2025 · Problem 8
+  where: https://live.poshenloh.com/past-contests/amc12/2025B/problem/8
   kind: answer
   answer: C
   tracks: [algebra]
-  level: 2
-  rating: 1115
-  loh:
-    rating: 1380
-    read: '2026-12-16'
-  techniques: []
-  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12A_Problems/Problem_7
-  exam: true
-- id: amc12a-2025-8
-  source: amc12
-  label: AMC 12A 2025 · Problem 8
-  where: https://live.poshenloh.com/past-contests/amc12/2025A/problem/8
-  kind: answer
-  answer: E
-  tracks: [geometry]
   level: 2
   rating: 1127
   loh:
     rating: 1440
     read: '2026-12-16'
-  techniques: []
-  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12A_Problems/Problem_8
+  techniques: [vieta]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12B_Problems/Problem_8
   exam: true
-- id: amc12a-2025-9
+- id: amc12b-2025-9
   source: amc12
-  label: AMC 12A 2025 · Problem 9
-  where: https://live.poshenloh.com/past-contests/amc12/2025A/problem/9
+  label: AMC 12B 2025 · Problem 9
+  where: https://live.poshenloh.com/past-contests/amc12/2025B/problem/9
   kind: answer
-  answer: E
-  tracks: [algebra]
+  answer: C
+  tracks: [number-theory]
   level: 2
-  rating: 1138
+  rating: 1140
   loh:
-    rating: 1500
+    rating: 1510
     read: '2026-12-16'
   techniques: []
-  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12A_Problems/Problem_9
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12B_Problems/Problem_9
   exam: true
-- id: amc12a-2025-10
+- id: amc12b-2025-10
   source: amc12
-  label: AMC 12A 2025 · Problem 10
-  where: https://live.poshenloh.com/past-contests/amc12/2025A/problem/10
-  kind: answer
-  answer: B
-  tracks: [geometry, algebra]
-  level: 2
-  rating: 1144
-  loh:
-    rating: 1530
-    read: '2026-12-16'
-  techniques: []
-  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12A_Problems/Problem_10
-  exam: true
-- id: amc12a-2025-11
-  source: amc12
-  label: AMC 12A 2025 · Problem 11
-  where: https://live.poshenloh.com/past-contests/amc12/2025A/problem/11
+  label: AMC 12B 2025 · Problem 10
+  where: https://live.poshenloh.com/past-contests/amc12/2025B/problem/10
   kind: answer
   answer: A
   tracks: [geometry]
-  level: 3
-  rating: 1251
+  level: 2
+  rating: 1150
   loh:
-    rating: 1570
+    rating: 1620
     read: '2026-12-16'
-  techniques: []
-  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12A_Problems/Problem_11
+  techniques: [coordinates-and-vectors]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12B_Problems/Problem_10
   exam: true
-- id: amc12a-2025-12
+- id: amc12b-2025-11
   source: amc12
-  label: AMC 12A 2025 · Problem 12
-  where: https://live.poshenloh.com/past-contests/amc12/2025A/problem/12
+  label: AMC 12B 2025 · Problem 11
+  where: https://live.poshenloh.com/past-contests/amc12/2025B/problem/11
   kind: answer
-  answer: B
-  tracks: [algebra]
+  answer: C
+  tracks: [combinatorics]
   level: 3
-  rating: 1288
+  rating: 1245
   loh:
-    rating: 1740
+    rating: 1540
     read: '2026-12-16'
   techniques: []
-  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12A_Problems/Problem_12
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12B_Problems/Problem_11
   exam: true
-- id: amc12a-2025-13
+- id: amc12b-2025-12
   source: amc12
-  label: AMC 12A 2025 · Problem 13
-  where: https://live.poshenloh.com/past-contests/amc12/2025A/problem/13
+  label: AMC 12B 2025 · Problem 12
+  where: https://live.poshenloh.com/past-contests/amc12/2025B/problem/12
+  kind: answer
+  answer: C
+  tracks: [geometry]
+  level: 3
+  rating: 1277
+  loh:
+    rating: 1690
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12B_Problems/Problem_12
+  exam: true
+- id: amc12b-2025-13
+  source: amc12
+  label: AMC 12B 2025 · Problem 13
+  where: https://live.poshenloh.com/past-contests/amc12/2025B/problem/13
   kind: answer
   answer: D
   tracks: [combinatorics]
   level: 3
-  rating: 1271
+  rating: 1286
   loh:
-    rating: 1660
+    rating: 1730
     read: '2026-12-16'
   techniques: []
-  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12A_Problems/Problem_13
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12B_Problems/Problem_13
   exam: true
-- id: amc12a-2025-14
+- id: amc12b-2025-14
   source: amc12
-  label: AMC 12A 2025 · Problem 14
-  where: https://live.poshenloh.com/past-contests/amc12/2025A/problem/14
+  label: AMC 12B 2025 · Problem 14
+  where: https://live.poshenloh.com/past-contests/amc12/2025B/problem/14
+  kind: answer
+  answer: B
+  tracks: [algebra]
+  level: 3
+  rating: 1305
+  loh:
+    rating: 1820
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12B_Problems/Problem_14
+  exam: true
+- id: amc12b-2025-15
+  source: amc12
+  label: AMC 12B 2025 · Problem 15
+  where: https://live.poshenloh.com/past-contests/amc12/2025B/problem/15
   kind: answer
   answer: D
   tracks: [geometry]
@@ -3384,170 +3400,155 @@ problems:
     rating: 1730
     read: '2026-12-16'
   techniques: []
-  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12A_Problems/Problem_14
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12B_Problems/Problem_15
   exam: true
-- id: amc12a-2025-15
+- id: amc12b-2025-16
   source: amc12
-  label: AMC 12A 2025 · Problem 15
-  where: https://live.poshenloh.com/past-contests/amc12/2025A/problem/15
+  label: AMC 12B 2025 · Problem 16
+  where: https://live.poshenloh.com/past-contests/amc12/2025B/problem/16
   kind: answer
-  answer: C
-  tracks: [algebra]
+  answer: B
+  tracks: [geometry]
   level: 3
-  rating: 1336
+  rating: 1310
   loh:
-    rating: 1960
+    rating: 1840
     read: '2026-12-16'
   techniques: []
-  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12A_Problems/Problem_15
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12B_Problems/Problem_16
   exam: true
-- id: amc12a-2025-16
+- id: amc12b-2025-17
   source: amc12
-  label: AMC 12A 2025 · Problem 16
-  where: https://live.poshenloh.com/past-contests/amc12/2025A/problem/16
+  label: AMC 12B 2025 · Problem 17
+  where: https://live.poshenloh.com/past-contests/amc12/2025B/problem/17
+  kind: answer
+  answer: C
+  tracks: [combinatorics]
+  level: 3
+  rating: 1353
+  loh:
+    rating: 2040
+    read: '2026-12-16'
+  techniques: [casework-and-complement]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12B_Problems/Problem_17
+  exam: true
+- id: amc12b-2025-18
+  source: amc12
+  label: AMC 12B 2025 · Problem 18
+  where: https://live.poshenloh.com/past-contests/amc12/2025B/problem/18
   kind: answer
   answer: D
-  tracks: [geometry]
-  level: 3
-  rating: 1358
-  loh:
-    rating: 2060
-    read: '2026-12-16'
-  techniques: []
-  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12A_Problems/Problem_16
-  exam: true
-- id: amc12a-2025-17
-  source: amc12
-  label: AMC 12A 2025 · Problem 17
-  where: https://live.poshenloh.com/past-contests/amc12/2025A/problem/17
-  kind: answer
-  answer: A
-  tracks: [algebra]
-  level: 3
-  rating: 1329
-  loh:
-    rating: 1930
-    read: '2026-12-16'
-  techniques: []
-  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12A_Problems/Problem_17
-  exam: true
-- id: amc12a-2025-18
-  source: amc12
-  label: AMC 12A 2025 · Problem 18
-  where: https://live.poshenloh.com/past-contests/amc12/2025A/problem/18
-  kind: answer
-  answer: C
   tracks: [combinatorics, geometry]
   level: 3
-  rating: 1345
+  rating: 1295
   loh:
-    rating: 2000
+    rating: 1770
+    read: '2026-12-16'
+  techniques: [linearity-of-expectation]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12B_Problems/Problem_18
+  exam: true
+- id: amc12b-2025-19
+  source: amc12
+  label: AMC 12B 2025 · Problem 19
+  where: https://live.poshenloh.com/past-contests/amc12/2025B/problem/19
+  kind: answer
+  answer: C
+  tracks: [number-theory]
+  level: 3
+  rating: 1375
+  loh:
+    rating: 2170
     read: '2026-12-16'
   techniques: []
-  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12A_Problems/Problem_18
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12B_Problems/Problem_19
   exam: true
-- id: amc12a-2025-19
+- id: amc12b-2025-20
   source: amc12
-  label: AMC 12A 2025 · Problem 19
-  where: https://live.poshenloh.com/past-contests/amc12/2025A/problem/19
+  label: AMC 12B 2025 · Problem 20
+  where: https://live.poshenloh.com/past-contests/amc12/2025B/problem/20
   kind: answer
   answer: E
-  tracks: [geometry, algebra]
+  tracks: [combinatorics, algebra]
   level: 3
-  rating: 1349
+  rating: 1375
   loh:
-    rating: 2020
+    rating: 2140
     read: '2026-12-16'
   techniques: []
-  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12A_Problems/Problem_19
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12B_Problems/Problem_20
   exam: true
-- id: amc12a-2025-20
+- id: amc12b-2025-21
   source: amc12
-  label: AMC 12A 2025 · Problem 20
-  where: https://live.poshenloh.com/past-contests/amc12/2025A/problem/20
+  label: AMC 12B 2025 · Problem 21
+  where: https://live.poshenloh.com/past-contests/amc12/2025B/problem/21
   kind: answer
   answer: C
   tracks: [geometry]
-  level: 3
-  rating: 1368
-  loh:
-    rating: 2110
-    read: '2026-12-16'
-  techniques: []
-  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12A_Problems/Problem_20
-  exam: true
-- id: amc12a-2025-21
-  source: amc12
-  label: AMC 12A 2025 · Problem 21
-  where: https://live.poshenloh.com/past-contests/amc12/2025A/problem/21
-  kind: answer
-  answer: A
-  tracks: [algebra]
   level: 4
-  rating: 1377
+  rating: 1394
   loh:
-    rating: 2130
+    rating: 2170
     read: '2026-12-16'
-  techniques: []
-  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12A_Problems/Problem_21
+  techniques: [modular-arithmetic, factoring-and-quadratics]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12B_Problems/Problem_21
   exam: true
-- id: amc12a-2025-22
+- id: amc12b-2025-22
   source: amc12
-  label: AMC 12A 2025 · Problem 22
-  where: https://live.poshenloh.com/past-contests/amc12/2025A/problem/22
+  label: AMC 12B 2025 · Problem 22
+  where: https://live.poshenloh.com/past-contests/amc12/2025B/problem/22
   kind: answer
-  answer: E
-  tracks: [geometry]
+  answer: C
+  tracks: [algebra]
   level: 4
   rating: 1437
   loh:
     rating: 2270
     read: '2026-12-16'
-  techniques: []
-  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12A_Problems/Problem_22
+  techniques: [complex-numbers-in-geometry]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12B_Problems/Problem_22
   exam: true
-- id: amc12a-2025-23
+- id: amc12b-2025-23
   source: amc12
-  label: AMC 12A 2025 · Problem 23
-  where: https://live.poshenloh.com/past-contests/amc12/2025A/problem/23
-  kind: answer
-  answer: C
-  tracks: [combinatorics]
-  level: 4
-  rating: 1476
-  loh:
-    rating: 2360
-    read: '2026-12-16'
-  techniques: []
-  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12A_Problems/Problem_23
-  exam: true
-- id: amc12a-2025-24
-  source: amc12
-  label: AMC 12A 2025 · Problem 24
-  where: https://live.poshenloh.com/past-contests/amc12/2025A/problem/24
-  kind: answer
-  answer: C
-  tracks: [geometry]
-  level: 4
-  rating: 1497
-  loh:
-    rating: 2410
-    read: '2026-12-16'
-  techniques: []
-  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12A_Problems/Problem_24
-  exam: true
-- id: amc12a-2025-25
-  source: amc12
-  label: AMC 12A 2025 · Problem 25
-  where: https://live.poshenloh.com/past-contests/amc12/2025A/problem/25
+  label: AMC 12B 2025 · Problem 23
+  where: https://live.poshenloh.com/past-contests/amc12/2025B/problem/23
   kind: answer
   answer: E
-  tracks: [algebra]
-  level: 5
-  rating: 1553
+  tracks: [number-theory]
+  level: 4
+  rating: 1484
   loh:
-    rating: 2540
+    rating: 2380
     read: '2026-12-16'
   techniques: []
-  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12A_Problems/Problem_25
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12B_Problems/Problem_23
+  exam: true
+- id: amc12b-2025-24
+  source: amc12
+  label: AMC 12B 2025 · Problem 24
+  where: https://live.poshenloh.com/past-contests/amc12/2025B/problem/24
+  kind: answer
+  answer: D
+  tracks: [combinatorics, geometry]
+  level: 5
+  rating: 1544
+  loh:
+    rating: 2520
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12B_Problems/Problem_24
+  exam: true
+- id: amc12b-2025-25
+  source: amc12
+  label: AMC 12B 2025 · Problem 25
+  where: https://live.poshenloh.com/past-contests/amc12/2025B/problem/25
+  kind: answer
+  answer: E
+  tracks: [geometry]
+  level: 5
+  rating: 1600
+  loh:
+    rating: 2650
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12B_Problems/Problem_25
   exam: true

@@ -91,6 +91,12 @@ describe("K1: prerequisites in content", () => {
     const y = "techniques:\n" + t("a", "") + t("b", "a");
     expect(errors(withTechniques(y))).not.toMatch(/techniques\.yaml/);
   });
+  it("teaches no technique at a lower level than one of its prerequisites, so a lesson is never open before the lesson it builds on", () => {
+    const c = loadContent(bundledContentFiles());
+    const level = new Map(c.techniques.map((x) => [x.id, x.level]));
+    const early = c.techniques.flatMap((x) => x.prerequisites.filter((q) => (level.get(q) ?? 0) > x.level).map((q) => `${x.id} (level ${x.level}) before ${q} (level ${level.get(q)})`));
+    expect(early).toEqual([]);
+  });
   it("fails to load on an unknown prerequisite id", () => {
     expect(errors(withTechniques("techniques:\n" + t("a", "ghost")))).toMatch(/a has unknown prerequisite "ghost"/);
   });

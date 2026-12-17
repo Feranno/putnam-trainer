@@ -538,7 +538,7 @@ function proofRoute(state: State, planned: ReadonlySet<string>): { problem: Prob
 }
 
 function weakProof(state: State, planned: ReadonlySet<string>, fits: (p: Problem | undefined) => boolean): { problem: Problem; grade: number; completed: boolean } | undefined {
-  const weak = state.proofGate.grades.filter((g) => g.bestSolved < 8 && !planned.has(g.problemId) && fits(state.catalog[g.problemId]));
+  const weak = state.proofGate.grades.filter((g) => g.bestSolved < 8 && !planned.has(g.problemId) && offerable(state.catalog[g.problemId]) && fits(state.catalog[g.problemId]));
   weak.sort((a, b) => (a.problemId < b.problemId ? -1 : 1));
   const g = weak[0];
   const p = g && state.catalog[g.problemId];

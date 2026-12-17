@@ -1,5 +1,6 @@
 import { QUIZ_MAX_PROBLEMS } from "../../rules.ts";
 import type { State } from "../../state.ts";
+import { offerable } from "../../skills.ts";
 import { startAttempt } from "../actions.ts";
 import { Button, Link, techName, useNow } from "../common.tsx";
 import { clock } from "../clock.ts";
@@ -50,7 +51,7 @@ export function QuizScreen({ packetId }: { packetId: string }) {
           {missed.length > 0 ? <p>Missed techniques come back as reviews tomorrow. Nothing is taken away.</p> : <p>Every technique passed.</p>}
           <div class="row">
             <Link to="today" kind="primary">Today</Link>
-            <Button kind="ghost" disabled={waiting} title={waiting ? "A retake opens after you have reviewed the missed techniques" : undefined} onClick={async () => { const id = `quiz-${newId("r")}`; await act([makeEvent("packet.started", { packetId: id, kind: "timed", problemIds: packet.problemIds })]); go(`quiz/${id}`); }}>Retake (optional, after review)</Button>
+            <Button kind="ghost" disabled={waiting} title={waiting ? "A retake opens after you have reviewed the missed techniques" : undefined} onClick={async () => { const id = `quiz-${newId("r")}`; await act([makeEvent("packet.started", { packetId: id, kind: "timed", problemIds: packet.problemIds.filter((pid) => offerable(state.catalog[pid])) })]); go(`quiz/${id}`); }}>Retake (optional, after review)</Button>
           </div>
         </section>
       ) : null}

@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { plan } from "../src/plan.ts";
 import { replay } from "../src/replay.ts";
-import { LEVEL_RATING_WINDOW, PROOF_GATE_GRADE, priorRating, TRACKS, type Track } from "../src/rules.ts";
+import { exercisesReached, nodeOpenFor } from "../src/skills.ts";
+import { CALIBRATED_FIRST_LEVEL, CORE_TRACKS, LEVEL_RATING_WINDOW, PROOF_GATE_GRADE, priorRating, TRACKS, type Track } from "../src/rules.ts";
 import { buildQuiz } from "../src/quiz.ts";
 import { nextPlacementProblem } from "../src/placement.ts";
 import { Log, SHIPPED_GATE_PROOFS } from "./helpers.ts";
@@ -159,6 +160,19 @@ describe("technique cards", () => {
     for (const t of shipped.techniques) {
       const reached = t.ladder.apply.filter((id) => { const p = byId.get(id); return p && p.level <= t.level && p.tracks.some((x) => t.level >= 5 || !["analysis", "linear-algebra"].includes(x)); });
       expect(reached.length, `${t.id} taught at level ${t.level}`).toBeGreaterThanOrEqual(2);
+    }
+  });
+
+  // Source: PUT-30's review: lesson readiness must use the nodes a learner actually has open. A fresh learner who has reached only this technique's
+  // own track and level (and the first levels of the other tracks) must already reach its two apply exercises, or the lesson would lock after it opens.
+  it("is ready from the technique's own node alone: two apply exercises are reached once only that node and the ones below it are open", () => {
+    for (const t of shipped.techniques) {
+      const s = replay([], shipped);
+      // Analysis and linear algebra only open once a core track reaches level 5, so a lesson there has the core tracks open up to that level.
+      const calibrated = t.tracks[0] === "analysis" || t.tracks[0] === "linear-algebra";
+      for (const n of s.nodes) if (n.status !== "absent" && ((n.track === t.tracks[0] && n.level <= t.level) || (calibrated && (CORE_TRACKS as readonly string[]).includes(n.track) && n.level <= CALIBRATED_FIRST_LEVEL))) n.status = "unlocked";
+      expect(nodeOpenFor(s, t), `${t.id} node`).toBe(true);
+      expect(exercisesReached(s, t), `${t.id} taught at level ${t.level} on ${t.tracks[0]}`).toBe(true);
     }
   });
 

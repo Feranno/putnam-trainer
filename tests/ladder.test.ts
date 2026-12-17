@@ -709,4 +709,22 @@ describe("a log written before the content was linked", () => {
     const s = replay(l.events, shipped);
     expect(s.nodes.some((n) => n.track === "algebra" && n.level === 2 && n.status === "unlocked")).toBe(true);
   });
+
+  // Source: PUT-30's review: a weak graded proof on a retired or reserved problem is history, not a rewrite to assign.
+  it("assigns no rewrite for a retired or reserved proof graded below 8, yet still assigns one for a live proof", () => {
+    const l = new Log("2026-12-21", 18);
+    l.attempt("own-proof-01", { selfGrade: 4, minutes: 20 });
+    l.attempt("putnam-2012-a1", { selfGrade: 4, minutes: 20 });
+    const s = replay(l.events, shipped);
+    for (const id of ["own-proof-01", "putnam-2012-a1"]) expect(s.proofGate.grades.some((g) => g.problemId === id), id).toBe(true);
+    const wide = { ...s.settings, dailyXpGoal: 120 };
+    const rewrites = (day: string) => plan(s, day, wide).items.filter((i) => i.kind === "rewrite").map((i) => i.problemId);
+    for (const day of ["2026-12-22", "2026-12-24", "2026-12-26"]) expect(rewrites(day), day).toEqual([]);
+
+    const live = new Log("2026-12-21", 18);
+    live.attempt("zhao-pop-06", { selfGrade: 4, minutes: 20 });
+    const ls = replay(live.events, shipped);
+    expect(plan(ls, "2026-12-22", { ...ls.settings, dailyXpGoal: 120 }).items.filter((i) => i.kind === "rewrite").map((i) => i.problemId)).toEqual(["zhao-pop-06"]);
+  });
+
 });

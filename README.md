@@ -142,9 +142,11 @@ No problem statement is stored; each problem links to where it lives for free.
 - `scripts/check-links.ts` prints one row per committed problem and technique link: status, address, final address and a note. Only a 200 at a trusted
   address counts as opened. A certificate failure prints `CERT-<code>`, and AoPS and maa.org answer scripts 403 behind a challenge, so those rows are
   counted as not proven by the script and need a person to open a sample in a browser. Any other non-200 fails the run (exit 1).
-- `scripts/verify-keys.ts` compares every committed answer key, practice and exam, with two readings that are not the source of the keys: the AoPS Wiki
-  answer-key page of each sitting (`scripts/answer-readings.json`, read in a browser) and, for AIME, three public datasets. It exits 1 on a mismatch or on
-  two readings that disagree, and 2 when some key has no reading, so incomplete coverage never reads as a pass.
+- `scripts/verify-keys.ts` compares every committed answer key, practice and exam, with readings that are not the source of the keys: the AoPS Wiki
+  answer-key page of each sitting (`scripts/answer-readings.json`, read in a browser), each of three public AIME datasets as a reading of its own, and
+  `scripts/hand-readings.json`, the six handout answers worked out from the printed statement with the working beside each. It exits 1 on a mismatch,
+  on two readings that disagree, or on a key a reading records as having no correct choice, and 2 when some key has no reading, so incomplete
+  coverage never reads as a pass. A problem the contest accepted two choices for (AMC 12B 2012 #12, D or E) lists the extra choice in `alsoAccepted`.
 - `content/problems/retired.yaml` holds bare stubs for the removed own problems so a log written before the links keeps its attempts and credit.
   They have no answer or hints, are `ladderOnly`, and appear in no ladder or listing. A `problem.added` record that still carries a `statement` replays with the text dropped.
 - A beginner at 1000 has no problem in the 55-75% band, because every shipped level 1 prior is 1000 or more. The plan then offers the easiest
