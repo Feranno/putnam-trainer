@@ -10,7 +10,8 @@ export const TRACKS = [
 ] as const;
 export type Track = (typeof TRACKS)[number];
 
-export const LEVELS = [1, 2, 3, 4, 5, 6] as const;
+/** Levels 1-9 sit on the AoPS difficulty scale: level n is AoPS difficulty n. */
+export const LEVELS = [1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
 export type Level = (typeof LEVELS)[number];
 
 export const SOURCES = ["putnam", "aime", "amc12", "aops2", "omar", "own"] as const;
@@ -34,11 +35,14 @@ export const PRIOR_BASE = 1000;
 export const PRIOR_PER_DIFFICULTY = 150;
 
 /**
- * Rating a track starts at before any evidence: the AIME-level start the plan assumes.
- * A lower start would leave no level-1 problem inside the 55-75% band on day one.
- * settings.startRatings overrides it per track.
+ * Rating a track starts at for a learner with contest experience ("some"), and for a log that never answered the
+ * experience question: the AIME-level start the placement packet is built for. settings.startRatings overrides it per track.
  */
 export const DEFAULT_START_RATING = 1300;
+/** Rating a track starts at for a learner who has never solved contest problems: the centre of level 1's window. */
+export const BEGINNER_START_RATING = 1000;
+export const EXPERIENCES = ["none", "some"] as const;
+export type Experience = (typeof EXPERIENCES)[number];
 
 export const ELO_SCALE = 400;
 
@@ -54,11 +58,9 @@ export const READ_SOLUTION_SCORE = 0.1;
 /** A partial result earns half of what the same hint depth earns for a full solve. */
 export const PARTIAL_FACTOR = 0.5;
 
-/** Minutes of working time before hint H1-H3 unlock: 10 at L1-L2, 15 at L3, 30 at L4 and above. */
+/** Minutes of working time before hint H1-H3 unlock: 10 at L1-L3, 15 at L4-L6, 30 at L7-L9. */
 export function hintUnlockMinutes(level: number): number {
-  if (level <= 2) return 10;
-  if (level === 3) return 15;
-  return 30;
+  return level <= 3 ? 10 : level <= 6 ? 15 : 30;
 }
 /** The solution link unlocks at twice the hint time, after the player names where they are stuck. */
 export function solutionUnlockMinutes(level: number): number {
@@ -84,7 +86,7 @@ export const PASS_SOLVES = 5;
 export const PROOF_GATE_PROOFS = 4;
 export const PROOF_GATE_GRADE = 8;
 /** Levels at or above this need the proof gate. */
-export const PROOF_GATE_LEVEL = 4;
+export const PROOF_GATE_LEVEL = 7;
 /** The planner starts offering the gate proofs by name from this program week; the roadmap puts first proofs in week 3. */
 export const PROOF_ROUTE_WEEK = 3;
 /** Through this week the planner prefers a hinted Putnam problem among those that fit the band equally. */
@@ -104,18 +106,56 @@ export const SESSION_START_WEEK = 8;
 export const WEEK8_RESOLVE_NEED = 6;
 export const TRICK_MILESTONES = [10, 25, 50, 100] as const;
 
-/** Tracks with no AMC or AIME practice before level 3: placement lifts their rating to the middle of the start node's window. */
+/** Tracks with no AMC or AIME practice below level 5: they start at level 5 and their rating is lifted when it opens. */
 export const CALIBRATED_TRACKS = ["analysis", "linear-algebra"] as const;
+/** The first level of the calibrated tracks, and the rating the lift brings them to (AoPS difficulty 5). */
+export const CALIBRATED_FIRST_LEVEL = 5;
+export const CALIBRATED_LIFT_RATING = 1600;
+export const CORE_TRACKS = ["algebra", "number-theory", "combinatorics", "geometry"] as const;
 
-/** Rating window each level's problems may sit in (the prior is editable per problem inside it). */
-export const LEVEL_RATING_WINDOW: Record<Level, readonly [number, number]> = {
-  1: [1075, 1300],
-  2: [1300, 1600],
-  3: [1600, 1825],
-  4: [1825, 2000],
-  5: [2000, 2150],
-  6: [2150, 2300],
-};
+/**
+ * The rating window of level n runs 150 points around AoPS difficulty n: 925-1075 at level 1 up to 2125-2275 at level 9.
+ * Neighbouring windows share an edge, so a prior on an edge is accepted at either level.
+ */
+export const levelWindow = (level: number): readonly [number, number] => [925 + 150 * (level - 1), 1075 + 150 * (level - 1)];
+export const LEVEL_RATING_WINDOW = Object.fromEntries(LEVELS.map((l) => [l, levelWindow(l)])) as Record<Level, readonly [number, number]>;
+/** A level passes when the track's rating reaches the top of its window (and five solves are in). */
+export const levelPassRating = (level: number): number => levelWindow(level)[1];
+/** The level whose window holds a rating; an edge belongs to the level above it, and ratings outside 925-2275 have none. */
+export function levelOfRating(rating: number): Level | undefined {
+  if (rating < 925 || rating > 2275) return undefined;
+  return Math.min(9, Math.floor((rating - 925) / 150) + 1) as Level;
+}
+
+/** Ranks, lowest first. Each is earned by one exam and opens the level after the exam's own: L2, L4, L6, L8. */
+export const HATS = ["genin", "chunin", "jonin", "kage"] as const;
+export type Hat = (typeof HATS)[number];
+export const HAT_NAME: Record<Hat, string> = { genin: "Genin", chunin: "Chūnin", jonin: "Jōnin", kage: "Kage" };
+/** The level a hat opens; its node gate sits on that level. */
+export const hatOpensLevel = (hat: Hat): Level => ((HATS.indexOf(hat) + 1) * 2) as Level;
+/** A hat's exam passes at the floor of the level it opens: 1075, 1375, 1675, 1975. */
+export const hatPassPerformance = (hat: Hat): number => levelWindow(hatOpensLevel(hat))[0];
+/** The hat that gates a level, if any. */
+export const hatForLevel = (level: number): Hat | undefined => HATS.find((h) => hatOpensLevel(h) === level);
+/** Level a hat's eligibility is judged on: the one below the level it opens. */
+export const hatEligibleLevel = (hat: Hat): Level => (hatOpensLevel(hat) - 1) as Level;
+/** Genin, Chunin and Jonin need 3 of the 4 core tracks to pass the level; Kage needs 3 of all 6. */
+export const HAT_TRACKS_NEEDED = 3;
+
+export const CONTESTS = ["amc8", "amc12", "aime", "putnam"] as const;
+export type Contest = (typeof CONTESTS)[number];
+export const HAT_CONTEST: Record<Hat, Contest> = { genin: "amc8", chunin: "amc12", jonin: "aime", kage: "putnam" };
+/** Problems on a paper, and the minutes of one sitting: a Putnam half is 180 minutes and a quarter 90. */
+export const CONTEST_PROBLEMS: Record<Contest, number> = { amc8: 25, amc12: 25, aime: 15, putnam: 12 };
+export const CONTEST_MINUTES: Record<Contest, number> = { amc8: 40, amc12: 75, aime: 180, putnam: 180 };
+export const PUTNAM_QUARTER_MINUTES = 90;
+/** A Putnam taken in sittings must start all of them within this many days of the paper being started. */
+export const PUTNAM_SITTING_DAYS = 7;
+/** Whole-paper minutes, which set how much XP an exam earns: a Putnam is two 180-minute halves. */
+export const examTotalMinutes = (contest: Contest): number => (contest === "putnam" ? 2 * CONTEST_MINUTES.putnam : CONTEST_MINUTES[contest]);
+export const EXAM_RETAKE_DAYS = 7;
+/** Performance search range for an exam, on the same scale as ratings. */
+export const PERFORMANCE_RANGE = [500, 3500] as const;
 
 export function priorRating(difficulty: number): number {
   return PRIOR_BASE + PRIOR_PER_DIFFICULTY * (difficulty - 1);
@@ -125,8 +165,8 @@ export function expectedScore(you: number, problem: number): number {
   return 1 / (1 + 10 ** ((problem - you) / ELO_SCALE));
 }
 
-/** Minutes a problem is planned for, by level. */
-export const problemMinutes = (level: number): number => (level <= 2 ? 20 : level === 3 ? 30 : 45);
+/** Minutes a problem is planned for, by level band: 20 at L1-L3, 30 at L4-L6, 45 at L7-L9. */
+export const problemMinutes = (level: number): number => (level <= 3 ? 20 : level <= 6 ? 30 : 45);
 
 // ---------- technique graph (PUT-5 K1-K6) ----------
 
@@ -156,3 +196,21 @@ export const XP_CAP_FACTOR = 1.5;
 export const XP_NO_JOURNAL_SHARE = 0.5;
 /** Share of a flashcard minute earned by each recall rating (Again, Hard, Good, Easy). */
 export const REVIEW_XP_SCORE = { 1: 0.25, 2: 0.5, 3: 0.75, 4: 1 } as const;
+
+// ---------- daily XP, course and focus levels ----------
+
+export const DAILY_XP_MIN = 20;
+export const DAILY_XP_MAX = 120;
+export const DEFAULT_DAILY_XP = 45;
+/** The day's XP a log that set weekly hours and never a daily goal gets: a sixth of the week's minutes, between 30 and 75. */
+export const dailyShareOfWeek = (weeklyHours: number): number => Math.min(75, Math.max(30, Math.round((weeklyHours * 60) / 6)));
+/** The daily goals the course estimate is also given at. */
+export const GOAL_CHOICES = [30, 45, 60, 75] as const;
+/** The days of recent XP a pace estimate averages. */
+export const PACE_DAYS = 14;
+/** Estimated XP to pass one node: 10 attempts at the planned minutes plus 25% for lessons, reviews and quizzes. */
+export const nodeXp = (level: number): number => (level <= 3 ? 250 : level <= 6 ? 375 : 560);
+/** Estimated XP of each hat's exam. */
+export const HAT_EXAM_XP: Record<Hat, number> = { genin: 40, chunin: 75, jonin: 180, kage: 360 };
+/** Level k of focus comes at 50 k (k + 1) total XP: 100, 300, 600. */
+export const focusThreshold = (k: number): number => 50 * k * (k + 1);

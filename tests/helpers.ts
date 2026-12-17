@@ -1,5 +1,8 @@
 import { readFileSync } from "node:fs";
 import { loadContent, type Content } from "../src/content.ts";
+import { pickPaper } from "../src/exams.ts";
+import { CORE_TRACKS, priorRating, type Hat, type Track } from "../src/rules.ts";
+import { examFixture } from "./examFixture.ts";
 import { loadFromText } from "../src/engine.ts";
 import { parseJsonl, serializeLog } from "../src/log.ts";
 import { replay } from "../src/replay.ts";
@@ -13,7 +16,7 @@ import type { State } from "../src/state.ts";
 export const content = (): Content => {
   const dir = new URL("./fixtures/engine-content/", import.meta.url);
   const read = (name: string): [string, string] => [`/content/${name}`, readFileSync(new URL(name, dir), "utf8")];
-  return loadContent(Object.fromEntries(["roadmap.yaml", "techniques.yaml", "problems/own.yaml", "problems/putnam.yaml"].map(read)));
+  return loadContent({ ...Object.fromEntries(["roadmap.yaml", "techniques.yaml", "problems/own.yaml", "problems/putnam.yaml"].map(read)), ...examFixture().files });
 };
 
 export const fixtureText = (name: string): string => readFileSync(new URL(`../fixtures/${name}.jsonl`, import.meta.url), "utf8");
@@ -93,7 +96,44 @@ export class Log {
     this.clock += 5 * 60_000;
     return id;
   }
-  /** Four completed proofs graded 8: the gate that L4 and the weekly session wait for. */
+  /**
+   * A placement that puts every track in `tracks` at `level`: one solved placement problem each, then the packet is
+   * finished. Nodes up to that level open without hats, as they do for a learner who placed.
+   */
+  placeAt(level: number, tracks: readonly Track[] = CORE_TRACKS): this {
+    const ids = tracks.map((t) => `own-place-${t}-${level}`);
+    tracks.forEach((t, i) => this.addProblem({ id: ids[i], label: `Placement ${t} ${level}`, tracks: [t], level, rating: priorRating(level) }));
+    const packetId = `placement-${level}`;
+    this.add("packet.started", { packetId, kind: "placement", problemIds: ids });
+    for (const id of ids) this.attempt(id, { mode: "placement", minutes: 10 });
+    this.add("packet.finished", { packetId, minutes: 40 });
+    return this;
+  }
+  /** Takes the hat's exam on the paper the app would pick: `correct` problems solved, the rest answered wrongly, a minute each. */
+  exam(hat: Hat, correct = Infinity): string {
+    const state = this.state();
+    const paper = pickPaper(state, hat);
+    if (!paper) throw new Error(`no paper for ${hat}`);
+    const packetId = this.next("exam-");
+    this.add("packet.started", { packetId, kind: "exam", hat, paperId: paper.id, problemIds: paper.problemIds });
+    paper.problemIds.forEach((pid, i) => {
+      const id = this.add("attempt.started", { problemId: pid, mode: "exam" });
+      this.tick(1);
+      const proof = state.catalog[pid]?.kind === "proof";
+      this.add("attempt.finished", { attemptId: id, outcome: i < correct ? "solved" : "partial", ...(proof ? { selfGrade: i < correct ? 10 : 0 } : {}) });
+    });
+    this.add("packet.finished", { packetId });
+    this.tick(5);
+    return packetId;
+  }
+  /** Places at the level the hat needs and passes its exam with every problem right. */
+  earnHat(hat: Hat): this {
+    const opens = (["genin", "chunin", "jonin", "kage"].indexOf(hat) + 1) * 2;
+    this.placeAt(opens);
+    this.exam(hat);
+    return this;
+  }
+  /** Four completed proofs graded 8: the gate that L7 and the weekly session wait for. */
   openProofGate(): this {
     for (const p of ["own-proof-01", "own-proof-02", "own-proof-03", "own-proof-04"]) this.attempt(p, { selfGrade: 8, minutes: 20 });
     return this;

@@ -8,7 +8,7 @@ problems:
     kind: answer
     answer: '7'
     tracks: [algebra]
-    level: 1
+    level: 2
     difficulty: 2.2
     techniques: [vieta]
     statement: If x + 1/x = 3, find x^2 + 1/x^2.
@@ -20,7 +20,7 @@ problems:
     kind: answer
     answer: '2'
     tracks: [algebra]
-    level: 2
+    level: 3
     rating: 1350
     statement: How many real numbers x satisfy |x - 1| + |x - 3| = 4?
     ladderOnly: true
@@ -31,7 +31,7 @@ problems:
     kind: answer
     answer: '8'
     tracks: [algebra]
-    level: 3
+    level: 5
     difficulty: 5.5
     techniques: [am-gm]
     statement: Positive reals a, b, c satisfy abc = 1. Find the minimum of (a + b)(b + c)(c + a).
@@ -46,7 +46,7 @@ problems:
     where: content/problems/own.yaml
     kind: proof
     tracks: [algebra]
-    level: 1
+    level: 2
     rating: 1175
     techniques: [am-gm]
     statement: Prove that a^2 + b^2 + c^2 >= ab + bc + ca for all real a, b, c.
@@ -57,7 +57,7 @@ problems:
     where: content/problems/own.yaml
     kind: proof
     tracks: [algebra]
-    level: 1
+    level: 2
     rating: 1150
     techniques: [induction-minimal-counterexample]
     statement: Prove that 1 + 3 + 5 + ... + (2n - 1) = n^2 for every positive integer n.
@@ -69,7 +69,7 @@ problems:
     kind: answer
     answer: '1'
     tracks: [number-theory]
-    level: 1
+    level: 2
     rating: 1150
     techniques: [residues-and-orders]
     statement: Find the remainder when 7^100 is divided by 5.
@@ -81,7 +81,7 @@ problems:
     kind: answer
     answer: '24'
     tracks: [number-theory]
-    level: 2
+    level: 3
     rating: 1325
     statement: How many positive divisors does 360 have?
     ladderOnly: true
@@ -92,7 +92,7 @@ problems:
     kind: answer
     answer: '1009'
     tracks: [number-theory]
-    level: 2
+    level: 5
     rating: 1550
     techniques: [p-adic-valuation]
     statement: In base 12, how many zeros does 2026! end with?
@@ -107,7 +107,7 @@ problems:
     where: content/problems/own.yaml
     kind: proof
     tracks: [number-theory]
-    level: 1
+    level: 2
     rating: 1175
     techniques: [descent]
     statement: Prove that the square root of 2 is not a rational number.
@@ -118,7 +118,7 @@ problems:
     where: content/problems/own.yaml
     kind: proof
     tracks: [number-theory, combinatorics]
-    level: 2
+    level: 4
     rating: 1400
     techniques: [residues-and-orders]
     statement: Prove that among any five integers some three have a sum divisible by 3.
@@ -130,7 +130,7 @@ problems:
     kind: answer
     answer: '48'
     tracks: [combinatorics]
-    level: 1
+    level: 2
     rating: 1175
     statement: In how many ways can 5 people sit in a row if two particular people must sit next to each other?
     ladderOnly: true
@@ -141,7 +141,7 @@ problems:
     kind: answer
     answer: '8'
     tracks: [combinatorics]
-    level: 2
+    level: 3
     rating: 1350
     techniques: [recurrences]
     statement: How many binary strings of length 4 have no two adjacent 1s?
@@ -153,7 +153,7 @@ problems:
     kind: answer
     answer: '35'
     tracks: [combinatorics]
-    level: 3
+    level: 5
     rating: 1625
     techniques: [bijections]
     statement: How many 4-element subsets of {1, 2, ..., 10} contain no two consecutive integers?
@@ -169,7 +169,7 @@ problems:
     kind: answer
     answer: '84'
     tracks: [geometry]
-    level: 1
+    level: 2
     rating: 1200
     statement: Find the area of a triangle with side lengths 13, 14 and 15.
     ladderOnly: true
@@ -180,7 +180,7 @@ problems:
     kind: answer
     answer: '4'
     tracks: [geometry]
-    level: 2
+    level: 3
     rating: 1375
     statement: Find the inradius of a triangle with side lengths 13, 14 and 15.
     ladderOnly: true
@@ -191,7 +191,7 @@ problems:
     kind: answer
     answer: '73'
     tracks: [geometry]
-    level: 3
+    level: 5
     rating: 1650
     statement: The circumradius of a triangle with side lengths 13, 14 and 15 is m/n in lowest terms. Find m + n.
     ladderOnly: true
@@ -202,7 +202,7 @@ problems:
     kind: answer
     answer: e^3
     tracks: [analysis]
-    level: 3
+    level: 5
     rating: 1625
     statement: Find the limit of (1 + 3/n)^n as n tends to infinity.
   - id: own-ana-02
@@ -212,7 +212,7 @@ problems:
     kind: answer
     answer: '1'
     tracks: [analysis]
-    level: 3
+    level: 5
     rating: 1650
     statement: Evaluate the integral of x e^x from 0 to 1.
   - id: own-la-01
@@ -222,7 +222,7 @@ problems:
     kind: answer
     answer: '1'
     tracks: [linear-algebra]
-    level: 3
+    level: 5
     rating: 1625
     techniques: [rank-and-determinant]
     statement: Find the determinant of the matrix with rows (1, 2, 3), (0, 1, 4) and (5, 6, 0).
@@ -233,7 +233,7 @@ problems:
     kind: answer
     answer: '2'
     tracks: [linear-algebra]
-    level: 3
+    level: 5
     rating: 1650
     techniques: [rank-and-determinant]
     statement: Find the rank of the matrix with rows (1, 2, 3), (2, 4, 6) and (1, 0, 1).
@@ -244,7 +244,7 @@ problems:
     kind: answer
     answer: 1/3
     tracks: [analysis]
-    level: 3
+    level: 5
     rating: 1630
     techniques: []
     statement: Find the limit of (sin x - x cos x) / x^3 as x tends to 0.
@@ -260,7 +260,7 @@ problems:
     kind: answer
     answer: e-2
     tracks: [analysis]
-    level: 3
+    level: 5
     rating: 1640
     techniques: []
     statement: Evaluate the integral of x^2 e^x from 0 to 1.
@@ -275,7 +275,7 @@ problems:
     kind: answer
     answer: 1/4
     tracks: [analysis]
-    level: 3
+    level: 5
     rating: 1650
     techniques: [telescoping]
     statement: Find the sum over n = 1, 2, 3, ... of 1 / (n (n+1) (n+2)).
@@ -290,7 +290,7 @@ problems:
     kind: answer
     answer: '3'
     tracks: [analysis]
-    level: 3
+    level: 5
     rating: 1660
     techniques: [monotone-bounded-sequences]
     statement: Let a_1 = 1 and a_{n+1} = sqrt(6 + a_n). Find the limit of a_n.
@@ -305,7 +305,7 @@ problems:
     kind: answer
     answer: '3'
     tracks: [analysis]
-    level: 3
+    level: 5
     rating: 1670
     techniques: [mean-value-theorem]
     statement: How many real roots does x^3 - 3x + 1 have?
@@ -321,7 +321,7 @@ problems:
     kind: answer
     answer: 2/3
     tracks: [analysis]
-    level: 3
+    level: 5
     rating: 1635
     techniques: []
     statement: Evaluate the integral of sin^3 x from 0 to pi/2.
@@ -336,7 +336,7 @@ problems:
     kind: answer
     answer: '1'
     tracks: [analysis]
-    level: 3
+    level: 6
     rating: 1680
     techniques: [mean-value-theorem]
     statement: How many real numbers x satisfy e^x = x^2?
@@ -352,7 +352,7 @@ problems:
     kind: answer
     answer: '2'
     tracks: [analysis]
-    level: 3
+    level: 5
     rating: 1645
     techniques: []
     statement: Find the sum over n = 0, 1, 2, ... of n / 2^n.
@@ -367,7 +367,7 @@ problems:
     kind: answer
     answer: (ln 2)/2
     tracks: [analysis]
-    level: 3
+    level: 6
     rating: 1700
     techniques: []
     statement: Find the limit as n tends to infinity of the sum over k = 1 to n of k / (n^2 + k^2). Give the answer
@@ -384,7 +384,7 @@ problems:
     kind: answer
     answer: 1/2
     tracks: [analysis]
-    level: 3
+    level: 5
     rating: 1628
     techniques: []
     statement: Find the limit of sqrt(n^2 + n) - n as n tends to infinity.
@@ -399,7 +399,7 @@ problems:
     kind: answer
     answer: '2'
     tracks: [analysis]
-    level: 3
+    level: 6
     rating: 1690
     techniques: []
     statement: Evaluate the integral of x^2 e^(-x) from 0 to infinity.
@@ -415,7 +415,7 @@ problems:
     kind: answer
     answer: -ln 2
     tracks: [analysis]
-    level: 3
+    level: 6
     rating: 1720
     techniques: [telescoping]
     statement: Find the limit as n tends to infinity of the sum over k = 2 to n of ln(1 - 1/k^2). Give the answer
@@ -433,7 +433,7 @@ problems:
     kind: answer
     answer: '4'
     tracks: [linear-algebra]
-    level: 3
+    level: 5
     rating: 1630
     techniques: [rank-and-determinant]
     statement: Find the determinant of the matrix with rows (2, 1, 0), (1, 2, 1) and (0, 1, 2).
@@ -448,7 +448,7 @@ problems:
     kind: answer
     answer: '29'
     tracks: [linear-algebra]
-    level: 3
+    level: 5
     rating: 1640
     techniques: []
     statement: Let A be the matrix with rows (1, 2) and (3, 4). Find the trace of A squared.
@@ -463,7 +463,7 @@ problems:
     kind: answer
     answer: '5'
     tracks: [linear-algebra]
-    level: 3
+    level: 5
     rating: 1675
     techniques: [rank-and-determinant]
     statement: Let J be the 4 by 4 matrix with every entry 1, and let I be the 4 by 4 identity. Find det(I + J).
@@ -478,7 +478,7 @@ problems:
     kind: answer
     answer: '6'
     tracks: [linear-algebra]
-    level: 3
+    level: 6
     rating: 1685
     techniques: []
     statement: How many invertible 2 by 2 matrices have all entries in {0, 1}, with arithmetic modulo 2?
@@ -495,7 +495,7 @@ problems:
     kind: answer
     answer: '5'
     tracks: [linear-algebra]
-    level: 3
+    level: 5
     rating: 1650
     techniques: []
     statement: What is the dimension of the space of real symmetric 3 by 3 matrices with trace 0?
@@ -510,7 +510,7 @@ problems:
     kind: answer
     answer: '50'
     tracks: [linear-algebra]
-    level: 3
+    level: 5
     rating: 1640
     techniques: []
     statement: Let A be the matrix with rows (1, 1) and (0, 1). Find the top right entry of A^50.
@@ -525,7 +525,7 @@ problems:
     kind: answer
     answer: '1'
     tracks: [linear-algebra]
-    level: 3
+    level: 6
     rating: 1705
     techniques: [rank-and-determinant]
     statement: Let B be the 5 by 5 matrix whose entry in row i and column j is the smaller of i and j. Find det
@@ -541,7 +541,7 @@ problems:
     kind: answer
     answer: '2'
     tracks: [linear-algebra]
-    level: 3
+    level: 5
     rating: 1660
     techniques: [rank-and-determinant]
     statement: A 3 by 3 real matrix P satisfies P^2 = P and has trace 2. What is its rank?
@@ -556,7 +556,7 @@ problems:
     kind: answer
     answer: '12'
     tracks: [linear-algebra]
-    level: 3
+    level: 6
     rating: 1695
     techniques: [rank-and-determinant]
     statement: Find the determinant of the 4 by 4 matrix whose entry in row i and column j is i^(j-1), for i, j
@@ -572,7 +572,7 @@ problems:
     kind: answer
     answer: '2'
     tracks: [linear-algebra]
-    level: 3
+    level: 6
     rating: 1690
     techniques: [rank-and-determinant]
     statement: For how many real numbers t is the matrix with rows (1, t, 0), (t, 1, t) and (0, t, 1) singular?
@@ -587,7 +587,7 @@ problems:
     kind: answer
     answer: '3'
     tracks: [linear-algebra]
-    level: 3
+    level: 5
     rating: 1628
     techniques: []
     statement: Find the larger eigenvalue of the matrix with rows (2, 1) and (1, 2).
@@ -602,7 +602,7 @@ problems:
     kind: answer
     answer: '3'
     tracks: [linear-algebra]
-    level: 3
+    level: 5
     rating: 1655
     techniques: [rank-and-determinant]
     statement: What is the dimension of the kernel of the 4 by 4 matrix with every entry 1?
@@ -617,7 +617,7 @@ problems:
     kind: answer
     answer: '21'
     tracks: [combinatorics]
-    level: 1
+    level: 2
     rating: 1130
     techniques: [invariants-and-colouring]
     statement: The four corner squares are removed from a 7 by 7 chessboard. What is the largest number of non-overlapping
@@ -635,7 +635,7 @@ problems:
     kind: answer
     answer: '5039'
     tracks: [algebra]
-    level: 1
+    level: 2
     rating: 1200
     techniques: [invariants-and-colouring]
     statement: The numbers 1, 2, 3, 4, 5, 6 are written on a board. A move erases two numbers a and b and writes
@@ -653,7 +653,7 @@ problems:
     kind: answer
     answer: '512'
     tracks: [combinatorics]
-    level: 1
+    level: 3
     rating: 1260
     techniques: [invariants-and-colouring]
     statement: Ten coins lie in a row, all showing heads. A move chooses two neighbouring coins and turns both over.
@@ -672,7 +672,7 @@ problems:
     kind: answer
     answer: '8'
     tracks: [combinatorics]
-    level: 2
+    level: 4
     rating: 1390
     techniques: [invariants-and-colouring]
     statement: What is the largest number of non-overlapping 1 by 4 bars that can be placed on a 6 by 6 board, each
@@ -691,7 +691,7 @@ problems:
     kind: answer
     answer: '255'
     tracks: [number-theory]
-    level: 2
+    level: 4
     rating: 1470
     techniques: [invariants-and-colouring]
     statement: Start with the ordered pair (1, 1). A move replaces the pair (a, b) by (a+b, b) or by (a, a+b). How
@@ -711,7 +711,7 @@ problems:
     kind: answer
     answer: '15'
     tracks: [combinatorics]
-    level: 2
+    level: 5
     rating: 1550
     techniques: [invariants-and-colouring]
     statement: A bug stands on a corner cell of a 5 by 6 grid of cells. Each step takes it to a cell sharing a side
@@ -731,7 +731,7 @@ problems:
     kind: answer
     answer: '15'
     tracks: [number-theory]
-    level: 1
+    level: 2
     rating: 1120
     techniques: [pigeonhole-partial-sums]
     statement: What is the smallest positive integer N such that every list of N integers a_1, a_2, ..., a_N contains
@@ -749,7 +749,7 @@ problems:
     kind: answer
     answer: '4'
     tracks: [number-theory]
-    level: 1
+    level: 2
     rating: 1190
     techniques: [pigeonhole-partial-sums]
     statement: Each term a_i of a list a_1, ..., a_n is one of the numbers 2, 4, 6, 8. What is the largest n for
@@ -767,7 +767,7 @@ problems:
     kind: answer
     answer: '4'
     tracks: [number-theory]
-    level: 1
+    level: 3
     rating: 1260
     techniques: [pigeonhole-partial-sums]
     statement: Each of the N integers in a list is a multiple of 3. What is the smallest N for which every such
@@ -786,7 +786,7 @@ problems:
     kind: answer
     answer: '8'
     tracks: [number-theory]
-    level: 2
+    level: 4
     rating: 1400
     techniques: [pigeonhole-partial-sums]
     statement: A list has N pairs of integers (a_1, b_1), ..., (a_N, b_N) in which a_i and b_i always have the same
@@ -806,7 +806,7 @@ problems:
     kind: answer
     answer: '8'
     tracks: [number-theory]
-    level: 2
+    level: 4
     rating: 1480
     techniques: [pigeonhole-partial-sums, parity]
     statement: Each of N positive integers in a list has no prime factor other than 2, 3 and 5 (the number 1 is
@@ -827,7 +827,7 @@ problems:
     kind: answer
     answer: '12'
     tracks: [number-theory]
-    level: 2
+    level: 5
     rating: 1560
     techniques: [pigeonhole-partial-sums]
     statement: What is the smallest N such that every list of N integers contains a nonempty block of consecutive
@@ -846,7 +846,7 @@ problems:
     kind: answer
     answer: '255'
     tracks: [combinatorics]
-    level: 1
+    level: 2
     rating: 1130
     techniques: [parity]
     statement: How many 4-element subsets of {1, 2, ..., 12} have an even sum of elements?
@@ -863,7 +863,7 @@ problems:
     kind: answer
     answer: '56'
     tracks: [number-theory]
-    level: 1
+    level: 2
     rating: 1170
     techniques: [parity]
     statement: Each of the signs in the expression +-1 +-2 +-3 +-4 +-5 +-6 +-7 +-8 +-9 +-10 is chosen independently
@@ -882,7 +882,7 @@ problems:
     kind: answer
     answer: '6'
     tracks: [combinatorics]
-    level: 1
+    level: 3
     rating: 1240
     techniques: [parity]
     statement: Sixteen lamps are all off. A move chooses exactly three different lamps and switches each of them
@@ -902,7 +902,7 @@ problems:
     kind: answer
     answer: '65536'
     tracks: [combinatorics]
-    level: 2
+    level: 4
     rating: 1390
     techniques: [parity]
     statement: In how many ways can each cell of a 5 by 5 grid be filled with 0 or 1 so that every row has an even
@@ -921,7 +921,7 @@ problems:
     kind: answer
     answer: '20160'
     tracks: [combinatorics]
-    level: 2
+    level: 4
     rating: 1470
     techniques: [parity]
     statement: A 2 by 4 tray holds seven tiles numbered 1 to 7 and one empty cell. A move slides a tile into the
@@ -945,7 +945,7 @@ problems:
     kind: answer
     answer: '5'
     tracks: [algebra]
-    level: 1
+    level: 2
     rating: 1160
     techniques: [extremal-choice]
     statement: Twelve real numbers are placed around a circle so that each number is at most the average of its
@@ -964,7 +964,7 @@ problems:
     kind: answer
     answer: '180'
     tracks: [number-theory]
-    level: 1
+    level: 3
     rating: 1250
     techniques: [extremal-choice]
     statement: A set S of positive integers contains 36 and 60, and whenever a and b are different elements of S,
@@ -984,7 +984,7 @@ problems:
     kind: answer
     answer: '12'
     tracks: [combinatorics]
-    level: 2
+    level: 4
     rating: 1430
     techniques: [extremal-choice]
     statement: Seven people are at a party, and some pairs of them are friends. No three of them are all friends
@@ -1004,7 +1004,7 @@ problems:
     kind: answer
     answer: '8000'
     tracks: [algebra]
-    level: 1
+    level: 2
     rating: 1120
     techniques: [induction-minimal-counterexample]
     statement: A sequence satisfies a_1 = 1 and a_(n+1) = a_n + 3n^2 + 3n + 1 for every n >= 1. Find a_20.
@@ -1021,7 +1021,7 @@ problems:
     kind: answer
     answer: '799'
     tracks: [number-theory]
-    level: 1
+    level: 2
     rating: 1190
     techniques: [induction-minimal-counterexample]
     statement: Let S = 1*1! + 2*2! + 3*3! + ... + 12*12!. Find the remainder when S is divided by 1000.
@@ -1038,7 +1038,7 @@ problems:
     kind: answer
     answer: '301'
     tracks: [algebra]
-    level: 1
+    level: 3
     rating: 1260
     techniques: [induction-minimal-counterexample]
     statement: Let P = (1 - 1/2^2)(1 - 1/3^2)(1 - 1/4^2) ... (1 - 1/100^2). Write P = m/n in lowest terms with m
@@ -1056,7 +1056,7 @@ problems:
     kind: answer
     answer: '297'
     tracks: [number-theory]
-    level: 2
+    level: 4
     rating: 1390
     techniques: [induction-minimal-counterexample]
     statement: A sequence has x_1 = 3 and x_(n+1) = x_n^2 - 2*x_n + 2 for n >= 1. Find the last three digits of
@@ -1074,7 +1074,7 @@ problems:
     kind: answer
     answer: '7'
     tracks: [combinatorics]
-    level: 2
+    level: 4
     rating: 1520
     techniques: [induction-minimal-counterexample]
     statement: Every positive integer can be written as a sum of distinct terms of 1, 2, 3, 5, 8, 13, ... (each
@@ -1095,7 +1095,7 @@ problems:
     kind: answer
     answer: '400'
     tracks: [number-theory]
-    level: 1
+    level: 2
     rating: 1130
     techniques: [descent]
     statement: How many ordered pairs (x, y) of integers with 1 <= x, y <= 1000 have x^2 + y^2 divisible by 7^3
@@ -1114,7 +1114,7 @@ problems:
     kind: answer
     answer: '12321'
     tracks: [number-theory]
-    level: 1
+    level: 3
     rating: 1240
     techniques: [descent]
     statement: How many ordered pairs (x, y) of integers with 1 <= x, y <= 1000 have x^2 + y^2 divisible by 81?
@@ -1131,7 +1131,7 @@ problems:
     kind: answer
     answer: '27'
     tracks: [number-theory]
-    level: 2
+    level: 3
     rating: 1350
     techniques: [descent]
     statement: For how many integers n with 1 <= n <= 60 does the equation x^2 + y^2 = n*z^2 have a solution in
@@ -1150,7 +1150,7 @@ problems:
     kind: answer
     answer: '21'
     tracks: [number-theory]
-    level: 2
+    level: 4
     rating: 1450
     techniques: [descent]
     statement: Find the number of ordered pairs (a, b) of positive integers with a, b <= 500 such that ab + 1 divides
@@ -1169,7 +1169,7 @@ problems:
     kind: answer
     answer: '13'
     tracks: [number-theory]
-    level: 2
+    level: 5
     rating: 1560
     techniques: [descent]
     statement: Find the number of triples (a, b, c) of positive integers with a <= b <= c <= 1000 and a^2 + b^2
@@ -1188,7 +1188,7 @@ problems:
     kind: answer
     answer: '60'
     tracks: [algebra]
-    level: 1
+    level: 2
     rating: 1110
     techniques: [working-backward]
     statement: A machine takes a number x and replaces it by 2x + 3. Starting from some positive integer, it is
@@ -1205,7 +1205,7 @@ problems:
     kind: answer
     answer: '99'
     tracks: [combinatorics]
-    level: 1
+    level: 2
     rating: 1200
     techniques: [working-backward]
     statement: A frog sits at 1 on the number line. Each jump takes it from n either to n + 2 or to 2n. How many
@@ -1223,7 +1223,7 @@ problems:
     kind: answer
     answer: '65'
     tracks: [algebra]
-    level: 1
+    level: 3
     rating: 1260
     techniques: [working-backward]
     statement: Ann, Ben and Cal have 120 dollars in total. First Ann gives Ben and Cal each as much money as that
@@ -1243,7 +1243,7 @@ problems:
     kind: answer
     answer: '40'
     tracks: [combinatorics]
-    level: 2
+    level: 4
     rating: 1380
     techniques: [working-backward]
     statement: Two players alternately remove 1, 4 or 6 stones from a pile, and whoever takes the last stone wins.
@@ -1262,7 +1262,7 @@ problems:
     kind: answer
     answer: '66'
     tracks: [number-theory]
-    level: 2
+    level: 4
     rating: 1510
     techniques: [working-backward]
     statement: A machine starts with 1 and may repeatedly replace x by 2x + 1 or by 3x. How many integers from 1
@@ -1281,7 +1281,7 @@ problems:
     kind: answer
     answer: '18'
     tracks: [combinatorics]
-    level: 1
+    level: 2
     rating: 1180
     techniques: [graph-encoding]
     statement: A tree has 5 vertices of degree 3, 2 vertices of degree 4, and all its other vertices have degree
@@ -1298,7 +1298,7 @@ problems:
     kind: answer
     answer: '14'
     tracks: [combinatorics]
-    level: 1
+    level: 3
     rating: 1230
     techniques: [graph-encoding]
     statement: In a town of 100 people, friendship is mutual and every person has at least 6 friends. Say two people
@@ -1316,7 +1316,7 @@ problems:
     kind: answer
     answer: '8'
     tracks: [geometry]
-    level: 1
+    level: 3
     rating: 1280
     techniques: [graph-encoding]
     statement: A convex polyhedron has 14 faces, each a triangle or a square, and exactly 4 faces meet at every
@@ -1335,7 +1335,7 @@ problems:
     kind: answer
     answer: '56'
     tracks: [combinatorics]
-    level: 2
+    level: 3
     rating: 1340
     techniques: [graph-encoding]
     statement: A network has 12 computers, and some pairs of computers are joined by a direct cable (at most one
@@ -1355,7 +1355,7 @@ problems:
     kind: answer
     answer: '6'
     tracks: [combinatorics]
-    level: 2
+    level: 4
     rating: 1450
     techniques: [graph-encoding]
     statement: There are 5 red points and 7 blue points, and every red point is joined to every blue point by a
@@ -1375,7 +1375,7 @@ problems:
     kind: answer
     answer: '20'
     tracks: [combinatorics]
-    level: 2
+    level: 5
     rating: 1560
     techniques: [graph-encoding]
     statement: At a gathering of 9 people, no three of them are all acquainted with one another. What is the largest
@@ -1394,7 +1394,7 @@ problems:
     kind: answer
     answer: '72'
     tracks: [algebra]
-    level: 1
+    level: 2
     rating: 1150
     techniques: [am-gm]
     statement: Positive reals x and y satisfy xy = 36. Find the minimum value of 4x + 9y.
@@ -1411,7 +1411,7 @@ problems:
     kind: answer
     answer: '12'
     tracks: [algebra]
-    level: 1
+    level: 3
     rating: 1240
     techniques: [am-gm]
     statement: For x > 0, find the minimum value of x^2 + 16/x.
@@ -1429,7 +1429,7 @@ problems:
     kind: answer
     answer: '3456'
     tracks: [algebra]
-    level: 2
+    level: 4
     rating: 1400
     techniques: [am-gm]
     statement: Positive reals x and y satisfy x + y = 10. Find the maximum value of x^2 * y^3.
@@ -1447,7 +1447,7 @@ problems:
     kind: answer
     answer: '27'
     tracks: [algebra]
-    level: 2
+    level: 4
     rating: 1520
     techniques: [am-gm]
     statement: Positive reals a, b, c satisfy abc = 1. Find the minimum value of (a + 2b)(b + 2c)(c + 2a).
@@ -1465,7 +1465,7 @@ problems:
     kind: answer
     answer: 3/2
     tracks: [algebra]
-    level: 1
+    level: 2
     rating: 1130
     techniques: [cauchy-schwarz-engel]
     statement: Positive reals x and y satisfy x + y = 6. Find the minimum value of 1/x + 4/y, written as a fraction.
@@ -1481,7 +1481,7 @@ problems:
     kind: answer
     answer: '12'
     tracks: [algebra]
-    level: 1
+    level: 3
     rating: 1260
     techniques: [cauchy-schwarz-engel]
     statement: Positive reals a, b, c satisfy a + b + c = 12. Find the minimum value of a^2/b + b^2/c + c^2/a.
@@ -1498,7 +1498,7 @@ problems:
     kind: answer
     answer: '2'
     tracks: [algebra]
-    level: 2
+    level: 4
     rating: 1380
     techniques: [cauchy-schwarz-engel]
     statement: Positive reals x, y, z satisfy x + 2y + 3z = 18. Find the minimum value of 1/x + 2/y + 3/z.
@@ -1516,7 +1516,7 @@ problems:
     kind: answer
     answer: '1'
     tracks: [algebra]
-    level: 2
+    level: 5
     rating: 1560
     techniques: [cauchy-schwarz-engel]
     statement: Positive reals a, b, c are arbitrary. Find the minimum value of a/(b + 2c) + b/(c + 2a) + c/(a +
@@ -1535,7 +1535,7 @@ problems:
     kind: answer
     answer: '486'
     tracks: [algebra]
-    level: 1
+    level: 2
     rating: 1110
     techniques: [smoothing]
     statement: Positive integers (any number of them) sum to 17. What is the largest possible value of their product?
@@ -1553,7 +1553,7 @@ problems:
     kind: answer
     answer: '133'
     tracks: [algebra]
-    level: 1
+    level: 2
     rating: 1180
     techniques: [smoothing]
     statement: Four positive integers sum to 23. Find the smallest possible value of the sum of their squares.
@@ -1571,7 +1571,7 @@ problems:
     kind: answer
     answer: '324'
     tracks: [algebra]
-    level: 1
+    level: 3
     rating: 1270
     techniques: [smoothing]
     statement: Nonnegative reals a, b, c, d satisfy a + b + c + d = 12. Find the minimum value of a^4 + b^4 + c^4
@@ -1589,7 +1589,7 @@ problems:
     kind: answer
     answer: '764'
     tracks: [algebra]
-    level: 2
+    level: 3
     rating: 1350
     techniques: [smoothing]
     statement: Positive integers (any number of them) sum to 40. Let M be the largest possible value of their product.
@@ -1608,7 +1608,7 @@ problems:
     kind: answer
     answer: '32'
     tracks: [algebra]
-    level: 2
+    level: 4
     rating: 1500
     techniques: [smoothing]
     statement: Nonnegative reals a, b, c satisfy a + b + c = 6. Find the maximum value of a^2 b + b^2 c + c^2 a
@@ -1627,7 +1627,7 @@ problems:
     kind: answer
     answer: '190'
     tracks: [algebra]
-    level: 2
+    level: 4
     rating: 1430
     techniques: [smoothing]
     statement: Five distinct positive integers sum to 30. Find the smallest possible value of the sum of their squares.
@@ -1646,7 +1646,7 @@ problems:
     kind: answer
     answer: '99'
     tracks: [algebra]
-    level: 1
+    level: 2
     rating: 1200
     techniques: [interpolation]
     statement: A monic cubic polynomial P satisfies P(1) = 4, P(2) = 7 and P(3) = 12. Find P(6).
@@ -1663,7 +1663,7 @@ problems:
     kind: answer
     answer: 11/6
     tracks: [algebra]
-    level: 2
+    level: 4
     rating: 1450
     techniques: [interpolation]
     statement: A polynomial P of degree at most 2 satisfies P(k) = 1/k for k = 1, 2, 3. Find P(6), written as a
@@ -1681,7 +1681,7 @@ problems:
     kind: answer
     answer: '31'
     tracks: [algebra]
-    level: 1
+    level: 2
     rating: 1140
     techniques: [interpolation]
     statement: A polynomial P of degree at most 4 satisfies P(n) = 2^n for n = 0, 1, 2, 3, 4. Find P(5).
@@ -1699,7 +1699,7 @@ problems:
     kind: answer
     answer: 2/3
     tracks: [algebra]
-    level: 2
+    level: 5
     rating: 1560
     techniques: [interpolation]
     statement: A polynomial P of degree at most 4 satisfies P(k) = k/(k + 2) for k = 0, 1, 2, 3, 4. Find P(5), written
@@ -1717,7 +1717,7 @@ problems:
     kind: answer
     answer: '6'
     tracks: [algebra]
-    level: 1
+    level: 2
     rating: 1120
     techniques: [polynomial-remainder]
     statement: The polynomial x^3 + a x^2 + b x + 6 is divisible by x^2 - 1, where a and b are real numbers. Find
@@ -1734,7 +1734,7 @@ problems:
     kind: answer
     answer: '101'
     tracks: [algebra]
-    level: 1
+    level: 3
     rating: 1230
     techniques: [polynomial-remainder]
     statement: When x^101 + 3x^50 + 7 is divided by x^2 - 1, the remainder is a x + b. Find a^2 + b^2.
@@ -1751,7 +1751,7 @@ problems:
     kind: answer
     answer: '93'
     tracks: [algebra]
-    level: 2
+    level: 3
     rating: 1330
     techniques: [polynomial-remainder]
     statement: A polynomial P(x) leaves remainder 3 when divided by x - 1, remainder 5 when divided by x - 2, and
@@ -1771,7 +1771,7 @@ problems:
     kind: answer
     answer: '10946'
     tracks: [algebra]
-    level: 2
+    level: 4
     rating: 1480
     techniques: [polynomial-remainder]
     statement: When x^20 is divided by x^2 - x - 1, the remainder is a x + b. Find a + b.
@@ -1788,7 +1788,7 @@ problems:
     kind: answer
     answer: '25'
     tracks: [algebra]
-    level: 2
+    level: 5
     rating: 1550
     techniques: [polynomial-remainder]
     statement: A polynomial P(x) leaves remainder x + 2 when divided by x^2 + 1 and remainder 7 when divided by
@@ -1805,7 +1805,7 @@ problems:
     kind: answer
     answer: '482'
     tracks: [combinatorics]
-    level: 1
+    level: 2
     rating: 1180
     techniques: [double-counting]
     statement: How many ordered pairs (a, b) of positive integers satisfy a*b <= 100?
@@ -1822,7 +1822,7 @@ problems:
     kind: answer
     answer: '5103'
     tracks: [combinatorics]
-    level: 2
+    level: 4
     rating: 1450
     techniques: [double-counting]
     statement: Over all ordered pairs (A, B) of subsets of {1, 2, ..., 7} with A a subset of B, what is the sum
@@ -1841,7 +1841,7 @@ problems:
     kind: answer
     answer: '4368'
     tracks: [combinatorics]
-    level: 1
+    level: 2
     rating: 1200
     techniques: [bijections]
     statement: How many 5-element subsets of {1, 2, ..., 20} contain no two consecutive integers?
@@ -1858,7 +1858,7 @@ problems:
     kind: answer
     answer: '61'
     tracks: [combinatorics]
-    level: 1
+    level: 3
     rating: 1260
     techniques: [bijections]
     statement: How many triples (a, b, c) of positive integers with a < b < c satisfy a + b + c = 30?
@@ -1876,7 +1876,7 @@ problems:
     kind: answer
     answer: '1430'
     tracks: [combinatorics]
-    level: 2
+    level: 4
     rating: 1520
     techniques: [bijections]
     statement: A lattice path goes from (0,0) to (7,7) using unit steps right or up. How many such paths never touch
@@ -1895,7 +1895,7 @@ problems:
     kind: answer
     answer: '138'
     tracks: [combinatorics]
-    level: 1
+    level: 2
     rating: 1150
     techniques: [inclusion-exclusion]
     statement: How many integers from 1 to 300 are divisible by none of 3, 5 and 7?
@@ -1913,7 +1913,7 @@ problems:
     kind: answer
     answer: '150'
     tracks: [combinatorics]
-    level: 1
+    level: 3
     rating: 1240
     techniques: [inclusion-exclusion]
     statement: How many strings of length 5 over the alphabet {A, B, C} contain all three letters at least once?
@@ -1930,7 +1930,7 @@ problems:
     kind: answer
     answer: '16687'
     tracks: [combinatorics]
-    level: 2
+    level: 4
     rating: 1500
     techniques: [inclusion-exclusion]
     statement: How many permutations of 1, 2, ..., 8, written as a sequence, have no position where a number k is
@@ -1949,7 +1949,7 @@ problems:
     kind: answer
     answer: '161'
     tracks: [combinatorics]
-    level: 2
+    level: 4
     rating: 1410
     techniques: [inclusion-exclusion]
     statement: How many ordered quadruples (x1, x2, x3, x4) of integers with 0 <= xi <= 7 satisfy x1 + x2 + x3 +
@@ -1968,7 +1968,7 @@ problems:
     kind: answer
     answer: '146'
     tracks: [combinatorics]
-    level: 1
+    level: 2
     rating: 1130
     techniques: [generating-functions]
     statement: Four fair six-sided dice are rolled. In how many of the 6^4 outcomes (ordered) is the sum of the
@@ -1987,7 +1987,7 @@ problems:
     kind: answer
     answer: '32'
     tracks: [combinatorics]
-    level: 1
+    level: 3
     rating: 1280
     techniques: [generating-functions]
     statement: In how many ways can 16 be written as a sum of distinct positive integers, where the order of the
@@ -2005,7 +2005,7 @@ problems:
     kind: answer
     answer: '714'
     tracks: [combinatorics]
-    level: 2
+    level: 4
     rating: 1380
     techniques: [generating-functions]
     statement: In how many ways can 15 be written as an ordered sum of terms, each equal to 1, 3 or 4? Different
@@ -2024,7 +2024,7 @@ problems:
     kind: answer
     answer: '55252'
     tracks: [combinatorics]
-    level: 2
+    level: 4
     rating: 1470
     techniques: [generating-functions]
     statement: How many strings of 6 digits (each digit from 0 to 9, leading zeros allowed) have digit sum 27?
@@ -2041,7 +2041,7 @@ problems:
     kind: answer
     answer: '17'
     tracks: [combinatorics]
-    level: 2
+    level: 5
     rating: 1560
     techniques: [generating-functions]
     statement: A basket holds exactly 12 pieces of fruit, all apples, bananas, oranges and pears, where fruits of
@@ -2062,7 +2062,7 @@ problems:
     kind: answer
     answer: 19/4
     tracks: [combinatorics]
-    level: 1
+    level: 2
     rating: 1170
     techniques: [linearity-of-expectation]
     statement: A fair coin is flipped 20 times. Let X be the number of positions i from 1 to 19 where flip i and
@@ -2080,7 +2080,7 @@ problems:
     kind: answer
     answer: 12/11
     tracks: [combinatorics]
-    level: 1
+    level: 3
     rating: 1260
     techniques: [linearity-of-expectation]
     statement: The 11 letters of MISSISSIPPI are arranged in a uniformly random order (all distinct arrangements
@@ -2099,7 +2099,7 @@ problems:
     kind: answer
     answer: 49/20
     tracks: [combinatorics]
-    level: 2
+    level: 4
     rating: 1390
     techniques: [linearity-of-expectation]
     statement: The numbers 1, 2, ..., 6 are arranged in a uniformly random order. Call a number a record if it is
@@ -2119,7 +2119,7 @@ problems:
     kind: answer
     answer: '2'
     tracks: [combinatorics]
-    level: 2
+    level: 4
     rating: 1490
     techniques: [linearity-of-expectation]
     statement: Four distinct numbers are chosen uniformly at random from {1, 2, ..., 12}. Among the 6 pairs of chosen
@@ -2138,7 +2138,7 @@ problems:
     kind: answer
     answer: '143661'
     tracks: [combinatorics]
-    level: 1
+    level: 3
     rating: 1270
     techniques: [linearity-of-expectation]
     statement: Each of 8 people independently chooses one of 5 restaurants uniformly at random. The expected number
@@ -2157,7 +2157,7 @@ problems:
     kind: answer
     answer: '208'
     tracks: [combinatorics]
-    level: 1
+    level: 3
     rating: 1260
     techniques: [roots-of-unity]
     statement: How many subsets of {1, 2, ..., 10}, including the empty set, have a sum of elements divisible by
@@ -2176,7 +2176,7 @@ problems:
     kind: answer
     answer: '586'
     tracks: [combinatorics]
-    level: 2
+    level: 4
     rating: 1500
     techniques: [roots-of-unity]
     statement: How many subsets of {1, 2, ..., 12}, including the empty set, have a sum of elements divisible by
@@ -2195,7 +2195,7 @@ problems:
     kind: answer
     answer: '18'
     tracks: [geometry]
-    level: 1
+    level: 2
     rating: 1150
     techniques: [complex-numbers-in-geometry]
     statement: Square ABCD has its vertices labelled counterclockwise, with A = (1, 1) and centre M = (4, 5). Find
@@ -2213,7 +2213,7 @@ problems:
     kind: answer
     answer: '61'
     tracks: [geometry]
-    level: 1
+    level: 3
     rating: 1230
     techniques: [complex-numbers-in-geometry]
     statement: In the plane, B is the image of A = (6, 9) after a rotation by 90 degrees counterclockwise about
@@ -2230,7 +2230,7 @@ problems:
     kind: answer
     answer: '68'
     tracks: [geometry]
-    level: 2
+    level: 4
     rating: 1450
     techniques: [complex-numbers-in-geometry]
     statement: Convex quadrilateral ABCD has A = (0, 0), B = (4, 0), C = (5, 3) and D = (1, 5). On each side a square
@@ -2249,7 +2249,7 @@ problems:
     kind: answer
     answer: '113'
     tracks: [geometry]
-    level: 2
+    level: 5
     rating: 1540
     techniques: [complex-numbers-in-geometry]
     statement: Triangle ABC has side lengths 5, 6 and 7. Equilateral triangles are built on its three sides, first
@@ -2269,7 +2269,7 @@ problems:
     kind: answer
     answer: '60'
     tracks: [geometry]
-    level: 1
+    level: 3
     rating: 1240
     techniques: [coordinates-and-vectors]
     statement: Point P lies inside rectangle ABCD, with PA = 7, PB = 5 and PC = 6. Find PD^2.
@@ -2285,7 +2285,7 @@ problems:
     kind: answer
     answer: '329'
     tracks: [geometry]
-    level: 2
+    level: 4
     rating: 1480
     techniques: [coordinates-and-vectors]
     statement: Triangle ABC has AB = 13, BC = 14 and CA = 15. Let O be its circumcentre and H its orthocentre. If
@@ -2303,7 +2303,7 @@ problems:
     kind: answer
     answer: '13'
     tracks: [geometry]
-    level: 1
+    level: 2
     rating: 1170
     techniques: [symmetry-and-transformations]
     statement: Find the minimum value, over all real x, of sqrt(x^2 + 1) + sqrt((12 - x)^2 + 16).
@@ -2321,7 +2321,7 @@ problems:
     kind: answer
     answer: '97'
     tracks: [geometry]
-    level: 1
+    level: 3
     rating: 1260
     techniques: [symmetry-and-transformations]
     statement: How many points (x, y) with integer coordinates satisfy x^2 + y^2 <= 30?
@@ -2339,7 +2339,7 @@ problems:
     kind: answer
     answer: '15'
     tracks: [geometry]
-    level: 2
+    level: 4
     rating: 1420
     techniques: [symmetry-and-transformations]
     statement: A particle starts at A = (3, 4), travels in a straight segment to a point on the y-axis, then in
@@ -2358,7 +2358,7 @@ problems:
     kind: answer
     answer: '17'
     tracks: [algebra]
-    level: 1
+    level: 3
     rating: 1280
     techniques: [vieta]
     statement: The cubic polynomial x^3 - 4x^2 + 5x - 3 has roots a, b and c. Find (a^2 + 1)(b^2 + 1)(c^2 + 1).
@@ -2375,7 +2375,7 @@ problems:
     kind: answer
     answer: '5'
     tracks: [number-theory]
-    level: 2
+    level: 4
     rating: 1450
     techniques: [p-adic-valuation]
     statement: What is the largest integer k such that 3^k divides C(1000, 300)?
@@ -2392,7 +2392,7 @@ problems:
     kind: answer
     answer: '2'
     tracks: [analysis]
-    level: 3
+    level: 5
     rating: 1600
     techniques: [monotone-bounded-sequences]
     statement: The sequence satisfies a_1 = 0 and a_(n+1) = (a_n^2 + 6)/5 for n >= 1, and it converges. Find its
@@ -2408,7 +2408,7 @@ problems:
     kind: answer
     answer: 2-sqrt(3)
     tracks: [analysis]
-    level: 3
+    level: 5
     rating: 1635
     techniques: [monotone-bounded-sequences]
     statement: Let a_1 = 0 and a_(n+1) = 1/(4 - a_n) for n >= 1. The sequence converges; find its limit in exact
@@ -2424,7 +2424,7 @@ problems:
     kind: answer
     answer: sqrt(7)
     tracks: [analysis]
-    level: 3
+    level: 5
     rating: 1660
     techniques: [monotone-bounded-sequences]
     statement: Let a_1 = 3 and a_(n+1) = (a_n + 7/a_n)/2. Find lim a_n in exact form.
@@ -2440,7 +2440,7 @@ problems:
     kind: answer
     answer: 16/3
     tracks: [analysis]
-    level: 3
+    level: 6
     rating: 1685
     techniques: [monotone-bounded-sequences]
     statement: Let a_1 = 2 and b_1 = 7, and for n >= 1 put a_(n+1) = (a_n + b_n)/2 and b_(n+1) = (a_(n+1) + b_n)/2.
@@ -2457,7 +2457,7 @@ problems:
     kind: answer
     answer: (3+sqrt(5))/2
     tracks: [analysis]
-    level: 3
+    level: 6
     rating: 1700
     techniques: [monotone-bounded-sequences]
     statement: Let a_1 = 1 and a_(n+1) = 1 + sqrt(a_n) for n >= 1. The sequence converges; find its limit in exact
@@ -2474,7 +2474,7 @@ problems:
     kind: answer
     answer: '2'
     tracks: [analysis]
-    level: 3
+    level: 5
     rating: 1605
     techniques: [mean-value-theorem]
     statement: How many real numbers x satisfy x^3 = e^x?
@@ -2491,7 +2491,7 @@ problems:
     kind: answer
     answer: '14'
     tracks: [analysis]
-    level: 3
+    level: 5
     rating: 1630
     techniques: [mean-value-theorem]
     statement: A differentiable function f on the real line has f(1) = 5 and 2 <= f'(x) <= 3 for all x. Find the
@@ -2508,7 +2508,7 @@ problems:
     kind: answer
     answer: '31'
     tracks: [analysis]
-    level: 3
+    level: 5
     rating: 1655
     techniques: [mean-value-theorem]
     statement: For how many integers k does the equation x^3 - 12x + k = 0 have three distinct real roots?
@@ -2525,7 +2525,7 @@ problems:
     kind: answer
     answer: e^(1/(e-1))
     tracks: [analysis]
-    level: 3
+    level: 6
     rating: 1680
     techniques: [mean-value-theorem]
     statement: Let f(x) = x ln x on [1, e]. The mean value theorem gives a point c in (1, e) with f'(c) = (f(e)

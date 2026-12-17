@@ -1,6 +1,4 @@
-# The roadmap: six tracks by six levels. A node unlocks after three solves scoring 0.6 or more
-# in the node to its left and passes at its level's rating threshold plus five solves.
-# Level 4 also needs the proof gate. Analysis and linear algebra start at L3 because AMC and AIME have no calculus.
+# Engine fixture roadmap: the real nine-level ladder with no titles, placement or weeks.
 tracks:
   - { id: algebra, name: Algebra }
   - { id: number-theory, name: Number theory }
@@ -9,12 +7,15 @@ tracks:
   - { id: analysis, name: Analysis }
   - { id: linear-algebra, name: Linear algebra }
 levels:
-  - { level: 1, label: L1, contest: "AMC 12 #11-20", difficulty: [2, 3], threshold: 1150 }
-  - { level: 2, label: L2, contest: "AMC 12 #21-25 and AIME 6-10", difficulty: [3, 4.5], threshold: 1300 }
-  - { level: 3, label: L3, contest: "AIME 11-15", difficulty: [5, 6.5], threshold: 1600 }
-  - { level: 4, label: L4, contest: "Putnam slots 1-2", difficulty: [7, 7], threshold: 1900 }
-  - { level: 5, label: L5, contest: "Putnam slots 3-4", difficulty: [8, 8], threshold: 2050 }
-  - { level: 6, label: L6, contest: "Putnam slots 5-6", difficulty: [9, 9], threshold: 2200 }
+  - { level: 1, label: L1, contest: "AMC 8 #1-15", difficulty: [0.5, 1.5], threshold: 1075 }
+  - { level: 2, label: L2, contest: "AMC 10 #6-20", difficulty: [1.5, 2.5], threshold: 1225 }
+  - { level: 3, label: L3, contest: "AIME 1-5", difficulty: [2.5, 3.5], threshold: 1375 }
+  - { level: 4, label: L4, contest: "AIME 6-9", difficulty: [3.5, 4.5], threshold: 1525 }
+  - { level: 5, label: L5, contest: "AIME 10-12", difficulty: [4.5, 5.5], threshold: 1675 }
+  - { level: 6, label: L6, contest: "AIME 13-15", difficulty: [5.5, 6.5], threshold: 1825 }
+  - { level: 7, label: L7, contest: "Putnam slots 1-2", difficulty: [6.5, 7.5], threshold: 1975 }
+  - { level: 8, label: L8, contest: "Putnam slots 3-4", difficulty: [7.5, 8.5], threshold: 2125 }
+  - { level: 9, label: L9, contest: "Putnam slots 5-6", difficulty: [8.5, 9.5], threshold: 2275 }
 nodes:
   - { track: algebra, level: 1 }
   - { track: algebra, level: 2 }
@@ -22,33 +23,51 @@ nodes:
   - { track: algebra, level: 4 }
   - { track: algebra, level: 5 }
   - { track: algebra, level: 6 }
+  - { track: algebra, level: 7 }
+  - { track: algebra, level: 8 }
+  - { track: algebra, level: 9 }
   - { track: number-theory, level: 1 }
   - { track: number-theory, level: 2 }
   - { track: number-theory, level: 3 }
   - { track: number-theory, level: 4 }
   - { track: number-theory, level: 5 }
   - { track: number-theory, level: 6 }
+  - { track: number-theory, level: 7 }
+  - { track: number-theory, level: 8 }
+  - { track: number-theory, level: 9 }
   - { track: combinatorics, level: 1 }
   - { track: combinatorics, level: 2 }
   - { track: combinatorics, level: 3 }
   - { track: combinatorics, level: 4 }
   - { track: combinatorics, level: 5 }
   - { track: combinatorics, level: 6 }
+  - { track: combinatorics, level: 7 }
+  - { track: combinatorics, level: 8 }
+  - { track: combinatorics, level: 9 }
   - { track: geometry, level: 1 }
   - { track: geometry, level: 2 }
   - { track: geometry, level: 3 }
   - { track: geometry, level: 4 }
   - { track: geometry, level: 5 }
   - { track: geometry, level: 6 }
+  - { track: geometry, level: 7 }
+  - { track: geometry, level: 8 }
+  - { track: geometry, level: 9 }
   - { track: analysis, level: 1, absent: true }
   - { track: analysis, level: 2, absent: true }
-  - { track: analysis, level: 3 }
-  - { track: analysis, level: 4 }
+  - { track: analysis, level: 3, absent: true }
+  - { track: analysis, level: 4, absent: true }
   - { track: analysis, level: 5 }
   - { track: analysis, level: 6 }
+  - { track: analysis, level: 7 }
+  - { track: analysis, level: 8 }
+  - { track: analysis, level: 9 }
   - { track: linear-algebra, level: 1, absent: true }
   - { track: linear-algebra, level: 2, absent: true }
-  - { track: linear-algebra, level: 3 }
-  - { track: linear-algebra, level: 4 }
+  - { track: linear-algebra, level: 3, absent: true }
+  - { track: linear-algebra, level: 4, absent: true }
   - { track: linear-algebra, level: 5 }
   - { track: linear-algebra, level: 6 }
+  - { track: linear-algebra, level: 7 }
+  - { track: linear-algebra, level: 8 }
+  - { track: linear-algebra, level: 9 }

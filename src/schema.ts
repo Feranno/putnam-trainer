@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { MISS_TYPES, SOURCES, TRACKS } from "./rules.ts";
+import { CONTESTS, CONTEST_PROBLEMS, DAILY_XP_MAX, DAILY_XP_MIN, EXPERIENCES, HATS, MISS_TYPES, SOURCES, TRACKS } from "./rules.ts";
 
 export const trackSchema = z.enum(TRACKS);
 export const levelSchema = z.union([
@@ -9,7 +9,11 @@ export const levelSchema = z.union([
   z.literal(4),
   z.literal(5),
   z.literal(6),
+  z.literal(7),
+  z.literal(8),
+  z.literal(9),
 ]);
+export const hatSchema = z.enum(HATS);
 export const sourceSchema = z.enum(SOURCES);
 export const missTypeSchema = z.enum(MISS_TYPES);
 
@@ -33,6 +37,8 @@ export const problemSchema = z
     hints: z.tuple([z.string().min(1), z.string().min(1), z.string().min(1)]).optional(),
     solutionUrl: z.url().optional(),
     statement: z.string().min(1).optional(),
+    /** On an exam paper: never offered as practice, placement, a lesson or a quiz problem. */
+    exam: z.boolean().optional(),
     /** Practice that belongs to its technique's lessons and reviews and is never picked as the daily frontier or stretch. */
     ladderOnly: z.boolean().optional(),
   })
@@ -63,6 +69,8 @@ export const techniqueSchema = z.object({
   }),
   /** Techniques to master first; the graph must have no cycle (checked on load). */
   prerequisites: z.array(id).default([]),
+  /** The level this technique is taught at; it is ready once its node (first track, this level) is open. */
+  level: levelSchema,
   /** A worked example from free sources, shown in the lesson. */
   example: z.object({ problem: z.string().min(1), solution: z.string().min(1) }).optional(),
   sources: z.array(z.object({ title: z.string().min(1), url: z.url().optional() })).default([]),
@@ -111,6 +119,20 @@ export type Roadmap = z.output<typeof roadmapSchema>;
  * Study references that no daily plan, ladder or placement uses: Prof. Omar's course by section and exercise number,
  * and the chapter-to-track map of AoPS Volume 2, which the starter route does not use. Links only, no copied text.
  */
+/** One exam paper: a past contest whose problems are kept out of practice and used for a hat's exam. */
+export const examPaperSchema = z
+  .object({
+    id,
+    hat: hatSchema,
+    contest: z.enum(CONTESTS),
+    /** Minutes of one sitting: 40 AMC 8, 75 AMC 12, 180 AIME, and 180 for each Putnam half. */
+    minutes: z.number().int().positive(),
+    problemIds: z.array(id).min(1),
+  })
+  .refine((p) => p.problemIds.length === CONTEST_PROBLEMS[p.contest], { message: "the paper has the wrong number of problems for its contest" });
+export type ExamPaper = z.output<typeof examPaperSchema>;
+export const examFileSchema = z.object({ papers: z.array(examPaperSchema) });
+
 export const referencesSchema = z.object({
   omar: z.object({
     title: z.string().min(1),
@@ -138,6 +160,9 @@ export type References = z.output<typeof referencesSchema>;
 
 export const settingsSchema = z.object({
   weeklyHours: z.number().min(1).max(40).optional(),
+  /** "none": never solved contest problems, so no placement and every track starts at level 1. */
+  experience: z.enum(EXPERIENCES).optional(),
+  dailyXpGoal: z.number().int().min(DAILY_XP_MIN).max(DAILY_XP_MAX).optional(),
   trackFocus: z.array(trackSchema).optional(),
   sessionDay: z.number().int().min(0).max(6).optional(),
   startRatings: z.partialRecord(trackSchema, z.number()).optional(),
@@ -165,7 +190,7 @@ export const eventSchema = z.discriminatedUnion("type", [
     ...base,
     type: z.literal("attempt.started"),
     problemId: id,
-    mode: z.enum(["learn", "placement", "session", "resolve", "review"]).default("learn"),
+    mode: z.enum(["learn", "placement", "session", "resolve", "review", "exam"]).default("learn"),
   }),
   z.object({ ...base, type: z.literal("attempt.paused"), attemptId }),
   z.object({ ...base, type: z.literal("attempt.resumed"), attemptId }),
@@ -197,8 +222,11 @@ export const eventSchema = z.discriminatedUnion("type", [
     ...base,
     type: z.literal("packet.started"),
     packetId: id,
-    kind: z.enum(["placement", "session", "timed", "practice"]),
+    kind: z.enum(["placement", "session", "timed", "practice", "exam"]),
     problemIds: z.array(id).min(1),
+    /** Exam packets only: the hat the exam is for and the paper taken. */
+    hat: hatSchema.optional(),
+    paperId: id.optional(),
   }),
   z.object({ ...base, type: z.literal("packet.finished"), packetId: id, minutes: z.number().min(0).optional() }),
   z.object({ ...base, type: z.literal("problem.added"), problem: problemSchema }),

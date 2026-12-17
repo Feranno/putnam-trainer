@@ -3,12 +3,23 @@ import { addCard, scheduler } from "./cards.ts";
 import { nextPlacementProblem } from "./placement.ts";
 import { creditAttempt, emptySkills, evaluateSkills, placeSolved, techniqueCardId } from "./skills.ts";
 import { checkProblem, nodeKey, resolveProblem, ABSENT_NODES, type Content, type Problem } from "./content.ts";
+import { examOffer, examOnTime, examPerformance, examProblemScore, paperOf } from "./exams.ts";
 import { addDays, dayAtOffset, dayOf, daysBetween, offsetMinutes } from "./dates.ts";
 import {
+  BEGINNER_START_RATING,
+  CALIBRATED_FIRST_LEVEL,
+  CALIBRATED_LIFT_RATING,
   CALIBRATED_TRACKS,
+  CORE_TRACKS,
+  DEFAULT_DAILY_XP,
   DEFAULT_START_RATING,
-  LEVEL_RATING_WINDOW,
   HINT_SCORE,
+  dailyShareOfWeek,
+  hatForLevel,
+  levelOfRating,
+  levelWindow,
+  hatPassPerformance,
+  levelPassRating,
   LEVELS,
   SESSION_START_WEEK,
   PARKED_DAYS,
@@ -40,13 +51,15 @@ import type {
   Milestone,
   NodeState,
   RatingUpdate,
+  PacketRecord,
   QuizRecord,
   RecallCard,
   Settings,
   State,
 } from "./state.ts";
 
-export const DEFAULT_SETTINGS: Settings = { weeklyHours: 7, trackFocus: [], sessionDay: 5, startRatings: {} };
+export const DEFAULT_SETTINGS: Settings = { weeklyHours: 7, dailyXpGoal: DEFAULT_DAILY_XP, trackFocus: [], sessionDay: 5, startRatings: {} };
+
 
 export function workingMinutes(a: AttemptRecord, atMs: number): number {
   const open = a.workStartedMs === null ? 0 : atMs - a.workStartedMs;
@@ -83,7 +96,7 @@ export function emptyState(content: Content): State {
   const nodes: NodeState[] = [];
   for (const track of TRACKS) {
     for (const level of LEVELS) {
-      const threshold = content.roadmap.levels.find((l) => l.level === level)?.threshold ?? 0;
+      const threshold = levelPassRating(level);
       const absent = ABSENT_NODES.has(nodeKey(track, level));
       nodes.push({ track, level, status: absent ? "absent" : "locked", solves: 0, threshold });
     }
@@ -103,6 +116,7 @@ export function emptyState(content: Content): State {
     solved: dict(),
     putnam: { tried: [], solved: [] },
     proofGate: { have: 0, need: PROOF_GATE_PROOFS, open: false, grades: [] },
+    ranks: [],
     placement: { problemIds: [], probeIds: [], done: false, results: [], startNodes },
     cards: dict(),
     resolveQueue: [],
@@ -192,6 +206,10 @@ function onStart(s: State, e: EventOf<"attempt.started">): void {
   const problem = s.catalog[e.problemId];
   if (!problem) return issue(s, "unknown-problem", `no problem ${e.problemId}`, e.id);
   if (s.attempts[e.id]) return;
+  // Exam problems exist only for their exam, and an exam attempt needs the open exam packet that holds its problem.
+  const exam = Object.values(s.packets).find((p) => p.kind === "exam" && p.finishedAt === undefined);
+  if (problem.exam && e.mode !== "exam") return issue(s, "exam-attempt-outside-exam", `${e.problemId} is an exam problem and can only be attempted in an exam`, e.id);
+  if (e.mode === "exam" && !(exam && exam.problemIds.includes(e.problemId))) return issue(s, "exam-attempt-outside-exam", `no open exam holds ${e.problemId}`, e.id);
   const rec: AttemptRecord = {
     id: e.id,
     problemId: e.problemId,
@@ -225,9 +243,14 @@ function onStart(s: State, e: EventOf<"attempt.started">): void {
     rec.activity = "quiz";
   } else if (e.mode === "review") rec.activity = "review";
   else if (problem.techniques.some((t) => s.skills[t] && s.skills[t].status !== "mastered" && s.content.techniques.find((x) => x.id === t)?.ladder.apply.includes(problem.id))) rec.activity = "lesson";
+  if (e.mode === "exam" && exam) {
+    rec.packetId = exam.id;
+    rec.activity = "exam";
+  }
   s.attempts[e.id] = rec;
   s.attemptOrder.push(e.id);
   (s.byProblem[e.problemId] ??= []).push(e.id);
+  if (e.mode === "exam") return;
   if (problem.source === "putnam" && !s.putnam.tried.includes(problem.id)) s.putnam.tried.push(problem.id);
   // Starting a problem again answers a due re-solve, a parked return and a pending rewrite.
   s.resolveQueue = s.resolveQueue.filter((r) => r.problemId !== e.problemId);
@@ -257,6 +280,7 @@ function onIdea(s: State, e: EventOf<"idea.marked">): void {
 function onHint(s: State, e: EventOf<"hint.revealed">): void {
   const a = openAttempt(s, e);
   if (!a) return;
+  if (a.mode === "exam") return issue(s, "hint-in-exam", `hint ${e.level} asked during an exam; hints are not offered there`, e.id);
   const minutes = workingMinutes(a, Date.parse(e.at));
   const level = s.catalog[a.problemId]?.level ?? 1;
   if (!canRevealHint(level, minutes)) {
@@ -283,6 +307,8 @@ function onFinish(s: State, e: EventOf<"attempt.finished">): void {
   if (e.stuckOn) a.stuckOn = e.stuckOn;
   const day = dayOf(e.at);
 
+  if (a.mode === "exam") return finishExamAttempt(s, a, problem, e);
+
   if (e.outcome === "parked") {
     s.parked.push({ problemId: a.problemId, since: day, returnOn: addDays(day, PARKED_DAYS) });
     return;
@@ -301,17 +327,7 @@ function onFinish(s: State, e: EventOf<"attempt.finished">): void {
   const score = graded ? scoreOf(problem, e.outcome, a.hints, e.selfGrade) : undefined;
   if (score !== undefined) {
     a.score = score;
-    for (const track of problem.tracks) {
-      const t = s.ratings[track];
-      const expected = expectedScore(t.rating, problem.rating);
-      const k = kFactor(t.attempts);
-      const before = t.rating;
-      t.rating = before + k * (score - expected);
-      t.attempts++;
-      const update: RatingUpdate = { track, before, after: t.rating, expected, k, score };
-      a.updates.push(update);
-      s.ratingHistory.push({ track, at: e.at, rating: t.rating, attemptId: a.id });
-    }
+    applyRating(s, a, problem, score, e.at);
   }
 
   if (e.outcome === "solved" && a.hints === 0) {
@@ -343,6 +359,33 @@ function onFinish(s: State, e: EventOf<"attempt.finished">): void {
   }
   if (problem.kind === "proof" && e.selfGrade !== undefined && e.outcome !== "read-solution") updateGate(s, problem.id, e.selfGrade, e.outcome === "solved");
   if (a.mode === "resolve") recordComparison(s, a, problem);
+}
+
+function applyRating(s: State, a: AttemptRecord, problem: Problem, score: number, at: string): void {
+  for (const track of problem.tracks) {
+    const t = s.ratings[track];
+    const expected = expectedScore(t.rating, problem.rating);
+    const k = kFactor(t.attempts);
+    const before = t.rating;
+    t.rating = before + k * (score - expected);
+    t.attempts++;
+    const update: RatingUpdate = { track, before, after: t.rating, expected, k, score };
+    a.updates.push(update);
+    s.ratingHistory.push({ track, at, rating: t.rating, attemptId: a.id });
+  }
+}
+
+/**
+ * An exam attempt moves the track ratings like any scored attempt and nothing else: no solve credit, technique credit,
+ * follow-up or Putnam tally, because exam problems never enter practice.
+ */
+function finishExamAttempt(s: State, a: AttemptRecord, problem: Problem, e: EventOf<"attempt.finished">): void {
+  const packet = a.packetId ? s.packets[a.packetId] : undefined;
+  const late = packet ? !examOnTime(s, packet, a, Date.parse(e.at)) : false;
+  if (late) a.late = true;
+  const score = examProblemScore(problem, e.outcome, e.selfGrade, late);
+  a.score = score;
+  applyRating(s, a, problem, score, e.at);
 }
 
 /** A problem counts once toward each of its nodes, the first time any attempt on it is a solve scoring 0.6 or more. */
@@ -508,6 +551,16 @@ function onReview(s: State, e: EventOf<"review.graded">): void {
 function onPacketStart(s: State, e: EventOf<"packet.started">): void {
   // A packet is started once; a later start with the same packet id must not reset a recorded packet or its tally.
   if (s.packets[e.packetId]) return;
+  if (e.kind === "exam") {
+    const paper = paperOf(s, e.paperId);
+    if (!paper || !e.hat) return issue(s, "exam-invalid", `exam ${e.packetId} names no known paper and hat`, e.id);
+    if (paper.hat !== e.hat) return issue(s, "exam-invalid", `paper ${paper.id} is for the ${paper.hat} hat, not ${e.hat}`, e.id);
+    if (e.problemIds.join() !== paper.problemIds.join()) return issue(s, "exam-invalid", `exam ${e.packetId} does not list the problems of paper ${paper.id} in order`, e.id);
+    const offer = examOffer(s, e.hat, e.at);
+    if (offer.blocked) return issue(s, "exam-invalid", `the ${e.hat} exam cannot start: ${offer.blocked}${offer.availableOn ? ` until ${offer.availableOn}` : ""}`, e.id);
+    s.packets[e.packetId] = { id: e.packetId, kind: "exam", problemIds: e.problemIds, startedAt: e.at, hat: e.hat, paperId: paper.id };
+    return;
+  }
   s.packets[e.packetId] = { id: e.packetId, kind: e.kind, problemIds: e.problemIds, startedAt: e.at };
   if (e.kind === "session" && e.problemIds.length === 6) s.openSessionId = e.packetId;
   if (e.kind === "timed" && e.packetId.startsWith("quiz-") && !openQuiz(s)) s.quizzes.push({ packetId: e.packetId, startedAt: e.at, problemIds: e.problemIds, results: [] });
@@ -526,21 +579,26 @@ function onPacketFinish(s: State, e: EventOf<"packet.finished">): void {
   }
   p.finishedAt = e.at;
   if (e.minutes !== undefined) p.minutes = e.minutes;
-  if (p.kind === "placement" && s.placement.packetId === p.id) {
-    s.placement.done = true;
-    // Their start level has no contest practice below it, so a default rating would make every problem there a long shot.
-    for (const t of CALIBRATED_TRACKS) {
-      const [lo, hi] = LEVEL_RATING_WINDOW[s.placement.startNodes[t]];
-      const target = (lo + hi) / 2;
-      if (s.ratings[t].rating < target) {
-        s.ratings[t].rating = target;
-        s.ratingHistory.push({ track: t, at: e.at, rating: target });
-      }
-    }
-  }
+  if (p.kind === "exam") return finishExam(s, p, e.at);
+  if (p.kind === "placement" && s.placement.packetId === p.id) s.placement.done = true;
   const quiz = s.quizzes.find((x) => x.packetId === p.id);
   if (quiz) finishQuiz(s, quiz, e.at);
   else if (p.kind === "timed") s.followups = s.followups.filter((f) => f.kind !== "timed-packet");
+}
+
+/** Scores a finished exam, finds its performance and, when it reaches the hat's floor, writes the rank. */
+function finishExam(s: State, p: PacketRecord, at: string): void {
+  if (!p.hat) return;
+  const scores = p.problemIds.map((pid) => {
+    const scored = (s.byProblem[pid] ?? []).map((id) => s.attempts[id]).filter((a): a is AttemptRecord => a?.packetId === p.id && a.score !== undefined);
+    return Math.max(0, ...scored.map((a) => a.score as number));
+  });
+  const priors = p.problemIds.map((pid) => s.catalog[pid]?.rating ?? 0);
+  const performance = examPerformance(priors, scores);
+  const score = scores.reduce((a, b) => a + b, 0);
+  const passed = score >= p.problemIds.length - 1e-9 || (score > 1e-9 && performance >= hatPassPerformance(p.hat));
+  p.result = { score, max: p.problemIds.length, performance, passed };
+  if (passed && !s.ranks.some((r) => r.hat === p.hat)) s.ranks.push({ hat: p.hat, earnedAt: at, packetId: p.id, performance });
 }
 
 /** A technique of a quiz problem that was not passed (including a problem never finished) returns as a review the next day. */
@@ -561,7 +619,12 @@ function finishQuiz(s: State, q: QuizRecord, at: string): void {
 
 function onProblemAdded(s: State, e: EventOf<"problem.added">): void {
   if (s.catalog[e.problem.id]) return issue(s, "problem-exists", `problem ${e.problem.id} already exists`, e.id);
-  const p = resolveProblem(e.problem);
+  if (e.problem.exam) return issue(s, "invalid-problem", `${e.problem.id}: exam problems come only from content`, e.id);
+  // A problem added by an older version carries a level from the six-level ladder; its prior decides the level now.
+  const resolved = resolveProblem(e.problem);
+  const [lo, hi] = levelWindow(resolved.level);
+  const fitted = resolved.rating >= lo && resolved.rating <= hi ? resolved.level : levelOfRating(resolved.rating);
+  const p = fitted === undefined ? resolved : { ...resolved, level: fitted };
   const absent = new Set(s.nodes.filter((n) => n.status === "absent").map((n) => nodeKey(n.track, n.level)));
   const techIds = new Set(s.content.techniques.map((t) => t.id));
   const errors = checkProblem(p, absent, techIds, p.id);
@@ -569,9 +632,30 @@ function onProblemAdded(s: State, e: EventOf<"problem.added">): void {
   s.catalog[p.id] = p;
 }
 
+/** Replay-side facts about settings that the Settings value cannot hold: a goal set outright wins over weeklyHours. */
+const settingsTally = new WeakMap<State, { goalSet: boolean; lifted: Set<Track> }>();
+const settingsTallyOf = (s: State): { goalSet: boolean; lifted: Set<Track> } => {
+  let t = settingsTally.get(s);
+  if (!t) settingsTally.set(s, (t = { goalSet: false, lifted: new Set() }));
+  return t;
+};
+
+/** The rating a track with no attempts starts at: its own override, else 1000 for a beginner and 1300 otherwise. */
+export function startRatingOf(settings: Settings, track: Track): number {
+  return settings.startRatings[track] ?? (settings.experience === "none" ? BEGINNER_START_RATING : DEFAULT_START_RATING);
+}
+
 function onSettings(s: State, e: EventOf<"settings.changed">): void {
   const x = e.settings;
-  if (x.weeklyHours !== undefined) s.settings.weeklyHours = x.weeklyHours;
+  const tally = settingsTallyOf(s);
+  if (x.weeklyHours !== undefined) {
+    s.settings.weeklyHours = x.weeklyHours;
+    if (!tally.goalSet) s.settings.dailyXpGoal = dailyShareOfWeek(x.weeklyHours);
+  }
+  if (x.dailyXpGoal !== undefined) {
+    s.settings.dailyXpGoal = x.dailyXpGoal;
+    tally.goalSet = true;
+  }
   if (x.trackFocus) s.settings.trackFocus = x.trackFocus;
   if (x.sessionDay !== undefined) s.settings.sessionDay = x.sessionDay;
   if (x.startRatings) {
@@ -579,6 +663,10 @@ function onSettings(s: State, e: EventOf<"settings.changed">): void {
       s.settings.startRatings[t] = r;
       if (s.ratings[t].attempts === 0) s.ratings[t].rating = r;
     }
+  }
+  if (x.experience !== undefined) {
+    s.settings.experience = x.experience;
+    for (const t of TRACKS) if (s.ratings[t].attempts === 0 && !tally.lifted.has(t)) s.ratings[t].rating = startRatingOf(s.settings, t);
   }
 }
 
@@ -592,20 +680,53 @@ function evaluate(s: State, at: string): void {
   evaluateMilestones(s, at);
 }
 
+/**
+ * Latches each node's unlock and pass. A node opens when it is the track's first level, or placement put you at or past
+ * it, or three solves are in the node to its left, and then only when its gates are met: the hat that opens its level
+ * (L2, L4, L6, L8; a node placement opened needs none) and the proof gate from level 7. Analysis and linear algebra
+ * have no node before level 5; their level-5 node opens with any core track's level-5 node and lifts their rating.
+ */
 function evaluateNodes(s: State, at: string): void {
+  // One node opening can open another (a core L5 node opens the calibrated tracks' L5 nodes), so repeat until none changes.
+  for (let again = true; again; ) {
+    const before = s.nodes.filter((n) => n.unlockedAt !== undefined).length;
+    evaluateNodesOnce(s, at);
+    again = s.nodes.filter((n) => n.unlockedAt !== undefined).length > before;
+  }
+}
+
+function evaluateNodesOnce(s: State, at: string): void {
+  const coreL5Open = s.nodes.some((n) => n.level === CALIBRATED_FIRST_LEVEL && (CORE_TRACKS as readonly Track[]).includes(n.track) && n.unlockedAt !== undefined);
   for (const n of s.nodes) {
     if (n.status === "absent") continue;
+    const calibrated = (CALIBRATED_TRACKS as readonly Track[]).includes(n.track);
     const first = firstPresentLevel(n.track, s.nodes);
     const left = s.nodes.find((x) => x.track === n.track && x.level === n.level - 1);
     const viaLeft = !!left && left.status !== "absent" && left.solves >= UNLOCK_SOLVES;
-    const viaStart = s.placement.done && n.level <= s.placement.startNodes[n.track];
-    const reachable = n.level === first || viaStart || viaLeft;
-    const gateOk = n.level < PROOF_GATE_LEVEL || s.proofGate.open;
-    if (!n.unlockedAt && reachable && gateOk) n.unlockedAt = at;
+    const start = s.placement.startNodes[n.track];
+    const viaStart = s.placement.done && start > first && n.level <= start;
+    const viaCore = calibrated && n.level === first && coreL5Open;
+    const reachable = calibrated && n.level === first ? viaCore || viaStart : n.level === first || viaStart || viaLeft;
+    const hat = hatForLevel(n.level);
+    const hatOk = hat === undefined || viaStart || s.ranks.some((r) => r.hat === hat);
+    const proofOk = n.level < PROOF_GATE_LEVEL || s.proofGate.open;
+    if (!n.unlockedAt && reachable && hatOk && proofOk) {
+      n.unlockedAt = at;
+      if (calibrated && n.level === first) liftCalibrated(s, n.track, at);
+    }
     if (n.unlockedAt && !n.passedAt && n.solves >= PASS_SOLVES && s.ratings[n.track].rating >= n.threshold) n.passedAt = at;
     n.status = n.passedAt ? "passed" : n.unlockedAt ? "unlocked" : "locked";
-    if (n.status === "locked") n.blockedBy = reachable && !gateOk ? "proof-gate" : "left-node";
+    if (n.status === "locked") n.blockedBy = !reachable ? (calibrated && n.level === first ? "core-level-5" : "left-node") : !proofOk ? "proof-gate" : "hat";
     else delete n.blockedBy;
+  }
+}
+
+/** A calibrated track has no contest practice below level 5, so its rating is lifted to the level-5 centre when the level opens. */
+function liftCalibrated(s: State, track: Track, at: string): void {
+  settingsTallyOf(s).lifted.add(track);
+  if (s.ratings[track].rating < CALIBRATED_LIFT_RATING) {
+    s.ratings[track].rating = CALIBRATED_LIFT_RATING;
+    s.ratingHistory.push({ track, at, rating: CALIBRATED_LIFT_RATING });
   }
 }
 

@@ -25,6 +25,7 @@ const KIND_LABEL: Record<PlanItem["kind"], string> = {
   lesson: "Lesson",
   "skill-review": "Technique review",
   quiz: "Quiz",
+  exam: "Rank exam",
 };
 
 /** What finishing a task opens: the techniques that wait on it, or the node it counts toward. */

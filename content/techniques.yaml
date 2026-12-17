@@ -4,6 +4,7 @@
 techniques:
   - id: invariants-and-colouring
     name: Invariants and colouring
+    level: 2
     trigger: Colour the board or find a quantity that never changes, then compare it at the start and the goal.
     tracks: [combinatorics, number-theory]
     prerequisites: [parity]
@@ -31,6 +32,7 @@ techniques:
         url: https://web.evanchen.cc/excerpts.html
   - id: extremal-choice
     name: Extremal choice
+    level: 2
     trigger: Pick the largest, smallest or closest object in the configuration and show it forces a contradiction
       or a structure.
     tracks: [combinatorics, algebra, geometry]
@@ -56,6 +58,7 @@ techniques:
         url: https://ocw.mit.edu/courses/18-a34-mathematical-problem-solving-putnam-seminar-fall-2018/pages/assignments/
   - id: pigeonhole-partial-sums
     name: Pigeonhole on partial sums
+    level: 2
     trigger: Form the partial sums of the sequence and compare their remainders to find a block with the property.
     tracks: [combinatorics, number-theory]
     prerequisites: [residues-and-orders]
@@ -79,6 +82,7 @@ techniques:
         url: https://web.evanchen.cc/excerpts.html
   - id: induction-minimal-counterexample
     name: Induction and minimal counterexample
+    level: 2
     trigger: Strengthen the statement for induction, or take the smallest counterexample and shrink it.
     tracks: [algebra, number-theory, combinatorics]
     prerequisites: []
@@ -102,6 +106,7 @@ techniques:
         url: https://web.evanchen.cc/excerpts.html
   - id: am-gm
     name: AM-GM
+    level: 2
     trigger: Bound a sum below by the product of its terms when the terms are positive and the equality case is
       symmetric.
     tracks: [algebra]
@@ -126,6 +131,7 @@ techniques:
         url: https://web.evanchen.cc/excerpts.html
   - id: cauchy-schwarz-engel
     name: Cauchy-Schwarz in Engel form
+    level: 2
     trigger: Rewrite a sum of fractions as squares over positives, then bound it below by the square of the total
       over the total.
     tracks: [algebra]
@@ -150,6 +156,7 @@ techniques:
         url: https://ocw.mit.edu/courses/18-a34-mathematical-problem-solving-putnam-seminar-fall-2018/pages/assignments/
   - id: smoothing
     name: Smoothing
+    level: 2
     trigger: Move two variables toward each other, show the expression improves, and conclude the extreme sits at
       equal values.
     tracks: [algebra, analysis]
@@ -174,6 +181,7 @@ techniques:
         url: https://putnam.math.northwestern.edu/training_problems-2023.pdf
   - id: vieta
     name: Vieta's formulas
+    level: 2
     trigger: Replace the unknowns by roots of a polynomial and read their symmetric sums from its coefficients.
     tracks: [algebra]
     prerequisites: [polynomial-remainder]
@@ -197,6 +205,7 @@ techniques:
         url: https://web.evanchen.cc/excerpts.html
   - id: roots-of-unity
     name: Roots of unity
+    level: 3
     trigger: Sum over the roots of unity to filter terms by residue class or to factor x^n - 1.
     tracks: [algebra, combinatorics, number-theory]
     prerequisites: [vieta, residues-and-orders]
@@ -220,6 +229,7 @@ techniques:
         url: https://ocw.mit.edu/courses/18-a34-mathematical-problem-solving-putnam-seminar-fall-2018/pages/assignments/
   - id: interpolation
     name: Interpolation
+    level: 2
     trigger: Fix a polynomial by its values at enough points, then compare it with a second polynomial that agrees
       there.
     tracks: [algebra]
@@ -243,6 +253,7 @@ techniques:
         url: https://web.evanchen.cc/excerpts.html
   - id: residues-and-orders
     name: Residues and orders
+    level: 2
     trigger: Pass to residues modulo a well-chosen number when a process repeats, then use the order of an element.
     tracks: [number-theory]
     prerequisites: [parity]
@@ -265,6 +276,7 @@ techniques:
         url: https://web.evanchen.cc/napkin.html
   - id: p-adic-valuation
     name: p-adic valuation
+    level: 2
     trigger: Compare the power of each prime on both sides, or count it with Legendre's formula.
     tracks: [number-theory]
     prerequisites: [residues-and-orders]
@@ -287,6 +299,7 @@ techniques:
         url: https://web.evanchen.cc/excerpts.html
   - id: descent
     name: Infinite descent
+    level: 2
     trigger: Assume a solution exists, build a smaller one from it, and contradict the minimum.
     tracks: [number-theory]
     prerequisites: [extremal-choice, residues-and-orders]
@@ -310,6 +323,7 @@ techniques:
         url: https://web.evanchen.cc/excerpts.html
   - id: double-counting
     name: Double counting
+    level: 2
     trigger: Count the same set of pairs in two ways and equate the totals.
     tracks: [combinatorics]
     prerequisites: []
@@ -334,6 +348,7 @@ techniques:
         url: https://web.evanchen.cc/excerpts.html
   - id: bijections
     name: Bijections
+    level: 2
     trigger: Match the objects with a simpler family that is easy to count by an explicit reversible map.
     tracks: [combinatorics]
     prerequisites: []
@@ -357,6 +372,7 @@ techniques:
         url: https://ocw.mit.edu/courses/18-a34-mathematical-problem-solving-putnam-seminar-fall-2018/pages/assignments/
   - id: inclusion-exclusion
     name: Inclusion-exclusion
+    level: 2
     trigger: Add the sizes of the single sets, subtract the overlaps, and alternate to count a union.
     tracks: [combinatorics, number-theory]
     prerequisites: [double-counting]
@@ -378,6 +394,7 @@ techniques:
         url: https://web.evanchen.cc/excerpts.html
   - id: generating-functions
     name: Generating functions
+    level: 3
     trigger: Encode the sequence as a power series and turn the counting rule into an equation for it.
     tracks: [combinatorics, algebra]
     prerequisites: [recurrences]
@@ -401,6 +418,7 @@ techniques:
         url: https://ocw.mit.edu/courses/18-a34-mathematical-problem-solving-putnam-seminar-fall-2018/pages/assignments/
   - id: recurrences
     name: Recurrences
+    level: 3
     trigger: Split the objects by their last step to write a recurrence, then solve or iterate it.
     tracks: [combinatorics, algebra]
     prerequisites: [induction-minimal-counterexample]
@@ -424,6 +442,7 @@ techniques:
         url: https://web.evanchen.cc/excerpts.html
   - id: graph-encoding
     name: Graph encoding
+    level: 2
     trigger: Encode the situation as vertices and edges, then apply degree counts, connectivity or colouring.
     tracks: [combinatorics]
     prerequisites: [double-counting]
@@ -448,6 +467,7 @@ techniques:
         url: https://ocw.mit.edu/courses/18-a34-mathematical-problem-solving-putnam-seminar-fall-2018/pages/assignments/
   - id: coordinates-and-vectors
     name: Coordinates and vectors
+    level: 3
     trigger: Place the figure in coordinates or vectors so the conditions become equations you can compute.
     tracks: [geometry, linear-algebra]
     prerequisites: []
@@ -472,6 +492,7 @@ techniques:
         url: https://putnam.math.northwestern.edu/easy_putnam_problems.pdf
   - id: complex-numbers-in-geometry
     name: Complex numbers in geometry
+    level: 3
     trigger: Put the figure in the complex plane so rotations and cyclic conditions become algebra.
     tracks: [geometry, algebra]
     prerequisites: [coordinates-and-vectors]
@@ -498,6 +519,7 @@ techniques:
         url: https://web.evanchen.cc/napkin.html
   - id: telescoping
     name: Telescoping
+    level: 3
     trigger: Rewrite each term as a difference of consecutive terms so the sum collapses.
     tracks: [algebra, analysis]
     prerequisites: []
@@ -521,6 +543,7 @@ techniques:
         url: https://ocw.mit.edu/courses/18-a34-mathematical-problem-solving-putnam-seminar-fall-2018/pages/assignments/
   - id: monotone-bounded-sequences
     name: Monotone and bounded sequences
+    level: 5
     trigger: Show the sequence is monotone and bounded, then name its limit from the recurrence.
     tracks: [analysis]
     prerequisites: [recurrences]
@@ -544,6 +567,7 @@ techniques:
         url: https://web.evanchen.cc/napkin.html
   - id: mean-value-theorem
     name: Mean value theorem
+    level: 5
     trigger: Apply Rolle's or the mean value theorem to an auxiliary function built from the data.
     tracks: [analysis]
     prerequisites: [monotone-bounded-sequences]
@@ -567,6 +591,7 @@ techniques:
         url: https://web.evanchen.cc/napkin.html
   - id: rank-and-determinant
     name: Rank and determinant tricks
+    level: 5
     trigger: Use rank, determinant or a nonzero kernel vector to turn a structural claim into a count of dimensions.
     tracks: [linear-algebra]
     prerequisites: [coordinates-and-vectors]
@@ -589,6 +614,7 @@ techniques:
         url: https://web.evanchen.cc/napkin.html
   - id: working-backward
     name: Working backward
+    level: 2
     trigger: Start from the target, ask what it needs one step earlier, and chain the answers into a proof.
     tracks: [algebra, combinatorics, number-theory]
     prerequisites: []
@@ -611,6 +637,7 @@ techniques:
         url: https://ocw.mit.edu/courses/18-a34-mathematical-problem-solving-putnam-seminar-fall-2018/pages/assignments/
   - id: parity
     name: Parity
+    level: 2
     trigger: Track evenness through the process to rule out an outcome or to split the cases.
     tracks: [combinatorics, number-theory]
     prerequisites: []
@@ -633,6 +660,7 @@ techniques:
         url: https://web.evanchen.cc/excerpts.html
   - id: linearity-of-expectation
     name: Linearity of expectation
+    level: 2
     trigger: Write the count as a sum of indicator variables and add their expectations without independence.
     tracks: [combinatorics]
     prerequisites: [double-counting]
@@ -659,6 +687,7 @@ techniques:
         url: https://web.evanchen.cc/excerpts.html
   - id: symmetry-and-transformations
     name: Symmetry and transformations
+    level: 3
     trigger: Apply a reflection, rotation or relabelling that preserves the problem to cut the work in half.
     tracks: [geometry, combinatorics]
     prerequisites: [coordinates-and-vectors]
@@ -682,6 +711,7 @@ techniques:
         url: https://ocw.mit.edu/courses/18-a34-mathematical-problem-solving-putnam-seminar-fall-2018/pages/assignments/
   - id: polynomial-remainder
     name: Polynomial remainder
+    level: 2
     trigger: Divide by a linear or quadratic factor and read the remainder to get a condition on the coefficients.
     tracks: [algebra]
     prerequisites: []

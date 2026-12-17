@@ -8,7 +8,7 @@ problems:
     kind: answer
     answer: D
     tracks: [algebra]
-    level: 1
+    level: 3
     rating: 1250
     techniques: [cauchy-schwarz-engel]
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2013_AMC_12B_Problems/Problem_17
@@ -26,7 +26,7 @@ problems:
     kind: answer
     answer: E
     tracks: [algebra]
-    level: 1
+    level: 3
     rating: 1235
     techniques: [interpolation]
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2014_AMC_12B_Problems/Problem_16
@@ -43,7 +43,7 @@ problems:
     kind: answer
     answer: B
     tracks: [algebra]
-    level: 1
+    level: 3
     rating: 1300
     techniques: []
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2014_AMC_12B_Problems/Problem_20
@@ -60,7 +60,7 @@ problems:
     kind: answer
     answer: B
     tracks: [number-theory]
-    level: 1
+    level: 2
     rating: 1215
     techniques: [extremal-choice, p-adic-valuation]
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2013_AMC_12B_Problems/Problem_15
@@ -78,7 +78,7 @@ problems:
     kind: answer
     answer: C
     tracks: [number-theory]
-    level: 1
+    level: 3
     rating: 1265
     techniques: [vieta]
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2015_AMC_12A_Problems/Problem_18
@@ -95,7 +95,7 @@ problems:
     kind: answer
     answer: B
     tracks: [number-theory]
-    level: 1
+    level: 3
     rating: 1235
     techniques: [p-adic-valuation]
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2017_AMC_12B_Problems/Problem_16
@@ -113,7 +113,7 @@ problems:
     kind: answer
     answer: A
     tracks: [combinatorics]
-    level: 1
+    level: 3
     rating: 1250
     techniques: [double-counting]
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2015_AMC_12A_Problems/Problem_17
@@ -132,7 +132,7 @@ problems:
     kind: answer
     answer: B
     tracks: [combinatorics]
-    level: 1
+    level: 3
     rating: 1265
     techniques: [symmetry-and-transformations]
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2014_AMC_12B_Problems/Problem_18
@@ -151,7 +151,7 @@ problems:
     kind: answer
     answer: D
     tracks: [combinatorics]
-    level: 1
+    level: 3
     rating: 1250
     techniques: []
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2017_AMC_12B_Problems/Problem_17
@@ -168,7 +168,7 @@ problems:
     kind: answer
     answer: C
     tracks: [geometry]
-    level: 1
+    level: 3
     rating: 1235
     techniques: []
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2015_AMC_12A_Problems/Problem_16
@@ -186,7 +186,7 @@ problems:
     kind: answer
     answer: B
     tracks: [geometry]
-    level: 1
+    level: 3
     rating: 1285
     techniques: []
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2013_AMC_12B_Problems/Problem_19
@@ -204,7 +204,7 @@ problems:
     kind: answer
     answer: E
     tracks: [geometry]
-    level: 1
+    level: 2
     rating: 1215
     techniques: [symmetry-and-transformations]
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2017_AMC_12B_Problems/Problem_15
@@ -222,7 +222,7 @@ problems:
     kind: answer
     answer: E
     tracks: [number-theory, combinatorics]
-    level: 2
+    level: 3
     rating: 1375
     techniques: [working-backward]
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2013_AMC_12A_Problems/Problem_22
@@ -241,7 +241,7 @@ problems:
     kind: answer
     answer: C
     tracks: [number-theory]
-    level: 2
+    level: 4
     rating: 1450
     techniques: [residues-and-orders, telescoping]
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2014_AMC_12B_Problems/Problem_23
@@ -259,7 +259,7 @@ problems:
     kind: answer
     answer: A
     tracks: [algebra]
-    level: 2
+    level: 5
     rating: 1600
     techniques: [complex-numbers-in-geometry]
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2013_AMC_12A_Problems/Problem_25
@@ -278,7 +278,7 @@ problems:
     kind: answer
     answer: C
     tracks: [algebra]
-    level: 2
+    level: 4
     rating: 1450
     techniques: [vieta, polynomial-remainder]
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2017_AMC_12A_Problems/Problem_23
@@ -296,7 +296,7 @@ problems:
     kind: answer
     answer: E
     tracks: [combinatorics]
-    level: 2
+    level: 3
     rating: 1375
     techniques: [symmetry-and-transformations, recurrences]
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2017_AMC_12A_Problems/Problem_22
@@ -316,7 +316,7 @@ problems:
     kind: answer
     answer: C
     tracks: [combinatorics]
-    level: 2
+    level: 3
     rating: 1375
     techniques: [recurrences, telescoping]
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2014_AMC_12B_Problems/Problem_22
@@ -335,7 +335,7 @@ problems:
     kind: answer
     answer: D
     tracks: [geometry, algebra]
-    level: 2
+    level: 3
     rating: 1300
     techniques: [coordinates-and-vectors]
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2015_AMC_12A_Problems/Problem_21
@@ -355,7 +355,7 @@ problems:
     kind: answer
     answer: C
     tracks: [geometry]
-    level: 2
+    level: 3
     rating: 1300
     techniques: []
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2014_AMC_12B_Problems/Problem_21
@@ -375,7 +375,7 @@ problems:
     kind: answer
     answer: E
     tracks: [geometry]
-    level: 2
+    level: 3
     rating: 1300
     techniques: []
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2016_AMC_12A_Problems/Problem_21
@@ -394,7 +394,7 @@ problems:
     kind: answer
     answer: C
     tracks: [algebra]
-    level: 2
+    level: 3
     rating: 1300
     techniques: [roots-of-unity, residues-and-orders]
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2019_AMC_12A_Problems/Problem_21
@@ -413,7 +413,7 @@ problems:
     kind: answer
     answer: E
     tracks: [geometry]
-    level: 2
+    level: 3
     rating: 1375
     techniques: []
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2019_AMC_12A_Problems/Problem_22
@@ -431,7 +431,7 @@ problems:
     kind: answer
     answer: D
     tracks: [number-theory]
-    level: 2
+    level: 4
     rating: 1525
     techniques: [p-adic-valuation, double-counting]
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2019_AMC_12A_Problems/Problem_24
@@ -450,7 +450,7 @@ problems:
     kind: answer
     answer: E
     tracks: [geometry]
-    level: 2
+    level: 5
     rating: 1600
     techniques: [recurrences]
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2019_AMC_12A_Problems/Problem_25
@@ -469,7 +469,7 @@ problems:
     kind: answer
     answer: B
     tracks: [algebra]
-    level: 2
+    level: 3
     rating: 1300
     techniques: []
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2018_AMC_12A_Problems/Problem_21
@@ -489,7 +489,7 @@ problems:
     kind: answer
     answer: D
     tracks: [number-theory]
-    level: 2
+    level: 5
     rating: 1600
     techniques: []
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2018_AMC_12A_Problems/Problem_25
@@ -507,7 +507,7 @@ problems:
     kind: answer
     answer: E
     tracks: [combinatorics]
-    level: 2
+    level: 4
     rating: 1525
     techniques: [bijections]
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2022_AMC_12A_Problems/Problem_24
@@ -529,7 +529,7 @@ problems:
     kind: answer
     answer: E
     tracks: [algebra]
-    level: 2
+    level: 3
     rating: 1375
     techniques: []
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2023_AMC_12B_Problems/Problem_22
@@ -547,7 +547,7 @@ problems:
     kind: answer
     answer: A
     tracks: [combinatorics]
-    level: 2
+    level: 4
     rating: 1450
     techniques: []
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2023_AMC_12B_Problems/Problem_23

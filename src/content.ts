@@ -1,20 +1,27 @@
 import { parse as parseYaml } from "yaml";
 import { z } from "zod";
 import {
+  CALIBRATED_FIRST_LEVEL,
+  CALIBRATED_TRACKS,
+  CONTEST_MINUTES,
+  HAT_CONTEST,
   LEVEL_RATING_WINDOW,
   LEVELS,
   SOURCE_PREFIX,
   TRACKS,
+  levelPassRating,
   priorRating,
   type Level,
   type Track,
 } from "./rules.ts";
 import {
+  examFileSchema,
   problemFileSchema,
   referencesSchema,
   roadmapSchema,
   techniqueFileSchema,
   type ProblemDef,
+  type ExamPaper,
   type References,
   type Roadmap,
   type Technique,
@@ -29,6 +36,8 @@ export interface Content {
   roadmap: Roadmap;
   techniques: Technique[];
   problems: Problem[];
+  /** Exam papers, by hat; their problems are in `problems` with exam: true. */
+  exams: ExamPaper[];
   /** Study references (Prof. Omar's index, the AoPS Volume 2 chapter map); not part of any plan. */
   references?: References;
 }
@@ -42,13 +51,10 @@ export class ContentError extends Error {
   }
 }
 
-/** Tracks with no L1-L2 nodes: AMC and AIME have no calculus or linear algebra. */
-export const ABSENT_NODES: ReadonlySet<string> = new Set([
-  "analysis:1",
-  "analysis:2",
-  "linear-algebra:1",
-  "linear-algebra:2",
-]);
+/** Analysis and linear algebra have no nodes below level 5: AMC and AIME have no calculus or linear algebra. */
+export const ABSENT_NODES: ReadonlySet<string> = new Set(
+  CALIBRATED_TRACKS.flatMap((t) => LEVELS.filter((l) => l < CALIBRATED_FIRST_LEVEL).map((l) => `${t}:${l}`)),
+);
 export const nodeKey = (track: Track, level: Level | number): string => `${track}:${level}`;
 
 function fmt(file: string, e: z.ZodError): string[] {
@@ -75,8 +81,9 @@ export function checkProblem(
   if (!p.id.startsWith(SOURCE_PREFIX[p.source])) errors.push(`${where}: id must start with "${SOURCE_PREFIX[p.source]}" for source ${p.source}`);
   const [lo, hi] = LEVEL_RATING_WINDOW[p.level];
   if (p.rating < lo || p.rating > hi) {
-    errors.push(`${where}: rating ${p.rating} is outside level ${p.level}'s window ${lo}-${hi}`);
+    errors.push(`${where}: prior ${p.rating} is outside level ${p.level}'s window ${lo}-${hi}`);
   }
+  if (p.exam && p.ladderOnly) errors.push(`${where}: an exam problem cannot be ladder practice`);
   for (const t of p.tracks) {
     if (absent.has(nodeKey(t, p.level))) errors.push(`${where}: ${t} has no node at level ${p.level}`);
   }
@@ -124,6 +131,14 @@ export function loadContent(files: Record<string, string>): Content {
     else errors.push(...fmt(rf[0], r.error));
   }
 
+  let exams: ExamPaper[] = [];
+  const ef = entry("exams.yaml");
+  if (ef) {
+    const r = examFileSchema.safeParse(yamlOf(ef[0], ef[1], errors));
+    if (r.success) exams = r.data.papers;
+    else errors.push(...fmt(ef[0], r.error));
+  }
+
   const problems: Problem[] = [];
   const problemSources = new Map<string, string>();
   for (const [file, text] of Object.entries(files)) {
@@ -155,12 +170,18 @@ export function loadContent(files: Record<string, string>): Content {
   for (const p of problems) errors.push(...checkProblem(p, absent, seenTech, p.id));
 
   errors.push(...checkPrerequisites(techniques));
+  const openNodes = new Set(roadmap?.nodes.filter((n) => !n.absent).map((n) => nodeKey(n.track, n.level)));
+  for (const t of techniques) {
+    if (!openNodes.has(nodeKey(t.tracks[0] as Track, t.level))) errors.push(`techniques.yaml: ${t.id} is taught at level ${t.level}, which its first track ${t.tracks[0]} has no node for`);
+  }
+  errors.push(...checkExams(exams, problems));
 
   const problemIds = new Set(problems.map((p) => p.id));
   for (const t of techniques) {
     for (const [rung, ids] of Object.entries(t.ladder)) {
       for (const pid of ids) {
         if (!problemIds.has(pid)) errors.push(`techniques.yaml: ${t.id} ladder.${rung} names unknown problem ${pid}`);
+        else if (problems.find((p) => p.id === pid)?.exam) errors.push(`techniques.yaml: ${t.id} ladder.${rung} names exam problem ${pid}`);
       }
     }
   }
@@ -168,6 +189,7 @@ export function loadContent(files: Record<string, string>): Content {
   if (roadmap) {
     for (const id of roadmap.placement) {
       if (!problemIds.has(id)) errors.push(`roadmap.yaml: placement names unknown problem ${id}`);
+      else if (problems.find((p) => p.id === id)?.exam) errors.push(`roadmap.yaml: placement names exam problem ${id}`);
     }
     if (new Set(roadmap.placement).size !== roadmap.placement.length) errors.push("roadmap.yaml: placement repeats a problem");
     const weeks = roadmap.weeks.map((w) => w.week);
@@ -181,7 +203,32 @@ export function loadContent(files: Record<string, string>): Content {
   if (new Set(omarSections).size !== omarSections.length) errors.push("references.yaml: an Omar section is listed twice");
 
   if (errors.length > 0 || !roadmap) throw new ContentError(errors);
-  return { roadmap, techniques, problems, ...(references ? { references } : {}) };
+  return { roadmap, techniques, problems, exams, ...(references ? { references } : {}) };
+}
+
+/** Papers must name known problems flagged exam, each problem on one paper, one paper per id and the contest's own hat and minutes. */
+export function checkExams(exams: readonly ExamPaper[], problems: readonly Problem[]): string[] {
+  const errors: string[] = [];
+  const byId = new Map(problems.map((p) => [p.id, p]));
+  const onPaper = new Map<string, string>();
+  const ids = new Set<string>();
+  for (const paper of exams) {
+    if (ids.has(paper.id)) errors.push(`exams.yaml: duplicate paper id ${paper.id}`);
+    ids.add(paper.id);
+    if (HAT_CONTEST[paper.hat] !== paper.contest) errors.push(`exams.yaml: ${paper.id} is a ${paper.contest} paper but the ${paper.hat} hat is earned on ${HAT_CONTEST[paper.hat]}`);
+    const minutes = CONTEST_MINUTES[paper.contest];
+    if (paper.minutes !== minutes) errors.push(`exams.yaml: ${paper.id} gives ${paper.minutes} minutes; a ${paper.contest} sitting is ${minutes}`);
+    for (const pid of paper.problemIds) {
+      const p = byId.get(pid);
+      if (!p) errors.push(`exams.yaml: ${paper.id} names unknown problem ${pid}`);
+      else if (!p.exam) errors.push(`exams.yaml: ${paper.id} names ${pid}, which is not marked exam: true`);
+      const other = onPaper.get(pid);
+      if (other) errors.push(`exams.yaml: problem ${pid} is on both ${other} and ${paper.id}`);
+      onPaper.set(pid, paper.id);
+    }
+  }
+  for (const p of problems) if (p.exam && !onPaper.has(p.id)) errors.push(`${p.id}: marked exam but on no paper in exams.yaml`);
+  return errors;
 }
 
 /** Unknown ids, self-loops and cycles in the technique prerequisite graph, each named. */
@@ -227,6 +274,9 @@ function checkRoadmap(r: Roadmap): string[] {
   }
   const absent = new Set(r.nodes.filter((n) => n.absent).map((n) => nodeKey(n.track, n.level)));
   for (const k of ABSENT_NODES) if (!absent.has(k)) errors.push(`roadmap.yaml: node ${k} must be marked absent`);
+  for (const l of r.levels) {
+    if (l.threshold !== levelPassRating(l.level)) errors.push(`roadmap.yaml: level ${l.level} passes at ${levelPassRating(l.level)}, the top of its window, not ${l.threshold}`);
+  }
   for (const k of absent) if (!ABSENT_NODES.has(k)) errors.push(`roadmap.yaml: node ${k} must not be absent`);
   const levels = new Set(r.levels.map((l) => l.level));
   for (const l of LEVELS) if (!levels.has(l)) errors.push(`roadmap.yaml: missing level ${l}`);

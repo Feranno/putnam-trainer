@@ -12,7 +12,9 @@ import {
   PLACEMENT_REVIEW_DAYS,
   UNLOCK_SCORE,
 } from "./rules.ts";
+import type { Technique } from "./schema.ts";
 import type { Skill, State } from "./state.ts";
+import type { Track } from "./rules.ts";
 
 export const techniqueCardId = (techniqueId: string): string => `technique-${techniqueId}`;
 
@@ -79,6 +81,20 @@ export function placeSolved(s: State, p: Problem): void {
   }
 }
 
+/** A technique is taught in the node of its first track at its level: ready needs that node unlocked or passed. */
+export function nodeOpenFor(s: State, t: Technique): boolean {
+  const n = s.nodes.find((x) => x.track === t.tracks[0] && x.level === t.level);
+  return n?.status === "unlocked" || n?.status === "passed";
+}
+
+/** What keeps a technique locked, in one condition: a prerequisite not mastered yet, or its level's node not open. */
+export function lockReason(s: State, t: Technique): { kind: "prerequisite"; techniqueId: string } | { kind: "node"; track: Track; level: number } | undefined {
+  const missing = t.prerequisites.find((q) => s.skills[q]?.status !== "mastered");
+  if (missing) return { kind: "prerequisite", techniqueId: missing };
+  if (s.skills[t.id]?.status === "locked") return { kind: "node", track: t.tracks[0] as Track, level: t.level };
+  return undefined;
+}
+
 /** Latches mastery (a streak of two with every prerequisite mastered, or placement), then sets each status and syncs card fields. */
 export function evaluateSkills(s: State, at: string): void {
   const techniques = s.content.techniques;
@@ -103,7 +119,7 @@ export function evaluateSkills(s: State, at: string): void {
     if (!skill) continue;
     if (skill.status !== "mastered") {
       const open = t.prerequisites.every((q) => s.skills[q]?.status === "mastered");
-      skill.status = !open ? "locked" : skill.uses > 0 ? "learning" : "ready";
+      skill.status = !open ? "locked" : skill.uses > 0 ? "learning" : nodeOpenFor(s, t) ? "ready" : "locked";
     }
     const card = s.cards[techniqueCardId(t.id)];
     skill.cardId = card?.id ?? null;

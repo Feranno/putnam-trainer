@@ -1,7 +1,7 @@
 import type { Card } from "ts-fsrs";
 import type { Content, Problem } from "./content.ts";
 import type { Day } from "./dates.ts";
-import type { Level, MissType, Track } from "./rules.ts";
+import type { Experience, Hat, Level, MissType, Track } from "./rules.ts";
 import type { SettingsPatch } from "./schema.ts";
 
 export interface Issue {
@@ -13,6 +13,9 @@ export interface Issue {
     | "invalid-problem"
     | "attempt-already-finished"
     | "hint-too-early"
+    | "hint-in-exam"
+    | "exam-invalid"
+    | "exam-attempt-outside-exam"
     | "solution-too-early"
     | "solution-without-stuck-line"
     | "proof-ungraded"
@@ -33,7 +36,7 @@ export interface RatingUpdate {
 export interface AttemptRecord {
   id: string;
   problemId: string;
-  mode: "learn" | "placement" | "session" | "resolve" | "review";
+  mode: "learn" | "placement" | "session" | "resolve" | "review" | "exam";
   /** The placement packet that was open when this attempt started, if it counts toward placement. */
   packetId?: string;
   startedAt: string;
@@ -52,8 +55,10 @@ export interface AttemptRecord {
   missType?: MissType;
   stuckOn?: string;
   score?: number;
+  /** An exam attempt finished after its sitting's time ran out; it scores 0. */
+  late?: boolean;
   /** What the attempt was for, which sets how it earns XP: a lesson problem, a review problem, a quiz problem or any other. */
-  activity: "problem" | "lesson" | "review" | "quiz";
+  activity: "problem" | "lesson" | "review" | "quiz" | "exam";
   /** When its journal was saved, if it was. */
   journalAt?: string;
   updates: RatingUpdate[];
@@ -81,7 +86,7 @@ export interface NodeState {
   status: "absent" | "locked" | "unlocked" | "passed";
   /** Distinct problems in this node solved with a score of 0.6 or more. */
   solves: number;
-  blockedBy?: "left-node" | "proof-gate";
+  blockedBy?: "left-node" | "proof-gate" | "hat" | "core-level-5";
   unlockedAt?: string;
   passedAt?: string;
   threshold: number;
@@ -195,13 +200,34 @@ export interface ResolveComparison {
   nowAttemptId: string;
 }
 
+export interface ExamResult {
+  /** Points scored: 1 per correct answer, a proof's self-grade over 10, 0 for anything else or late work. */
+  score: number;
+  max: number;
+  /** The rating at which the expected score on the paper's priors equals the score. */
+  performance: number;
+  passed: boolean;
+}
+
 export interface PacketRecord {
   id: string;
-  kind: "placement" | "session" | "timed" | "practice";
+  kind: "placement" | "session" | "timed" | "practice" | "exam";
   problemIds: string[];
   startedAt: string;
   finishedAt?: string;
   minutes?: number;
+  /** Exam packets only. */
+  hat?: Hat;
+  paperId?: string;
+  result?: ExamResult;
+}
+
+/** A hat earned by a passed exam. Nothing else writes it. */
+export interface Rank {
+  hat: Hat;
+  earnedAt: string;
+  packetId: string;
+  performance: number;
 }
 
 export interface ProofGate {
@@ -215,6 +241,10 @@ export interface ProofGate {
 
 export interface Settings {
   weeklyHours: number;
+  /** Absent until the learner answers whether they have solved contest problems before. */
+  experience?: Experience;
+  /** XP goal per day, 20-120. A log that set weeklyHours and never a goal gets that week's daily share. */
+  dailyXpGoal: number;
   trackFocus: Track[];
   /** 0 is Monday and 6 is Sunday. */
   sessionDay: number;
@@ -240,6 +270,8 @@ export interface State {
   /** Distinct Putnam problems tried and solved, kept as the log is replayed. */
   putnam: { tried: string[]; solved: string[] };
   proofGate: ProofGate;
+  /** Hats, in the order earned. Only a passed exam writes this. */
+  ranks: Rank[];
   placement: PlacementState;
   cards: Record<string, RecallCard>;
   resolveQueue: ResolveDue[];

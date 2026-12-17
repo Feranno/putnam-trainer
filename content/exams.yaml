@@ -1,0 +1,4 @@
+# Exam papers, one per sitting of a hat's exam: id, hat, contest, minutes and the ordered problem ids. Each paper names
+# problems marked exam: true, which never appear in practice. A paper has 25 problems for AMC 8 and AMC 12, 15 for AIME and
+# 12 for the Putnam; minutes are 40, 75, 180 and 180 per Putnam half. The papers themselves arrive with the content build.
+papers: []

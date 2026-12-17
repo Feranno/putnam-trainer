@@ -8,7 +8,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1985.pdf
     kind: proof
     tracks: [combinatorics]
-    level: 4
+    level: 7
     difficulty: 7
   - id: putnam-1985-a2
     source: putnam
@@ -16,7 +16,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1985.pdf
     kind: proof
     tracks: [geometry, analysis]
-    level: 4
+    level: 7
     difficulty: 7
   - id: putnam-1985-a3
     source: putnam
@@ -24,7 +24,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1985.pdf
     kind: proof
     tracks: [analysis, algebra]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [recurrences]
   - id: putnam-1985-a4
@@ -33,7 +33,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1985.pdf
     kind: proof
     tracks: [number-theory]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [residues-and-orders]
   - id: putnam-1985-a5
@@ -42,7 +42,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1985.pdf
     kind: proof
     tracks: [analysis, combinatorics]
-    level: 6
+    level: 9
     difficulty: 9
   - id: putnam-1985-a6
     source: putnam
@@ -50,7 +50,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1985.pdf
     kind: proof
     tracks: [algebra]
-    level: 6
+    level: 9
     difficulty: 9
   - id: putnam-1985-b1
     source: putnam
@@ -58,7 +58,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1985.pdf
     kind: proof
     tracks: [algebra]
-    level: 4
+    level: 7
     difficulty: 7
   - id: putnam-1985-b2
     source: putnam
@@ -66,7 +66,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1985.pdf
     kind: proof
     tracks: [algebra, number-theory]
-    level: 4
+    level: 7
     difficulty: 7
   - id: putnam-1985-b3
     source: putnam
@@ -74,7 +74,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1985.pdf
     kind: proof
     tracks: [combinatorics]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [double-counting]
   - id: putnam-1985-b4
@@ -83,7 +83,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1985.pdf
     kind: proof
     tracks: [analysis, geometry]
-    level: 5
+    level: 8
     difficulty: 8
   - id: putnam-1985-b5
     source: putnam
@@ -91,7 +91,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1985.pdf
     kind: proof
     tracks: [analysis]
-    level: 6
+    level: 9
     difficulty: 9
   - id: putnam-1985-b6
     source: putnam
@@ -99,7 +99,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1985.pdf
     kind: proof
     tracks: [linear-algebra, algebra]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [rank-and-determinant]
   - id: putnam-1986-a1
@@ -108,7 +108,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1986.pdf
     kind: proof
     tracks: [algebra, analysis]
-    level: 4
+    level: 7
     difficulty: 7
   - id: putnam-1986-a2
     source: putnam
@@ -116,7 +116,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1986.pdf
     kind: proof
     tracks: [number-theory]
-    level: 4
+    level: 7
     difficulty: 7
   - id: putnam-1986-a3
     source: putnam
@@ -124,7 +124,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1986.pdf
     kind: proof
     tracks: [analysis]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [telescoping]
   - id: putnam-1986-a4
@@ -133,7 +133,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1986.pdf
     kind: proof
     tracks: [combinatorics, linear-algebra]
-    level: 5
+    level: 8
     difficulty: 8
   - id: putnam-1986-a5
     source: putnam
@@ -141,7 +141,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1986.pdf
     kind: proof
     tracks: [analysis]
-    level: 6
+    level: 9
     difficulty: 9
   - id: putnam-1986-a6
     source: putnam
@@ -149,7 +149,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1986.pdf
     kind: proof
     tracks: [algebra]
-    level: 6
+    level: 9
     difficulty: 9
   - id: putnam-1986-b1
     source: putnam
@@ -157,7 +157,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1986.pdf
     kind: proof
     tracks: [geometry, algebra]
-    level: 4
+    level: 7
     difficulty: 7
   - id: putnam-1986-b2
     source: putnam
@@ -165,7 +165,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1986.pdf
     kind: proof
     tracks: [algebra]
-    level: 4
+    level: 7
     difficulty: 7
   - id: putnam-1986-b3
     source: putnam
@@ -173,7 +173,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1986.pdf
     kind: proof
     tracks: [algebra, number-theory]
-    level: 5
+    level: 8
     difficulty: 8
   - id: putnam-1986-b4
     source: putnam
@@ -181,7 +181,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1986.pdf
     kind: proof
     tracks: [number-theory, analysis]
-    level: 5
+    level: 8
     difficulty: 8
   - id: putnam-1986-b5
     source: putnam
@@ -189,7 +189,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1986.pdf
     kind: proof
     tracks: [algebra]
-    level: 6
+    level: 9
     difficulty: 9
   - id: putnam-1986-b6
     source: putnam
@@ -197,7 +197,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1986.pdf
     kind: proof
     tracks: [linear-algebra]
-    level: 6
+    level: 9
     difficulty: 9
   - id: putnam-1987-a1
     source: putnam
@@ -205,7 +205,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1987.pdf
     kind: proof
     tracks: [algebra, geometry]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [complex-numbers-in-geometry]
   - id: putnam-1987-a2
@@ -214,7 +214,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1987.pdf
     kind: proof
     tracks: [number-theory]
-    level: 4
+    level: 7
     difficulty: 7
   - id: putnam-1987-a3
     source: putnam
@@ -222,7 +222,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1987.pdf
     kind: proof
     tracks: [analysis]
-    level: 5
+    level: 8
     difficulty: 8
   - id: putnam-1987-a4
     source: putnam
@@ -230,7 +230,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1987.pdf
     kind: proof
     tracks: [algebra]
-    level: 5
+    level: 8
     difficulty: 8
   - id: putnam-1987-a5
     source: putnam
@@ -238,7 +238,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1987.pdf
     kind: proof
     tracks: [analysis]
-    level: 6
+    level: 9
     difficulty: 9
   - id: putnam-1987-a6
     source: putnam
@@ -246,7 +246,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1987.pdf
     kind: proof
     tracks: [analysis, number-theory]
-    level: 6
+    level: 9
     difficulty: 9
   - id: putnam-1987-b1
     source: putnam
@@ -254,7 +254,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1987.pdf
     kind: proof
     tracks: [analysis]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [symmetry-and-transformations]
   - id: putnam-1987-b2
@@ -263,7 +263,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1987.pdf
     kind: proof
     tracks: [combinatorics, algebra]
-    level: 4
+    level: 7
     difficulty: 7
   - id: putnam-1987-b3
     source: putnam
@@ -271,7 +271,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1987.pdf
     kind: proof
     tracks: [algebra, number-theory]
-    level: 5
+    level: 8
     difficulty: 8
   - id: putnam-1987-b4
     source: putnam
@@ -279,7 +279,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1987.pdf
     kind: proof
     tracks: [analysis]
-    level: 5
+    level: 8
     difficulty: 8
   - id: putnam-1987-b5
     source: putnam
@@ -287,7 +287,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1987.pdf
     kind: proof
     tracks: [linear-algebra]
-    level: 6
+    level: 9
     difficulty: 9
   - id: putnam-1987-b6
     source: putnam
@@ -295,7 +295,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1987.pdf
     kind: proof
     tracks: [number-theory, algebra]
-    level: 6
+    level: 9
     difficulty: 9
   - id: putnam-1988-a1
     source: putnam
@@ -303,7 +303,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1988.pdf
     kind: proof
     tracks: [geometry]
-    level: 4
+    level: 7
     difficulty: 7
   - id: putnam-1988-a2
     source: putnam
@@ -311,7 +311,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1988.pdf
     kind: proof
     tracks: [analysis]
-    level: 4
+    level: 7
     difficulty: 7
   - id: putnam-1988-a3
     source: putnam
@@ -319,7 +319,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1988.pdf
     kind: proof
     tracks: [analysis]
-    level: 5
+    level: 8
     difficulty: 8
   - id: putnam-1988-a4
     source: putnam
@@ -327,7 +327,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1988.pdf
     kind: proof
     tracks: [combinatorics, geometry]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [invariants-and-colouring]
   - id: putnam-1988-a5
@@ -336,7 +336,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1988.pdf
     kind: proof
     tracks: [algebra, analysis]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [recurrences]
   - id: putnam-1988-a6
@@ -345,7 +345,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1988.pdf
     kind: proof
     tracks: [linear-algebra]
-    level: 6
+    level: 9
     difficulty: 9
   - id: putnam-1988-b1
     source: putnam
@@ -353,7 +353,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1988.pdf
     kind: proof
     tracks: [number-theory, algebra]
-    level: 4
+    level: 7
     difficulty: 7
   - id: putnam-1988-b2
     source: putnam
@@ -361,7 +361,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1988.pdf
     kind: proof
     tracks: [algebra]
-    level: 4
+    level: 7
     difficulty: 7
   - id: putnam-1988-b3
     source: putnam
@@ -369,7 +369,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1988.pdf
     kind: proof
     tracks: [number-theory, analysis]
-    level: 5
+    level: 8
     difficulty: 8
   - id: putnam-1988-b4
     source: putnam
@@ -377,7 +377,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1988.pdf
     kind: proof
     tracks: [analysis]
-    level: 5
+    level: 8
     difficulty: 8
   - id: putnam-1988-b5
     source: putnam
@@ -385,7 +385,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1988.pdf
     kind: proof
     tracks: [linear-algebra]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [rank-and-determinant]
   - id: putnam-1988-b6
@@ -394,7 +394,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1988.pdf
     kind: proof
     tracks: [number-theory]
-    level: 6
+    level: 9
     difficulty: 9
   - id: putnam-1989-a1
     source: putnam
@@ -402,7 +402,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1989.pdf
     kind: proof
     tracks: [number-theory]
-    level: 4
+    level: 7
     difficulty: 7
   - id: putnam-1989-a2
     source: putnam
@@ -410,7 +410,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1989.pdf
     kind: proof
     tracks: [analysis]
-    level: 4
+    level: 7
     difficulty: 7
   - id: putnam-1989-a3
     source: putnam
@@ -418,7 +418,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1989.pdf
     kind: proof
     tracks: [algebra]
-    level: 5
+    level: 8
     difficulty: 8
   - id: putnam-1989-a4
     source: putnam
@@ -426,7 +426,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1989.pdf
     kind: proof
     tracks: [combinatorics, analysis]
-    level: 5
+    level: 8
     difficulty: 8
   - id: putnam-1989-a5
     source: putnam
@@ -434,7 +434,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1989.pdf
     kind: proof
     tracks: [geometry, analysis]
-    level: 6
+    level: 9
     difficulty: 9
   - id: putnam-1989-a6
     source: putnam
@@ -442,7 +442,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1989.pdf
     kind: proof
     tracks: [algebra]
-    level: 6
+    level: 9
     difficulty: 9
   - id: putnam-1989-b1
     source: putnam
@@ -450,7 +450,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1989.pdf
     kind: proof
     tracks: [geometry, analysis]
-    level: 4
+    level: 7
     difficulty: 7
   - id: putnam-1989-b2
     source: putnam
@@ -458,7 +458,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1989.pdf
     kind: proof
     tracks: [algebra]
-    level: 4
+    level: 7
     difficulty: 7
   - id: putnam-1989-b3
     source: putnam
@@ -466,7 +466,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1989.pdf
     kind: proof
     tracks: [analysis]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [recurrences]
   - id: putnam-1989-b4
@@ -475,7 +475,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1989.pdf
     kind: proof
     tracks: [combinatorics, analysis]
-    level: 5
+    level: 8
     difficulty: 8
   - id: putnam-1989-b5
     source: putnam
@@ -483,7 +483,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1989.pdf
     kind: proof
     tracks: [geometry, analysis]
-    level: 6
+    level: 9
     difficulty: 9
   - id: putnam-1989-b6
     source: putnam
@@ -491,7 +491,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1989.pdf
     kind: proof
     tracks: [analysis, combinatorics]
-    level: 6
+    level: 9
     difficulty: 9
   - id: putnam-1990-a1
     source: putnam
@@ -499,7 +499,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1990.pdf
     kind: proof
     tracks: [algebra, combinatorics]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [recurrences]
   - id: putnam-1990-a2
@@ -508,7 +508,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1990.pdf
     kind: proof
     tracks: [analysis, number-theory]
-    level: 4
+    level: 7
     difficulty: 7
   - id: putnam-1990-a3
     source: putnam
@@ -516,7 +516,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1990.pdf
     kind: proof
     tracks: [geometry, number-theory]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [parity]
   - id: putnam-1990-a4
@@ -525,7 +525,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1990.pdf
     kind: proof
     tracks: [geometry, combinatorics]
-    level: 5
+    level: 8
     difficulty: 8
   - id: putnam-1990-a5
     source: putnam
@@ -533,7 +533,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1990.pdf
     kind: proof
     tracks: [linear-algebra]
-    level: 6
+    level: 9
     difficulty: 9
   - id: putnam-1990-a6
     source: putnam
@@ -541,7 +541,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1990.pdf
     kind: proof
     tracks: [combinatorics]
-    level: 6
+    level: 9
     difficulty: 9
   - id: putnam-1990-b1
     source: putnam
@@ -549,7 +549,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1990.pdf
     kind: proof
     tracks: [analysis]
-    level: 4
+    level: 7
     difficulty: 7
   - id: putnam-1990-b2
     source: putnam
@@ -557,7 +557,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1990.pdf
     kind: proof
     tracks: [algebra, analysis]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [telescoping]
   - id: putnam-1990-b3
@@ -566,7 +566,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1990.pdf
     kind: proof
     tracks: [linear-algebra, combinatorics]
-    level: 5
+    level: 8
     difficulty: 8
   - id: putnam-1990-b4
     source: putnam
@@ -574,7 +574,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1990.pdf
     kind: proof
     tracks: [algebra, combinatorics]
-    level: 5
+    level: 8
     difficulty: 8
   - id: putnam-1990-b5
     source: putnam
@@ -582,7 +582,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1990.pdf
     kind: proof
     tracks: [algebra, analysis]
-    level: 6
+    level: 9
     difficulty: 9
   - id: putnam-1990-b6
     source: putnam
@@ -590,7 +590,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1990.pdf
     kind: proof
     tracks: [geometry]
-    level: 6
+    level: 9
     difficulty: 9
   - id: putnam-1991-a1
     source: putnam
@@ -598,7 +598,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1991.pdf
     kind: proof
     tracks: [geometry, analysis]
-    level: 4
+    level: 7
     difficulty: 7
   - id: putnam-1991-a2
     source: putnam
@@ -606,7 +606,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1991.pdf
     kind: proof
     tracks: [linear-algebra]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [rank-and-determinant]
   - id: putnam-1991-a3
@@ -615,7 +615,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1991.pdf
     kind: proof
     tracks: [algebra, analysis]
-    level: 5
+    level: 8
     difficulty: 8
   - id: putnam-1991-a4
     source: putnam
@@ -623,7 +623,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1991.pdf
     kind: proof
     tracks: [geometry, analysis]
-    level: 5
+    level: 8
     difficulty: 8
   - id: putnam-1991-a5
     source: putnam
@@ -631,7 +631,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1991.pdf
     kind: proof
     tracks: [analysis]
-    level: 6
+    level: 9
     difficulty: 9
   - id: putnam-1991-a6
     source: putnam
@@ -639,7 +639,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1991.pdf
     kind: proof
     tracks: [combinatorics]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [bijections]
   - id: putnam-1991-b1
@@ -648,7 +648,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1991.pdf
     kind: proof
     tracks: [number-theory]
-    level: 4
+    level: 7
     difficulty: 7
   - id: putnam-1991-b2
     source: putnam
@@ -656,7 +656,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1991.pdf
     kind: proof
     tracks: [analysis, algebra]
-    level: 4
+    level: 7
     difficulty: 7
   - id: putnam-1991-b3
     source: putnam
@@ -664,7 +664,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1991.pdf
     kind: proof
     tracks: [combinatorics, number-theory]
-    level: 5
+    level: 8
     difficulty: 8
   - id: putnam-1991-b4
     source: putnam
@@ -672,7 +672,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1991.pdf
     kind: proof
     tracks: [number-theory]
-    level: 5
+    level: 8
     difficulty: 8
   - id: putnam-1991-b5
     source: putnam
@@ -680,7 +680,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1991.pdf
     kind: proof
     tracks: [number-theory]
-    level: 6
+    level: 9
     difficulty: 9
   - id: putnam-1991-b6
     source: putnam
@@ -688,7 +688,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1991.pdf
     kind: proof
     tracks: [analysis]
-    level: 6
+    level: 9
     difficulty: 9
   - id: putnam-1992-a1
     source: putnam
@@ -696,7 +696,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1992.pdf
     kind: proof
     tracks: [algebra]
-    level: 4
+    level: 7
     difficulty: 7
   - id: putnam-1992-a2
     source: putnam
@@ -704,7 +704,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1992.pdf
     kind: proof
     tracks: [analysis]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [telescoping]
   - id: putnam-1992-a3
@@ -713,7 +713,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1992.pdf
     kind: proof
     tracks: [number-theory]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [p-adic-valuation]
   - id: putnam-1992-a4
@@ -722,7 +722,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1992.pdf
     kind: proof
     tracks: [analysis]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [mean-value-theorem]
   - id: putnam-1992-a5
@@ -731,7 +731,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1992.pdf
     kind: proof
     tracks: [combinatorics]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [induction-minimal-counterexample, parity]
   - id: putnam-1992-a6
@@ -740,7 +740,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1992.pdf
     kind: proof
     tracks: [geometry]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [symmetry-and-transformations]
   - id: putnam-1992-b1
@@ -749,7 +749,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1992.pdf
     kind: proof
     tracks: [combinatorics]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [extremal-choice]
   - id: putnam-1992-b2
@@ -758,7 +758,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1992.pdf
     kind: proof
     tracks: [algebra, combinatorics]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [generating-functions]
   - id: putnam-1992-b3
@@ -767,7 +767,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1992.pdf
     kind: proof
     tracks: [analysis]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [monotone-bounded-sequences]
   - id: putnam-1992-b4
@@ -776,7 +776,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1992.pdf
     kind: proof
     tracks: [algebra, analysis]
-    level: 5
+    level: 8
     difficulty: 8
   - id: putnam-1992-b5
     source: putnam
@@ -784,7 +784,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1992.pdf
     kind: proof
     tracks: [linear-algebra]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [rank-and-determinant]
   - id: putnam-1992-b6
@@ -793,7 +793,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1992.pdf
     kind: proof
     tracks: [linear-algebra]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [rank-and-determinant]
   - id: putnam-1993-a1
@@ -802,7 +802,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1993.pdf
     kind: proof
     tracks: [analysis]
-    level: 4
+    level: 7
     difficulty: 7
   - id: putnam-1993-a2
     source: putnam
@@ -810,7 +810,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1993.pdf
     kind: proof
     tracks: [algebra]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [recurrences]
   - id: putnam-1993-a3
@@ -819,7 +819,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1993.pdf
     kind: proof
     tracks: [combinatorics]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [bijections]
   - id: putnam-1993-a4
@@ -828,7 +828,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1993.pdf
     kind: proof
     tracks: [combinatorics]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [pigeonhole-partial-sums]
   - id: putnam-1993-a5
@@ -837,7 +837,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1993.pdf
     kind: proof
     tracks: [analysis, algebra]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [symmetry-and-transformations]
   - id: putnam-1993-a6
@@ -846,7 +846,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1993.pdf
     kind: proof
     tracks: [number-theory, combinatorics]
-    level: 6
+    level: 9
     difficulty: 9
   - id: putnam-1993-b1
     source: putnam
@@ -854,7 +854,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1993.pdf
     kind: proof
     tracks: [number-theory]
-    level: 4
+    level: 7
     difficulty: 7
   - id: putnam-1993-b2
     source: putnam
@@ -862,7 +862,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1993.pdf
     kind: proof
     tracks: [combinatorics]
-    level: 4
+    level: 7
     difficulty: 7
   - id: putnam-1993-b3
     source: putnam
@@ -870,7 +870,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1993.pdf
     kind: proof
     tracks: [analysis]
-    level: 5
+    level: 8
     difficulty: 8
   - id: putnam-1993-b4
     source: putnam
@@ -878,7 +878,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1993.pdf
     kind: proof
     tracks: [analysis]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [extremal-choice]
   - id: putnam-1993-b5
@@ -887,7 +887,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1993.pdf
     kind: proof
     tracks: [geometry, number-theory]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [parity]
   - id: putnam-1993-b6
@@ -896,7 +896,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1993.pdf
     kind: proof
     tracks: [number-theory, combinatorics]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [descent]
   - id: putnam-1994-a1
@@ -905,7 +905,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1994.pdf
     kind: proof
     tracks: [analysis]
-    level: 4
+    level: 7
     difficulty: 7
   - id: putnam-1994-a2
     source: putnam
@@ -913,7 +913,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1994.pdf
     kind: proof
     tracks: [analysis, geometry]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [symmetry-and-transformations]
   - id: putnam-1994-a3
@@ -922,7 +922,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1994.pdf
     kind: proof
     tracks: [combinatorics, geometry]
-    level: 5
+    level: 8
     difficulty: 8
   - id: putnam-1994-a4
     source: putnam
@@ -930,7 +930,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1994.pdf
     kind: proof
     tracks: [linear-algebra, algebra]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [rank-and-determinant]
   - id: putnam-1994-a5
@@ -939,7 +939,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1994.pdf
     kind: proof
     tracks: [analysis]
-    level: 6
+    level: 9
     difficulty: 9
   - id: putnam-1994-a6
     source: putnam
@@ -947,7 +947,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1994.pdf
     kind: proof
     tracks: [combinatorics, algebra]
-    level: 6
+    level: 9
     difficulty: 9
   - id: putnam-1994-b1
     source: putnam
@@ -955,7 +955,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1994.pdf
     kind: proof
     tracks: [number-theory]
-    level: 4
+    level: 7
     difficulty: 7
   - id: putnam-1994-b2
     source: putnam
@@ -963,7 +963,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1994.pdf
     kind: proof
     tracks: [algebra]
-    level: 4
+    level: 7
     difficulty: 7
   - id: putnam-1994-b3
     source: putnam
@@ -971,7 +971,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1994.pdf
     kind: proof
     tracks: [analysis]
-    level: 5
+    level: 8
     difficulty: 8
   - id: putnam-1994-b4
     source: putnam
@@ -979,7 +979,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1994.pdf
     kind: proof
     tracks: [number-theory, linear-algebra]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [residues-and-orders]
   - id: putnam-1994-b5
@@ -988,7 +988,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1994.pdf
     kind: proof
     tracks: [number-theory, algebra]
-    level: 6
+    level: 9
     difficulty: 9
   - id: putnam-1994-b6
     source: putnam
@@ -996,7 +996,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1994.pdf
     kind: proof
     tracks: [number-theory]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [residues-and-orders]
   - id: putnam-1995-a1
@@ -1005,7 +1005,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1995.pdf
     kind: proof
     tracks: [algebra]
-    level: 4
+    level: 7
     difficulty: 7
     solutionUrl: https://kskedlaya.org/putnam-archive/1995s.pdf
   - id: putnam-1995-a2
@@ -1014,7 +1014,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1995.pdf
     kind: proof
     tracks: [analysis]
-    level: 4
+    level: 7
     difficulty: 7
     solutionUrl: https://kskedlaya.org/putnam-archive/1995s.pdf
   - id: putnam-1995-a3
@@ -1023,7 +1023,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1995.pdf
     kind: proof
     tracks: [number-theory]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [residues-and-orders]
     solutionUrl: https://kskedlaya.org/putnam-archive/1995s.pdf
@@ -1033,7 +1033,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1995.pdf
     kind: proof
     tracks: [combinatorics]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [extremal-choice]
     solutionUrl: https://kskedlaya.org/putnam-archive/1995s.pdf
@@ -1043,7 +1043,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1995.pdf
     kind: proof
     tracks: [linear-algebra, analysis]
-    level: 6
+    level: 9
     difficulty: 9
     solutionUrl: https://kskedlaya.org/putnam-archive/1995s.pdf
   - id: putnam-1995-a6
@@ -1052,7 +1052,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1995.pdf
     kind: proof
     tracks: [combinatorics, analysis]
-    level: 6
+    level: 9
     difficulty: 9
     solutionUrl: https://kskedlaya.org/putnam-archive/1995s.pdf
   - id: putnam-1995-b1
@@ -1061,7 +1061,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1995.pdf
     kind: proof
     tracks: [combinatorics]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [pigeonhole-partial-sums]
     solutionUrl: https://kskedlaya.org/putnam-archive/1995s.pdf
@@ -1071,7 +1071,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1995.pdf
     kind: proof
     tracks: [analysis, geometry]
-    level: 4
+    level: 7
     difficulty: 7
     solutionUrl: https://kskedlaya.org/putnam-archive/1995s.pdf
   - id: putnam-1995-b3
@@ -1080,7 +1080,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1995.pdf
     kind: proof
     tracks: [linear-algebra, combinatorics]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [symmetry-and-transformations]
     solutionUrl: https://kskedlaya.org/putnam-archive/1995s.pdf
@@ -1090,7 +1090,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1995.pdf
     kind: proof
     tracks: [algebra]
-    level: 5
+    level: 8
     difficulty: 8
     solutionUrl: https://kskedlaya.org/putnam-archive/1995s.pdf
   - id: putnam-1995-b5
@@ -1099,7 +1099,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1995.pdf
     kind: proof
     tracks: [combinatorics]
-    level: 6
+    level: 9
     difficulty: 9
     solutionUrl: https://kskedlaya.org/putnam-archive/1995s.pdf
   - id: putnam-1995-b6
@@ -1108,7 +1108,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1995.pdf
     kind: proof
     tracks: [number-theory, combinatorics]
-    level: 6
+    level: 9
     difficulty: 9
     solutionUrl: https://kskedlaya.org/putnam-archive/1995s.pdf
   - id: putnam-1996-a1
@@ -1117,7 +1117,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1996.pdf
     kind: proof
     tracks: [geometry, algebra]
-    level: 4
+    level: 7
     difficulty: 7
     solutionUrl: https://kskedlaya.org/putnam-archive/1996s.pdf
   - id: putnam-1996-a2
@@ -1126,7 +1126,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1996.pdf
     kind: proof
     tracks: [geometry]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [coordinates-and-vectors]
     solutionUrl: https://kskedlaya.org/putnam-archive/1996s.pdf
@@ -1136,7 +1136,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1996.pdf
     kind: proof
     tracks: [combinatorics]
-    level: 5
+    level: 8
     difficulty: 8
     solutionUrl: https://kskedlaya.org/putnam-archive/1996s.pdf
   - id: putnam-1996-a4
@@ -1145,7 +1145,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1996.pdf
     kind: proof
     tracks: [combinatorics]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [induction-minimal-counterexample]
     solutionUrl: https://kskedlaya.org/putnam-archive/1996s.pdf
@@ -1155,7 +1155,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1996.pdf
     kind: proof
     tracks: [number-theory]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [residues-and-orders]
     solutionUrl: https://kskedlaya.org/putnam-archive/1996s.pdf
@@ -1165,7 +1165,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1996.pdf
     kind: proof
     tracks: [analysis]
-    level: 6
+    level: 9
     difficulty: 9
     solutionUrl: https://kskedlaya.org/putnam-archive/1996s.pdf
   - id: putnam-1996-b1
@@ -1174,7 +1174,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1996.pdf
     kind: proof
     tracks: [combinatorics]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [recurrences, bijections]
     solutionUrl: https://kskedlaya.org/putnam-archive/1996s.pdf
@@ -1184,7 +1184,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1996.pdf
     kind: proof
     tracks: [analysis, algebra]
-    level: 4
+    level: 7
     difficulty: 7
     solutionUrl: https://kskedlaya.org/putnam-archive/1996s.pdf
   - id: putnam-1996-b3
@@ -1193,7 +1193,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1996.pdf
     kind: proof
     tracks: [algebra]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [smoothing]
     solutionUrl: https://kskedlaya.org/putnam-archive/1996s.pdf
@@ -1203,7 +1203,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1996.pdf
     kind: proof
     tracks: [linear-algebra, analysis]
-    level: 5
+    level: 8
     difficulty: 8
     solutionUrl: https://kskedlaya.org/putnam-archive/1996s.pdf
   - id: putnam-1996-b5
@@ -1212,7 +1212,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1996.pdf
     kind: proof
     tracks: [combinatorics]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [recurrences]
     solutionUrl: https://kskedlaya.org/putnam-archive/1996s.pdf
@@ -1222,7 +1222,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1996.pdf
     kind: proof
     tracks: [analysis, geometry]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [extremal-choice]
     solutionUrl: https://kskedlaya.org/putnam-archive/1996s.pdf
@@ -1232,7 +1232,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1997.pdf
     kind: proof
     tracks: [geometry]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [coordinates-and-vectors]
     solutionUrl: https://kskedlaya.org/putnam-archive/1997s.pdf
@@ -1242,7 +1242,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1997.pdf
     kind: proof
     tracks: [combinatorics]
-    level: 4
+    level: 7
     difficulty: 7
     solutionUrl: https://kskedlaya.org/putnam-archive/1997s.pdf
   - id: putnam-1997-a3
@@ -1251,7 +1251,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1997.pdf
     kind: proof
     tracks: [analysis]
-    level: 5
+    level: 8
     difficulty: 8
     solutionUrl: https://kskedlaya.org/putnam-archive/1997s.pdf
   - id: putnam-1997-a4
@@ -1260,7 +1260,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1997.pdf
     kind: proof
     tracks: [algebra]
-    level: 5
+    level: 8
     difficulty: 8
     solutionUrl: https://kskedlaya.org/putnam-archive/1997s.pdf
   - id: putnam-1997-a5
@@ -1269,7 +1269,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1997.pdf
     kind: proof
     tracks: [number-theory, combinatorics]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [bijections, parity]
     solutionUrl: https://kskedlaya.org/putnam-archive/1997s.pdf
@@ -1279,7 +1279,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1997.pdf
     kind: proof
     tracks: [algebra, analysis]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [generating-functions]
     solutionUrl: https://kskedlaya.org/putnam-archive/1997s.pdf
@@ -1289,7 +1289,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1997.pdf
     kind: proof
     tracks: [algebra, analysis]
-    level: 4
+    level: 7
     difficulty: 7
     solutionUrl: https://kskedlaya.org/putnam-archive/1997s.pdf
   - id: putnam-1997-b2
@@ -1298,7 +1298,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1997.pdf
     kind: proof
     tracks: [analysis]
-    level: 4
+    level: 7
     difficulty: 7
     solutionUrl: https://kskedlaya.org/putnam-archive/1997s.pdf
   - id: putnam-1997-b3
@@ -1307,7 +1307,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1997.pdf
     kind: proof
     tracks: [number-theory]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [p-adic-valuation]
     solutionUrl: https://kskedlaya.org/putnam-archive/1997s.pdf
@@ -1317,7 +1317,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1997.pdf
     kind: proof
     tracks: [combinatorics, algebra]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [generating-functions]
     solutionUrl: https://kskedlaya.org/putnam-archive/1997s.pdf
@@ -1327,7 +1327,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1997.pdf
     kind: proof
     tracks: [number-theory]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [residues-and-orders]
     solutionUrl: https://kskedlaya.org/putnam-archive/1997s.pdf
@@ -1337,7 +1337,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1997.pdf
     kind: proof
     tracks: [geometry]
-    level: 6
+    level: 9
     difficulty: 9
     solutionUrl: https://kskedlaya.org/putnam-archive/1997s.pdf
   - id: putnam-1998-a1
@@ -1346,7 +1346,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1998.pdf
     kind: proof
     tracks: [geometry, algebra]
-    level: 4
+    level: 7
     difficulty: 7
     solutionUrl: https://kskedlaya.org/putnam-archive/1998s.pdf
   - id: putnam-1998-a2
@@ -1355,7 +1355,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1998.pdf
     kind: proof
     tracks: [analysis, geometry]
-    level: 4
+    level: 7
     difficulty: 7
     solutionUrl: https://kskedlaya.org/putnam-archive/1998s.pdf
   - id: putnam-1998-a3
@@ -1364,7 +1364,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1998.pdf
     kind: proof
     tracks: [analysis]
-    level: 5
+    level: 8
     difficulty: 8
     solutionUrl: https://kskedlaya.org/putnam-archive/1998s.pdf
   - id: putnam-1998-a4
@@ -1373,7 +1373,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1998.pdf
     kind: proof
     tracks: [number-theory]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [recurrences, residues-and-orders]
     solutionUrl: https://kskedlaya.org/putnam-archive/1998s.pdf
@@ -1383,7 +1383,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1998.pdf
     kind: proof
     tracks: [geometry, combinatorics]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [extremal-choice]
     solutionUrl: https://kskedlaya.org/putnam-archive/1998s.pdf
@@ -1393,7 +1393,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1998.pdf
     kind: proof
     tracks: [number-theory, geometry]
-    level: 6
+    level: 9
     difficulty: 9
     solutionUrl: https://kskedlaya.org/putnam-archive/1998s.pdf
   - id: putnam-1998-b1
@@ -1402,7 +1402,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1998.pdf
     kind: proof
     tracks: [algebra]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [am-gm]
     solutionUrl: https://kskedlaya.org/putnam-archive/1998s.pdf
@@ -1412,7 +1412,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1998.pdf
     kind: proof
     tracks: [geometry]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [symmetry-and-transformations]
     solutionUrl: https://kskedlaya.org/putnam-archive/1998s.pdf
@@ -1422,7 +1422,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1998.pdf
     kind: proof
     tracks: [geometry, analysis]
-    level: 5
+    level: 8
     difficulty: 8
     solutionUrl: https://kskedlaya.org/putnam-archive/1998s.pdf
   - id: putnam-1998-b4
@@ -1431,7 +1431,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1998.pdf
     kind: proof
     tracks: [number-theory, combinatorics]
-    level: 5
+    level: 8
     difficulty: 8
     solutionUrl: https://kskedlaya.org/putnam-archive/1998s.pdf
   - id: putnam-1998-b5
@@ -1440,7 +1440,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1998.pdf
     kind: proof
     tracks: [number-theory, analysis]
-    level: 6
+    level: 9
     difficulty: 9
     solutionUrl: https://kskedlaya.org/putnam-archive/1998s.pdf
   - id: putnam-1998-b6
@@ -1449,7 +1449,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1998.pdf
     kind: proof
     tracks: [number-theory, algebra]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [residues-and-orders]
     solutionUrl: https://kskedlaya.org/putnam-archive/1998s.pdf
@@ -1459,7 +1459,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1999.pdf
     kind: proof
     tracks: [algebra]
-    level: 4
+    level: 7
     difficulty: 7
     solutionUrl: https://kskedlaya.org/putnam-archive/1999s.pdf
   - id: putnam-1999-a2
@@ -1468,7 +1468,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1999.pdf
     kind: proof
     tracks: [algebra]
-    level: 4
+    level: 7
     difficulty: 7
     solutionUrl: https://kskedlaya.org/putnam-archive/1999s.pdf
   - id: putnam-1999-a3
@@ -1477,7 +1477,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1999.pdf
     kind: proof
     tracks: [algebra, number-theory]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [recurrences]
     solutionUrl: https://kskedlaya.org/putnam-archive/1999s.pdf
@@ -1487,7 +1487,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1999.pdf
     kind: proof
     tracks: [analysis]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [symmetry-and-transformations]
     solutionUrl: https://kskedlaya.org/putnam-archive/1999s.pdf
@@ -1497,7 +1497,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1999.pdf
     kind: proof
     tracks: [analysis, algebra]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [interpolation]
     solutionUrl: https://kskedlaya.org/putnam-archive/1999s.pdf
@@ -1507,7 +1507,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1999.pdf
     kind: proof
     tracks: [number-theory, algebra]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [recurrences]
     solutionUrl: https://kskedlaya.org/putnam-archive/1999s.pdf
@@ -1517,7 +1517,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1999.pdf
     kind: proof
     tracks: [geometry, analysis]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [symmetry-and-transformations]
     solutionUrl: https://kskedlaya.org/putnam-archive/1999s.pdf
@@ -1527,7 +1527,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1999.pdf
     kind: proof
     tracks: [algebra]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [mean-value-theorem]
     solutionUrl: https://kskedlaya.org/putnam-archive/1999s.pdf
@@ -1537,7 +1537,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1999.pdf
     kind: proof
     tracks: [analysis]
-    level: 5
+    level: 8
     difficulty: 8
     solutionUrl: https://kskedlaya.org/putnam-archive/1999s.pdf
   - id: putnam-1999-b4
@@ -1546,7 +1546,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1999.pdf
     kind: proof
     tracks: [analysis]
-    level: 5
+    level: 8
     difficulty: 8
     solutionUrl: https://kskedlaya.org/putnam-archive/1999s.pdf
   - id: putnam-1999-b5
@@ -1555,7 +1555,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1999.pdf
     kind: proof
     tracks: [linear-algebra]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [rank-and-determinant, roots-of-unity]
     solutionUrl: https://kskedlaya.org/putnam-archive/1999s.pdf
@@ -1565,7 +1565,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/1999.pdf
     kind: proof
     tracks: [number-theory]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [extremal-choice]
     solutionUrl: https://kskedlaya.org/putnam-archive/1999s.pdf
@@ -1575,7 +1575,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2000.pdf
     kind: proof
     tracks: [analysis]
-    level: 4
+    level: 7
     difficulty: 7
     solutionUrl: https://kskedlaya.org/putnam-archive/2000s.pdf
   - id: putnam-2000-a2
@@ -1584,7 +1584,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2000.pdf
     kind: proof
     tracks: [number-theory]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [residues-and-orders]
     solutionUrl: https://kskedlaya.org/putnam-archive/2000s.pdf
@@ -1594,7 +1594,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2000.pdf
     kind: proof
     tracks: [geometry, algebra]
-    level: 5
+    level: 8
     difficulty: 8
     solutionUrl: https://kskedlaya.org/putnam-archive/2000s.pdf
   - id: putnam-2000-a4
@@ -1603,7 +1603,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2000.pdf
     kind: proof
     tracks: [analysis]
-    level: 5
+    level: 8
     difficulty: 8
     solutionUrl: https://kskedlaya.org/putnam-archive/2000s.pdf
   - id: putnam-2000-a5
@@ -1612,7 +1612,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2000.pdf
     kind: proof
     tracks: [number-theory, geometry]
-    level: 6
+    level: 9
     difficulty: 9
     solutionUrl: https://kskedlaya.org/putnam-archive/2000s.pdf
   - id: putnam-2000-a6
@@ -1621,7 +1621,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2000.pdf
     kind: proof
     tracks: [number-theory, algebra]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [polynomial-remainder]
     solutionUrl: https://kskedlaya.org/putnam-archive/2000s.pdf
@@ -1631,7 +1631,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2000.pdf
     kind: proof
     tracks: [combinatorics, linear-algebra]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [linearity-of-expectation]
     solutionUrl: https://kskedlaya.org/putnam-archive/2000s.pdf
@@ -1641,7 +1641,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2000.pdf
     kind: proof
     tracks: [number-theory]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [p-adic-valuation]
     solutionUrl: https://kskedlaya.org/putnam-archive/2000s.pdf
@@ -1651,7 +1651,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2000.pdf
     kind: proof
     tracks: [analysis]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [mean-value-theorem]
     solutionUrl: https://kskedlaya.org/putnam-archive/2000s.pdf
@@ -1661,7 +1661,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2000.pdf
     kind: proof
     tracks: [analysis]
-    level: 5
+    level: 8
     difficulty: 8
     solutionUrl: https://kskedlaya.org/putnam-archive/2000s.pdf
   - id: putnam-2000-b5
@@ -1670,7 +1670,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2000.pdf
     kind: proof
     tracks: [combinatorics, algebra]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [generating-functions]
     solutionUrl: https://kskedlaya.org/putnam-archive/2000s.pdf
@@ -1680,7 +1680,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2000.pdf
     kind: proof
     tracks: [combinatorics, linear-algebra]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [double-counting]
     solutionUrl: https://kskedlaya.org/putnam-archive/2000s.pdf
@@ -1690,7 +1690,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2001.pdf
     kind: proof
     tracks: [algebra]
-    level: 4
+    level: 7
     difficulty: 7
     solutionUrl: https://kskedlaya.org/putnam-archive/2001s.pdf
   - id: putnam-2001-a2
@@ -1699,7 +1699,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2001.pdf
     kind: proof
     tracks: [combinatorics, algebra]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [telescoping]
     solutionUrl: https://kskedlaya.org/putnam-archive/2001s.pdf
@@ -1709,7 +1709,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2001.pdf
     kind: proof
     tracks: [algebra, number-theory]
-    level: 5
+    level: 8
     difficulty: 8
     solutionUrl: https://kskedlaya.org/putnam-archive/2001s.pdf
   - id: putnam-2001-a4
@@ -1718,7 +1718,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2001.pdf
     kind: proof
     tracks: [geometry]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [coordinates-and-vectors]
     solutionUrl: https://kskedlaya.org/putnam-archive/2001s.pdf
@@ -1728,7 +1728,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2001.pdf
     kind: proof
     tracks: [number-theory]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [residues-and-orders]
     solutionUrl: https://kskedlaya.org/putnam-archive/2001s.pdf
@@ -1738,7 +1738,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2001.pdf
     kind: proof
     tracks: [analysis, geometry]
-    level: 6
+    level: 9
     difficulty: 9
     solutionUrl: https://kskedlaya.org/putnam-archive/2001s.pdf
   - id: putnam-2001-b1
@@ -1747,7 +1747,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2001.pdf
     kind: proof
     tracks: [combinatorics]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [invariants-and-colouring]
     solutionUrl: https://kskedlaya.org/putnam-archive/2001s.pdf
@@ -1757,7 +1757,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2001.pdf
     kind: proof
     tracks: [algebra]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [complex-numbers-in-geometry]
     solutionUrl: https://kskedlaya.org/putnam-archive/2001s.pdf
@@ -1767,7 +1767,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2001.pdf
     kind: proof
     tracks: [analysis]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [telescoping]
     solutionUrl: https://kskedlaya.org/putnam-archive/2001s.pdf
@@ -1777,7 +1777,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2001.pdf
     kind: proof
     tracks: [number-theory]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [descent]
     solutionUrl: https://kskedlaya.org/putnam-archive/2001s.pdf
@@ -1787,7 +1787,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2001.pdf
     kind: proof
     tracks: [analysis, algebra]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [recurrences]
     solutionUrl: https://kskedlaya.org/putnam-archive/2001s.pdf
@@ -1797,7 +1797,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2001.pdf
     kind: proof
     tracks: [analysis]
-    level: 6
+    level: 9
     difficulty: 9
     solutionUrl: https://kskedlaya.org/putnam-archive/2001s.pdf
   - id: putnam-2002-a1
@@ -1806,7 +1806,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2002.pdf
     kind: proof
     tracks: [analysis]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [recurrences]
     solutionUrl: https://kskedlaya.org/putnam-archive/2002s.pdf
@@ -1816,7 +1816,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2002.pdf
     kind: proof
     tracks: [geometry, combinatorics]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [pigeonhole-partial-sums]
     solutionUrl: https://kskedlaya.org/putnam-archive/2002s.pdf
@@ -1826,7 +1826,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2002.pdf
     kind: proof
     tracks: [combinatorics]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [bijections, parity]
     solutionUrl: https://kskedlaya.org/putnam-archive/2002s.pdf
@@ -1836,7 +1836,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2002.pdf
     kind: proof
     tracks: [linear-algebra, combinatorics]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [rank-and-determinant]
     solutionUrl: https://kskedlaya.org/putnam-archive/2002s.pdf
@@ -1846,7 +1846,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2002.pdf
     kind: proof
     tracks: [number-theory, combinatorics]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [induction-minimal-counterexample]
     solutionUrl: https://kskedlaya.org/putnam-archive/2002s.pdf
@@ -1856,7 +1856,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2002.pdf
     kind: proof
     tracks: [analysis]
-    level: 6
+    level: 9
     difficulty: 9
     solutionUrl: https://kskedlaya.org/putnam-archive/2002s.pdf
   - id: putnam-2002-b1
@@ -1865,7 +1865,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2002.pdf
     kind: proof
     tracks: [combinatorics]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [induction-minimal-counterexample]
     solutionUrl: https://kskedlaya.org/putnam-archive/2002s.pdf
@@ -1875,7 +1875,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2002.pdf
     kind: proof
     tracks: [combinatorics, geometry]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [graph-encoding]
     solutionUrl: https://kskedlaya.org/putnam-archive/2002s.pdf
@@ -1885,7 +1885,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2002.pdf
     kind: proof
     tracks: [analysis]
-    level: 5
+    level: 8
     difficulty: 8
     solutionUrl: https://kskedlaya.org/putnam-archive/2002s.pdf
   - id: putnam-2002-b4
@@ -1894,7 +1894,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2002.pdf
     kind: proof
     tracks: [combinatorics]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [recurrences]
     solutionUrl: https://kskedlaya.org/putnam-archive/2002s.pdf
@@ -1904,7 +1904,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2002.pdf
     kind: proof
     tracks: [number-theory]
-    level: 6
+    level: 9
     difficulty: 9
     solutionUrl: https://kskedlaya.org/putnam-archive/2002s.pdf
   - id: putnam-2002-b6
@@ -1913,7 +1913,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2002.pdf
     kind: proof
     tracks: [linear-algebra, algebra]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [rank-and-determinant]
     solutionUrl: https://kskedlaya.org/putnam-archive/2002s.pdf
@@ -1923,7 +1923,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2003.pdf
     kind: proof
     tracks: [combinatorics]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [bijections]
     solutionUrl: https://kskedlaya.org/putnam-archive/2003s.pdf
@@ -1933,7 +1933,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2003.pdf
     kind: proof
     tracks: [algebra, analysis]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [am-gm]
     solutionUrl: https://kskedlaya.org/putnam-archive/2003s.pdf
@@ -1943,7 +1943,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2003.pdf
     kind: proof
     tracks: [algebra, analysis]
-    level: 5
+    level: 8
     difficulty: 8
     solutionUrl: https://kskedlaya.org/putnam-archive/2003s.pdf
   - id: putnam-2003-a4
@@ -1952,7 +1952,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2003.pdf
     kind: proof
     tracks: [algebra]
-    level: 5
+    level: 8
     difficulty: 8
     solutionUrl: https://kskedlaya.org/putnam-archive/2003s.pdf
   - id: putnam-2003-a5
@@ -1961,7 +1961,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2003.pdf
     kind: proof
     tracks: [combinatorics]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [bijections]
     solutionUrl: https://kskedlaya.org/putnam-archive/2003s.pdf
@@ -1971,7 +1971,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2003.pdf
     kind: proof
     tracks: [combinatorics, number-theory]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [generating-functions]
     solutionUrl: https://kskedlaya.org/putnam-archive/2003s.pdf
@@ -1981,7 +1981,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2003.pdf
     kind: proof
     tracks: [algebra, linear-algebra]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [rank-and-determinant]
     solutionUrl: https://kskedlaya.org/putnam-archive/2003s.pdf
@@ -1991,7 +1991,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2003.pdf
     kind: proof
     tracks: [algebra, analysis]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [recurrences]
     solutionUrl: https://kskedlaya.org/putnam-archive/2003s.pdf
@@ -2001,7 +2001,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2003.pdf
     kind: proof
     tracks: [number-theory]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [p-adic-valuation]
     solutionUrl: https://kskedlaya.org/putnam-archive/2003s.pdf
@@ -2011,7 +2011,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2003.pdf
     kind: proof
     tracks: [algebra]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [vieta]
     solutionUrl: https://kskedlaya.org/putnam-archive/2003s.pdf
@@ -2021,7 +2021,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2003.pdf
     kind: proof
     tracks: [geometry]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [coordinates-and-vectors]
     solutionUrl: https://kskedlaya.org/putnam-archive/2003s.pdf
@@ -2031,7 +2031,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2003.pdf
     kind: proof
     tracks: [analysis]
-    level: 6
+    level: 9
     difficulty: 9
     solutionUrl: https://kskedlaya.org/putnam-archive/2003s.pdf
   - id: putnam-2004-a1
@@ -2040,7 +2040,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2004.pdf
     kind: proof
     tracks: [analysis]
-    level: 4
+    level: 7
     difficulty: 7
     solutionUrl: https://kskedlaya.org/putnam-archive/2004s.pdf
   - id: putnam-2004-a2
@@ -2049,7 +2049,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2004.pdf
     kind: proof
     tracks: [geometry]
-    level: 4
+    level: 7
     difficulty: 7
     solutionUrl: https://kskedlaya.org/putnam-archive/2004s.pdf
   - id: putnam-2004-a3
@@ -2058,7 +2058,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2004.pdf
     kind: proof
     tracks: [number-theory, algebra]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [recurrences]
     solutionUrl: https://kskedlaya.org/putnam-archive/2004s.pdf
@@ -2068,7 +2068,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2004.pdf
     kind: proof
     tracks: [algebra, combinatorics]
-    level: 5
+    level: 8
     difficulty: 8
     solutionUrl: https://kskedlaya.org/putnam-archive/2004s.pdf
   - id: putnam-2004-a5
@@ -2077,7 +2077,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2004.pdf
     kind: proof
     tracks: [combinatorics]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [linearity-of-expectation]
     solutionUrl: https://kskedlaya.org/putnam-archive/2004s.pdf
@@ -2087,7 +2087,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2004.pdf
     kind: proof
     tracks: [analysis]
-    level: 6
+    level: 9
     difficulty: 9
     solutionUrl: https://kskedlaya.org/putnam-archive/2004s.pdf
   - id: putnam-2004-b1
@@ -2096,7 +2096,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2004.pdf
     kind: proof
     tracks: [number-theory, algebra]
-    level: 4
+    level: 7
     difficulty: 7
     solutionUrl: https://kskedlaya.org/putnam-archive/2004s.pdf
   - id: putnam-2004-b2
@@ -2105,7 +2105,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2004.pdf
     kind: proof
     tracks: [analysis, algebra]
-    level: 4
+    level: 7
     difficulty: 7
     solutionUrl: https://kskedlaya.org/putnam-archive/2004s.pdf
   - id: putnam-2004-b3
@@ -2114,7 +2114,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2004.pdf
     kind: proof
     tracks: [analysis]
-    level: 5
+    level: 8
     difficulty: 8
     solutionUrl: https://kskedlaya.org/putnam-archive/2004s.pdf
   - id: putnam-2004-b4
@@ -2123,7 +2123,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2004.pdf
     kind: proof
     tracks: [geometry]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [complex-numbers-in-geometry]
     solutionUrl: https://kskedlaya.org/putnam-archive/2004s.pdf
@@ -2133,7 +2133,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2004.pdf
     kind: proof
     tracks: [analysis]
-    level: 6
+    level: 9
     difficulty: 9
     solutionUrl: https://kskedlaya.org/putnam-archive/2004s.pdf
   - id: putnam-2004-b6
@@ -2142,7 +2142,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2004.pdf
     kind: proof
     tracks: [analysis, number-theory]
-    level: 6
+    level: 9
     difficulty: 9
     solutionUrl: https://kskedlaya.org/putnam-archive/2004s.pdf
   - id: putnam-2005-a1
@@ -2151,7 +2151,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2005.pdf
     kind: proof
     tracks: [number-theory]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [induction-minimal-counterexample]
     solutionUrl: https://kskedlaya.org/putnam-archive/2005s.pdf
@@ -2161,7 +2161,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2005.pdf
     kind: proof
     tracks: [combinatorics]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [recurrences]
     solutionUrl: https://kskedlaya.org/putnam-archive/2005s.pdf
@@ -2171,7 +2171,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2005.pdf
     kind: proof
     tracks: [algebra, analysis]
-    level: 5
+    level: 8
     difficulty: 8
     solutionUrl: https://kskedlaya.org/putnam-archive/2005s.pdf
   - id: putnam-2005-a4
@@ -2180,7 +2180,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2005.pdf
     kind: proof
     tracks: [linear-algebra, combinatorics]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [cauchy-schwarz-engel]
     solutionUrl: https://kskedlaya.org/putnam-archive/2005s.pdf
@@ -2190,7 +2190,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2005.pdf
     kind: proof
     tracks: [analysis]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [symmetry-and-transformations]
     solutionUrl: https://kskedlaya.org/putnam-archive/2005s.pdf
@@ -2200,7 +2200,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2005.pdf
     kind: proof
     tracks: [combinatorics, geometry]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [linearity-of-expectation]
     solutionUrl: https://kskedlaya.org/putnam-archive/2005s.pdf
@@ -2210,7 +2210,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2005.pdf
     kind: proof
     tracks: [algebra]
-    level: 4
+    level: 7
     difficulty: 7
     solutionUrl: https://kskedlaya.org/putnam-archive/2005s.pdf
   - id: putnam-2005-b2
@@ -2219,7 +2219,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2005.pdf
     kind: proof
     tracks: [number-theory, algebra]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [cauchy-schwarz-engel]
     solutionUrl: https://kskedlaya.org/putnam-archive/2005s.pdf
@@ -2229,7 +2229,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2005.pdf
     kind: proof
     tracks: [analysis]
-    level: 5
+    level: 8
     difficulty: 8
     solutionUrl: https://kskedlaya.org/putnam-archive/2005s.pdf
   - id: putnam-2005-b4
@@ -2238,7 +2238,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2005.pdf
     kind: proof
     tracks: [combinatorics]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [bijections]
     solutionUrl: https://kskedlaya.org/putnam-archive/2005s.pdf
@@ -2248,7 +2248,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2005.pdf
     kind: proof
     tracks: [algebra, analysis]
-    level: 6
+    level: 9
     difficulty: 9
     solutionUrl: https://kskedlaya.org/putnam-archive/2005s.pdf
   - id: putnam-2005-b6
@@ -2257,7 +2257,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2005.pdf
     kind: proof
     tracks: [combinatorics, linear-algebra]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [rank-and-determinant]
     solutionUrl: https://kskedlaya.org/putnam-archive/2005s.pdf
@@ -2267,7 +2267,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2006.pdf
     kind: proof
     tracks: [analysis, geometry]
-    level: 4
+    level: 7
     difficulty: 7
     solutionUrl: https://kskedlaya.org/putnam-archive/2006s.pdf
   - id: putnam-2006-a2
@@ -2276,7 +2276,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2006.pdf
     kind: proof
     tracks: [number-theory, combinatorics]
-    level: 4
+    level: 7
     difficulty: 7
     solutionUrl: https://kskedlaya.org/putnam-archive/2006s.pdf
   - id: putnam-2006-a3
@@ -2285,7 +2285,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2006.pdf
     kind: proof
     tracks: [algebra, number-theory]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [recurrences, working-backward]
     solutionUrl: https://kskedlaya.org/putnam-archive/2006s.pdf
@@ -2295,7 +2295,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2006.pdf
     kind: proof
     tracks: [combinatorics]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [linearity-of-expectation]
     solutionUrl: https://kskedlaya.org/putnam-archive/2006s.pdf
@@ -2305,7 +2305,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2006.pdf
     kind: proof
     tracks: [algebra]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [roots-of-unity, vieta]
     solutionUrl: https://kskedlaya.org/putnam-archive/2006s.pdf
@@ -2315,7 +2315,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2006.pdf
     kind: proof
     tracks: [geometry, combinatorics]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [linearity-of-expectation]
     solutionUrl: https://kskedlaya.org/putnam-archive/2006s.pdf
@@ -2325,7 +2325,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2006.pdf
     kind: proof
     tracks: [algebra, geometry]
-    level: 4
+    level: 7
     difficulty: 7
     solutionUrl: https://kskedlaya.org/putnam-archive/2006s.pdf
   - id: putnam-2006-b2
@@ -2334,7 +2334,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2006.pdf
     kind: proof
     tracks: [number-theory, combinatorics]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [pigeonhole-partial-sums]
     solutionUrl: https://kskedlaya.org/putnam-archive/2006s.pdf
@@ -2344,7 +2344,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2006.pdf
     kind: proof
     tracks: [combinatorics, geometry]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [bijections]
     solutionUrl: https://kskedlaya.org/putnam-archive/2006s.pdf
@@ -2354,7 +2354,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2006.pdf
     kind: proof
     tracks: [linear-algebra, combinatorics]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [rank-and-determinant]
     solutionUrl: https://kskedlaya.org/putnam-archive/2006s.pdf
@@ -2364,7 +2364,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2006.pdf
     kind: proof
     tracks: [analysis]
-    level: 6
+    level: 9
     difficulty: 9
     solutionUrl: https://kskedlaya.org/putnam-archive/2006s.pdf
   - id: putnam-2006-b6
@@ -2373,7 +2373,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2006.pdf
     kind: proof
     tracks: [analysis]
-    level: 6
+    level: 9
     difficulty: 9
     solutionUrl: https://kskedlaya.org/putnam-archive/2006s.pdf
   - id: putnam-2007-a1
@@ -2382,7 +2382,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2007.pdf
     kind: proof
     tracks: [algebra, geometry]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [symmetry-and-transformations]
     solutionUrl: https://kskedlaya.org/putnam-archive/2007s.pdf
@@ -2392,7 +2392,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2007.pdf
     kind: proof
     tracks: [geometry]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [am-gm]
     solutionUrl: https://kskedlaya.org/putnam-archive/2007s.pdf
@@ -2402,7 +2402,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2007.pdf
     kind: proof
     tracks: [combinatorics, number-theory]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [residues-and-orders]
     solutionUrl: https://kskedlaya.org/putnam-archive/2007s.pdf
@@ -2412,7 +2412,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2007.pdf
     kind: proof
     tracks: [algebra, number-theory]
-    level: 5
+    level: 8
     difficulty: 8
     solutionUrl: https://kskedlaya.org/putnam-archive/2007s.pdf
   - id: putnam-2007-a5
@@ -2421,7 +2421,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2007.pdf
     kind: proof
     tracks: [algebra]
-    level: 6
+    level: 9
     difficulty: 9
     solutionUrl: https://kskedlaya.org/putnam-archive/2007s.pdf
   - id: putnam-2007-a6
@@ -2430,7 +2430,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2007.pdf
     kind: proof
     tracks: [combinatorics, geometry]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [double-counting]
     solutionUrl: https://kskedlaya.org/putnam-archive/2007s.pdf
@@ -2440,7 +2440,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2007.pdf
     kind: proof
     tracks: [algebra, number-theory]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [polynomial-remainder]
     solutionUrl: https://kskedlaya.org/putnam-archive/2007s.pdf
@@ -2450,7 +2450,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2007.pdf
     kind: proof
     tracks: [analysis]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [mean-value-theorem]
     solutionUrl: https://kskedlaya.org/putnam-archive/2007s.pdf
@@ -2460,7 +2460,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2007.pdf
     kind: proof
     tracks: [number-theory, algebra]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [recurrences]
     solutionUrl: https://kskedlaya.org/putnam-archive/2007s.pdf
@@ -2470,7 +2470,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2007.pdf
     kind: proof
     tracks: [algebra]
-    level: 5
+    level: 8
     difficulty: 8
     solutionUrl: https://kskedlaya.org/putnam-archive/2007s.pdf
   - id: putnam-2007-b5
@@ -2479,7 +2479,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2007.pdf
     kind: proof
     tracks: [algebra, number-theory]
-    level: 6
+    level: 9
     difficulty: 9
     solutionUrl: https://kskedlaya.org/putnam-archive/2007s.pdf
   - id: putnam-2007-b6
@@ -2488,7 +2488,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2007.pdf
     kind: proof
     tracks: [combinatorics, analysis]
-    level: 6
+    level: 9
     difficulty: 9
     solutionUrl: https://kskedlaya.org/putnam-archive/2007s.pdf
   - id: putnam-2008-a1
@@ -2497,7 +2497,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2008.pdf
     kind: proof
     tracks: [algebra]
-    level: 4
+    level: 7
     difficulty: 7
     solutionUrl: https://kskedlaya.org/putnam-archive/2008s.pdf
   - id: putnam-2008-a2
@@ -2506,7 +2506,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2008.pdf
     kind: proof
     tracks: [linear-algebra, combinatorics]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [rank-and-determinant]
     solutionUrl: https://kskedlaya.org/putnam-archive/2008s.pdf
@@ -2516,7 +2516,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2008.pdf
     kind: proof
     tracks: [number-theory]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [p-adic-valuation]
     solutionUrl: https://kskedlaya.org/putnam-archive/2008s.pdf
@@ -2526,7 +2526,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2008.pdf
     kind: proof
     tracks: [analysis]
-    level: 5
+    level: 8
     difficulty: 8
     solutionUrl: https://kskedlaya.org/putnam-archive/2008s.pdf
   - id: putnam-2008-a5
@@ -2535,7 +2535,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2008.pdf
     kind: proof
     tracks: [algebra, geometry]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [complex-numbers-in-geometry, roots-of-unity]
     solutionUrl: https://kskedlaya.org/putnam-archive/2008s.pdf
@@ -2545,7 +2545,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2008.pdf
     kind: proof
     tracks: [algebra, combinatorics]
-    level: 6
+    level: 9
     difficulty: 9
     solutionUrl: https://kskedlaya.org/putnam-archive/2008s.pdf
   - id: putnam-2008-b1
@@ -2554,7 +2554,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2008.pdf
     kind: proof
     tracks: [number-theory, geometry]
-    level: 4
+    level: 7
     difficulty: 7
     solutionUrl: https://kskedlaya.org/putnam-archive/2008s.pdf
   - id: putnam-2008-b2
@@ -2563,7 +2563,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2008.pdf
     kind: proof
     tracks: [analysis]
-    level: 4
+    level: 7
     difficulty: 7
     solutionUrl: https://kskedlaya.org/putnam-archive/2008s.pdf
   - id: putnam-2008-b3
@@ -2572,7 +2572,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2008.pdf
     kind: proof
     tracks: [geometry, linear-algebra]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [coordinates-and-vectors]
     solutionUrl: https://kskedlaya.org/putnam-archive/2008s.pdf
@@ -2582,7 +2582,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2008.pdf
     kind: proof
     tracks: [number-theory, algebra]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [residues-and-orders]
     solutionUrl: https://kskedlaya.org/putnam-archive/2008s.pdf
@@ -2592,7 +2592,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2008.pdf
     kind: proof
     tracks: [analysis, number-theory]
-    level: 6
+    level: 9
     difficulty: 9
     solutionUrl: https://kskedlaya.org/putnam-archive/2008s.pdf
   - id: putnam-2008-b6
@@ -2601,7 +2601,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2008.pdf
     kind: proof
     tracks: [combinatorics, linear-algebra]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [rank-and-determinant, parity]
     solutionUrl: https://kskedlaya.org/putnam-archive/2008s.pdf
@@ -2611,7 +2611,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2009.pdf
     kind: proof
     tracks: [geometry, algebra]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [coordinates-and-vectors]
     solutionUrl: https://kskedlaya.org/putnam-archive/2009s.pdf
@@ -2621,7 +2621,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2009.pdf
     kind: proof
     tracks: [analysis]
-    level: 4
+    level: 7
     difficulty: 7
     solutionUrl: https://kskedlaya.org/putnam-archive/2009s.pdf
   - id: putnam-2009-a3
@@ -2630,7 +2630,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2009.pdf
     kind: proof
     tracks: [linear-algebra, analysis]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [rank-and-determinant]
     solutionUrl: https://kskedlaya.org/putnam-archive/2009s.pdf
@@ -2640,7 +2640,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2009.pdf
     kind: proof
     tracks: [number-theory, algebra]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [descent]
     solutionUrl: https://kskedlaya.org/putnam-archive/2009s.pdf
@@ -2650,7 +2650,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2009.pdf
     kind: proof
     tracks: [algebra, number-theory]
-    level: 6
+    level: 9
     difficulty: 9
     solutionUrl: https://kskedlaya.org/putnam-archive/2009s.pdf
   - id: putnam-2009-a6
@@ -2659,7 +2659,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2009.pdf
     kind: proof
     tracks: [analysis]
-    level: 6
+    level: 9
     difficulty: 9
     solutionUrl: https://kskedlaya.org/putnam-archive/2009s.pdf
   - id: putnam-2009-b1
@@ -2668,7 +2668,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2009.pdf
     kind: proof
     tracks: [number-theory]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [induction-minimal-counterexample]
     solutionUrl: https://kskedlaya.org/putnam-archive/2009s.pdf
@@ -2678,7 +2678,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2009.pdf
     kind: proof
     tracks: [analysis, algebra]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [telescoping]
     solutionUrl: https://kskedlaya.org/putnam-archive/2009s.pdf
@@ -2688,7 +2688,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2009.pdf
     kind: proof
     tracks: [combinatorics]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [recurrences]
     solutionUrl: https://kskedlaya.org/putnam-archive/2009s.pdf
@@ -2698,7 +2698,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2009.pdf
     kind: proof
     tracks: [linear-algebra, algebra]
-    level: 5
+    level: 8
     difficulty: 8
     solutionUrl: https://kskedlaya.org/putnam-archive/2009s.pdf
   - id: putnam-2009-b5
@@ -2707,7 +2707,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2009.pdf
     kind: proof
     tracks: [analysis]
-    level: 6
+    level: 9
     difficulty: 9
     solutionUrl: https://kskedlaya.org/putnam-archive/2009s.pdf
   - id: putnam-2009-b6
@@ -2716,7 +2716,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2009.pdf
     kind: proof
     tracks: [number-theory, combinatorics]
-    level: 6
+    level: 9
     difficulty: 9
     solutionUrl: https://kskedlaya.org/putnam-archive/2009s.pdf
   - id: putnam-2010-a1
@@ -2725,7 +2725,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2010.pdf
     kind: proof
     tracks: [combinatorics, number-theory]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [extremal-choice]
     solutionUrl: https://kskedlaya.org/putnam-archive/2010s.pdf
@@ -2735,7 +2735,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2010.pdf
     kind: proof
     tracks: [analysis, algebra]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [recurrences]
     solutionUrl: https://kskedlaya.org/putnam-archive/2010s.pdf
@@ -2745,7 +2745,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2010.pdf
     kind: proof
     tracks: [analysis]
-    level: 5
+    level: 8
     difficulty: 8
     solutionUrl: https://kskedlaya.org/putnam-archive/2010s.pdf
   - id: putnam-2010-a4
@@ -2754,7 +2754,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2010.pdf
     kind: proof
     tracks: [number-theory, algebra]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [residues-and-orders]
     solutionUrl: https://kskedlaya.org/putnam-archive/2010s.pdf
@@ -2764,7 +2764,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2010.pdf
     kind: proof
     tracks: [algebra, linear-algebra]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [coordinates-and-vectors]
     solutionUrl: https://kskedlaya.org/putnam-archive/2010s.pdf
@@ -2774,7 +2774,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2010.pdf
     kind: proof
     tracks: [analysis]
-    level: 6
+    level: 9
     difficulty: 9
     solutionUrl: https://kskedlaya.org/putnam-archive/2010s.pdf
   - id: putnam-2010-b1
@@ -2783,7 +2783,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2010.pdf
     kind: proof
     tracks: [analysis, algebra]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [cauchy-schwarz-engel]
     solutionUrl: https://kskedlaya.org/putnam-archive/2010s.pdf
@@ -2793,7 +2793,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2010.pdf
     kind: proof
     tracks: [number-theory, geometry]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [parity]
     solutionUrl: https://kskedlaya.org/putnam-archive/2010s.pdf
@@ -2803,7 +2803,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2010.pdf
     kind: proof
     tracks: [combinatorics, number-theory]
-    level: 5
+    level: 8
     difficulty: 8
     solutionUrl: https://kskedlaya.org/putnam-archive/2010s.pdf
   - id: putnam-2010-b4
@@ -2812,7 +2812,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2010.pdf
     kind: proof
     tracks: [algebra, linear-algebra]
-    level: 5
+    level: 8
     difficulty: 8
     solutionUrl: https://kskedlaya.org/putnam-archive/2010s.pdf
   - id: putnam-2010-b5
@@ -2821,7 +2821,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2010.pdf
     kind: proof
     tracks: [analysis]
-    level: 6
+    level: 9
     difficulty: 9
     solutionUrl: https://kskedlaya.org/putnam-archive/2010s.pdf
   - id: putnam-2010-b6
@@ -2830,7 +2830,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2010.pdf
     kind: proof
     tracks: [linear-algebra, algebra]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [rank-and-determinant]
     solutionUrl: https://kskedlaya.org/putnam-archive/2010s.pdf
@@ -2840,7 +2840,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2011.pdf
     kind: proof
     tracks: [combinatorics, number-theory]
-    level: 4
+    level: 7
     difficulty: 7
     solutionUrl: https://kskedlaya.org/putnam-archive/2011s.pdf
   - id: putnam-2011-a2
@@ -2849,7 +2849,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2011.pdf
     kind: proof
     tracks: [algebra, analysis]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [telescoping]
     solutionUrl: https://kskedlaya.org/putnam-archive/2011s.pdf
@@ -2859,7 +2859,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2011.pdf
     kind: proof
     tracks: [analysis]
-    level: 5
+    level: 8
     difficulty: 8
     solutionUrl: https://kskedlaya.org/putnam-archive/2011s.pdf
   - id: putnam-2011-a4
@@ -2868,7 +2868,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2011.pdf
     kind: proof
     tracks: [linear-algebra, number-theory]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [parity, rank-and-determinant]
     solutionUrl: https://kskedlaya.org/putnam-archive/2011s.pdf
@@ -2878,7 +2878,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2011.pdf
     kind: proof
     tracks: [analysis]
-    level: 6
+    level: 9
     difficulty: 9
     solutionUrl: https://kskedlaya.org/putnam-archive/2011s.pdf
   - id: putnam-2011-a6
@@ -2887,7 +2887,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2011.pdf
     kind: proof
     tracks: [algebra, analysis]
-    level: 6
+    level: 9
     difficulty: 9
     solutionUrl: https://kskedlaya.org/putnam-archive/2011s.pdf
   - id: putnam-2011-b1
@@ -2896,7 +2896,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2011.pdf
     kind: proof
     tracks: [number-theory, analysis]
-    level: 4
+    level: 7
     difficulty: 7
     solutionUrl: https://kskedlaya.org/putnam-archive/2011s.pdf
   - id: putnam-2011-b2
@@ -2905,7 +2905,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2011.pdf
     kind: proof
     tracks: [number-theory]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [residues-and-orders]
     solutionUrl: https://kskedlaya.org/putnam-archive/2011s.pdf
@@ -2915,7 +2915,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2011.pdf
     kind: proof
     tracks: [analysis]
-    level: 5
+    level: 8
     difficulty: 8
     solutionUrl: https://kskedlaya.org/putnam-archive/2011s.pdf
   - id: putnam-2011-b4
@@ -2924,7 +2924,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2011.pdf
     kind: proof
     tracks: [linear-algebra]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [rank-and-determinant]
     solutionUrl: https://kskedlaya.org/putnam-archive/2011s.pdf
@@ -2934,7 +2934,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2011.pdf
     kind: proof
     tracks: [analysis, algebra]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [cauchy-schwarz-engel]
     solutionUrl: https://kskedlaya.org/putnam-archive/2011s.pdf
@@ -2944,7 +2944,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2011.pdf
     kind: proof
     tracks: [number-theory, algebra]
-    level: 6
+    level: 9
     difficulty: 9
     solutionUrl: https://kskedlaya.org/putnam-archive/2011s.pdf
   - id: putnam-2012-a1
@@ -2953,7 +2953,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2012.pdf
     kind: proof
     tracks: [geometry, algebra]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [recurrences]
     solutionUrl: https://kskedlaya.org/putnam-archive/2012s.pdf
@@ -2963,7 +2963,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2012.pdf
     kind: proof
     tracks: [algebra]
-    level: 4
+    level: 7
     difficulty: 7
     solutionUrl: https://kskedlaya.org/putnam-archive/2012s.pdf
   - id: putnam-2012-a3
@@ -2972,7 +2972,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2012.pdf
     kind: proof
     tracks: [analysis]
-    level: 5
+    level: 8
     difficulty: 8
     solutionUrl: https://kskedlaya.org/putnam-archive/2012s.pdf
   - id: putnam-2012-a4
@@ -2981,7 +2981,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2012.pdf
     kind: proof
     tracks: [number-theory]
-    level: 5
+    level: 8
     difficulty: 8
     solutionUrl: https://kskedlaya.org/putnam-archive/2012s.pdf
   - id: putnam-2012-a5
@@ -2990,7 +2990,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2012.pdf
     kind: proof
     tracks: [linear-algebra, number-theory]
-    level: 6
+    level: 9
     difficulty: 9
     solutionUrl: https://kskedlaya.org/putnam-archive/2012s.pdf
   - id: putnam-2012-a6
@@ -2999,7 +2999,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2012.pdf
     kind: proof
     tracks: [analysis]
-    level: 6
+    level: 9
     difficulty: 9
     solutionUrl: https://kskedlaya.org/putnam-archive/2012s.pdf
   - id: putnam-2012-b1
@@ -3008,7 +3008,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2012.pdf
     kind: proof
     tracks: [analysis, algebra]
-    level: 4
+    level: 7
     difficulty: 7
     solutionUrl: https://kskedlaya.org/putnam-archive/2012s.pdf
   - id: putnam-2012-b2
@@ -3017,7 +3017,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2012.pdf
     kind: proof
     tracks: [geometry, analysis]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [cauchy-schwarz-engel]
     solutionUrl: https://kskedlaya.org/putnam-archive/2012s.pdf
@@ -3027,7 +3027,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2012.pdf
     kind: proof
     tracks: [combinatorics]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [graph-encoding]
     solutionUrl: https://kskedlaya.org/putnam-archive/2012s.pdf
@@ -3037,7 +3037,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2012.pdf
     kind: proof
     tracks: [analysis]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [telescoping]
     solutionUrl: https://kskedlaya.org/putnam-archive/2012s.pdf
@@ -3047,7 +3047,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2012.pdf
     kind: proof
     tracks: [analysis]
-    level: 6
+    level: 9
     difficulty: 9
     solutionUrl: https://kskedlaya.org/putnam-archive/2012s.pdf
   - id: putnam-2012-b6
@@ -3056,7 +3056,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2012.pdf
     kind: proof
     tracks: [number-theory, algebra]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [residues-and-orders]
     solutionUrl: https://kskedlaya.org/putnam-archive/2012s.pdf
@@ -3066,7 +3066,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2013.pdf
     kind: proof
     tracks: [combinatorics]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [double-counting]
     solutionUrl: https://kskedlaya.org/putnam-archive/2013s.pdf
@@ -3076,7 +3076,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2013.pdf
     kind: proof
     tracks: [number-theory]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [extremal-choice]
     solutionUrl: https://kskedlaya.org/putnam-archive/2013s.pdf
@@ -3086,7 +3086,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2013.pdf
     kind: proof
     tracks: [analysis, algebra]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [mean-value-theorem]
     solutionUrl: https://kskedlaya.org/putnam-archive/2013s.pdf
@@ -3096,7 +3096,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2013.pdf
     kind: proof
     tracks: [combinatorics]
-    level: 5
+    level: 8
     difficulty: 8
     solutionUrl: https://kskedlaya.org/putnam-archive/2013s.pdf
   - id: putnam-2013-a5
@@ -3105,7 +3105,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2013.pdf
     kind: proof
     tracks: [geometry, linear-algebra]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [symmetry-and-transformations]
     solutionUrl: https://kskedlaya.org/putnam-archive/2013s.pdf
@@ -3115,7 +3115,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2013.pdf
     kind: proof
     tracks: [analysis, algebra]
-    level: 6
+    level: 9
     difficulty: 9
     solutionUrl: https://kskedlaya.org/putnam-archive/2013s.pdf
   - id: putnam-2013-b1
@@ -3124,7 +3124,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2013.pdf
     kind: proof
     tracks: [algebra]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [recurrences]
     solutionUrl: https://kskedlaya.org/putnam-archive/2013s.pdf
@@ -3134,7 +3134,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2013.pdf
     kind: proof
     tracks: [analysis, algebra]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [roots-of-unity]
     solutionUrl: https://kskedlaya.org/putnam-archive/2013s.pdf
@@ -3144,7 +3144,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2013.pdf
     kind: proof
     tracks: [combinatorics]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [induction-minimal-counterexample]
     solutionUrl: https://kskedlaya.org/putnam-archive/2013s.pdf
@@ -3154,7 +3154,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2013.pdf
     kind: proof
     tracks: [analysis]
-    level: 5
+    level: 8
     difficulty: 8
     solutionUrl: https://kskedlaya.org/putnam-archive/2013s.pdf
   - id: putnam-2013-b5
@@ -3163,7 +3163,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2013.pdf
     kind: proof
     tracks: [combinatorics]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [bijections]
     solutionUrl: https://kskedlaya.org/putnam-archive/2013s.pdf
@@ -3173,7 +3173,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2013.pdf
     kind: proof
     tracks: [combinatorics]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [symmetry-and-transformations]
     solutionUrl: https://kskedlaya.org/putnam-archive/2013s.pdf
@@ -3183,7 +3183,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2014.pdf
     kind: proof
     tracks: [analysis, number-theory]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [p-adic-valuation]
     solutionUrl: https://kskedlaya.org/putnam-archive/2014s.pdf
@@ -3193,7 +3193,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2014.pdf
     kind: proof
     tracks: [linear-algebra]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [rank-and-determinant]
     solutionUrl: https://kskedlaya.org/putnam-archive/2014s.pdf
@@ -3203,7 +3203,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2014.pdf
     kind: proof
     tracks: [algebra]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [telescoping]
     solutionUrl: https://kskedlaya.org/putnam-archive/2014s.pdf
@@ -3213,7 +3213,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2014.pdf
     kind: proof
     tracks: [algebra, combinatorics]
-    level: 5
+    level: 8
     difficulty: 8
     solutionUrl: https://kskedlaya.org/putnam-archive/2014s.pdf
   - id: putnam-2014-a5
@@ -3222,7 +3222,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2014.pdf
     kind: proof
     tracks: [algebra]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [polynomial-remainder]
     solutionUrl: https://kskedlaya.org/putnam-archive/2014s.pdf
@@ -3232,7 +3232,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2014.pdf
     kind: proof
     tracks: [linear-algebra]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [rank-and-determinant]
     solutionUrl: https://kskedlaya.org/putnam-archive/2014s.pdf
@@ -3242,7 +3242,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2014.pdf
     kind: proof
     tracks: [number-theory]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [induction-minimal-counterexample]
     solutionUrl: https://kskedlaya.org/putnam-archive/2014s.pdf
@@ -3252,7 +3252,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2014.pdf
     kind: proof
     tracks: [analysis]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [extremal-choice]
     solutionUrl: https://kskedlaya.org/putnam-archive/2014s.pdf
@@ -3262,7 +3262,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2014.pdf
     kind: proof
     tracks: [linear-algebra, number-theory]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [rank-and-determinant]
     solutionUrl: https://kskedlaya.org/putnam-archive/2014s.pdf
@@ -3272,7 +3272,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2014.pdf
     kind: proof
     tracks: [algebra]
-    level: 5
+    level: 8
     difficulty: 8
     solutionUrl: https://kskedlaya.org/putnam-archive/2014s.pdf
   - id: putnam-2014-b5
@@ -3281,7 +3281,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2014.pdf
     kind: proof
     tracks: [algebra, combinatorics]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [symmetry-and-transformations]
     solutionUrl: https://kskedlaya.org/putnam-archive/2014s.pdf
@@ -3291,7 +3291,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2014.pdf
     kind: proof
     tracks: [analysis]
-    level: 6
+    level: 9
     difficulty: 9
     solutionUrl: https://kskedlaya.org/putnam-archive/2014s.pdf
   - id: putnam-2015-a1
@@ -3300,7 +3300,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2015.pdf
     kind: proof
     tracks: [geometry, analysis]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [symmetry-and-transformations]
     solutionUrl: https://kskedlaya.org/putnam-archive/2015s.pdf
@@ -3310,7 +3310,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2015.pdf
     kind: proof
     tracks: [number-theory]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [recurrences, residues-and-orders]
     solutionUrl: https://kskedlaya.org/putnam-archive/2015s.pdf
@@ -3320,7 +3320,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2015.pdf
     kind: proof
     tracks: [algebra]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [roots-of-unity]
     solutionUrl: https://kskedlaya.org/putnam-archive/2015s.pdf
@@ -3330,7 +3330,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2015.pdf
     kind: proof
     tracks: [analysis]
-    level: 5
+    level: 8
     difficulty: 8
     solutionUrl: https://kskedlaya.org/putnam-archive/2015s.pdf
   - id: putnam-2015-a5
@@ -3339,7 +3339,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2015.pdf
     kind: proof
     tracks: [number-theory]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [inclusion-exclusion]
     solutionUrl: https://kskedlaya.org/putnam-archive/2015s.pdf
@@ -3349,7 +3349,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2015.pdf
     kind: proof
     tracks: [linear-algebra]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [rank-and-determinant]
     solutionUrl: https://kskedlaya.org/putnam-archive/2015s.pdf
@@ -3359,7 +3359,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2015.pdf
     kind: proof
     tracks: [analysis]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [mean-value-theorem]
     solutionUrl: https://kskedlaya.org/putnam-archive/2015s.pdf
@@ -3369,7 +3369,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2015.pdf
     kind: proof
     tracks: [number-theory]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [induction-minimal-counterexample]
     solutionUrl: https://kskedlaya.org/putnam-archive/2015s.pdf
@@ -3379,7 +3379,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2015.pdf
     kind: proof
     tracks: [linear-algebra, algebra]
-    level: 5
+    level: 8
     difficulty: 8
     solutionUrl: https://kskedlaya.org/putnam-archive/2015s.pdf
   - id: putnam-2015-b4
@@ -3388,7 +3388,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2015.pdf
     kind: proof
     tracks: [algebra, combinatorics]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [generating-functions]
     solutionUrl: https://kskedlaya.org/putnam-archive/2015s.pdf
@@ -3398,7 +3398,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2015.pdf
     kind: proof
     tracks: [combinatorics]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [recurrences]
     solutionUrl: https://kskedlaya.org/putnam-archive/2015s.pdf
@@ -3408,7 +3408,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2015.pdf
     kind: proof
     tracks: [analysis, number-theory]
-    level: 6
+    level: 9
     difficulty: 9
     solutionUrl: https://kskedlaya.org/putnam-archive/2015s.pdf
   - id: putnam-2016-a1
@@ -3417,7 +3417,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2016.pdf
     kind: proof
     tracks: [number-theory, algebra]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [p-adic-valuation]
     solutionUrl: https://kskedlaya.org/putnam-archive/2016s.pdf
@@ -3434,7 +3434,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2016.pdf
     kind: proof
     tracks: [analysis, algebra]
-    level: 4
+    level: 7
     difficulty: 7
     solutionUrl: https://kskedlaya.org/putnam-archive/2016s.pdf
     hints:
@@ -3450,7 +3450,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2016.pdf
     kind: proof
     tracks: [analysis, algebra]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [symmetry-and-transformations]
     solutionUrl: https://kskedlaya.org/putnam-archive/2016s.pdf
@@ -3460,7 +3460,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2016.pdf
     kind: proof
     tracks: [combinatorics]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [invariants-and-colouring]
     solutionUrl: https://kskedlaya.org/putnam-archive/2016s.pdf
@@ -3470,7 +3470,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2016.pdf
     kind: proof
     tracks: [algebra]
-    level: 6
+    level: 9
     difficulty: 9
     solutionUrl: https://kskedlaya.org/putnam-archive/2016s.pdf
   - id: putnam-2016-a6
@@ -3479,7 +3479,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2016.pdf
     kind: proof
     tracks: [analysis, algebra]
-    level: 6
+    level: 9
     difficulty: 9
     solutionUrl: https://kskedlaya.org/putnam-archive/2016s.pdf
   - id: putnam-2016-b1
@@ -3488,7 +3488,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2016.pdf
     kind: proof
     tracks: [analysis]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [telescoping]
     solutionUrl: https://kskedlaya.org/putnam-archive/2016s.pdf
@@ -3505,7 +3505,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2016.pdf
     kind: proof
     tracks: [number-theory, analysis]
-    level: 4
+    level: 7
     difficulty: 7
     solutionUrl: https://kskedlaya.org/putnam-archive/2016s.pdf
     hints:
@@ -3522,7 +3522,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2016.pdf
     kind: proof
     tracks: [geometry]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [extremal-choice]
     solutionUrl: https://kskedlaya.org/putnam-archive/2016s.pdf
@@ -3532,7 +3532,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2016.pdf
     kind: proof
     tracks: [linear-algebra, combinatorics]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [rank-and-determinant, linearity-of-expectation]
     solutionUrl: https://kskedlaya.org/putnam-archive/2016s.pdf
@@ -3542,7 +3542,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2016.pdf
     kind: proof
     tracks: [algebra, analysis]
-    level: 6
+    level: 9
     difficulty: 9
     solutionUrl: https://kskedlaya.org/putnam-archive/2016s.pdf
   - id: putnam-2016-b6
@@ -3551,7 +3551,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2016.pdf
     kind: proof
     tracks: [analysis]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [telescoping]
     solutionUrl: https://kskedlaya.org/putnam-archive/2016s.pdf
@@ -3561,7 +3561,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2017.pdf
     kind: proof
     tracks: [number-theory]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [induction-minimal-counterexample]
     solutionUrl: https://kskedlaya.org/putnam-archive/2017s.pdf
@@ -3579,7 +3579,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2017.pdf
     kind: proof
     tracks: [algebra]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [recurrences]
     solutionUrl: https://kskedlaya.org/putnam-archive/2017s.pdf
@@ -3596,7 +3596,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2017.pdf
     kind: proof
     tracks: [analysis]
-    level: 5
+    level: 8
     difficulty: 8
     solutionUrl: https://kskedlaya.org/putnam-archive/2017s.pdf
   - id: putnam-2017-a4
@@ -3605,7 +3605,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2017.pdf
     kind: proof
     tracks: [combinatorics]
-    level: 5
+    level: 8
     difficulty: 8
     solutionUrl: https://kskedlaya.org/putnam-archive/2017s.pdf
   - id: putnam-2017-a5
@@ -3614,7 +3614,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2017.pdf
     kind: proof
     tracks: [combinatorics, algebra]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [recurrences]
     solutionUrl: https://kskedlaya.org/putnam-archive/2017s.pdf
@@ -3624,7 +3624,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2017.pdf
     kind: proof
     tracks: [combinatorics]
-    level: 6
+    level: 9
     difficulty: 9
     solutionUrl: https://kskedlaya.org/putnam-archive/2017s.pdf
   - id: putnam-2017-b1
@@ -3633,7 +3633,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2017.pdf
     kind: proof
     tracks: [geometry]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [coordinates-and-vectors]
     solutionUrl: https://kskedlaya.org/putnam-archive/2017s.pdf
@@ -3651,7 +3651,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2017.pdf
     kind: proof
     tracks: [number-theory]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [parity]
     solutionUrl: https://kskedlaya.org/putnam-archive/2017s.pdf
@@ -3669,7 +3669,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2017.pdf
     kind: proof
     tracks: [analysis, number-theory]
-    level: 5
+    level: 8
     difficulty: 8
     solutionUrl: https://kskedlaya.org/putnam-archive/2017s.pdf
   - id: putnam-2017-b4
@@ -3678,7 +3678,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2017.pdf
     kind: proof
     tracks: [analysis]
-    level: 5
+    level: 8
     difficulty: 8
     solutionUrl: https://kskedlaya.org/putnam-archive/2017s.pdf
   - id: putnam-2017-b5
@@ -3687,7 +3687,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2017.pdf
     kind: proof
     tracks: [geometry]
-    level: 6
+    level: 9
     difficulty: 9
     solutionUrl: https://kskedlaya.org/putnam-archive/2017s.pdf
   - id: putnam-2017-b6
@@ -3696,7 +3696,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2017.pdf
     kind: proof
     tracks: [number-theory, combinatorics]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [inclusion-exclusion, symmetry-and-transformations]
     solutionUrl: https://kskedlaya.org/putnam-archive/2017s.pdf
@@ -3706,7 +3706,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2018.pdf
     kind: proof
     tracks: [number-theory]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [residues-and-orders]
     solutionUrl: https://kskedlaya.org/putnam-archive/2018s.pdf
@@ -3724,7 +3724,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2018.pdf
     kind: proof
     tracks: [linear-algebra]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [rank-and-determinant]
     solutionUrl: https://kskedlaya.org/putnam-archive/2018s.pdf
@@ -3744,7 +3744,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2018.pdf
     kind: proof
     tracks: [analysis, algebra]
-    level: 5
+    level: 8
     difficulty: 8
     solutionUrl: https://kskedlaya.org/putnam-archive/2018s.pdf
   - id: putnam-2018-a4
@@ -3753,7 +3753,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2018.pdf
     kind: proof
     tracks: [algebra, number-theory]
-    level: 5
+    level: 8
     difficulty: 8
     solutionUrl: https://kskedlaya.org/putnam-archive/2018s.pdf
   - id: putnam-2018-a5
@@ -3762,7 +3762,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2018.pdf
     kind: proof
     tracks: [analysis]
-    level: 6
+    level: 9
     difficulty: 9
     solutionUrl: https://kskedlaya.org/putnam-archive/2018s.pdf
   - id: putnam-2018-a6
@@ -3771,7 +3771,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2018.pdf
     kind: proof
     tracks: [geometry, algebra]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [coordinates-and-vectors]
     solutionUrl: https://kskedlaya.org/putnam-archive/2018s.pdf
@@ -3781,7 +3781,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2018.pdf
     kind: proof
     tracks: [combinatorics, algebra]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [parity]
     solutionUrl: https://kskedlaya.org/putnam-archive/2018s.pdf
@@ -3801,7 +3801,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2018.pdf
     kind: proof
     tracks: [algebra]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [telescoping]
     solutionUrl: https://kskedlaya.org/putnam-archive/2018s.pdf
@@ -3818,7 +3818,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2018.pdf
     kind: proof
     tracks: [number-theory]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [residues-and-orders]
     solutionUrl: https://kskedlaya.org/putnam-archive/2018s.pdf
@@ -3828,7 +3828,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2018.pdf
     kind: proof
     tracks: [algebra, analysis]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [recurrences]
     solutionUrl: https://kskedlaya.org/putnam-archive/2018s.pdf
@@ -3838,7 +3838,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2018.pdf
     kind: proof
     tracks: [analysis, linear-algebra]
-    level: 6
+    level: 9
     difficulty: 9
     solutionUrl: https://kskedlaya.org/putnam-archive/2018s.pdf
   - id: putnam-2018-b6
@@ -3847,7 +3847,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2018.pdf
     kind: proof
     tracks: [combinatorics, analysis]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [generating-functions]
     solutionUrl: https://kskedlaya.org/putnam-archive/2018s.pdf
@@ -3857,7 +3857,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2019.pdf
     kind: proof
     tracks: [number-theory, algebra]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [residues-and-orders]
     solutionUrl: https://kskedlaya.org/putnam-archive/2019s.pdf
@@ -3874,7 +3874,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2019.pdf
     kind: proof
     tracks: [geometry]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [coordinates-and-vectors]
     solutionUrl: https://kskedlaya.org/putnam-archive/2019s.pdf
@@ -3893,7 +3893,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2019.pdf
     kind: proof
     tracks: [algebra, analysis]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [vieta, am-gm]
     solutionUrl: https://kskedlaya.org/putnam-archive/2019s.pdf
@@ -3903,7 +3903,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2019.pdf
     kind: proof
     tracks: [analysis]
-    level: 5
+    level: 8
     difficulty: 8
     solutionUrl: https://kskedlaya.org/putnam-archive/2019s.pdf
   - id: putnam-2019-a5
@@ -3912,7 +3912,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2019.pdf
     kind: proof
     tracks: [number-theory, algebra]
-    level: 6
+    level: 9
     difficulty: 9
     solutionUrl: https://kskedlaya.org/putnam-archive/2019s.pdf
   - id: putnam-2019-a6
@@ -3921,7 +3921,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2019.pdf
     kind: proof
     tracks: [analysis]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [mean-value-theorem]
     solutionUrl: https://kskedlaya.org/putnam-archive/2019s.pdf
@@ -3931,7 +3931,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2019.pdf
     kind: proof
     tracks: [combinatorics, number-theory]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [residues-and-orders]
     solutionUrl: https://kskedlaya.org/putnam-archive/2019s.pdf
@@ -3950,7 +3950,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2019.pdf
     kind: proof
     tracks: [analysis]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [telescoping]
     solutionUrl: https://kskedlaya.org/putnam-archive/2019s.pdf
@@ -3968,7 +3968,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2019.pdf
     kind: proof
     tracks: [linear-algebra]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [rank-and-determinant]
     solutionUrl: https://kskedlaya.org/putnam-archive/2019s.pdf
@@ -3978,7 +3978,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2019.pdf
     kind: proof
     tracks: [analysis]
-    level: 5
+    level: 8
     difficulty: 8
     solutionUrl: https://kskedlaya.org/putnam-archive/2019s.pdf
   - id: putnam-2019-b5
@@ -3987,7 +3987,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2019.pdf
     kind: proof
     tracks: [algebra]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [interpolation]
     solutionUrl: https://kskedlaya.org/putnam-archive/2019s.pdf
@@ -3997,7 +3997,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2019.pdf
     kind: proof
     tracks: [combinatorics, number-theory]
-    level: 6
+    level: 9
     difficulty: 9
     solutionUrl: https://kskedlaya.org/putnam-archive/2019s.pdf
   - id: putnam-2020-a1
@@ -4006,7 +4006,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2020.pdf
     kind: proof
     tracks: [number-theory, combinatorics]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [residues-and-orders]
     solutionUrl: https://kskedlaya.org/putnam-archive/2020s.pdf
@@ -4026,7 +4026,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2020.pdf
     kind: proof
     tracks: [combinatorics, algebra]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [recurrences]
     solutionUrl: https://kskedlaya.org/putnam-archive/2020s.pdf
@@ -4044,7 +4044,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2020.pdf
     kind: proof
     tracks: [analysis]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [monotone-bounded-sequences]
     solutionUrl: https://kskedlaya.org/putnam-archive/2020s.pdf
@@ -4054,7 +4054,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2020.pdf
     kind: proof
     tracks: [combinatorics, analysis]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [recurrences]
     solutionUrl: https://kskedlaya.org/putnam-archive/2020s.pdf
@@ -4064,7 +4064,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2020.pdf
     kind: proof
     tracks: [number-theory, combinatorics]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [recurrences]
     solutionUrl: https://kskedlaya.org/putnam-archive/2020s.pdf
@@ -4074,7 +4074,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2020.pdf
     kind: proof
     tracks: [analysis]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [monotone-bounded-sequences]
     solutionUrl: https://kskedlaya.org/putnam-archive/2020s.pdf
@@ -4084,7 +4084,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2020.pdf
     kind: proof
     tracks: [number-theory, algebra]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [generating-functions]
     solutionUrl: https://kskedlaya.org/putnam-archive/2020s.pdf
@@ -4104,7 +4104,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2020.pdf
     kind: proof
     tracks: [combinatorics]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [symmetry-and-transformations]
     solutionUrl: https://kskedlaya.org/putnam-archive/2020s.pdf
@@ -4126,7 +4126,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2020.pdf
     kind: proof
     tracks: [analysis]
-    level: 5
+    level: 8
     difficulty: 8
     solutionUrl: https://kskedlaya.org/putnam-archive/2020s.pdf
   - id: putnam-2020-b4
@@ -4135,7 +4135,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2020.pdf
     kind: proof
     tracks: [combinatorics, algebra]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [bijections, symmetry-and-transformations]
     solutionUrl: https://kskedlaya.org/putnam-archive/2020s.pdf
@@ -4145,7 +4145,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2020.pdf
     kind: proof
     tracks: [algebra]
-    level: 6
+    level: 9
     difficulty: 9
     solutionUrl: https://kskedlaya.org/putnam-archive/2020s.pdf
   - id: putnam-2020-b6
@@ -4154,7 +4154,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2020.pdf
     kind: proof
     tracks: [number-theory, combinatorics]
-    level: 6
+    level: 9
     difficulty: 9
     solutionUrl: https://kskedlaya.org/putnam-archive/2020s.pdf
   - id: putnam-2021-a1
@@ -4163,7 +4163,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2021.pdf
     kind: proof
     tracks: [number-theory, combinatorics]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [parity]
     solutionUrl: https://kskedlaya.org/putnam-archive/2021s.pdf
@@ -4181,7 +4181,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2021.pdf
     kind: proof
     tracks: [analysis]
-    level: 4
+    level: 7
     difficulty: 7
     solutionUrl: https://kskedlaya.org/putnam-archive/2021s.pdf
     hints:
@@ -4197,7 +4197,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2021.pdf
     kind: proof
     tracks: [number-theory, geometry]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [coordinates-and-vectors]
     solutionUrl: https://kskedlaya.org/putnam-archive/2021s.pdf
@@ -4207,7 +4207,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2021.pdf
     kind: proof
     tracks: [analysis]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [symmetry-and-transformations]
     solutionUrl: https://kskedlaya.org/putnam-archive/2021s.pdf
@@ -4217,7 +4217,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2021.pdf
     kind: proof
     tracks: [number-theory]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [residues-and-orders]
     solutionUrl: https://kskedlaya.org/putnam-archive/2021s.pdf
@@ -4227,7 +4227,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2021.pdf
     kind: proof
     tracks: [algebra, number-theory]
-    level: 6
+    level: 9
     difficulty: 9
     solutionUrl: https://kskedlaya.org/putnam-archive/2021s.pdf
   - id: putnam-2021-b1
@@ -4236,7 +4236,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2021.pdf
     kind: proof
     tracks: [geometry, analysis]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [coordinates-and-vectors]
     solutionUrl: https://kskedlaya.org/putnam-archive/2021s.pdf
@@ -4256,7 +4256,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2021.pdf
     kind: proof
     tracks: [analysis]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [am-gm]
     solutionUrl: https://kskedlaya.org/putnam-archive/2021s.pdf
@@ -4275,7 +4275,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2021.pdf
     kind: proof
     tracks: [analysis]
-    level: 5
+    level: 8
     difficulty: 8
     solutionUrl: https://kskedlaya.org/putnam-archive/2021s.pdf
   - id: putnam-2021-b4
@@ -4284,7 +4284,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2021.pdf
     kind: proof
     tracks: [number-theory]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [residues-and-orders]
     solutionUrl: https://kskedlaya.org/putnam-archive/2021s.pdf
@@ -4294,7 +4294,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2021.pdf
     kind: proof
     tracks: [linear-algebra]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [rank-and-determinant]
     solutionUrl: https://kskedlaya.org/putnam-archive/2021s.pdf
@@ -4304,7 +4304,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2021.pdf
     kind: proof
     tracks: [analysis, combinatorics]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [recurrences]
     solutionUrl: https://kskedlaya.org/putnam-archive/2021s.pdf
@@ -4314,7 +4314,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2022.pdf
     kind: proof
     tracks: [analysis]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [symmetry-and-transformations]
     solutionUrl: https://kskedlaya.org/putnam-archive/2022s.pdf
@@ -4335,7 +4335,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2022.pdf
     kind: proof
     tracks: [algebra]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [induction-minimal-counterexample]
     solutionUrl: https://kskedlaya.org/putnam-archive/2022s.pdf
@@ -4356,7 +4356,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2022.pdf
     kind: proof
     tracks: [number-theory, algebra]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [recurrences]
     solutionUrl: https://kskedlaya.org/putnam-archive/2022s.pdf
@@ -4366,7 +4366,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2022.pdf
     kind: proof
     tracks: [analysis, combinatorics]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [linearity-of-expectation]
     solutionUrl: https://kskedlaya.org/putnam-archive/2022s.pdf
@@ -4376,7 +4376,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2022.pdf
     kind: proof
     tracks: [combinatorics]
-    level: 6
+    level: 9
     difficulty: 9
     solutionUrl: https://kskedlaya.org/putnam-archive/2022s.pdf
   - id: putnam-2022-a6
@@ -4385,7 +4385,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2022.pdf
     kind: proof
     tracks: [algebra, analysis]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [roots-of-unity]
     solutionUrl: https://kskedlaya.org/putnam-archive/2022s.pdf
@@ -4395,7 +4395,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2022.pdf
     kind: proof
     tracks: [analysis, number-theory]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [p-adic-valuation]
     solutionUrl: https://kskedlaya.org/putnam-archive/2022s.pdf
@@ -4413,7 +4413,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2022.pdf
     kind: proof
     tracks: [linear-algebra, geometry]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [coordinates-and-vectors]
     solutionUrl: https://kskedlaya.org/putnam-archive/2022s.pdf
@@ -4434,7 +4434,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2022.pdf
     kind: proof
     tracks: [combinatorics]
-    level: 5
+    level: 8
     difficulty: 8
     solutionUrl: https://kskedlaya.org/putnam-archive/2022s.pdf
   - id: putnam-2022-b4
@@ -4443,7 +4443,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2022.pdf
     kind: proof
     tracks: [algebra, combinatorics]
-    level: 5
+    level: 8
     difficulty: 8
     solutionUrl: https://kskedlaya.org/putnam-archive/2022s.pdf
   - id: putnam-2022-b5
@@ -4452,7 +4452,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2022.pdf
     kind: proof
     tracks: [combinatorics, analysis]
-    level: 6
+    level: 9
     difficulty: 9
     solutionUrl: https://kskedlaya.org/putnam-archive/2022s.pdf
   - id: putnam-2022-b6
@@ -4461,7 +4461,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2022.pdf
     kind: proof
     tracks: [algebra, analysis]
-    level: 6
+    level: 9
     difficulty: 9
     solutionUrl: https://kskedlaya.org/putnam-archive/2022s.pdf
   - id: putnam-2023-a1
@@ -4470,7 +4470,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2023.pdf
     kind: proof
     tracks: [analysis]
-    level: 4
+    level: 7
     difficulty: 7
     solutionUrl: https://kskedlaya.org/putnam-archive/2023s.pdf
     hints:
@@ -4486,7 +4486,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2023.pdf
     kind: proof
     tracks: [algebra]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [vieta]
     solutionUrl: https://kskedlaya.org/putnam-archive/2023s.pdf
@@ -4505,7 +4505,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2023.pdf
     kind: proof
     tracks: [analysis]
-    level: 5
+    level: 8
     difficulty: 8
     solutionUrl: https://kskedlaya.org/putnam-archive/2023s.pdf
   - id: putnam-2023-a4
@@ -4514,7 +4514,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2023.pdf
     kind: proof
     tracks: [linear-algebra, analysis]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [coordinates-and-vectors]
     solutionUrl: https://kskedlaya.org/putnam-archive/2023s.pdf
@@ -4524,7 +4524,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2023.pdf
     kind: proof
     tracks: [algebra, combinatorics]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [generating-functions]
     solutionUrl: https://kskedlaya.org/putnam-archive/2023s.pdf
@@ -4534,7 +4534,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2023.pdf
     kind: proof
     tracks: [combinatorics]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [parity, symmetry-and-transformations]
     solutionUrl: https://kskedlaya.org/putnam-archive/2023s.pdf
@@ -4544,7 +4544,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2023.pdf
     kind: proof
     tracks: [combinatorics]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [bijections, working-backward]
     solutionUrl: https://kskedlaya.org/putnam-archive/2023s.pdf
@@ -4564,7 +4564,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2023.pdf
     kind: proof
     tracks: [number-theory]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [residues-and-orders]
     solutionUrl: https://kskedlaya.org/putnam-archive/2023s.pdf
@@ -4583,7 +4583,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2023.pdf
     kind: proof
     tracks: [combinatorics, analysis]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [linearity-of-expectation]
     solutionUrl: https://kskedlaya.org/putnam-archive/2023s.pdf
@@ -4593,7 +4593,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2023.pdf
     kind: proof
     tracks: [analysis, algebra]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [cauchy-schwarz-engel]
     solutionUrl: https://kskedlaya.org/putnam-archive/2023s.pdf
@@ -4603,7 +4603,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2023.pdf
     kind: proof
     tracks: [number-theory, combinatorics]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [residues-and-orders]
     solutionUrl: https://kskedlaya.org/putnam-archive/2023s.pdf
@@ -4613,7 +4613,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2023.pdf
     kind: proof
     tracks: [linear-algebra, number-theory]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [rank-and-determinant]
     solutionUrl: https://kskedlaya.org/putnam-archive/2023s.pdf
@@ -4623,7 +4623,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2024.pdf
     kind: proof
     tracks: [number-theory]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [residues-and-orders, descent]
     solutionUrl: https://kskedlaya.org/putnam-archive/2024s.pdf
@@ -4643,7 +4643,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2024.pdf
     kind: proof
     tracks: [algebra]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [polynomial-remainder]
     solutionUrl: https://kskedlaya.org/putnam-archive/2024s.pdf
@@ -4661,7 +4661,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2024.pdf
     kind: proof
     tracks: [combinatorics]
-    level: 5
+    level: 8
     difficulty: 8
     solutionUrl: https://kskedlaya.org/putnam-archive/2024s.pdf
   - id: putnam-2024-a4
@@ -4670,7 +4670,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2024.pdf
     kind: proof
     tracks: [number-theory]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [residues-and-orders]
     solutionUrl: https://kskedlaya.org/putnam-archive/2024s.pdf
@@ -4680,7 +4680,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2024.pdf
     kind: proof
     tracks: [geometry, analysis]
-    level: 6
+    level: 9
     difficulty: 9
     solutionUrl: https://kskedlaya.org/putnam-archive/2024s.pdf
   - id: putnam-2024-a6
@@ -4689,7 +4689,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2024.pdf
     kind: proof
     tracks: [linear-algebra, algebra]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [rank-and-determinant, generating-functions]
     solutionUrl: https://kskedlaya.org/putnam-archive/2024s.pdf
@@ -4699,7 +4699,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2024.pdf
     kind: proof
     tracks: [combinatorics, algebra]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [double-counting]
     solutionUrl: https://kskedlaya.org/putnam-archive/2024s.pdf
@@ -4720,7 +4720,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2024.pdf
     kind: proof
     tracks: [geometry]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [invariants-and-colouring, symmetry-and-transformations]
     solutionUrl: https://kskedlaya.org/putnam-archive/2024s.pdf
@@ -4741,7 +4741,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2024.pdf
     kind: proof
     tracks: [analysis]
-    level: 5
+    level: 8
     difficulty: 8
     solutionUrl: https://kskedlaya.org/putnam-archive/2024s.pdf
   - id: putnam-2024-b4
@@ -4750,7 +4750,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2024.pdf
     kind: proof
     tracks: [analysis, linear-algebra]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [linearity-of-expectation, recurrences]
     solutionUrl: https://kskedlaya.org/putnam-archive/2024s.pdf
@@ -4760,7 +4760,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2024.pdf
     kind: proof
     tracks: [combinatorics, algebra]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [bijections]
     solutionUrl: https://kskedlaya.org/putnam-archive/2024s.pdf
@@ -4770,7 +4770,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2024.pdf
     kind: proof
     tracks: [analysis]
-    level: 6
+    level: 9
     difficulty: 9
     solutionUrl: https://kskedlaya.org/putnam-archive/2024s.pdf
   - id: putnam-2025-a1
@@ -4779,7 +4779,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2025.pdf
     kind: proof
     tracks: [number-theory]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [descent]
     solutionUrl: https://kskedlaya.org/putnam-archive/2025s.pdf
@@ -4798,7 +4798,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2025.pdf
     kind: proof
     tracks: [analysis]
-    level: 4
+    level: 7
     difficulty: 7
     solutionUrl: https://kskedlaya.org/putnam-archive/2025s.pdf
     hints:
@@ -4816,7 +4816,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2025.pdf
     kind: proof
     tracks: [combinatorics]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [graph-encoding]
     solutionUrl: https://kskedlaya.org/putnam-archive/2025s.pdf
@@ -4826,7 +4826,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2025.pdf
     kind: proof
     tracks: [linear-algebra]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [rank-and-determinant]
     solutionUrl: https://kskedlaya.org/putnam-archive/2025s.pdf
@@ -4836,7 +4836,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2025.pdf
     kind: proof
     tracks: [combinatorics]
-    level: 6
+    level: 9
     difficulty: 9
     solutionUrl: https://kskedlaya.org/putnam-archive/2025s.pdf
   - id: putnam-2025-a6
@@ -4845,7 +4845,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2025.pdf
     kind: proof
     tracks: [number-theory, algebra]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [p-adic-valuation, recurrences]
     solutionUrl: https://kskedlaya.org/putnam-archive/2025s.pdf
@@ -4855,7 +4855,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2025.pdf
     kind: proof
     tracks: [geometry]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [symmetry-and-transformations]
     solutionUrl: https://kskedlaya.org/putnam-archive/2025s.pdf
@@ -4878,7 +4878,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2025.pdf
     kind: proof
     tracks: [analysis]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [symmetry-and-transformations]
     solutionUrl: https://kskedlaya.org/putnam-archive/2025s.pdf
@@ -4899,7 +4899,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2025.pdf
     kind: proof
     tracks: [number-theory]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [residues-and-orders, induction-minimal-counterexample]
     solutionUrl: https://kskedlaya.org/putnam-archive/2025s.pdf
@@ -4909,7 +4909,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2025.pdf
     kind: proof
     tracks: [combinatorics]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [induction-minimal-counterexample]
     solutionUrl: https://kskedlaya.org/putnam-archive/2025s.pdf
@@ -4919,7 +4919,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2025.pdf
     kind: proof
     tracks: [number-theory, combinatorics]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [bijections]
     solutionUrl: https://kskedlaya.org/putnam-archive/2025s.pdf
@@ -4929,7 +4929,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2025.pdf
     kind: proof
     tracks: [analysis]
-    level: 6
+    level: 9
     difficulty: 9
     solutionUrl: https://kskedlaya.org/putnam-archive/2025s.pdf
   - id: putnam-2026-a1
@@ -4938,7 +4938,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2026.pdf
     kind: proof
     tracks: [number-theory]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [residues-and-orders]
   - id: putnam-2026-a2
@@ -4947,7 +4947,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2026.pdf
     kind: proof
     tracks: [linear-algebra, combinatorics]
-    level: 5
+    level: 8
     difficulty: 8
   - id: putnam-2026-a3
     source: putnam
@@ -4955,7 +4955,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2026.pdf
     kind: proof
     tracks: [analysis]
-    level: 6
+    level: 9
     difficulty: 9
   - id: putnam-2026-b1
     source: putnam
@@ -4963,7 +4963,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2026.pdf
     kind: proof
     tracks: [combinatorics, algebra]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [roots-of-unity]
   - id: putnam-2026-b2
@@ -4972,7 +4972,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2026.pdf
     kind: proof
     tracks: [number-theory]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [residues-and-orders]
   - id: putnam-2026-b3
@@ -4981,7 +4981,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2026.pdf
     kind: proof
     tracks: [combinatorics]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [double-counting]
   - id: putnam-2026-c1
@@ -4990,7 +4990,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2026.pdf
     kind: proof
     tracks: [number-theory, combinatorics]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [p-adic-valuation]
   - id: putnam-2026-c2
@@ -4999,7 +4999,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2026.pdf
     kind: proof
     tracks: [analysis]
-    level: 5
+    level: 8
     difficulty: 8
   - id: putnam-2026-c3
     source: putnam
@@ -5007,7 +5007,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2026.pdf
     kind: proof
     tracks: [combinatorics, geometry]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [invariants-and-colouring]
   - id: putnam-2026-d1
@@ -5016,7 +5016,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2026.pdf
     kind: proof
     tracks: [geometry, analysis]
-    level: 4
+    level: 7
     difficulty: 7
     techniques: [coordinates-and-vectors, telescoping]
   - id: putnam-2026-d2
@@ -5025,7 +5025,7 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2026.pdf
     kind: proof
     tracks: [number-theory, combinatorics]
-    level: 5
+    level: 8
     difficulty: 8
     techniques: [symmetry-and-transformations]
   - id: putnam-2026-d3
@@ -5034,6 +5034,6 @@ problems:
     where: https://kskedlaya.org/putnam-archive/2026.pdf
     kind: proof
     tracks: [combinatorics]
-    level: 6
+    level: 9
     difficulty: 9
     techniques: [graph-encoding]

@@ -8,7 +8,7 @@ problems:
     kind: answer
     answer: '36'
     tracks: [algebra]
-    level: 2
+    level: 3
     rating: 1375
     techniques: []
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2014_AIME_I_Problems/Problem_6
@@ -26,7 +26,7 @@ problems:
     kind: answer
     answer: '21'
     tracks: [algebra]
-    level: 2
+    level: 4
     rating: 1430
     techniques: [telescoping]
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2014_AIME_II_Problems/Problem_7
@@ -43,7 +43,7 @@ problems:
     kind: answer
     answer: '401'
     tracks: [number-theory]
-    level: 2
+    level: 4
     rating: 1430
     techniques: [p-adic-valuation]
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2009_AIME_II_Problems/Problem_7
@@ -63,7 +63,7 @@ problems:
     kind: answer
     answer: '945'
     tracks: [number-theory]
-    level: 2
+    level: 4
     rating: 1430
     techniques: [residues-and-orders]
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2013_AIME_II_Problems/Problem_7
@@ -82,7 +82,7 @@ problems:
     kind: answer
     answer: '106'
     tracks: [combinatorics]
-    level: 2
+    level: 5
     rating: 1545
     techniques: [inclusion-exclusion]
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2013_AIME_II_Problems/Problem_9
@@ -100,7 +100,7 @@ problems:
     kind: answer
     answer: '167'
     tracks: [combinatorics]
-    level: 2
+    level: 3
     rating: 1375
     techniques: []
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2014_AIME_II_Problems/Problem_6
@@ -118,7 +118,7 @@ problems:
     kind: answer
     answer: '254'
     tracks: [geometry]
-    level: 2
+    level: 4
     rating: 1490
     techniques: []
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2014_AIME_II_Problems/Problem_8
@@ -137,7 +137,7 @@ problems:
     kind: answer
     answer: '147'
     tracks: [geometry]
-    level: 2
+    level: 5
     rating: 1600
     techniques: [roots-of-unity, complex-numbers-in-geometry]
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2014_AIME_II_Problems/Problem_10
@@ -155,7 +155,7 @@ problems:
     kind: answer
     answer: '350'
     tracks: [algebra]
-    level: 1
+    level: 2
     rating: 1190
     techniques: []
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2013_AIME_II_Problems/Problem_3
@@ -172,7 +172,7 @@ problems:
     kind: answer
     answer: '200'
     tracks: [number-theory]
-    level: 1
+    level: 2
     rating: 1190
     techniques: []
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2014_AIME_I_Problems/Problem_3
@@ -189,7 +189,7 @@ problems:
     kind: answer
     answer: '720'
     tracks: [geometry]
-    level: 1
+    level: 2
     rating: 1190
     techniques: []
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2014_AIME_II_Problems/Problem_3
@@ -206,7 +206,7 @@ problems:
     kind: answer
     answer: '76'
     tracks: [combinatorics]
-    level: 1
+    level: 2
     rating: 1130
     techniques: []
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2014_AIME_II_Problems/Problem_2
@@ -224,7 +224,7 @@ problems:
     kind: answer
     answer: '13'
     tracks: [geometry]
-    level: 2
+    level: 3
     rating: 1375
     techniques: []
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2016_AIME_I_Problems/Problem_6
@@ -243,7 +243,7 @@ problems:
     kind: answer
     answer: '378'
     tracks: [geometry]
-    level: 2
+    level: 4
     rating: 1490
     techniques: [coordinates-and-vectors]
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2022_AIME_I_Problems/Problem_8
@@ -265,7 +265,7 @@ problems:
     kind: answer
     answer: '504'
     tracks: [algebra]
-    level: 2
+    level: 5
     rating: 1600
     techniques: [recurrences]
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2016_AIME_I_Problems/Problem_10
@@ -285,7 +285,7 @@ problems:
     kind: answer
     answer: '738'
     tracks: [algebra]
-    level: 2
+    level: 5
     rating: 1545
     techniques: [vieta]
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2023_AIME_I_Problems/Problem_9
@@ -306,7 +306,7 @@ problems:
     kind: answer
     answer: '45'
     tracks: [number-theory]
-    level: 2
+    level: 5
     rating: 1545
     techniques: [recurrences, residues-and-orders]
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2017_AIME_I_Problems/Problem_9
@@ -324,7 +324,7 @@ problems:
     kind: answer
     answer: '289'
     tracks: [number-theory]
-    level: 2
+    level: 4
     rating: 1430
     techniques: [extremal-choice]
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2022_AIME_I_Problems/Problem_7
@@ -344,7 +344,7 @@ problems:
     kind: answer
     answer: '51'
     tracks: [combinatorics]
-    level: 2
+    level: 3
     rating: 1375
     techniques: [linearity-of-expectation]
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2023_AIME_I_Problems/Problem_6
@@ -363,7 +363,7 @@ problems:
     kind: answer
     answer: '247'
     tracks: [combinatorics]
-    level: 2
+    level: 5
     rating: 1545
     techniques: [parity]
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2022_AIME_I_Problems/Problem_9
@@ -381,7 +381,7 @@ problems:
     kind: answer
     answer: '564'
     tracks: [combinatorics]
-    level: 2
+    level: 4
     rating: 1430
     techniques: [double-counting, generating-functions]
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2017_AIME_I_Problems/Problem_7
@@ -415,7 +415,7 @@ problems:
     kind: answer
     answer: '62'
     tracks: [number-theory]
-    level: 1
+    level: 2
     rating: 1130
     techniques: [residues-and-orders]
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2017_AIME_I_Problems/Problem_2
@@ -449,7 +449,7 @@ problems:
     kind: answer
     answer: '803'
     tracks: [geometry]
-    level: 1
+    level: 3
     rating: 1245
     techniques: []
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2017_AIME_I_Problems/Problem_4
@@ -468,7 +468,7 @@ problems:
     kind: answer
     answer: '172'
     tracks: [combinatorics]
-    level: 3
+    level: 5
     rating: 1600
     techniques: [recurrences]
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2008_AIME_I_Problems/Problem_11
@@ -487,7 +487,7 @@ problems:
     kind: answer
     answer: '254'
     tracks: [geometry]
-    level: 3
+    level: 5
     rating: 1600
     techniques: []
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2008_AIME_II_Problems/Problem_11
@@ -507,7 +507,7 @@ problems:
     kind: answer
     answer: '125'
     tracks: [number-theory]
-    level: 3
+    level: 5
     rating: 1600
     techniques: []
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2009_AIME_II_Problems/Problem_11
@@ -527,7 +527,7 @@ problems:
     kind: answer
     answer: '7'
     tracks: [number-theory]
-    level: 3
+    level: 5
     rating: 1600
     techniques: [residues-and-orders]
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2011_AIME_I_Problems/Problem_11
@@ -546,7 +546,7 @@ problems:
     kind: answer
     answer: '330'
     tracks: [geometry]
-    level: 3
+    level: 6
     rating: 1715
     techniques: [coordinates-and-vectors]
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2011_AIME_I_Problems/Problem_13
@@ -565,7 +565,7 @@ problems:
     kind: answer
     answer: '310'
     tracks: [combinatorics]
-    level: 3
+    level: 5
     rating: 1655
     techniques: [bijections]
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2008_AIME_II_Problems/Problem_12
@@ -585,7 +585,7 @@ problems:
     kind: answer
     answer: '803'
     tracks: [combinatorics]
-    level: 3
+    level: 5
     rating: 1655
     techniques: [extremal-choice]
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2009_AIME_II_Problems/Problem_12
@@ -605,7 +605,7 @@ problems:
     kind: answer
     answer: '672'
     tracks: [geometry]
-    level: 3
+    level: 6
     rating: 1715
     techniques: [roots-of-unity]
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2009_AIME_II_Problems/Problem_13
@@ -626,7 +626,7 @@ problems:
     kind: answer
     answer: '40'
     tracks: [algebra]
-    level: 3
+    level: 6
     rating: 1715
     techniques: []
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2008_AIME_I_Problems/Problem_13
@@ -646,7 +646,7 @@ problems:
     kind: answer
     answer: '983'
     tracks: [algebra]
-    level: 3
+    level: 6
     rating: 1770
     techniques: [recurrences]
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2009_AIME_II_Problems/Problem_14
@@ -665,7 +665,7 @@ problems:
     kind: answer
     answer: '98'
     tracks: [algebra]
-    level: 3
+    level: 6
     rating: 1825
     techniques: [vieta]
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2011_AIME_I_Problems/Problem_15
@@ -684,7 +684,7 @@ problems:
     kind: answer
     answer: '181'
     tracks: [number-theory]
-    level: 3
+    level: 6
     rating: 1825
     techniques: []
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2008_AIME_II_Problems/Problem_15
@@ -702,7 +702,7 @@ problems:
     kind: answer
     answer: '273'
     tracks: [combinatorics]
-    level: 3
+    level: 6
     rating: 1715
     techniques: [recurrences, telescoping]
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2016_AIME_I_Problems/Problem_13
@@ -721,7 +721,7 @@ problems:
     kind: answer
     answer: '270'
     tracks: [geometry]
-    level: 3
+    level: 6
     rating: 1825
     techniques: []
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2016_AIME_I_Problems/Problem_15
@@ -739,7 +739,7 @@ problems:
     kind: answer
     answer: '360'
     tracks: [combinatorics]
-    level: 3
+    level: 5
     rating: 1600
     techniques: []
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2017_AIME_I_Problems/Problem_11
@@ -759,7 +759,7 @@ problems:
     kind: answer
     answer: '252'
     tracks: [combinatorics]
-    level: 3
+    level: 5
     rating: 1655
     techniques: []
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2017_AIME_I_Problems/Problem_12
@@ -778,7 +778,7 @@ problems:
     kind: answer
     answer: '896'
     tracks: [algebra]
-    level: 3
+    level: 6
     rating: 1770
     techniques: [residues-and-orders]
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2017_AIME_I_Problems/Problem_14
@@ -796,7 +796,7 @@ problems:
     kind: answer
     answer: '145'
     tracks: [geometry]
-    level: 3
+    level: 6
     rating: 1825
     techniques: [coordinates-and-vectors, cauchy-schwarz-engel]
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2017_AIME_I_Problems/Problem_15
@@ -814,7 +814,7 @@ problems:
     kind: answer
     answer: '245'
     tracks: [combinatorics]
-    level: 3
+    level: 5
     rating: 1655
     techniques: [double-counting]
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2022_AIME_I_Problems/Problem_12
@@ -832,7 +832,7 @@ problems:
     kind: answer
     answer: '392'
     tracks: [number-theory]
-    level: 3
+    level: 6
     rating: 1715
     techniques: [inclusion-exclusion]
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2022_AIME_I_Problems/Problem_13
@@ -850,7 +850,7 @@ problems:
     kind: answer
     answer: '33'
     tracks: [algebra]
-    level: 3
+    level: 6
     rating: 1825
     techniques: []
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2022_AIME_I_Problems/Problem_15
@@ -869,7 +869,7 @@ problems:
     kind: answer
     answer: '321'
     tracks: [algebra]
-    level: 3
+    level: 6
     rating: 1715
     techniques: [roots-of-unity]
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AIME_II_Problems/Problem_13
@@ -886,7 +886,7 @@ problems:
     kind: answer
     answer: '211'
     tracks: [number-theory]
-    level: 3
+    level: 6
     rating: 1770
     techniques: []
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AIME_II_Problems/Problem_14
@@ -905,7 +905,7 @@ problems:
     kind: answer
     answer: '19'
     tracks: [geometry]
-    level: 3
+    level: 5
     rating: 1655
     techniques: []
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AIME_II_Problems/Problem_12
@@ -925,7 +925,7 @@ problems:
     kind: answer
     answer: '248'
     tracks: [number-theory]
-    level: 3
+    level: 6
     rating: 1715
     techniques: [recurrences, residues-and-orders]
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AIME_II_Problems/Problem_13

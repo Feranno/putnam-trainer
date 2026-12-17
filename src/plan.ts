@@ -19,6 +19,9 @@ import {
   PROOF_GATE_GRADE,
   PROOF_ROUTE_WEEK,
   EARLY_WEEKS,
+  PROOF_GATE_LEVEL,
+  examTotalMinutes,
+  type Hat,
   type Track,
 } from "./rules.ts";
 import type { Problem } from "./content.ts";
@@ -26,6 +29,7 @@ import type { Settings, State } from "./state.ts";
 import { ancestorDepths, hasGraph } from "./graph.ts";
 import { buildQuiz, quizStatus } from "./quiz.ts";
 import { openQuiz } from "./replay.ts";
+import { nextExamOffer, openExam } from "./exams.ts";
 
 export type ReasonCode =
   | "least-recent-track"
@@ -41,7 +45,8 @@ export type ReasonCode =
   | "lesson"
   | "quiz"
   | "prerequisite-gap"
-  | "proof-gate";
+  | "proof-gate"
+  | "exam";
 
 export interface PlanReason {
   code: ReasonCode;
@@ -52,7 +57,7 @@ export interface PlanReason {
 }
 
 export interface PlanItem {
-  kind: "recall" | "frontier" | "stretch" | "resolve" | "parked" | "rewrite" | "knowledge" | "timed-packet" | "session" | "putnam-intro" | "lesson" | "skill-review" | "quiz";
+  kind: "recall" | "frontier" | "stretch" | "resolve" | "parked" | "rewrite" | "knowledge" | "timed-packet" | "session" | "putnam-intro" | "lesson" | "skill-review" | "quiz" | "exam";
   minutes: number;
   /** The learner may skip it; its minutes are not part of the day's budget. */
   optional?: boolean;
@@ -65,6 +70,9 @@ export interface PlanItem {
   techniqueIds?: string[];
   /** Another task that may take this one's place: a different problem the same rules would offer. */
   alternate?: { problemId: string; track: Track; expected: number };
+  /** An exam item: the hat it is for and the paper it would use. */
+  hat?: Hat;
+  paperId?: string;
   /** Two packets of three problems for a 90-minute session. */
   packets?: [string[], string[]];
 }
@@ -78,7 +86,8 @@ export interface TodayPlan {
   notices: string[];
 }
 
-export const dayMinutesFor = (s: Settings): number => Math.min(75, Math.max(30, Math.round((s.weeklyHours * 60) / 6)));
+/** The day's budget in minutes is the daily XP goal: one XP is about a minute of focused work. */
+export const dayMinutesFor = (s: Settings): number => s.dailyXpGoal;
 
 const problemMinutes = (p: Problem): number => problemMinutesOf(p.level);
 
@@ -140,7 +149,7 @@ function pickInBand(
   const rating = state.ratings[track].rating;
   let best: { problem: Problem; expected: number; dist: number } | undefined;
   for (const p of Object.values(state.catalog)) {
-    if (!p.tracks.includes(track) || state.byProblem[p.id]?.length || exclude.has(p.id)) continue;
+    if (p.exam || !p.tracks.includes(track) || state.byProblem[p.id]?.length || exclude.has(p.id)) continue;
     // Ladder-only practice serves its technique's lessons and reviews, never the daily frontier or stretch.
     if (p.ladderOnly) continue;
     if (!nodeOpen(state, track, p.level) || problemMinutes(p) > maxMinutes) continue;
@@ -168,6 +177,27 @@ function mondayOf(day: Day): Day {
  * rotates tracks, and never mentions streaks or speed.
  */
 export function plan(state: State, today: Day, settings: Settings = state.settings): TodayPlan {
+  const day = planDay(state, today, settings);
+  const exam = examItem(state, today);
+  return exam ? { ...day, items: [exam, ...day.items] } : day;
+}
+
+/**
+ * The exam that waits for you: the one in progress, or the lowest eligible hat's exam once no exam started in the
+ * last 7 days. It is optional and outside the day's minutes, and it comes first.
+ */
+function examItem(state: State, today: Day): PlanItem | undefined {
+  const open = openExam(state);
+  if (open?.hat) {
+    const paper = state.content.exams.find((p) => p.id === open.paperId);
+    return { kind: "exam", hat: open.hat, ...(open.paperId ? { paperId: open.paperId } : {}), packetId: open.id, problemIds: open.problemIds, minutes: paper ? examTotalMinutes(paper.contest) : 0, optional: true, reason: { code: "exam", expected: null, track: null, detail: "your exam is in progress: finish it, with no hints" } };
+  }
+  const offer = nextExamOffer(state, today);
+  if (!offer || offer.blocked || !offer.paper) return undefined;
+  return { kind: "exam", hat: offer.hat, paperId: offer.paper.id, problemIds: offer.paper.problemIds, minutes: examTotalMinutes(offer.paper.contest), optional: true, reason: { code: "exam", expected: null, track: null, detail: `the ${offer.hat} exam is open to you: ${offer.progress.have} of ${offer.progress.of} tracks have passed the level below it` } };
+}
+
+function planDay(state: State, today: Day, settings: Settings): TodayPlan {
   const view: State = settings === state.settings ? state : { ...state, settings };
   const week = state.startDay === undefined ? 1 : Math.floor(daysBetween(state.startDay, today) / 7) + 1;
   const dayMinutes = dayMinutesFor(settings);
@@ -223,7 +253,7 @@ export function plan(state: State, today: Day, settings: Settings = state.settin
   }
   const sessionDone = Object.values(view.packets).some((p) => p.kind === "session" && p.finishedAt && dayOf(p.finishedAt) >= mondayOf(today));
   if (week >= SESSION_START_WEEK && !sessionDone && weekdayMon0(today) >= settings.sessionDay) {
-    const packets = view.proofGate.open ? sessionPackets(view) : undefined;
+    const packets = sessionOpen(view) ? sessionPackets(view) : undefined;
     if (packets) {
       add(
         {
@@ -237,14 +267,14 @@ export function plan(state: State, today: Day, settings: Settings = state.settin
       );
       return { date: today, week, dayMinutes, items, notices };
     }
-    if (!view.proofGate.open) {
-      notices.push(`The weekly session waits for the proof gate: ${view.proofGate.have} of ${view.proofGate.need} written proofs are graded ${PROOF_GATE_GRADE} or more.`);
+    if (!sessionOpen(view)) {
+      notices.push(`The weekly session waits for a level-${PROOF_GATE_LEVEL} node to open: it needs the proof gate (${view.proofGate.have} of ${view.proofGate.need} written proofs graded ${PROOF_GATE_GRADE} or more) and three solves in the level-${PROOF_GATE_LEVEL - 1} node to its left.`);
     } else {
       notices.push("The weekly session needs one old Putnam half (six problems, none attempted yet) in content; none is intact.");
     }
   }
 
-  if (!view.placement.done && view.attemptOrder.length === 0) notices.push("Placement has not started: the first packet sets your starting nodes.");
+  if (view.settings.experience !== "none" && !view.placement.done && view.attemptOrder.length === 0) notices.push("Placement has not started: the first packet sets your starting nodes.");
 
   const dueFollowups = view.followups.filter((f) => f.dueDay <= today).sort((a, b) => (a.dueDay < b.dueDay ? -1 : a.dueDay > b.dueDay ? 1 : a.id < b.id ? -1 : 1));
 
@@ -348,7 +378,7 @@ export function plan(state: State, today: Day, settings: Settings = state.settin
   } else if (week >= SESSION_START_WEEK && view.resolveComparisons.length < WEEK8_RESOLVE_NEED) {
     const compared = new Set(view.resolveComparisons.map((c) => c.problemId));
     const p = Object.values(view.catalog)
-      .filter((c) => !planned.has(c.id) && !compared.has(c.id) && fits(c) && firstAttemptInWeek1(view, c.id))
+      .filter((c) => !c.exam && !planned.has(c.id) && !compared.has(c.id) && fits(c) && firstAttemptInWeek1(view, c.id))
       .sort((a, b) => (a.id < b.id ? -1 : 1))[0];
     if (p) take({ kind: "resolve", problemId: p.id, minutes: problemMinutes(p), reason: { code: "resolve-due", expected: expectedOf(p), track: trackOf(p), detail: "then-versus-now: re-solve a week-1 problem and compare time to first idea" } }, p.id);
   }
@@ -441,7 +471,7 @@ export function plan(state: State, today: Day, settings: Settings = state.settin
  */
 function putnamIntro(state: State, planned: ReadonlySet<string>): PlanItem | undefined {
   if (state.putnam.tried.length > 0) return undefined;
-  const open = Object.values(state.catalog).filter((p) => p.source === "putnam" && !state.byProblem[p.id]?.length && p.tracks.some((t) => nodeOpen(state, t, p.level)));
+  const open = Object.values(state.catalog).filter((p) => p.source === "putnam" && !p.exam && !state.byProblem[p.id]?.length && p.tracks.some((t) => nodeOpen(state, t, p.level)));
   if (open.some((p) => planned.has(p.id))) return undefined;
   // One entry per unlocked track, so the chance and the track named on the item always belong together.
   const options = open.flatMap((p) => p.tracks.filter((t) => nodeOpen(state, t, p.level)).map((track) => ({ p, track, chance: expectedScore(state.ratings[track].rating, p.rating) })));
@@ -466,14 +496,14 @@ function firstAttemptInWeek1(state: State, problemId: string): boolean {
 }
 
 /**
- * The next written proof below Putnam level that has not yet reached the gate grade, unattempted ones first and then
+ * The next written proof below the proof gate's level that has not yet reached the gate grade, unattempted ones first and then
  * those awaiting a rewrite, so a learner whose rating puts them out of the band still meets every gate proof.
  */
 function proofRoute(state: State, planned: ReadonlySet<string>): { problem: Problem; index: number } | undefined {
   if (state.proofGate.open) return undefined;
   const qualified = new Set(state.proofGate.grades.filter((g) => g.bestSolved >= PROOF_GATE_GRADE).map((g) => g.problemId));
   const open = Object.values(state.catalog)
-    .filter((p) => p.kind === "proof" && p.source !== "putnam" && p.level <= 3 && !qualified.has(p.id) && !planned.has(p.id))
+    .filter((p) => p.kind === "proof" && !p.exam && p.source !== "putnam" && p.level < PROOF_GATE_LEVEL && p.tracks.some((t) => nodeOpen(state, t, p.level)) && !qualified.has(p.id) && !planned.has(p.id))
     .sort((a, b) => Number((state.byProblem[a.id]?.length ?? 0) > 0) - Number((state.byProblem[b.id]?.length ?? 0) > 0) || a.rating - b.rating || (a.id < b.id ? -1 : 1));
   const problem = open[0];
   return problem && { problem, index: Math.min(qualified.size + 1, state.proofGate.need) };
@@ -485,6 +515,11 @@ function weakProof(state: State, planned: ReadonlySet<string>, fits: (p: Problem
   const g = weak[0];
   const p = g && state.catalog[g.problemId];
   return p && g ? { problem: p, grade: g.completed ? g.bestSolved : g.best, completed: g.completed } : undefined;
+}
+
+/** The weekly session needs a level-7 node open: the proof gate and the climb to the first Putnam level are behind you. */
+export function sessionOpen(state: State): boolean {
+  return state.nodes.some((n) => n.level === PROOF_GATE_LEVEL && (n.status === "unlocked" || n.status === "passed"));
 }
 
 /** The unfinished recorded session and the problems with no finished attempt of its own, so a reload resumes it instead of picking another half. */
@@ -506,7 +541,7 @@ function sessionPackets(state: State): [string[], string[]] | undefined {
   const halves = new Map<string, Map<number, Problem>>();
   for (const p of Object.values(state.catalog)) {
     const m = /^putnam-(\d{4})-([ab])([1-6])$/.exec(p.id);
-    if (p.source !== "putnam" || !m || state.byProblem[p.id]?.length) continue;
+    if (p.source !== "putnam" || p.exam || !m || state.byProblem[p.id]?.length) continue;
     const key = `${m[1]}-${m[2]}`;
     const slots = halves.get(key) ?? new Map<number, Problem>();
     slots.set(Number(m[3]), p);

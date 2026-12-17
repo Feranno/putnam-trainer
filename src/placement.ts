@@ -51,8 +51,8 @@ export function nextPlacementProblem(state: State): Problem | undefined {
     const order = [...wanted.entries()].sort((a, b) => a[1] - b[1] || (a[0] < b[0] ? -1 : 1));
     for (const [q] of order) {
       const pick = Object.values(state.catalog)
-        // Placement samples levels 1-3 of the contest problems: no Putnam problem and no ladder-only practice.
-        .filter((p) => p.source !== "putnam" && !p.ladderOnly && p.techniques.includes(q) && !asked.has(p.id) && !state.byProblem[p.id]?.length)
+        // Placement samples the contest problems of levels 1-6: no Putnam problem and no ladder-only practice.
+        .filter((p) => p.source !== "putnam" && !p.exam && !p.ladderOnly && p.techniques.includes(q) && !asked.has(p.id) && !state.byProblem[p.id]?.length)
         .sort((a, b) => a.rating - b.rating || (a.id < b.id ? -1 : 1))[0];
       if (pick) return pick;
     }
