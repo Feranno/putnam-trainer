@@ -63,7 +63,8 @@ export function nextStep(state: State, id: string, plan: TodayPlan): { text: str
     // The graph opens exactly what Today opens for that item.
     const related = new Set([...ancestorDepths(state.content.techniques, id).keys()]);
     const planned = plan?.items.find((i) => (i.kind === "lesson" || i.kind === "skill-review" || i.kind === "knowledge") && i.techniqueIds?.some((q) => related.has(q)));
-    const first = planned?.techniqueIds?.find((q) => related.has(q));
+    // The item's first technique, as Today opens it, even when a later tag is the one this node depends on.
+    const first = planned?.techniqueIds?.[0];
     const missing = gaps.map(([q]) => techName(state, q)).join(", ");
     if (planned && first) {
       const name = techName(state, first);

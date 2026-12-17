@@ -3,7 +3,7 @@ import type { PlanItem } from "../../plan.ts";
 import { hintUnlockMinutes, problemMinutes } from "../../rules.ts";
 import type { State } from "../../state.ts";
 import { xpOf } from "../../xp.ts";
-import { openAttemptFor, startAttempt } from "../actions.ts";
+import { openAttemptFor, startAttempt, timedPacketOf } from "../actions.ts";
 import { Button, Link, levelWord, minutesText, pct, techName, TRACK_NAME, useNow } from "../common.tsx";
 import { act, makeEvent, model, newId } from "../model.ts";
 import { clock } from "../clock.ts";
@@ -49,10 +49,10 @@ function TimedPacket({ item, state, packetId }: { item: PlanItem; state: State; 
   const planned = rec.problemIds.reduce((n, pid) => n + problemMinutes(state.catalog[pid]?.level ?? 1), 0);
   const elapsed = Math.max(0, (now - startedMs) / 60_000);
   const timeUp = !rec.finishedAt && elapsed >= planned;
-  // Only ordinary practice begun after the packet counts: quiz, session and placement work belongs to its own activity.
-  const endMs = startedMs + planned * 60_000;
+  // Only attempts the packet itself started count (their ids carry its id), and only work finished before the planned time is spent or the packet is closed, whichever is first.
+  const endMs = Math.min(startedMs + planned * 60_000, rec.finishedAt ? Date.parse(rec.finishedAt) : Number.POSITIVE_INFINITY);
   const finishedInTime = (a: { finishedAt?: string | undefined } | undefined): boolean => !!a?.finishedAt && Date.parse(a.finishedAt) <= endMs;
-  const own = (pid: string) => (state.byProblem[pid] ?? []).map((a) => state.attempts[a]).find((a) => a && a.mode === "learn" && a.activity !== "quiz" && a.packetId === undefined && Date.parse(a.startedAt) >= startedMs);
+  const own = (pid: string) => (state.byProblem[pid] ?? []).map((a) => state.attempts[a]).find((a) => a && a.mode === "learn" && timedPacketOf(state, a) === packetId);
   // The deadline is read when the button is pressed, not from the last render.
   const begin = async (pid: string): Promise<void> => {
     const st = model.value?.loaded.state;

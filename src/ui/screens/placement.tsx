@@ -91,7 +91,7 @@ export function Placement() {
   // The notation check comes before finishing, whether the packet is complete or ended early.
   const answered = checkAnswered(new Set(m.extras.drills.filter((d) => d.diagnostic).map((d) => d.drillId)));
   const checkOpen = !skipped && answered < CHECK_DRILLS.length && (pending.length === 0 || pl.results.length > 0);
-  const finish = (): Promise<void> => act([makeEvent("packet.finished", { packetId: pl.packetId })]);
+  const finish = async (): Promise<void> => void (await act([makeEvent("packet.finished", { packetId: pl.packetId })]));
   return (
     <section class="panel placement" aria-labelledby="pl-h">
       <span class="eyebrow">Placement in progress</span>

@@ -56,7 +56,7 @@ Hash routes: `#/today`, `#/problem/:attemptId`, `#/journal/:attemptId`, `#/lesso
 Press `g` then a letter to jump between them. Every action builds an event, replays it at once and sends it to the
 server. The event is written to a browser outbox (one per store kind) before anything is sent, so it survives a closed
 tab or a restart; sends are in order, only acknowledged ids leave the outbox, and it is retried every 5 seconds, when the
-browser comes back online and when the tab is shown again. The file server refuses bodies over 1 MB, so sends to it go in batches under 900 KB; a single proof version larger than that is not saved, is never shown as saved, and its text stays editable in the proof editor on this device. The browser store has no such limit. A "Not saved yet" bar shows while anything waits, and lines of
+browser comes back online and when the tab is shown again. The file server refuses bodies over 1 MB, so sends to it go in batches under 900 KB; a single proof version larger than that is not saved, is never shown as saved, and its text stays editable in the proof editor on this device. Any other entry that large, such as a journal or a finish line, is refused before anything is written: its form stays open with the text so it can be shortened. The browser store has no such limit. A "Not saved yet" bar shows while anything waits, and lines of
 the log that cannot be read are listed in a bar without changing the file. Screen preferences (theme, clock, problem
 layout, scene, quiz minutes) stay in `localStorage`, as do unsent proof drafts. After `npm run build` the server also
 serves `dist/` (`npm run server`). `npm run login-agent -- print|check|status` shows or lints a macOS launch agent that

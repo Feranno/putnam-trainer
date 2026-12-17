@@ -9,7 +9,7 @@ import { DrillPractice } from "./latex.tsx";
 
 function Flashcard({ card }: { card: RecallCard }) {
   const [shown, setShown] = useState(false);
-  const grade = (rating: 1 | 2 | 3 | 4): Promise<void> => act([makeEvent("review.graded", { cardId: card.id, rating })]);
+  const grade = async (rating: 1 | 2 | 3 | 4): Promise<void> => void (await act([makeEvent("review.graded", { cardId: card.id, rating })]));
   return (
     <li class="task">
       <p class="eyebrow">{card.kind === "technique" ? "Technique recall" : "First-move recall"}</p>

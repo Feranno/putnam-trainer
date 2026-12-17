@@ -55,7 +55,7 @@ function previousProof(attemptId: string, problemId: string) {
 }
 
 /** Every saved version of an attempt's proof, newest first; shown on a finished attempt. */
-export function ProofHistory({ attemptId }: { attemptId: string }) {
+export function ProofHistory({ attemptId, assessment = false }: { attemptId: string; assessment?: boolean }) {
   const m = model.value;
   const drafts = m?.extras.drafts[attemptId] ?? [];
   // Text that never reached the log (for example one too large to store) stays editable here, after the attempt is finished too.
@@ -64,7 +64,7 @@ export function ProofHistory({ attemptId }: { attemptId: string }) {
   if (drafts.length === 0 && !unsavedText) return null;
   return (
     <>
-      {unsavedText && problem ? <ProofEditor attemptId={attemptId} problem={problem} /> : null}
+      {unsavedText && problem ? <ProofEditor attemptId={attemptId} problem={problem} assessment={assessment} /> : null}
       <ProofVersions drafts={drafts} />
     </>
   );

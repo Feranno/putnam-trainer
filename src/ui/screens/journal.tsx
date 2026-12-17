@@ -22,8 +22,8 @@ export function JournalScreen({ attemptId }: { attemptId: string }) {
   if (!a || !p) return <section class="panel"><p>This attempt is not in your log.</p><Link to="today">Back to Today</Link></section>;
   const tags = state.tricks.map((t) => t.tag);
   const save = async (): Promise<void> => {
-    await act([makeEvent("journal.saved", { attemptId, ...Object.fromEntries(FIELDS.map(([k]) => [k, (v[k] ?? "").trim()])) })]);
-    go("today");
+    const saved = await act([makeEvent("journal.saved", { attemptId, ...Object.fromEntries(FIELDS.map(([k]) => [k, (v[k] ?? "").trim()])) })]);
+    if (saved) go("today");
   };
   return (
     <form class="panel journal" onSubmit={(e) => { e.preventDefault(); void save(); }}>

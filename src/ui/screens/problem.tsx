@@ -4,6 +4,7 @@ import { workingMinutes } from "../../replay.ts";
 import { canOpenSolution, canRevealHint, hintUnlockMinutes, problemMinutes, MISS_TYPES, solutionUnlockMinutes, type MissType } from "../../rules.ts";
 import type { AttemptRecord, State } from "../../state.ts";
 import { Button, Link, levelWord, Md, minutesText, SafeLink, techName, TRACK_NAME, useNow } from "../common.tsx";
+import { timedPacketOf } from "../actions.ts";
 import { clock, localIso } from "../clock.ts";
 import { act, makeEvent, model } from "../model.ts";
 import { prefs, setPref } from "../prefs.ts";
@@ -51,7 +52,7 @@ function Finish({ a, p, grade, stuck, answerOk, locked, onDone }: { a: AttemptRe
     const stuckOn = stuck.trim();
     // Typed proof text not yet saved as a version is saved with the finish, so no draft is lost.
     const pending = p.kind === "proof" ? pendingProofEvent(a.id) : undefined;
-    await act([
+    const saved = await act([
       ...(pending ? [pending] : []),
       makeEvent("attempt.finished", {
         attemptId: a.id,
@@ -62,7 +63,7 @@ function Finish({ a, p, grade, stuck, answerOk, locked, onDone }: { a: AttemptRe
         ...(stuckOn ? { stuckOn } : {}),
       }),
     ]);
-    onDone(outcome);
+    if (saved) onDone(outcome);
   };
   return (
     <section class="panel finish" aria-labelledby="fin-h">
@@ -119,7 +120,7 @@ function TimedBanner({ state, packetId, now }: { state: State; packetId: string;
   return <p class="notice" role="status">Triage packet: {left > 0 ? `${minutesText(left)} of ${planned} planned minutes left.` : "the planned time is spent. Finishing now counts as practice, not as part of the packet."}</p>;
 }
 
-export function ProblemScreen({ attemptId, from, packet: timedId }: { attemptId: string; from: string | null; packet?: string | null }) {
+export function ProblemScreen({ attemptId, from }: { attemptId: string; from: string | null }) {
   const m = model.value;
   const now = useNow(1000);
   const [answer, setAnswer] = useState("");
@@ -129,6 +130,7 @@ export function ProblemScreen({ attemptId, from, packet: timedId }: { attemptId:
   const a = m?.loaded.state.attempts[attemptId];
   const p = a && m?.loaded.state.catalog[a.problemId];
   const paused = !!a && a.workStartedMs === null && !a.finishedAt;
+  const timedId = a && m ? timedPacketOf(m.loaded.state, a) : undefined;
 
   // The same rule the visible controls follow: a quiz or a session gives no hints, and a problem with none written has none to reveal.
   const noHints = !!a && (a.activity === "quiz" || a.mode === "session");
@@ -274,7 +276,7 @@ export function ProblemScreen({ attemptId, from, packet: timedId }: { attemptId:
             </section>
           </>
         ) : null}
-        {finished && p.kind === "proof" ? <ProofHistory attemptId={a.id} /> : null}
+        {finished && p.kind === "proof" ? <ProofHistory attemptId={a.id} assessment={a.activity === "quiz"} /> : null}
         {!finished && a.mode === "session" ? (
           <section class="panel"><p>This problem is graded with its packet, at the end of the 45 minutes.</p><Link to={`session/${a.packetId ?? ""}`} kind="primary">Back to the session</Link></section>
         ) : quizClosed ? (

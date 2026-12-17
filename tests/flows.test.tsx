@@ -718,7 +718,7 @@ describe("a triage problem begun in time and finished late", () => {
     h = await mount({ text: l.text(), now: "2026-12-08T09:20:00-08:00", hash: "#/today" });
     const card = (): Element => [...h!.root.querySelectorAll("li.task")].find((li) => li.textContent?.includes("Timed packet"))!;
     await h.click("Start", card());
-    expect(location.hash).toContain("packet=timed-2026-12-08");
+    expect(location.hash).toContain("problem/timed-2026-12-08-");
     expect(h.text()).toContain("Triage packet:");
     advance(300);
     await h.click("I solved it");
@@ -727,8 +727,7 @@ describe("a triage problem begun in time and finished late", () => {
     const evs = await import("../src/ui/model.ts");
     await evs.act([evs.makeEvent("attempt.finished", { attemptId: id, outcome: "partial", minutes: 1, missType: "execution" })]);
     await h.go("#/today");
-    expect(card().textContent).toContain("finished after the packet's time");
-    expect(card().textContent).not.toMatch(/\bdone\b/);
+    expect([...card().querySelectorAll("ul.list small")].map((x) => x.textContent)).toEqual(["finished after the packet's time"]);
   });
 });
 
@@ -758,5 +757,100 @@ describe("the graph opens what Today's planned item opens", () => {
     const mastered = { ...state, skills: { ...state.skills, "am-gm": { ...state.skills["am-gm"]!, status: "mastered" as const, dueDay: "2099-01-01" } } };
     expect(nextStep(mastered, "am-gm", { ...plan, items: [item("skill-review", { techniqueIds: ["am-gm"] })] as never })).toMatchObject({ to: "review" });
     expect(nextStep(mastered, "am-gm", { ...plan, items: [] }).to).toBeUndefined();
+  });
+});
+
+// Intent (PUT-21 review of 08b2666).
+
+describe("an entry too large for the server", () => {
+  const big = "x".repeat(950_000);
+  it("keeps the journal form open with its text, writes nothing, and saves a shorter entry", async () => {
+    const l = log();
+    const id = l.add("attempt.started", { problemId: "own-alg-01", mode: "learn" });
+    l.add("attempt.finished", { attemptId: id, outcome: "solved", minutes: 5 });
+    h = await mount({ text: l.text(), hash: `#/journal/${id}` });
+    await h.type("First move", big);
+    await h.click("Save journal");
+    expect(location.hash).toBe(`#/journal/${id}`);
+    expect(h.text()).toContain("too large");
+    expect((h.root.querySelector("input") as HTMLInputElement).value.length).toBe(big.length);
+    expect(events().some((e) => e.type === "journal.saved")).toBe(false);
+    await h.type("First move", "Try small cases.");
+    await h.click("Save journal");
+    expect(events().filter((e) => e.type === "journal.saved")).toMatchObject([{ attemptId: id, firstMove: "Try small cases." }]);
+    expect(location.hash).toBe("#/today");
+  });
+
+  it("keeps an attempt open when its finish line is too large, so the attempt is not lost", async () => {
+    const l = log();
+    l.addProblem({ id: "own-sol-1", label: "With solution", tracks: ["algebra"], level: 1, rating: 1200, answer: "1", statement: "One.", techniques: ["am-gm"], solutionUrl: "https://example.org/s" });
+    const id = l.add("attempt.started", { problemId: "own-sol-1", mode: "learn" });
+    h = await mount({ text: l.text(), content: graphContent(), hash: `#/problem/${id}` });
+    await h.click("I made partial progress");
+    await h.type("Where are you stuck", big);
+    await h.click("Finish attempt");
+    expect(location.hash).toBe(`#/problem/${id}`);
+    expect(events().some((e) => e.type === "attempt.finished")).toBe(false);
+    expect(model.value!.loaded.state.attempts[id]!.finishedAt).toBeUndefined();
+  });
+});
+
+describe("a quiz proof that was too large to store", () => {
+  it("reopens its recovery editor without notation snippets or an earlier attempt's proof while the quiz is open", async () => {
+    const l = log();
+    l.addProblem({ id: "own-qp-1", label: "Proof quiz", tracks: ["number-theory"], level: 4, rating: 1900, kind: "proof", techniques: ["am-gm"] });
+    l.add("packet.started", { packetId: "quiz-1", kind: "timed", problemIds: ["own-qp-1"] });
+    h = await mount({ text: l.text(), content: graphContent(), hash: "#/quiz/quiz-1", now: "2026-12-21T18:20:00-08:00" });
+    await h.click("Start");
+    await h.type("Your proof", "y".repeat(950_000));
+    await h.click(/^Save version/);
+    await h.click("8");
+    await h.click("Finish attempt");
+    const id = Object.keys(model.value!.loaded.state.attempts).at(-1)!;
+    await h.go(`#/problem/${id}`);
+    expect(h.root.querySelector(".proof textarea")).not.toBeNull();
+    expect(h.root.querySelector(".snippets")).toBeNull();
+  });
+});
+
+describe("a triage packet counts only its own work", () => {
+  const packet = (): Log => {
+    const l = new Log("2026-12-07", 19);
+    l.attempt("own-alg-02", { missType: "triage", outcome: "partial" });
+    l.day("2026-12-08", 9);
+    l.add("packet.started", { packetId: "timed-2026-12-08", kind: "timed", problemIds: ["own-alg-01", "own-nt-01"] });
+    return l;
+  };
+  const card = (): Element => [...h!.root.querySelectorAll("li.task")].find((li) => li.textContent?.includes("Timed packet"))!;
+  const marks = (): (string | null)[] => [...card().querySelectorAll("ul.list small")].map((x) => x.textContent);
+
+  it("does not mark a packet problem done for ordinary practice begun from elsewhere in the same minutes", async () => {
+    const l = packet();
+    const id = l.add("attempt.started", { problemId: "own-alg-01", mode: "learn" });
+    l.add("attempt.finished", { attemptId: id, outcome: "solved", minutes: 2 });
+    h = await mount({ text: l.text(), now: "2026-12-08T09:20:00-08:00", hash: "#/today" });
+    expect(marks()).toEqual([]);
+  });
+
+  it("marks done the packet's own attempt finished within its planned time", async () => {
+    h = await mount({ text: packet().text(), now: "2026-12-08T09:02:00-08:00", hash: "#/today" });
+    await h.click("Start", card());
+    const id = Object.keys(model.value!.loaded.state.attempts).at(-1)!;
+    expect(id.startsWith("timed-2026-12-08-")).toBe(true);
+    advance(3);
+    const m = await import("../src/ui/model.ts");
+    await m.act([m.makeEvent("attempt.finished", { attemptId: id, outcome: "solved", minutes: 3 })]);
+    await h.go("#/today");
+    expect(marks()).toEqual(["done"]);
+  });
+});
+
+describe("the graph opens the lesson Today opens for a multi-technique follow-up", () => {
+  it("opens the item's first technique even when a later one is the node's prerequisite", async () => {
+    h = await mount({ text: log().text(), content: graphContent(), hash: "#/graph?node=smoothing" });
+    const { state, plan } = { state: model.value!.loaded.state, plan: model.value!.plan };
+    const it = { kind: "knowledge", minutes: 15, reason: { code: "miss-response", expected: null, track: null, detail: "" }, techniqueIds: ["cauchy", "am-gm"] };
+    const step = nextStep(state, "smoothing", { ...plan, items: [it] as never });
+    expect(step.to).toBe("lesson/cauchy");
   });
 });

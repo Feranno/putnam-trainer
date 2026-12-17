@@ -176,13 +176,21 @@ export function makeEvent(type: string, rest: Record<string, unknown> = {}, id =
 }
 
 /** Appends events: stores them in the outbox first so closing the window cannot lose them, replays them at once, then sends. */
-export async function act(events: RawEvent[]): Promise<void> {
-  if (events.length === 0) return;
+export async function act(events: RawEvent[]): Promise<boolean> {
+  if (events.length === 0) return true;
   const lines = events.map((e) => JSON.stringify(e));
+  // Only a proof version has a recoverable draft. Any other event too large for the server is refused before anything is written,
+  // so its form stays open with the text for the learner to shorten; returns false then.
+  const tooLarge = events.some((e, i) => e.type !== "proof.saved" && new TextEncoder().encode(lines[i]!).length + 1 > batchLimit());
+  if (tooLarge) {
+    sendIssue.value = "That entry is too large for the server to store, so it was not saved. Shorten the text and save again.";
+    return false;
+  }
   writeOutbox([...readOutbox(), ...lines]);
   const m = model.value;
   model.value = build((m?.text ?? "") + lines.map((l) => `${l}\n`).join(""));
   await flushOutbox();
+  return true;
 }
 
 /** Test helper: forget everything so a screen test starts from nothing. */
