@@ -1,5 +1,6 @@
 import { useState } from "preact/hooks";
 import { workingMinutes } from "../../replay.ts";
+import { unavailable } from "../../skills.ts";
 import type { AttemptRecord, State } from "../../state.ts";
 import { Button, Link, levelWord, useNow } from "../common.tsx";
 import { clock, localIso } from "../clock.ts";
@@ -58,6 +59,8 @@ export function SessionScreen({ packetId }: { packetId: string }) {
   const current: 0 | 1 = finishedHalf(0) ? 1 : 0;
   const open = att[current].filter((a) => !a.finishedAt);
   const startedHalf = att[current].length > 0;
+  // A session saved before a problem left practice can be read and its finished half kept, but a half not yet begun is never started on it.
+  const gone = halves[current].filter((pid) => unavailable(state, pid));
 
   const startHalf = async (): Promise<void> => {
     const evs: RawEvent[] = [];
@@ -126,6 +129,12 @@ export function SessionScreen({ packetId }: { packetId: string }) {
       ) : null}
       {allDone ? (
         <section class="panel"><p>Every problem is graded. Record the session as finished.</p><Button onClick={() => act([makeEvent("packet.finished", { packetId, minutes: Math.round([...att[0], ...att[1]].reduce((n, a) => n + (a.minutes ?? 0), 0) * 100) / 100 })])}>Finish session</Button></section>
+      ) : !startedHalf && gone.length > 0 ? (
+        <section class="panel">
+          <h2>Packet {current + 1}</h2>
+          <p>{gone.map((id) => state.catalog[id]?.label ?? id).join(", ")} {gone.length === 1 ? "has" : "have"} left practice, so this saved session cannot start this packet. What you already recorded stays in your log.</p>
+          <Link to="today">Back to Today</Link>
+        </section>
       ) : !startedHalf ? (
         <section class="panel">
           <h2>Packet {current + 1}</h2>

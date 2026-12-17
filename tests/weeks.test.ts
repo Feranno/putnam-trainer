@@ -163,16 +163,23 @@ describe("technique cards", () => {
     }
   });
 
-  // Source: PUT-30's review: lesson readiness must use the nodes a learner actually has open. A fresh learner who has reached only this technique's
-  // own track and level (and the first levels of the other tracks) must already reach its two apply exercises, or the lesson would lock after it opens.
-  it("is ready from the technique's own node alone: two apply exercises are reached once only that node and the ones below it are open", () => {
+  // Source: PUT-30's review: lesson readiness must use the nodes a learner actually has open. A learner who has reached only this technique's own
+  // track and level (and the first levels of the other tracks) must already reach its two apply exercises, or the lesson would lock after it opens.
+  // Analysis and linear algebra open at level 5 through any one core track's level 5, so each core track is tried alone as that bridge.
+  it("is ready from the technique's own node alone: two apply exercises are reached with only that node and the ones below it open", () => {
     for (const t of shipped.techniques) {
-      const s = replay([], shipped);
-      // Analysis and linear algebra only open once a core track reaches level 5, so a lesson there has the core tracks open up to that level.
-      const calibrated = t.tracks[0] === "analysis" || t.tracks[0] === "linear-algebra";
-      for (const n of s.nodes) if (n.status !== "absent" && ((n.track === t.tracks[0] && n.level <= t.level) || (calibrated && (CORE_TRACKS as readonly string[]).includes(n.track) && n.level <= CALIBRATED_FIRST_LEVEL))) n.status = "unlocked";
-      expect(nodeOpenFor(s, t), `${t.id} node`).toBe(true);
-      expect(exercisesReached(s, t), `${t.id} taught at level ${t.level} on ${t.tracks[0]}`).toBe(true);
+      const first = t.tracks[0] as Track;
+      const calibrated = first === "analysis" || first === "linear-algebra";
+      for (const bridge of calibrated ? CORE_TRACKS : [first]) {
+        const s = replay([], shipped);
+        for (const n of s.nodes) {
+          const own = n.track === first && n.level <= t.level;
+          const via = calibrated && n.track === bridge && n.level <= CALIBRATED_FIRST_LEVEL;
+          if (n.status !== "absent" && (own || via)) n.status = "unlocked";
+        }
+        expect(nodeOpenFor(s, t), `${t.id} node`).toBe(true);
+        expect(exercisesReached(s, t), `${t.id} taught at level ${t.level} on ${first}, opened through ${bridge}`).toBe(true);
+      }
     }
   });
 
@@ -389,14 +396,15 @@ describe("practice coverage", () => {
     }
   });
 
-  // Source: the captain's choice "Offer an easy AMC 8 problem when the usual range is empty" on the review of PUT-26: every shipped level 1
-  // prior is 1000 or higher, so a beginner at 1000 has nothing in the 55-75% band and is offered the easiest AMC 8 problem instead.
-  it("offers twenty or more level 1 contest problems per core track that Loh rates 1000 or lower", () => {
+  // Source: PUT-23's plan: 20 at L1 rated 965 or less (Loh's rating) per core track.
+  it("offers twenty or more level 1 contest problems per core track that Loh rates 965 or lower", () => {
     for (const t of core) {
-      expect(practice.filter((p) => p.tracks[0] === t && p.level === 1 && p.loh && p.loh.rating <= 1000).length, t).toBeGreaterThanOrEqual(20);
+      expect(practice.filter((p) => p.tracks[0] === t && p.level === 1 && p.loh && p.loh.rating <= 965).length, t).toBeGreaterThanOrEqual(20);
     }
   });
 
+  // Source: the captain's choice "Offer an easy AMC 8 problem when the usual range is empty" on the review of PUT-26: every shipped level 1
+  // prior is 1000 or higher, so a beginner at 1000 has nothing in the 55-75% band and is offered the easiest AMC 8 problem instead.
   it("gives a beginner at 1000 the easiest AMC 8 problem as the first task, outside the usual range", () => {
     const state = replay(new Log().settings({ experience: "none" }).events, shipped);
     const first = plan(state, "2026-12-21").items[0];

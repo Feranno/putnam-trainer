@@ -4,6 +4,7 @@ import type { Problem } from "../../content.ts";
 import { isSolve } from "../../replay.ts";
 import { UNLOCK_SCORE } from "../../rules.ts";
 import { nextPlacementProblem, placementReport } from "../../placement.ts";
+import { unavailable } from "../../skills.ts";
 import type { State } from "../../state.ts";
 import { startAttempt, openAttemptFor } from "../actions.ts";
 import { Button, levelWord, Tex, techName, TRACK_NAME } from "../common.tsx";
@@ -85,8 +86,8 @@ export function Placement() {
     );
   }
   const probe = nextPlacementProblem(state);
-  const entries: { p: Problem; probe: boolean }[] = [...pl.problemIds, ...pl.probeIds].flatMap((id, i) => (state.catalog[id] ? [{ p: state.catalog[id] as Problem, probe: i >= pl.problemIds.length }] : []));
-  if (probe && !entries.some((e) => e.p.id === probe.id)) entries.push({ p: probe, probe: true });
+  const entries: { p: Problem; probe: boolean }[] = [...pl.problemIds, ...pl.probeIds].flatMap((id, i) => (state.catalog[id] && (pl.results.some((r) => r.problemId === id) || !unavailable(state, id)) ? [{ p: state.catalog[id] as Problem, probe: i >= pl.problemIds.length }] : []));
+  if (probe && !unavailable(state, probe.id) && !entries.some((e) => e.p.id === probe.id)) entries.push({ p: probe, probe: true });
   const resultOf = (id: string) => pl.results.find((r) => r.problemId === id);
   const pending = entries.filter((e) => !resultOf(e.p.id));
   const report = placementReport(state);

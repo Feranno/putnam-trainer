@@ -545,7 +545,7 @@ techniques:
     title: 'Worked solution: Lerma Putnam Training Problems 2023, 8.2 (Calculus)'
     url: https://putnam.math.northwestern.edu/training_problems-2023.pdf
   ladder:
-    apply: [amc12b-2026-19, amc12a-2009-24, loh26-convergence-03]
+    apply: [lerma-train-calc-8-2, loh26-convergence-03, amc12a-2009-24]
     choose: [loh26-convergence-05, loh26-convergence-06]
     combine: [loh26-convergence-02]
     hidden: [putnam-1992-b3, putnam-2020-a3, putnam-2020-a6]

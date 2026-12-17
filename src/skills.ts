@@ -101,6 +101,9 @@ export function offerable(p: Problem | undefined): p is Problem {
   return p !== undefined && !p.exam && p.source !== "retired";
 }
 
+/** A saved packet row naming a problem that has since left practice: its recorded work stays readable, but nothing new may begin on it. */
+export const unavailable = (s: State, problemId: string): boolean => s.catalog[problemId] !== undefined && !offerable(s.catalog[problemId]);
+
 /** A problem the learner has reached: its level's node is open on one of its tracks. Lessons, reviews and quizzes offer only these. */
 export function problemReached(s: State, p: Problem): boolean {
   return p.tracks.some((t) => s.nodes.some((n) => n.track === t && n.level === p.level && (n.status === "unlocked" || n.status === "passed")));
@@ -139,7 +142,7 @@ export function evaluateSkills(s: State, at: string): void {
     if (!skill) continue;
     if (skill.status !== "mastered") {
       const open = t.prerequisites.every((q) => s.skills[q]?.status === "mastered");
-      skill.status = !open ? "locked" : skill.uses > 0 ? "learning" : nodeOpenFor(s, t) && exercisesReached(s, t) ? "ready" : "locked";
+      skill.status = !open || !nodeOpenFor(s, t) || !exercisesReached(s, t) ? "locked" : skill.uses > 0 ? "learning" : "ready";
     }
     const card = s.cards[techniqueCardId(t.id)];
     skill.cardId = card?.id ?? null;

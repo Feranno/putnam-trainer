@@ -147,6 +147,9 @@ No problem statement is stored; each problem links to where it lives for free.
   `scripts/hand-readings.json`, the six handout answers worked out from the printed statement with the working beside each. It exits 1 on a mismatch,
   on two readings that disagree, or on a key a reading records as having no correct choice, and 2 when some key has no reading, so incomplete
   coverage never reads as a pass. A problem the contest accepted two choices for (AMC 12B 2012 #12, D or E) lists the extra choice in `alsoAccepted`.
+- A packet saved before its problems left practice (retired stubs, newly reserved exam problems) keeps its recorded work readable. Its screens offer no Start
+  on such a row, a half of a session not yet begun cannot start, a finished quiz is retaken only with the problems still offered, and a result cannot be recorded
+  on an attempt still open on one.
 - `content/problems/retired.yaml` holds bare stubs for the removed own problems so a log written before the links keeps its attempts and credit.
   They have no answer or hints, are `ladderOnly`, and appear in no ladder or listing. A `problem.added` record that still carries a `statement` replays with the text dropped.
 - A beginner at 1000 has no problem in the 55-75% band, because every shipped level 1 prior is 1000 or more. The plan then offers the easiest

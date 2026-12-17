@@ -1,3 +1,4 @@
+import { unavailable } from "../../skills.ts";
 import { useEffect, useState } from "preact/hooks";
 import type { Problem } from "../../content.ts";
 import { workingMinutes } from "../../replay.ts";
@@ -46,7 +47,8 @@ function Finish({ a, p, grade, stuck, answerOk, locked, onDone }: { a: AttemptRe
     (needsGrade && grade === null) ||
     (outcome === "solved" && p.kind === "answer" && !!p.answer && !answerOk) ||
     (outcome === "read-solution" && !canRead) ||
-    (outcome !== "solved" && miss === "" && outcome !== "parked");
+    (outcome !== "solved" && miss === "" && outcome !== "parked") ||
+    (a.mode !== "exam" && unavailable(m.loaded.state, p.id));
   const submit = async (): Promise<void> => {
     if (locked()) return;
     const stuckOn = stuck.trim();
@@ -84,6 +86,7 @@ function Finish({ a, p, grade, stuck, answerOk, locked, onDone }: { a: AttemptRe
           </label>
         ))}
       </fieldset>
+      {a.mode !== "exam" && unavailable(m.loaded.state, p.id) ? <p class="notice">This problem has left practice, so a new result cannot be recorded on it. Your earlier work stays in your log.</p> : null}
       {outcome === "read-solution" && !canRead ? <p class="notice">The solution opens after {solutionUnlockMinutes(p.level)} working minutes and one line naming where you are stuck.</p> : null}
       {needsGrade ? (
         <div>

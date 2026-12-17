@@ -437,6 +437,60 @@ describe("links and locks", () => {
     }
   });
 
+  // Source: PUT-30's review: a packet saved before problems left practice keeps its recorded work but offers no start that goes nowhere.
+  describe("a packet saved before problems left practice", () => {
+    it("offers no Start on a retired placement problem and does not count it as pending", async () => {
+      const l = log();
+      l.add("packet.started", { packetId: "placement-1", kind: "placement", problemIds: ["own-la-01", "amc8-2002-1"] });
+      h = await mount({ text: l.text(), hash: "#/today" });
+      expect(h.text()).toContain("0 of 1 done");
+      expect(h.text()).not.toContain(model.value!.loaded.state.catalog["own-la-01"]!.label);
+      expect(h.root.querySelectorAll(".placement .list li").length).toBe(1);
+    });
+
+    it("starts nothing on a half of a session whose Putnam problems are now exam papers", async () => {
+      const l = log();
+      const ids = ["a1", "a2", "a3", "b1", "b2", "b3"].map((s) => `putnam-2012-${s}`);
+      l.add("packet.started", { packetId: "session-1", kind: "session", problemIds: ids });
+      h = await mount({ text: l.text(), hash: "#/session/session-1" });
+      expect(h.has("Start packet 1")).toBe(false);
+      expect(h.text()).toContain("left practice");
+      expect(h.store.events().filter((e) => e.type === "attempt.started")).toEqual([]);
+    });
+
+    it("shows a quiz row with no start for a retired problem and counts only the offered ones", async () => {
+      const l = log();
+      l.add("packet.started", { packetId: "quiz-1", kind: "timed", problemIds: ["own-la-01", "amc8-2002-1"] });
+      h = await mount({ text: l.text(), hash: "#/quiz/quiz-1", now: "2026-12-21T18:05:00-08:00" });
+      expect(h.text()).toContain("no longer offered");
+      expect(h.text()).toContain("Finish quiz (0 of 1 done)");
+    });
+
+    it("retakes a finished quiz with the problems still offered, and offers no retake when none is left", async () => {
+      const l = log();
+      l.add("packet.started", { packetId: "quiz-1", kind: "timed", problemIds: ["own-la-01", "amc8-2002-1"] });
+      l.add("packet.finished", { packetId: "quiz-1" });
+      l.add("packet.started", { packetId: "quiz-2", kind: "timed", problemIds: ["own-la-01", "own-la-02"] });
+      l.add("packet.finished", { packetId: "quiz-2" });
+      h = await mount({ text: l.text(), hash: "#/quiz/quiz-2", now: "2026-12-21T18:05:00-08:00" });
+      expect(h.has(/^Retake/)).toBe(false);
+      expect(h.text()).toContain("cannot be retaken");
+      await h.go("#/quiz/quiz-1");
+      await h.click(/^Retake/);
+      const retake = h.store.events().filter((e) => e.type === "packet.started").pop();
+      expect(retake?.problemIds).toEqual(["amc8-2002-1"]);
+    });
+
+    it("blocks finishing a result on an attempt still open on a retired problem", async () => {
+      const l = log();
+      const id = l.add("attempt.started", { problemId: "own-la-01", mode: "learn" });
+      h = await mount({ text: l.text(), hash: `#/problem/${id}` });
+      expect(h.text()).toContain("has left practice");
+      const finish = [...h.root.querySelectorAll("button")].find((b) => /^Finish attempt/.test(b.textContent ?? ""));
+      expect(finish?.disabled ?? true).toBe(true);
+    });
+  });
+
   // Source: PUT-30's review: a retired problem named by an old record is never begun as new practice.
   it("starts no attempt on a retired problem and sends the learner back to Today", async () => {
     h = await mount({ text: log().text(), hash: "#/review" });

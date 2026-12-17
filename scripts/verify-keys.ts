@@ -14,6 +14,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
+import { acceptedBy, disagreement, normalise } from "./key-compare.ts";
 
 const root = fileURLToPath(new URL("../content/problems/", import.meta.url));
 const SERVER = "https://datasets-server.huggingface.co/rows";
@@ -63,13 +64,6 @@ for (const part of ["I", "II"]) {
 }
 
 const sittingOf = (id: string): string => id.replace(/-\d+$/, "");
-const norm = (source: string, answer: string): string => (source === "aime" ? integer(answer) : answer.toUpperCase());
-/** The wiki sometimes records that the contest accepted two choices ("D OR E (BOTH WERE ACCEPTED)") or none; every other reading is one answer. */
-const accepted = (source: string, reading: string): string[] | undefined => {
-  if (/NONE OF THE/i.test(reading)) return undefined;
-  if (source !== "aime" && /\bOR\b/.test(reading)) return reading.toUpperCase().match(/\b[A-E]\b/g) ?? [];
-  return [norm(source, reading)];
-};
 
 let keys = 0;
 let covered = 0;
@@ -79,14 +73,14 @@ const conflicts: string[] = [];
 const uncovered: string[] = [];
 const bySitting = new Map<string, { keys: number; read: number }>();
 for (const f of readdirSync(root).filter((x) => x.endsWith(".yaml"))) {
-  const doc = parse(readFileSync(join(root, f), "utf8")) as { problems: { id: string; source: string; kind: string; answer?: string; exam?: boolean }[] };
+  const doc = parse(readFileSync(join(root, f), "utf8")) as { problems: { id: string; source: string; kind: string; answer?: string; alsoAccepted?: string[]; exam?: boolean }[] };
   for (const p of doc.problems.filter((x) => x.kind === "answer" && x.answer !== undefined)) {
     keys++;
-    const committed = norm(p.source, p.answer ?? "");
+    const committed = [p.answer ?? "", ...(p.alsoAccepted ?? [])].map((x) => normalise(p.source, x)).join(" or ");
     const got: [string, string][] = [];
     for (const [name, m] of readings) {
       const v = m.get(p.id);
-      if (v !== undefined) got.push([name, norm(p.source, v)]);
+      if (v !== undefined) got.push([name, v]);
     }
     const sit = bySitting.get(sittingOf(p.id)) ?? { keys: 0, read: 0 };
     sit.keys++;
@@ -98,11 +92,11 @@ for (const f of readdirSync(root).filter((x) => x.endsWith(".yaml"))) {
     }
     covered++;
     for (const [name, v] of got) {
-      const ok = accepted(p.source, v);
-      if (ok === undefined) flawed.push(`${p.id}${p.exam ? " (exam)" : ""}: committed ${committed}; ${name} says no choice was correct`);
-      else if (!ok.includes(committed)) mismatches.push(`${p.id}${p.exam ? " (exam)" : ""}: committed ${committed}, ${name} ${v}`);
+      const bad = disagreement(p.source, p.answer ?? "", p.alsoAccepted ?? [], v);
+      if (bad === "flawed") flawed.push(`${p.id}${p.exam ? " (exam)" : ""}: committed ${committed}; ${name} says no choice was correct`);
+      else if (bad !== undefined) mismatches.push(`${p.id}${p.exam ? " (exam)" : ""}: ${name} "${v}": ${bad}`);
     }
-    const singles = new Set(got.flatMap(([, v]) => (accepted(p.source, v)?.length === 1 ? accepted(p.source, v) ?? [] : [])));
+    const singles = new Set(got.flatMap(([, v]) => (acceptedBy(p.source, v)?.length === 1 ? acceptedBy(p.source, v) ?? [] : [])));
     if (singles.size > 1) conflicts.push(`${p.id}: ${got.map(([n, v]) => `${n} ${v}`).join(", ")}`);
   }
 }

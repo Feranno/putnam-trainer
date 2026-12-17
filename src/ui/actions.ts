@@ -1,7 +1,7 @@
 import type { AttemptRecord, State } from "../state.ts";
 import { act, makeEvent, newId } from "./model.ts";
 import { go } from "./router.ts";
-import { offerable } from "../skills.ts";
+import { unavailable } from "../skills.ts";
 
 /** What an attempt is for. A resumed attempt must belong to the same activity and packet, or replay credits the work elsewhere. */
 export interface Context {
@@ -32,8 +32,7 @@ export async function startAttempt(state: State, problemId: string, mode: Attemp
   }
   const open = openAttemptFor(state, problemId, mode, ctx);
   // Retired and exam problems stay readable in the log but are never begun as new practice, whatever old packet or record names them.
-  const known = state.catalog[problemId];
-  if (!open && known && mode !== "exam" && !offerable(known)) {
+  if (mode !== "exam" && unavailable(state, problemId)) {
     go("today");
     return "";
   }

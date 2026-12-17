@@ -727,4 +727,17 @@ describe("a log written before the content was linked", () => {
     expect(plan(ls, "2026-12-22", { ...ls.settings, dailyXpGoal: 120 }).items.filter((i) => i.kind === "rewrite").map((i) => i.problemId)).toEqual(["zhao-pop-06"]);
   });
 
+  // Source: PUT-30's review: a lesson whose level or exercises are not reached stays locked however the learner got to one of its problems.
+  it("keeps Modular arithmetic locked when its L1 problem is tried after Divisibility is mastered but before level 2 opens", () => {
+    const l = new Log("2026-12-21", 18);
+    for (const id of ["amc10a-2019-2", "amc8-2017-5"]) l.attempt(id);
+    l.attempt("amc10b-2009-1", { outcome: "partial", missType: "knowledge" });
+    const s = replay(l.events, shipped);
+    expect(s.skills["divisibility-and-primes"]?.status).toBe("mastered");
+    expect(s.nodes.find((n) => n.track === "number-theory" && n.level === 2)?.status).toBe("locked");
+    expect(s.skills["modular-arithmetic"]).toMatchObject({ status: "locked" });
+    const sent = plan(s, "2026-12-22").items.filter((i) => i.kind === "knowledge" || (i.kind === "lesson" && i.techniqueIds?.includes("modular-arithmetic")));
+    expect(sent).toEqual([]);
+  });
+
 });

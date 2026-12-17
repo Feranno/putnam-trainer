@@ -1,3 +1,4 @@
+import { unavailable } from "../../skills.ts";
 import { useState } from "preact/hooks";
 import type { PlanItem } from "../../plan.ts";
 import { hintUnlockMinutes, problemMinutes } from "../../rules.ts";
@@ -70,7 +71,7 @@ function TimedPacket({ item, state, packetId }: { item: PlanItem; state: State; 
           return (
             <li key={pid} class="row between">
               <span>{state.catalog[pid]?.label ?? pid}</span>
-              {finishedInTime(a) ? <small class="muted">done</small> : a?.finishedAt ? <small class="muted">finished after the packet's time</small> : rec.finishedAt ? null : <Button kind="ghost" disabled={timeUp} onClick={() => begin(pid)}>{a ? "Continue" : "Start"}</Button>}
+              {finishedInTime(a) ? <small class="muted">done</small> : a?.finishedAt ? <small class="muted">finished after the packet's time</small> : rec.finishedAt ? null : unavailable(state, pid) ? <small class="muted">no longer offered</small> : <Button kind="ghost" disabled={timeUp} onClick={() => begin(pid)}>{a ? "Continue" : "Start"}</Button>}
             </li>
           );
         })}
