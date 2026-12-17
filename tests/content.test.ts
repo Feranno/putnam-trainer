@@ -116,9 +116,15 @@ describe("content validation rejects, naming the problem", () => {
     expect(errorsOf(f).split("\n")).toHaveLength(2);
   });
 
-  it("a placement set with an unknown or repeated problem, and a week listed twice", () => {
+  it("a placement set naming an unknown problem", () => {
     expect(errorsOf(mutated("roadmap.yaml", /(placement:\n\s+- )(\S+)/, "$1own-nope-99"))).toMatch(/placement.*own-nope-99/);
+  });
+
+  it("a placement set repeating a problem", () => {
     expect(errorsOf(mutated("roadmap.yaml", /(placement:\n\s+- )(\S+)(\n\s+- )(\S+)/, "$1$2$3$2"))).toMatch(/placement repeats a problem/);
+  });
+
+  it("a week described twice", () => {
     expect(errorsOf(mutated("roadmap.yaml", /- week: 2\b/, "- week: 1"))).toMatch(/a week is described twice/);
   });
 });

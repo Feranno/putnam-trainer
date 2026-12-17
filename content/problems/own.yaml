@@ -12,6 +12,7 @@ problems:
     difficulty: 2.2
     techniques: [vieta]
     statement: If x + 1/x = 3, find x^2 + 1/x^2.
+    ladderOnly: true
   - id: own-alg-02
     source: own
     label: Two absolute values
@@ -22,6 +23,7 @@ problems:
     level: 2
     rating: 1350
     statement: How many real numbers x satisfy |x - 1| + |x - 3| = 4?
+    ladderOnly: true
   - id: own-alg-03
     source: own
     label: Product of pair sums
@@ -37,6 +39,7 @@ problems:
       - Look for a lower bound for each factor on its own.
       - Each pair sum is at least twice the square root of the pair's product.
       - Multiply the three bounds and use abc = 1; check equality at a = b = c = 1.
+    ladderOnly: true
   - id: own-proof-04
     source: own
     label: Squares dominate cross terms
@@ -47,6 +50,7 @@ problems:
     rating: 1175
     techniques: [am-gm]
     statement: Prove that a^2 + b^2 + c^2 >= ab + bc + ca for all real a, b, c.
+    ladderOnly: true
   - id: own-proof-01
     source: own
     label: Sum of the first odd numbers
@@ -57,6 +61,7 @@ problems:
     rating: 1150
     techniques: [induction-minimal-counterexample]
     statement: Prove that 1 + 3 + 5 + ... + (2n - 1) = n^2 for every positive integer n.
+    ladderOnly: true
   - id: own-nt-01
     source: own
     label: A power modulo 5
@@ -68,6 +73,7 @@ problems:
     rating: 1150
     techniques: [residues-and-orders]
     statement: Find the remainder when 7^100 is divided by 5.
+    ladderOnly: true
   - id: own-nt-02
     source: own
     label: Divisors of 360
@@ -78,6 +84,7 @@ problems:
     level: 2
     rating: 1325
     statement: How many positive divisors does 360 have?
+    ladderOnly: true
   - id: own-nt-03
     source: own
     label: Trailing zeros in base 12
@@ -93,6 +100,7 @@ problems:
       - Write 12 as a product of prime powers; the zeros are limited by the scarcer prime.
       - Count the factors of 2 and of 3 in 2026! by summing floor(2026 / p^k).
       - 12 = 2^2 * 3, so the answer is the smaller of floor(v2 / 2) and v3, which are 1009 and 1010.
+    ladderOnly: true
   - id: own-proof-02
     source: own
     label: The square root of 2 is irrational
@@ -103,6 +111,7 @@ problems:
     rating: 1175
     techniques: [descent]
     statement: Prove that the square root of 2 is not a rational number.
+    ladderOnly: true
   - id: own-proof-03
     source: own
     label: Three of five sum to a multiple of 3
@@ -113,6 +122,7 @@ problems:
     rating: 1400
     techniques: [residues-and-orders]
     statement: Prove that among any five integers some three have a sum divisible by 3.
+    ladderOnly: true
   - id: own-comb-01
     source: own
     label: Two friends side by side
@@ -123,6 +133,7 @@ problems:
     level: 1
     rating: 1175
     statement: In how many ways can 5 people sit in a row if two particular people must sit next to each other?
+    ladderOnly: true
   - id: own-comb-02
     source: own
     label: Binary strings without adjacent ones
@@ -134,6 +145,7 @@ problems:
     rating: 1350
     techniques: [recurrences]
     statement: How many binary strings of length 4 have no two adjacent 1s?
+    ladderOnly: true
   - id: own-comb-03
     source: own
     label: Subsets with no neighbours
@@ -149,6 +161,7 @@ problems:
       - Try listing the subsets of {1,...,5} of size 2 with no neighbours, then look for a pattern.
       - Subtract 0, 1, 2, 3 from the sorted elements in turn to remove the gaps.
       - The map sends each valid subset to a 4-element subset of {1,...,7}, giving C(7,4).
+    ladderOnly: true
   - id: own-geo-01
     source: own
     label: Area of the 13-14-15 triangle
@@ -159,6 +172,7 @@ problems:
     level: 1
     rating: 1200
     statement: Find the area of a triangle with side lengths 13, 14 and 15.
+    ladderOnly: true
   - id: own-geo-02
     source: own
     label: Inradius of the 13-14-15 triangle
@@ -169,6 +183,7 @@ problems:
     level: 2
     rating: 1375
     statement: Find the inradius of a triangle with side lengths 13, 14 and 15.
+    ladderOnly: true
   - id: own-geo-03
     source: own
     label: Circumradius of the 13-14-15 triangle
@@ -179,6 +194,7 @@ problems:
     level: 3
     rating: 1650
     statement: The circumradius of a triangle with side lengths 13, 14 and 15 is m/n in lowest terms. Find m + n.
+    ladderOnly: true
   - id: own-ana-01
     source: own
     label: A limit that grows into e cubed
@@ -611,6 +627,7 @@ problems:
       - Every domino covers exactly one square of each colour, so the scarcer colour limits the number of dominoes.
       - The corners all have the majority colour, leaving 21 squares of one colour and 24 of the other. At most
         21 dominoes fit, and a row-by-row arrangement can reach that bound.
+    ladderOnly: true
   - id: own-invariants-and-colouring-02
     source: own
     label: Merging numbers on a board
@@ -628,6 +645,7 @@ problems:
       - Look for a quantity built from all the numbers on the board that a move leaves unchanged.
       - Since ab + a + b + 1 = (a+1)(b+1), the product of (x+1) over all numbers on the board never changes. Compare
         its value at the start with its value when one number remains.
+    ladderOnly: true
   - id: own-invariants-and-colouring-03
     source: own
     label: Flipping adjacent coins
@@ -646,6 +664,7 @@ problems:
       - Each move changes the number of tails by -2, 0 or +2, so the parity of the number of tails is an invariant.
       - Only patterns with an even number of tails are possible, and there are 2^9 of those. Show every such pattern
         is reachable by pairing up the tails and moving each pair together along the row.
+    ladderOnly: true
   - id: own-invariants-and-colouring-04
     source: own
     label: Straight bars on a square board
@@ -664,6 +683,7 @@ problems:
         square of each of the four colours.
       - The four colours appear 9, 10, 9 and 8 times, so at most 8 bars fit. Then exhibit a placement of 8 bars,
         for example a pinwheel around the centre plus bars along the sides.
+    ladderOnly: true
   - id: own-invariants-and-colouring-05
     source: own
     label: Pairs grown from one-one
@@ -683,6 +703,7 @@ problems:
       - Conversely, any pair with gcd 1 can be undone step by step by subtracting the smaller entry from the larger
         until (1, 1) is reached. So count ordered pairs with entries from 1 to 20 and gcd 1, using the totient function
         phi.
+    ladderOnly: true
   - id: own-invariants-and-colouring-06
     source: own
     label: Final cell of a full walk
@@ -702,6 +723,7 @@ problems:
         cell is forced.
       - The last cell must have the colour opposite to the starting corner, which gives at most 15 cells. Then argue,
         by sweeping the grid in suitable snake-like paths, that each of those 15 cells can actually be the end.
+    ladderOnly: true
   - id: own-pigeonhole-partial-sums-01
     source: own
     label: Blocks divisible by fifteen
@@ -719,6 +741,7 @@ problems:
       - Use the pigeonhole principle on the remainders of these totals when divided by 15.
       - With N = 15 there are 16 totals but only 15 remainders, so two share a remainder and the block between them
         has sum divisible by 15. For N = 14, the list 1, 1, ..., 1 fails, so check why.
+    ladderOnly: true
   - id: own-pigeonhole-partial-sums-02
     source: own
     label: Even steps and a ten
@@ -736,6 +759,7 @@ problems:
       - All running totals are even, so their remainders mod 10 lie in the five-element set {0, 2, 4, 6, 8}.
       - A block has sum divisible by 10 exactly when two running totals share a remainder. Five remainders can hold
         at most 5 distinct totals including the empty one, so n is at most 4; the list 2, 2, 2, 2 attains it.
+    ladderOnly: true
   - id: own-pigeonhole-partial-sums-03
     source: own
     label: Multiples of three, blocks of twelve
@@ -754,6 +778,7 @@ problems:
         apply pigeonhole to partial sums mod 4.
       - With N = 4 there are five partial sums (counting 0) and only four remainders mod 4, so a block exists. For
         N = 3 the list 3, 3, 3 has block sums 3, 6, 9 only, so N = 3 does not suffice.
+    ladderOnly: true
   - id: own-pigeonhole-partial-sums-04
     source: own
     label: Two sums at once
@@ -773,6 +798,7 @@ problems:
         so only certain pairs of remainders can occur.
       - Starting from (0, 0), the running totals can only take 8 values (both even or both odd). So 9 totals force
         a repeat, which gives N = 8. Check that a list of 7 pairs can visit all 8 values.
+    ladderOnly: true
   - id: own-pigeonhole-partial-sums-05
     source: own
     label: Block products that are squares
@@ -793,6 +819,7 @@ problems:
         has a type given by the parities of these three exponents.
       - There are 8 possible types. With N = 8 there are 9 running products (counting the empty one), so two share
         a type and the block between them has square product. Check that for N = 7 the types can all be different.
+    ladderOnly: true
   - id: own-pigeonhole-partial-sums-06
     source: own
     label: Even-length blocks mod six
@@ -811,6 +838,7 @@ problems:
         have the same remainder mod 6 and i and j have the same parity.
       - Each running total belongs to one of 6 times 2 = 12 types. With N = 12 there are 13 totals so two share
         a type; for N = 11 the 12 totals can be arranged to have different types, so 12 is the smallest value.
+    ladderOnly: true
   - id: own-parity-01
     source: own
     label: Four-element subsets with even sum
@@ -827,6 +855,7 @@ problems:
       - The sum is even exactly when the number of odd elements chosen is even, so split into the cases 0, 2 and
         4 odd elements.
       - There are 6 odd and 6 even numbers in the set. Add C(6,0)*C(6,4) + C(6,2)*C(6,2) + C(6,4)*C(6,0).
+    ladderOnly: true
   - id: own-parity-02
     source: own
     label: Values of a signed sum
@@ -845,6 +874,7 @@ problems:
         the totals lie between -55 and 55.
       - So only odd values from -55 to 55 are possible, which is 56 numbers. Show that each of them occurs, by flipping
         signs of a subset of {1,...,10} with the right sum, since every number from 0 to 55 is a subset sum.
+    ladderOnly: true
   - id: own-parity-03
     source: own
     label: Lighting sixteen lamps by threes
@@ -864,6 +894,7 @@ problems:
       - 'The number of moves must be even, and 3m switches must reach at least 16, so m is at least 6. Construct
         six moves: one lamp used in three moves along with 6 partners, and the other nine lamps spread over the
         remaining three moves.'
+    ladderOnly: true
   - id: own-parity-04
     source: own
     label: Grids with even rows and columns
@@ -882,6 +913,7 @@ problems:
         first four rows, and of each of the first four columns.
       - That leaves the corner cell, which is forced by the last row and last column, and both of those conditions
         agree because the total sum of the grid is even. So the count is 2^16.
+    ladderOnly: true
   - id: own-parity-05
     source: own
     label: Sliding tiles in a tray
@@ -905,6 +937,7 @@ problems:
         the quantity (permutation parity) + (colour of empty cell) never changes. This allows at most half of the
         8! arrangements; the count of 8!/2 is attained because the moves can produce every arrangement with the
         right invariant.
+    ladderOnly: true
   - id: own-extremal-choice-01
     source: own
     label: Numbers on a circle
@@ -923,6 +956,7 @@ problems:
         does that force about the neighbours?
       - Both neighbours of the largest number equal it. Repeating the argument around the circle shows all twelve
         numbers are equal, so each is 60 divided by 12.
+    ladderOnly: true
   - id: own-extremal-choice-02
     source: own
     label: A set closed under differences
@@ -942,6 +976,7 @@ problems:
         S smaller than d, a contradiction. So S consists of multiples of d, and d divides both 36 and 60.
       - 'Repeated differences (Euclid''s algorithm) produce 12 from 36 and 60, so d = 12 and all multiples of 12
         up to 60 must be present: 12, 24, 36, 48, 60. This set is closed under differences, so add them up.'
+    ladderOnly: true
   - id: own-extremal-choice-03
     source: own
     label: Triangle-free graph on seven vertices
@@ -961,6 +996,7 @@ problems:
       - The k friends of that person are mutually unfriendly, so every friendship has an endpoint among the other
         7 - k people, and each of those has at most k friends. So the number of friendships is at most k(7-k), which
         is at most 12; a split into groups of 3 and 4 with everyone across the groups friends reaches 12.
+    ladderOnly: true
   - id: own-induction-minimal-counterexample-01
     source: own
     label: Cubes from a growing recurrence
@@ -977,6 +1013,7 @@ problems:
       - Guess a closed form for a_n from the pattern, then prove it by induction on n.
       - The closed form is a_n = n^3, because (n+1)^3 = n^3 + 3n^2 + 3n + 1 gives the inductive step. Evaluate it
         at n = 20.
+    ladderOnly: true
   - id: own-induction-minimal-counterexample-02
     source: own
     label: Remainder of a factorial-weighted sum
@@ -993,6 +1030,7 @@ problems:
       - Conjecture a closed form for the sum of k*k! up to n and prove it by induction on n.
       - The sum up to n equals (n+1)! - 1, since (n+1)*(n+1)! = (n+2)! - (n+1)!. So S = 13! - 1; reduce that modulo
         1000.
+    ladderOnly: true
   - id: own-induction-minimal-counterexample-03
     source: own
     label: A telescoping product of squares
@@ -1010,6 +1048,7 @@ problems:
       - Spot the pattern in those fractions and prove it by induction on the number of factors.
       - The product of the factors for k = 2 to n equals (n+1)/(2n); the inductive step multiplies by 1 - 1/(n+1)^2
         = n(n+2)/(n+1)^2. Take n = 100 to get 101/200.
+    ladderOnly: true
   - id: own-induction-minimal-counterexample-04
     source: own
     label: A squaring recurrence and its last digits
@@ -1027,6 +1066,7 @@ problems:
       - Conjecture that x_n - 1 is a power of 2 with a doubling exponent, and prove it by induction.
       - Since x_(n+1) - 1 = (x_n - 1)^2, we get x_n = 1 + 2^(2^(n-1)). So x_6 = 1 + 2^32 = 4294967297; read off
         the last three digits.
+    ladderOnly: true
   - id: own-induction-minimal-counterexample-05
     source: own
     label: Fewest Fibonacci numbers for a sum
@@ -1047,6 +1087,7 @@ problems:
         number F <= n and never need two consecutive Fibonacci numbers.
       - That gives a representation with no two consecutive Fibonacci numbers. Eight such terms sum to at least
         1+3+8+21+55+144+377+987 = 1596 > 1000, while seven are possible, for example 1+3+8+21+55+144+377 = 609.
+    ladderOnly: true
   - id: own-descent-01
     source: own
     label: Pairs with a sum of squares divisible by 343
@@ -1065,6 +1106,7 @@ problems:
         descent in the power of 7).
       - Divisibility by 343 forces 7 | x and 7 | y, then x = 7a, y = 7b with 7 | a^2 + b^2, so 7 | a and 7 | b.
         Hence x and y are multiples of 49; count such pairs.
+    ladderOnly: true
   - id: own-descent-02
     source: own
     label: Pairs with a sum of squares divisible by 81
@@ -1081,6 +1123,7 @@ problems:
       - If 3 divides x^2 + y^2 then 3 divides both x and y; write x = 3a, y = 3b and descend to a smaller pair.
       - From 81 | 9(a^2 + b^2) we get 9 | a^2 + b^2, so 3 | a and 3 | b. Thus x and y are exactly the multiples
         of 9 in range; there are 111 of them.
+    ladderOnly: true
   - id: own-descent-03
     source: own
     label: Which n make x^2 + y^2 = n z^2 solvable
@@ -1099,6 +1142,7 @@ problems:
         see what this says about the power of p in n.
       - A solution exists exactly when every prime p = 3 (mod 4) divides n to an even power, which is the same as
         n being a sum of two squares. Count those n up to 60.
+    ladderOnly: true
   - id: own-descent-04
     source: own
     label: Pairs where ab+1 divides a^2+b^2
@@ -1117,6 +1161,7 @@ problems:
         which gives a smaller solution, and descent ends with a zero coordinate.'
       - The descent forces k = m^2 and every solution to arise from (0, m) by repeating (a, b) -> (b, m^2*b - a).
         Generate these chains for each m and count the pairs with both entries between 1 and 500.
+    ladderOnly: true
   - id: own-descent-05
     source: own
     label: Counting small Markov triples
@@ -1135,6 +1180,7 @@ problems:
         solution shrinks it until (1, 1, 1).
       - So every solution comes from (1, 1, 1) by replacing one entry x by 3yz - x and sorting. Generate all such
         triples with largest entry at most 1000 and count them.
+    ladderOnly: true
   - id: own-working-backward-01
     source: own
     label: Undoing five doubling steps
@@ -1151,6 +1197,7 @@ problems:
       - You know the end of the process, so consider what the number was just before the last run.
       - 'Work backward: each step is undone by subtracting 3 and then halving.'
       - 'Undo five times starting from 2013: 1005, 501, 249, 123, 60. The start is the last value.'
+    ladderOnly: true
   - id: own-working-backward-02
     source: own
     label: A frog that adds two or doubles
@@ -1168,6 +1215,7 @@ problems:
       - 'Let w(m) be the number of ways to reach m, and work backward: w(m) = w(m-2) plus w(m/2) when m is even.'
       - Build the table w(1) = 1, w(2) = 1, w(3) = 1, w(4) = 2, ... up to w(40) using that recurrence, adding w(m/2)
         only for even m.
+    ladderOnly: true
   - id: own-working-backward-03
     source: own
     label: Three friends and the money-doubling rounds
@@ -1187,6 +1235,7 @@ problems:
         giver had that much more.'
       - 'Undo Cal''s round: (20, 20, 80). Undo Ben''s: (10, 70, 40). Undo Ann''s round to get the starting amounts
         and read Ann''s.'
+    ladderOnly: true
   - id: own-working-backward-04
     source: own
     label: Stone game with take 1, 4 or 6
@@ -1205,6 +1254,7 @@ problems:
         and winning when some move reaches a losing size.'
       - Classify n = 0, 1, 2, ... in order. Losing sizes are 0, 2, 5, 7, 10, 12, ... and the pattern repeats with
         period 5. Count the losing sizes from 1 to 100.
+    ladderOnly: true
   - id: own-working-backward-05
     source: own
     label: Numbers a machine can reach from 1
@@ -1223,6 +1273,7 @@ problems:
         and n/3 is reachable.'
       - Decide reachability for n = 1, 2, 3, ... in increasing order using that rule and count those up to 500;
         since an answer is reachable only through smaller values, one table does it.
+    ladderOnly: true
   - id: own-graph-encoding-01
     source: own
     label: A tree with high degree vertices
@@ -1239,6 +1290,7 @@ problems:
       - Count the sum of all degrees in two ways.
       - 'Model it as a graph: a tree with V vertices has V - 1 edges, and the degrees add to twice the edge count.'
       - 'With L leaves: 5*3 + 2*4 + L = 2(7 + L - 1). Solve for L, then add the 7 other vertices.'
+    ladderOnly: true
   - id: own-graph-encoding-02
     source: own
     label: Most groups with at least six friends each
@@ -1256,6 +1308,7 @@ problems:
       - In the graph, a connected piece containing a vertex of degree at least 6 needs at least 7 vertices.
       - So at most floor(100/7) pieces fit; show that this many is achievable by making 13 groups of 7 and one group
         of 9 where everyone is friends with everyone in the group.
+    ladderOnly: true
   - id: own-graph-encoding-03
     source: own
     label: A polyhedron with triangles and squares
@@ -1274,6 +1327,7 @@ problems:
         = 2E.
       - With F = 14 and E = 2V, Euler gives V = 12 and E = 24. If t triangles and s squares, then t + s = 14 and
         3t + 4s = 48; solve for t.
+    ladderOnly: true
   - id: own-graph-encoding-04
     source: own
     label: Edges that force a connected network
@@ -1293,6 +1347,7 @@ problems:
         edge inside each part.
       - The maximum of C(k,2) + C(12-k,2) occurs at k = 1 and equals C(11,2) = 55, so one more cable forces connectivity;
         give that number.
+    ladderOnly: true
   - id: own-graph-encoding-05
     source: own
     label: Drawing a complete two-colour network in few strokes
@@ -1312,6 +1367,7 @@ problems:
         segments must be the start or end of some stroke.'
       - 'All 12 points have odd degree (7 or 5), so each stroke accounts for at most 2 of them: at least 6 strokes.
         Adding 6 imaginary segments pairing the points gives an Euler circuit that splits into 6 strokes.'
+    ladderOnly: true
   - id: own-graph-encoding-06
     source: own
     label: Acquaintances without a mutual trio
@@ -1330,6 +1386,7 @@ problems:
         edge touches the other 9 - d vertices.'
       - Summing degrees over the 9 - d vertices outside the neighbourhood gives at most d(9 - d) edges. This is
         largest at d = 4 or 5, giving at most 20, and K_{4,5} achieves it.
+    ladderOnly: true
   - id: own-am-gm-01
     source: own
     label: Minimum of a linear form on a hyperbola
@@ -1346,6 +1403,7 @@ problems:
         the two terms 4x and 9y.
       - Use AM-GM on the two positive numbers 4x and 9y, so that their product is a constant.
       - AM-GM gives 4x + 9y >= 2 sqrt(36xy). Substitute xy = 36 and check that equality 4x = 9y is reachable.
+    ladderOnly: true
   - id: own-am-gm-02
     source: own
     label: Splitting a term to balance degrees
@@ -1363,6 +1421,7 @@ problems:
       - Split 16/x into 8/x + 8/x and apply three-term AM-GM to x^2, 8/x, 8/x.
       - The product x^2 * (8/x) * (8/x) = 64 is constant, so the sum is at least 3 times the cube root of 64. Check
         that equality x^2 = 8/x occurs at a positive x.
+    ladderOnly: true
   - id: own-am-gm-03
     source: own
     label: Weighted maximum with a fixed sum
@@ -1380,6 +1439,7 @@ problems:
       - Write x = x/2 + x/2 and y = y/3 + y/3 + y/3, then use AM-GM on these five positive pieces.
       - The five pieces sum to 10, so their product (x/2)^2 (y/3)^3 is at most 2^5 = 32. Multiply back by 4 * 27,
         and check that equality needs x/2 = y/3.
+    ladderOnly: true
   - id: own-am-gm-04
     source: own
     label: Product of three mixed sums
@@ -1397,6 +1457,7 @@ problems:
       - Write a + 2b = a + b + b and apply three-term AM-GM to each factor separately.
       - The factors are at least 3 times the cube roots of a b^2, b c^2 and c a^2. Multiply the three bounds and
         use abc = 1; then check equality a = b = c = 1.
+    ladderOnly: true
   - id: own-cauchy-schwarz-engel-01
     source: own
     label: Two fractions with a fixed denominator sum
@@ -1412,6 +1473,7 @@ problems:
       - Rewrite each term as a square divided by a positive quantity, so the numerators become perfect squares.
       - Write 1/x + 4/y as 1^2/x + 2^2/y and apply the Engel form of Cauchy-Schwarz.
       - The bound is (1 + 2)^2 / (x + y). Substitute x + y = 6 and check that equality x:y = 1:2 is reachable.
+    ladderOnly: true
   - id: own-cauchy-schwarz-engel-02
     source: own
     label: Cyclic sum of squares over the next variable
@@ -1428,6 +1490,7 @@ problems:
         sum of the denominators.
       - Apply the Engel form of Cauchy-Schwarz to the three fractions a^2/b, b^2/c, c^2/a.
       - The sum is at least (a + b + c)^2 / (b + c + a). Evaluate it, and check that a = b = c gives equality.
+    ladderOnly: true
   - id: own-cauchy-schwarz-engel-03
     source: own
     label: Weighted reciprocals under a linear constraint
@@ -1445,6 +1508,7 @@ problems:
       - Write 1/x + 2/y + 3/z as 1^2/x + 2^2/(2y) + 3^2/(3z) and apply the Engel form of Cauchy-Schwarz.
       - That gives a lower bound (1 + 2 + 3)^2 / (x + 2y + 3z). Use the constraint, then find where equality holds
         to confirm it is attained.
+    ladderOnly: true
   - id: own-cauchy-schwarz-engel-04
     source: own
     label: A homogeneous cyclic fraction sum
@@ -1463,6 +1527,7 @@ problems:
       - After that the sum is a^2/(ab + 2ac) + b^2/(bc + 2ba) + c^2/(ca + 2cb); use the Engel form of Cauchy-Schwarz.
       - The total denominator is 3(ab + bc + ca). Use (a + b + c)^2 >= 3(ab + bc + ca) to finish, and check a =
         b = c.
+    ladderOnly: true
   - id: own-smoothing-01
     source: own
     label: Largest product of integers with a given sum
@@ -1480,6 +1545,7 @@ problems:
       - 'Smoothing: a part 4 or more can be split without lowering the product, and a part 1 can be merged into
         another part, so all parts end up as 2s and 3s, with at most two 2s.'
       - Three 2s can be replaced by two 3s, so use as many 3s as possible. Write 17 using 3s and a few 2s and multiply.
+    ladderOnly: true
   - id: own-smoothing-02
     source: own
     label: Four integers with the smallest sum of squares
@@ -1497,6 +1563,7 @@ problems:
       - 'Smoothing: replacing a and b (a >= b + 2) by a - 1 and b + 1 lowers a^2 + b^2 by 2(a - b - 1), so in the
         minimum the numbers differ by at most 1.'
       - Split 23 into four numbers differing by at most 1, then add their squares.
+    ladderOnly: true
   - id: own-smoothing-03
     source: own
     label: Smallest sum of fourth powers with a fixed sum
@@ -1514,6 +1581,7 @@ problems:
       - 'Smoothing: for fixed a + b = s, the sum a^4 + b^4 is smallest when a = b, so any unequal pair can be moved
         toward the middle.'
       - So the minimum occurs when all four variables are equal. Substitute a = b = c = d = 3.
+    ladderOnly: true
   - id: own-smoothing-04
     source: own
     label: Best integer product, then the last three digits
@@ -1532,6 +1600,7 @@ problems:
       - Smoothing shows that every part is 2, 3 or 4 and, up to equal products, you can take all parts to be 3 except
         possibly a 4 or a pair of 2s.
       - Since 40 = 3 * 12 + 4, take twelve 3s and one 4 (or two 2s). Compute 3^12 * 4 and reduce modulo 1000.
+    ladderOnly: true
   - id: own-smoothing-05
     source: own
     label: Cyclic cubic with a product term
@@ -1545,11 +1614,12 @@ problems:
     statement: Nonnegative reals a, b, c satisfy a + b + c = 6. Find the maximum value of a^2 b + b^2 c + c^2 a
       + abc.
     hints:
-      - The expression is cyclic, not symmetric, so look at the variable that lies between the other two in size
-        and see what happens if you push the smallest one to zero.
-      - Assume b is the middle value. Replacing (a, b, c) by (a + c, b, 0) does not decrease the expression, so
-        the maximum has a variable equal to 0.
+      - The expression is cyclic, not symmetric. Rotate the names so that b lies between a and c in size, and ask
+        what happens if you merge c into a, leaving c = 0.
+      - With b between a and c, the expression minus b(a + c)^2 equals -c(a - b)(b - c), which is at most 0. So
+        replacing (a, b, c) by (a + c, b, 0) does not decrease it, and the maximum has a variable equal to 0.
       - With c = 0 you need to maximise a^2 b subject to a + b = 6; do that with calculus or AM-GM.
+    ladderOnly: true
   - id: own-smoothing-06
     source: own
     label: Five distinct integers with the smallest sum of squares
@@ -1562,11 +1632,13 @@ problems:
     techniques: [smoothing]
     statement: Five distinct positive integers sum to 30. Find the smallest possible value of the sum of their squares.
     hints:
-      - Order the numbers and ask which gaps between neighbours can be shrunk while keeping the numbers distinct
-        and the total the same.
-      - 'Smoothing: if two neighbours differ by 2 or more, moving them toward each other lowers the sum of squares
-        and keeps them distinct, so in the minimum consecutive numbers differ by exactly 1.'
-      - Five consecutive integers with sum 30 are fixed; find them and add their squares.
+      - 'The total is fixed, so compare each number with the mean 6: the sum of squares equals 5 * 36 plus the sum
+        of the squared deviations d_i = x_i - 6, and the deviations add to 0.'
+      - The numbers are distinct integers, so the deviations are distinct integers; five distinct integers have
+        squares of at least 0, 1, 1, 4, 4 in some order, so the sum of their squares is at least 10.
+      - The deviations -2, -1, 0, 1, 2 reach 10 and sum to 0, so the numbers 4, 5, 6, 7, 8 give the minimum; add
+        their squares.
+    ladderOnly: true
   - id: own-interpolation-01
     source: own
     label: Monic cubic through three values
@@ -1583,6 +1655,7 @@ problems:
         x = 1, 2, 3.
       - The values match x^2 + 3 at 1, 2, 3, so P(x) - (x^2 + 3) has roots 1, 2, 3.
       - Since P is monic cubic, P(x) = x^2 + 3 + (x - 1)(x - 2)(x - 3). Evaluate at 6.
+    ladderOnly: true
   - id: own-interpolation-02
     source: own
     label: Reciprocal values of a quadratic
@@ -1600,6 +1673,7 @@ problems:
       - Let Q(x) = x P(x) - 1. It is a cubic with roots 1, 2, 3, so Q(x) = c(x - 1)(x - 2)(x - 3). Use x = 0 to
         find c.
       - Q(0) = -1 gives c = 1/6. Then 6 P(6) - 1 = Q(6) = c * 5 * 4 * 3; solve for P(6).
+    ladderOnly: true
   - id: own-interpolation-03
     source: own
     label: Extending powers of two by a polynomial
@@ -1617,6 +1691,7 @@ problems:
       - 'Use finite differences: the fifth difference of a degree-4 polynomial is zero, i.e. sum of (-1)^k C(5,k)
         P(5 - k) = 0.'
       - That gives P(5) = 5 P(4) - 10 P(3) + 10 P(2) - 5 P(1) + P(0). Substitute the powers of 2.
+    ladderOnly: true
   - id: own-interpolation-04
     source: own
     label: A rational pattern on five points
@@ -1634,6 +1709,7 @@ problems:
       - Q(x) = (x + 2) P(x) - x has degree at most 5 and roots 0, 1, 2, 3, 4, so Q(x) = c x(x - 1)(x - 2)(x - 3)(x
         - 4). Find c from x = -2.
       - Q(-2) = 2 gives c = -1/360. Then 7 P(5) - 5 = Q(5) = 120 c; solve for P(5).
+    ladderOnly: true
   - id: own-polynomial-remainder-01
     source: own
     label: Coefficients forced by divisibility
@@ -1650,6 +1726,7 @@ problems:
       - Divisibility by x^2 - 1 forces the polynomial to vanish at the roots of x^2 - 1.
       - x^2 - 1 = (x - 1)(x + 1), so the remainder theorem gives P(1) = 0 and P(-1) = 0.
       - 'These give two linear equations in a and b: 1 + a + b + 6 = 0 and -1 + a - b + 6 = 0. Solve and multiply.'
+    ladderOnly: true
   - id: own-polynomial-remainder-02
     source: own
     label: High powers modulo x^2 - 1
@@ -1666,6 +1743,7 @@ problems:
         at the divisor's roots.
       - Write P(x) = (x^2 - 1) Q(x) + a x + b and substitute x = 1 and x = -1.
       - P(1) = 11 and P(-1) = 9 give a + b = 11 and -a + b = 9. Solve and compute a^2 + b^2.
+    ladderOnly: true
   - id: own-polynomial-remainder-03
     source: own
     label: Remainder from three linear remainders
@@ -1685,6 +1763,7 @@ problems:
         through these three points.
       - Write R(x) = x^2 + p x + q from the second difference, or solve the three equations R(1) = 3, R(2) = 5,
         R(3) = 9, then evaluate at 10.
+    ladderOnly: true
   - id: own-polynomial-remainder-04
     source: own
     label: Remainder of x^20 modulo a quadratic
@@ -1701,6 +1780,7 @@ problems:
       - 'Use x^2 = x + 1 repeatedly: if x^n leaves remainder p x + q then x^(n+1) leaves (p + q) x + p, so the coefficients
         follow a Fibonacci-type recursion.'
       - Compute the remainders of x^n for n up to 20 (or square repeatedly), then add the two coefficients of x^20.
+    ladderOnly: true
   - id: own-polynomial-remainder-05
     source: own
     label: A remainder fixed by a quadratic and a linear condition
@@ -1717,6 +1797,7 @@ problems:
       - R has degree at most 2, and reducing it modulo each smaller divisor must reproduce the given remainders.
       - Since R leaves remainder x + 2 mod x^2 + 1, write R(x) = x + 2 + c(x^2 + 1) for some constant c.
       - R(1) = P(1) = 7 gives c. Then evaluate R(3).
+    ladderOnly: true
   - id: own-double-counting-01
     source: own
     label: Pairs with a bounded product
@@ -1733,6 +1814,7 @@ problems:
       - Count the pairs by first choosing a, then add up over all a; each count is a floor of 100 divided by something.
       - For each a the number of valid b is floor(100/a). Sum floor(100/a) for a = 1 to 100, grouping equal values
         of the floor (for a >= 11 the value only takes a few repeated values).
+    ladderOnly: true
   - id: own-double-counting-02
     source: own
     label: Total size of the smaller set
@@ -1751,6 +1833,7 @@ problems:
         of pairs whose A contains x.'
       - For a fixed x, x in A forces x in B, and each of the other 6 numbers independently has 3 options (in neither,
         only in B, in both). So each x is counted 3^6 times; multiply by 7.
+    ladderOnly: true
   - id: own-bijections-01
     source: own
     label: Subsets with no neighbours
@@ -1767,6 +1850,7 @@ problems:
       - 'Shrink each gap by one: this gives a reversible map from these subsets to a simpler family of subsets.'
       - Map a1 < a2 < ... < a5 to a1, a2 - 1, a3 - 2, a4 - 3, a5 - 4. This is a bijection onto all 5-element subsets
         of {1, ..., 16}, so count those.
+    ladderOnly: true
   - id: own-bijections-02
     source: own
     label: Three distinct parts
@@ -1781,9 +1865,10 @@ problems:
     hints:
       - Compare this with the number of ways to split 30 into three positive parts with no order imposed.
       - Subtract 0, 1, 2 from the sorted triple to turn the strict inequalities into weak ones, then pass to partitions
-        into at most three parts.
+        of 27 into exactly three positive parts.
       - The map (a, b, c) to (a, b - 1, c - 2) is a bijection onto weakly increasing triples of positive integers
         with sum 27. Count those by the smallest entry.
+    ladderOnly: true
   - id: own-bijections-03
     source: own
     label: Paths that stay away from a line
@@ -1802,6 +1887,7 @@ problems:
       - Reflect the remainder of the path in that line; this pairs the bad paths with all paths to a different endpoint.
       - Reflecting the end (7,7) in y = x + 2 gives (5,9). Bad paths are in bijection with all paths from (0,0)
         to (5,9), so the answer is C(14,7) - C(14,5).
+    ladderOnly: true
   - id: own-inclusion-exclusion-01
     source: own
     label: Coprime to three small primes
@@ -1819,6 +1905,7 @@ problems:
         15.
       - Count 100 + 60 + 42, subtract 20 + 14 + 8 for the pairwise overlaps, add back 2 for multiples of 105, and
         subtract the total from 300.
+    ladderOnly: true
   - id: own-inclusion-exclusion-02
     source: own
     label: Strings using all three letters
@@ -1835,6 +1922,7 @@ problems:
       - The strings missing a given letter, or a given pair of letters, are easy to count; combine the cases with
         alternating signs.
       - Compute 3^5 - 3*2^5 + 3*1^5 (the all-three-missing term is 0).
+    ladderOnly: true
   - id: own-inclusion-exclusion-03
     source: own
     label: No consecutive neighbours in a permutation
@@ -1853,6 +1941,7 @@ problems:
       - If j specified adjacencies are forced, glue the numbers into blocks; count the arrangements of the blocks.
       - Forcing j of the 7 adjacencies leaves (8 - j)! arrangements, so the answer is the sum over j = 0 to 7 of
         (-1)^j * C(7, j) * (8 - j)!.
+    ladderOnly: true
   - id: own-inclusion-exclusion-04
     source: own
     label: Bounded sum of four numbers
@@ -1871,6 +1960,7 @@ problems:
         8, and alternate signs.
       - The answer is C(23,3) - 4*C(15,3) + 6*C(7,3), since three variables being >= 8 would need a sum of at least
         24.
+    ladderOnly: true
   - id: own-generating-functions-01
     source: own
     label: Four dice summing to 14
@@ -1889,6 +1979,7 @@ problems:
         x^6)/(1 - x))^4.
       - Expand (1 - x^6)^4 = 1 - 4x^6 + ... and multiply by the series for (1 - x)^(-4); the coefficient is C(13,3)
         - 4*C(7,3).
+    ladderOnly: true
   - id: own-generating-functions-02
     source: own
     label: Splitting 16 into distinct parts
@@ -1906,6 +1997,7 @@ problems:
       - Encode the choices as the product of (1 + x^k) over k = 1, 2, 3, ..., and look for the coefficient of x^16.
       - Expand the product only up to x^16 term by term, multiplying in the factors (1 + x), (1 + x^2), ..., (1
         + x^16) and tracking coefficients; the coefficient of x^16 is the answer.
+    ladderOnly: true
   - id: own-generating-functions-03
     source: own
     label: Compositions with three part sizes
@@ -1924,6 +2016,7 @@ problems:
         sum a_n x^n.
       - The series is 1/(1 - x - x^3 - x^4), so a_n = a_(n-1) + a_(n-3) + a_(n-4) with a_0 = 1 and a_n = 0 for n
         < 0. Compute up to a_15.
+    ladderOnly: true
   - id: own-generating-functions-04
     source: own
     label: Digit strings with a given sum
@@ -1940,6 +2033,7 @@ problems:
       - The count is the coefficient of x^27 in (1 + x + ... + x^9)^6 = ((1 - x^10)/(1 - x))^6.
       - 'Use symmetry or expand: coefficient of x^27 is C(32,5) - 6*C(22,5) + 15*C(12,5) - 20*C(2,5), and the last
         term is 0.'
+    ladderOnly: true
   - id: own-generating-functions-05
     source: own
     label: Fruit basket with restrictions
@@ -1960,6 +2054,7 @@ problems:
         of x^12.
       - Simplify the product to a rational function and expand, or multiply the first and last factors into 1 +
         2x + 2x^2 + 2x^3 + x^4, then combine with the other two series coefficient by coefficient.
+    ladderOnly: true
   - id: own-linearity-of-expectation-01
     source: own
     label: Adjacent heads
@@ -1977,6 +2072,7 @@ problems:
       - Define an indicator variable for each pair; the expected value of an indicator is a probability.
       - Each pair is HH with probability 1/4, and expectations add even though neighbouring pairs overlap. Multiply
         by 19.
+    ladderOnly: true
   - id: own-linearity-of-expectation-02
     source: own
     label: Adjacent S in a word
@@ -1995,6 +2091,7 @@ problems:
       - Use one indicator per pair of adjacent positions; its expectation is the chance both letters are S.
       - Positions are equivalent to a random order of the 11 letters, so P(both S) = (4/11)*(3/10). Multiply by
         the 10 adjacent pairs.
+    ladderOnly: true
   - id: own-linearity-of-expectation-03
     source: own
     label: Record highs in a shuffle
@@ -2014,6 +2111,7 @@ problems:
         it is the largest of the first k.'
       - Each position k is a record with probability 1/k, so the expected number is 1 + 1/2 + 1/3 + 1/4 + 1/5 +
         1/6.
+    ladderOnly: true
   - id: own-linearity-of-expectation-04
     source: own
     label: Pairs with sum divisible by 3
@@ -2032,6 +2130,7 @@ problems:
         so you only need that one probability.
       - 'Count 2-subsets of {1, ..., 12} with sum divisible by 3: 4*4 mixed pairs of residues 1 and 2, plus C(4,2)
         pairs of residue 0, which is 22 out of 66, so the probability is 1/3. Multiply by 6.'
+    ladderOnly: true
   - id: own-linearity-of-expectation-05
     source: own
     label: Empty restaurants
@@ -2050,6 +2149,7 @@ problems:
         that.
       - A given restaurant is empty with probability (4/5)^8, so the expectation is 5*(4/5)^8 = 65536/78125. Add
         numerator and denominator.
+    ladderOnly: true
   - id: own-roots-of-unity-01
     source: own
     label: Subset sums divisible by 5
@@ -2068,6 +2168,7 @@ problems:
       - To keep only exponents divisible by 5, average the polynomial over the fifth roots of unity.
       - At x = 1 the value is 1024; at each primitive fifth root w the product equals 4, since the numbers 1..10
         cover each residue twice and the product of (1 + w^j) for j = 0..4 is 2. The count is (1024 + 4*4)/5.
+    ladderOnly: true
   - id: own-roots-of-unity-02
     source: own
     label: Subset sums divisible by 7
@@ -2086,6 +2187,7 @@ problems:
       - For a primitive seventh root w, the factors for k = 1..7 multiply to 2 (they are 1 + w^j over a full cycle,
         using the product of x - w^j equal to x^7 - 1 at x = -1). The factors k = 8..12 reduce to (1 + w)...(1 +
         w^5), so P(w) = 2/(1 + w^6); sum P over the six primitive roots and add P(1) = 4096, then divide by 7.
+    ladderOnly: true
   - id: own-complex-numbers-in-geometry-01
     source: own
     label: Square from a vertex and its centre
@@ -2103,6 +2205,7 @@ problems:
       - 'Treat points as complex numbers: turning a vertex about the centre by 90 degrees is multiplication of (A
         - M) by i.'
       - B = M + i(A - M) and D = M - i(A - M); work out both points and add their coordinates.
+    ladderOnly: true
   - id: own-complex-numbers-in-geometry-02
     source: own
     label: Rotating a point a quarter turn
@@ -2119,6 +2222,7 @@ problems:
       - Describe A relative to P, as the displacement from P to A.
       - Write the displacement as a complex number; a counterclockwise quarter turn about P multiplies it by i.
       - B = P + i(A - P) with A - P = 4 + 8i. Compute B and then its squared distance from the origin.
+    ladderOnly: true
   - id: own-complex-numbers-in-geometry-03
     source: own
     label: Centres of outward squares
@@ -2137,6 +2241,7 @@ problems:
       - 'Use complex numbers: with the quadrilateral counterclockwise, the outward centre on side UV is (U+V)/2
         - i(V-U)/2.'
       - Compute P and R as complex numbers from these formulas, then take |R - P|^2.
+    ladderOnly: true
   - id: own-complex-numbers-in-geometry-04
     source: own
     label: Two Napoleon triangles
@@ -2156,6 +2261,7 @@ problems:
       - Put the vertices as complex numbers and use a sixth root of unity as the rotation that builds each equilateral
         triangle; the two constructions use conjugate rotations.
       - Compute s^2 and t^2 in terms of a, b, c and the area; the area terms cancel when you add them, leaving (a^2+b^2+c^2)/3.
+    ladderOnly: true
   - id: own-coordinates-and-vectors-01
     source: own
     label: Distances from a point inside a rectangle
@@ -2171,6 +2277,7 @@ problems:
       - Describe where each vertex sits if you set up axes along the sides of the rectangle.
       - Place A, B, C, D at (0,0), (w,0), (w,h), (0,h) and P at (x,y), and write each squared distance.
       - Add PA^2 + PC^2 and PB^2 + PD^2 in coordinates; the w and h terms cancel, so PD^2 = PA^2 + PC^2 - PB^2.
+    ladderOnly: true
   - id: own-coordinates-and-vectors-02
     source: own
     label: Orthocentre to circumcentre distance
@@ -2188,6 +2295,7 @@ problems:
       - Put B = (0,0), C = (14,0), A = (5,12) and find O and H as intersections of perpendicular bisectors and altitudes.
       - H has x-coordinate 5 and lies on the altitude from B perpendicular to AC; O = (7, y) is equidistant from
         B and A. Find both points, then compute |OH|^2.
+    ladderOnly: true
   - id: own-symmetry-and-transformations-01
     source: own
     label: Shortest broken path
@@ -2205,6 +2313,7 @@ problems:
         the broken path becomes a straight one.
       - With (0, 1) replaced by (0, -1), the minimum is the straight-line distance from (0, -1) to (12, 4); compute
         it.
+    ladderOnly: true
   - id: own-symmetry-and-transformations-02
     source: own
     label: Lattice points in a disc
@@ -2222,6 +2331,7 @@ problems:
       - 'Use the symmetry across both axes: count the points in one quarter and reassemble with the axes handled
         separately.'
       - Count points with x >= 1 and y >= 1 in the disc, multiply by 4, then add the points on the axes.
+    ladderOnly: true
   - id: own-symmetry-and-transformations-03
     source: own
     label: Bouncing off two axes
@@ -2240,6 +2350,7 @@ problems:
       - Reflect A across the y-axis and B across the x-axis, so each bounce becomes part of a straight line.
       - The path length is at least the distance from (-3, 4) to (9, -5), and that straight segment meets the axes
         in the required order, so compute it.
+    ladderOnly: true
   - id: own-vieta-01
     source: own
     label: A product of shifted squares
@@ -2256,6 +2367,7 @@ problems:
       - a^2 + 1 = (a - i)(a + i), so the product is built from P(i) and P(-i) where P is the cubic, using the factored
         form P(x) = (x-a)(x-b)(x-c).
       - Compute P(i) = 1 + 4i, then the product equals P(i) * P(-i) = |P(i)|^2.
+    ladderOnly: true
   - id: own-p-adic-valuation-01
     source: own
     label: Powers of three in a central binomial
@@ -2272,6 +2384,7 @@ problems:
       - Use Legendre's formula for the power of 3 in n!, so the exponent in the binomial is v(1000!) - v(300!) -
         v(700!).
       - Compute floor(1000/3^j), floor(300/3^j) and floor(700/3^j) for j = 1 to 6, sum each, and combine.
+    ladderOnly: true
   - id: own-monotone-bounded-sequences-01
     source: own
     label: A quadratic recurrence
@@ -2369,7 +2482,7 @@ problems:
       - Move everything to one side and think of the difference as a function whose derivative you can analyse.
       - 'Let g(x) = e^x - x^3 and use Rolle''s theorem: between two zeros of g lies a zero of g'', and between two
         zeros of g'' a zero of g''''.'
-      - Count the zeros of g' and g'' to bound those of g, then use signs at a few points such as x = 0, 1, 3, 4
+      - Count the zeros of g' and g'' to bound those of g, then use signs at a few points such as x = 0, 1, 3, 5
         to find the exact number.
   - id: own-mean-value-theorem-02
     source: own

@@ -71,7 +71,7 @@ export class Log {
     return this;
   }
   /** One finished attempt: hints are [level, minutes after start] pairs; `minutes` is the finish time. */
-  attempt(problemId: string, o: { mode?: string; hints?: [number, number][]; minutes?: number; outcome?: string; selfGrade?: number; missType?: string; idea?: number } = {}): string {
+  attempt(problemId: string, o: { mode?: string; hints?: [number, number][]; minutes?: number; outcome?: string; selfGrade?: number; missType?: string; idea?: number; stuckOn?: string } = {}): string {
     const id = this.add("attempt.started", { problemId, mode: o.mode ?? "learn" });
     const start = this.clock;
     if (o.idea !== undefined) {
@@ -88,6 +88,7 @@ export class Log {
       outcome: o.outcome ?? "solved",
       ...(o.selfGrade !== undefined ? { selfGrade: o.selfGrade } : {}),
       ...(o.missType ? { missType: o.missType } : {}),
+      ...(o.stuckOn ? { stuckOn: o.stuckOn } : {}),
     });
     this.clock += 5 * 60_000;
     return id;

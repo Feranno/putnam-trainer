@@ -3,8 +3,8 @@ source: aime
 problems:
   - id: aime-2014-i-6
     source: aime
-    label: AIME 2014 I
-    where: https://artofproblemsolving.com/wiki/index.php/2014_AIME_I_Problems/Problem_6
+    label: 'AIME 2014 I #6'
+    where: https://artofproblemsolving.com/wiki/index.php/2014_AIME_I_Problems#Problem_6
     kind: answer
     answer: '36'
     tracks: [algebra]
@@ -21,8 +21,8 @@ problems:
         parabola (with its own intercept, 2014) then rules out all but one candidate.
   - id: aime-2014-ii-7
     source: aime
-    label: AIME 2014 II
-    where: https://artofproblemsolving.com/wiki/index.php/2014_AIME_II_Problems/Problem_7
+    label: 'AIME 2014 II #7'
+    where: https://artofproblemsolving.com/wiki/index.php/2014_AIME_II_Problems#Problem_7
     kind: answer
     answer: '21'
     tracks: [algebra]
@@ -38,8 +38,8 @@ problems:
         to -1, keep only positive integer n of the right parity, and add them.
   - id: aime-2009-ii-7
     source: aime
-    label: AIME 2009 II
-    where: https://artofproblemsolving.com/wiki/index.php/2009_AIME_II_Problems/Problem_7
+    label: 'AIME 2009 II #7'
+    where: https://artofproblemsolving.com/wiki/index.php/2009_AIME_II_Problems#Problem_7
     kind: answer
     answer: '401'
     tracks: [number-theory]
@@ -58,8 +58,8 @@ problems:
         of the whole sum.
   - id: aime-2013-ii-7
     source: aime
-    label: AIME 2013 II
-    where: https://artofproblemsolving.com/wiki/index.php/2013_AIME_II_Problems/Problem_7
+    label: 'AIME 2013 II #7'
+    where: https://artofproblemsolving.com/wiki/index.php/2013_AIME_II_Problems#Problem_7
     kind: answer
     answer: '945'
     tracks: [number-theory]
@@ -77,8 +77,8 @@ problems:
         clerk gives over the first 1.5 hours.
   - id: aime-2013-ii-9
     source: aime
-    label: AIME 2013 II
-    where: https://artofproblemsolving.com/wiki/index.php/2013_AIME_II_Problems/Problem_9
+    label: 'AIME 2013 II #9'
+    where: https://artofproblemsolving.com/wiki/index.php/2013_AIME_II_Problems#Problem_9
     kind: answer
     answer: '106'
     tracks: [combinatorics]
@@ -95,8 +95,8 @@ problems:
         Sum the products for k = 3 through 7 and take the result mod 1000.
   - id: aime-2014-ii-6
     source: aime
-    label: AIME 2014 II
-    where: https://artofproblemsolving.com/wiki/index.php/2014_AIME_II_Problems/Problem_6
+    label: 'AIME 2014 II #6'
+    where: https://artofproblemsolving.com/wiki/index.php/2014_AIME_II_Problems#Problem_6
     kind: answer
     answer: '167'
     tracks: [combinatorics]
@@ -113,8 +113,8 @@ problems:
         average of 1/6 and 2/3 weighted by those odds; reduce the fraction and add numerator and denominator.
   - id: aime-2014-ii-8
     source: aime
-    label: AIME 2014 II
-    where: https://artofproblemsolving.com/wiki/index.php/2014_AIME_II_Problems/Problem_8
+    label: 'AIME 2014 II #8'
+    where: https://artofproblemsolving.com/wiki/index.php/2014_AIME_II_Problems#Problem_8
     kind: answer
     answer: '254'
     tracks: [geometry]
@@ -132,8 +132,8 @@ problems:
         - 44 = 0; solve for r, multiply by 3 to get the radius of D, and match it to the form sqrt(m) - n.
   - id: aime-2014-ii-10
     source: aime
-    label: AIME 2014 II
-    where: https://artofproblemsolving.com/wiki/index.php/2014_AIME_II_Problems/Problem_10
+    label: 'AIME 2014 II #10'
+    where: https://artofproblemsolving.com/wiki/index.php/2014_AIME_II_Problems#Problem_10
     kind: answer
     answer: '147'
     tracks: [geometry]
@@ -150,8 +150,8 @@ problems:
         1000.
   - id: aime-2013-ii-3
     source: aime
-    label: AIME 2013 II
-    where: https://artofproblemsolving.com/wiki/index.php/2013_AIME_II_Problems/Problem_3
+    label: 'AIME 2013 II #3'
+    where: https://artofproblemsolving.com/wiki/index.php/2013_AIME_II_Problems#Problem_3
     kind: answer
     answer: '350'
     tracks: [algebra]
@@ -167,8 +167,8 @@ problems:
         height left is 119 - k, and the question asks for ten times it.
   - id: aime-2014-i-3
     source: aime
-    label: AIME 2014 I
-    where: https://artofproblemsolving.com/wiki/index.php/2014_AIME_I_Problems/Problem_3
+    label: 'AIME 2014 I #3'
+    where: https://artofproblemsolving.com/wiki/index.php/2014_AIME_I_Problems#Problem_3
     kind: answer
     answer: '200'
     tracks: [number-theory]
@@ -184,8 +184,8 @@ problems:
         1000, so you want half of phi(1000).
   - id: aime-2014-ii-3
     source: aime
-    label: AIME 2014 II
-    where: https://artofproblemsolving.com/wiki/index.php/2014_AIME_II_Problems/Problem_3
+    label: 'AIME 2014 II #3'
+    where: https://artofproblemsolving.com/wiki/index.php/2014_AIME_II_Problems#Problem_3
     kind: answer
     answer: '720'
     tracks: [geometry]
@@ -201,8 +201,8 @@ problems:
         equal to the rectangle's area 36a, solve for a, and square.
   - id: aime-2014-ii-2
     source: aime
-    label: AIME 2014 II
-    where: https://artofproblemsolving.com/wiki/index.php/2014_AIME_II_Problems/Problem_2
+    label: 'AIME 2014 II #2'
+    where: https://artofproblemsolving.com/wiki/index.php/2014_AIME_II_Problems#Problem_2
     kind: answer
     answer: '76'
     tracks: [combinatorics]
@@ -219,8 +219,8 @@ problems:
         without A are 100 minus everyone inside circle A; form the ratio.
   - id: aime-2016-i-6
     source: aime
-    label: AIME 2016 I
-    where: https://artofproblemsolving.com/wiki/index.php/2016_AIME_I_Problems/Problem_6
+    label: 'AIME 2016 I #6'
+    where: https://artofproblemsolving.com/wiki/index.php/2016_AIME_I_Problems#Problem_6
     kind: answer
     answer: '13'
     tracks: [geometry]
@@ -238,8 +238,8 @@ problems:
         = 2 to get CI, then add numerator and denominator.
   - id: aime-2022-i-8
     source: aime
-    label: AIME 2022 I
-    where: https://artofproblemsolving.com/wiki/index.php/2022_AIME_I_Problems/Problem_8
+    label: 'AIME 2022 I #8'
+    where: https://artofproblemsolving.com/wiki/index.php/2022_AIME_I_Problems#Problem_8
     kind: answer
     answer: '378'
     tracks: [geometry]
@@ -260,8 +260,8 @@ problems:
         sqrt b.
   - id: aime-2016-i-10
     source: aime
-    label: AIME 2016 I
-    where: https://artofproblemsolving.com/wiki/index.php/2016_AIME_I_Problems/Problem_10
+    label: 'AIME 2016 I #10'
+    where: https://artofproblemsolving.com/wiki/index.php/2016_AIME_I_Problems#Problem_10
     kind: answer
     answer: '504'
     tracks: [algebra]
@@ -280,8 +280,8 @@ problems:
         a.'
   - id: aime-2023-i-9
     source: aime
-    label: AIME 2023 I
-    where: https://artofproblemsolving.com/wiki/index.php/2023_AIME_I_Problems/Problem_9
+    label: 'AIME 2023 I #9'
+    where: https://artofproblemsolving.com/wiki/index.php/2023_AIME_I_Problems#Problem_9
     kind: answer
     answer: '738'
     tracks: [algebra]
@@ -301,8 +301,8 @@ problems:
         2. Add the two counts and multiply by 41.'
   - id: aime-2017-i-9
     source: aime
-    label: AIME 2017 I
-    where: https://artofproblemsolving.com/wiki/index.php/2017_AIME_I_Problems/Problem_9
+    label: 'AIME 2017 I #9'
+    where: https://artofproblemsolving.com/wiki/index.php/2017_AIME_I_Problems#Problem_9
     kind: answer
     answer: '45'
     tracks: [number-theory]
@@ -319,8 +319,8 @@ problems:
         11. Try the two combinations and take the smaller n.
   - id: aime-2022-i-7
     source: aime
-    label: AIME 2022 I
-    where: https://artofproblemsolving.com/wiki/index.php/2022_AIME_I_Problems/Problem_7
+    label: 'AIME 2022 I #7'
+    where: https://artofproblemsolving.com/wiki/index.php/2022_AIME_I_Problems#Problem_7
     kind: answer
     answer: '289'
     tracks: [number-theory]
@@ -339,8 +339,8 @@ problems:
         at most 504 is already larger than this value.
   - id: aime-2023-i-6
     source: aime
-    label: AIME 2023 I
-    where: https://artofproblemsolving.com/wiki/index.php/2023_AIME_I_Problems/Problem_6
+    label: 'AIME 2023 I #6'
+    where: https://artofproblemsolving.com/wiki/index.php/2023_AIME_I_Problems#Problem_6
     kind: answer
     answer: '51'
     tracks: [combinatorics]
@@ -358,8 +358,8 @@ problems:
         E(3, 3).
   - id: aime-2022-i-9
     source: aime
-    label: AIME 2022 I
-    where: https://artofproblemsolving.com/wiki/index.php/2022_AIME_I_Problems/Problem_9
+    label: 'AIME 2022 I #9'
+    where: https://artofproblemsolving.com/wiki/index.php/2022_AIME_I_Problems#Problem_9
     kind: answer
     answer: '247'
     tracks: [combinatorics]
@@ -376,8 +376,8 @@ problems:
         6! ways. Divide by the total number of arrangements, 12! / (2!)^6, and reduce the fraction.
   - id: aime-2017-i-7
     source: aime
-    label: AIME 2017 I
-    where: https://artofproblemsolving.com/wiki/index.php/2017_AIME_I_Problems/Problem_7
+    label: 'AIME 2017 I #7'
+    where: https://artofproblemsolving.com/wiki/index.php/2017_AIME_I_Problems#Problem_7
     kind: answer
     answer: '564'
     tracks: [combinatorics]
@@ -394,8 +394,8 @@ problems:
         the coefficient of x^6 in (1+x)^18). So the sum equals one binomial coefficient; reduce it modulo 1000.
   - id: aime-2022-i-1
     source: aime
-    label: AIME 2022 I
-    where: https://artofproblemsolving.com/wiki/index.php/2022_AIME_I_Problems/Problem_1
+    label: 'AIME 2022 I #1'
+    where: https://artofproblemsolving.com/wiki/index.php/2022_AIME_I_Problems#Problem_1
     kind: answer
     answer: '116'
     tracks: [algebra]
@@ -410,8 +410,8 @@ problems:
         = 0.'
   - id: aime-2017-i-2
     source: aime
-    label: AIME 2017 I
-    where: https://artofproblemsolving.com/wiki/index.php/2017_AIME_I_Problems/Problem_2
+    label: 'AIME 2017 I #2'
+    where: https://artofproblemsolving.com/wiki/index.php/2017_AIME_I_Problems#Problem_2
     kind: answer
     answer: '62'
     tracks: [number-theory]
@@ -427,8 +427,8 @@ problems:
         remainder, then repeat with the second triple (differences 310 and 93) to get n and s, and add all four.
   - id: aime-2017-i-1
     source: aime
-    label: AIME 2017 I
-    where: https://artofproblemsolving.com/wiki/index.php/2017_AIME_I_Problems/Problem_1
+    label: 'AIME 2017 I #1'
+    where: https://artofproblemsolving.com/wiki/index.php/2017_AIME_I_Problems#Problem_1
     kind: answer
     answer: '390'
     tracks: [combinatorics]
@@ -444,8 +444,8 @@ problems:
         C(5,3) + C(6,3) + C(7,3) from C(15,3).
   - id: aime-2017-i-4
     source: aime
-    label: AIME 2017 I
-    where: https://artofproblemsolving.com/wiki/index.php/2017_AIME_I_Problems/Problem_4
+    label: 'AIME 2017 I #4'
+    where: https://artofproblemsolving.com/wiki/index.php/2017_AIME_I_Problems#Problem_4
     kind: answer
     answer: '803'
     tracks: [geometry]
@@ -463,8 +463,8 @@ problems:
         area)(h) and write it as m sqrt n.
   - id: aime-2008-i-11
     source: aime
-    label: AIME 2008 I
-    where: https://artofproblemsolving.com/wiki/index.php/2008_AIME_I_Problems/Problem_11
+    label: 'AIME 2008 I #11'
+    where: https://artofproblemsolving.com/wiki/index.php/2008_AIME_I_Problems#Problem_11
     kind: answer
     answer: '172'
     tracks: [combinatorics]
@@ -482,8 +482,8 @@ problems:
         from a_1=0, b_1=1, a_2=1, b_2=0. Iterate up to n=14 and add the two counts.'
   - id: aime-2008-ii-11
     source: aime
-    label: AIME 2008 II
-    where: https://artofproblemsolving.com/wiki/index.php/2008_AIME_II_Problems/Problem_11
+    label: 'AIME 2008 II #11'
+    where: https://artofproblemsolving.com/wiki/index.php/2008_AIME_II_Problems#Problem_11
     kind: answer
     answer: '254'
     tracks: [geometry]
@@ -502,8 +502,8 @@ problems:
         Pythagoras, solve the quadratic for r, and keep the root that fits inside the triangle.
   - id: aime-2009-ii-11
     source: aime
-    label: AIME 2009 II
-    where: https://artofproblemsolving.com/wiki/index.php/2009_AIME_II_Problems/Problem_11
+    label: 'AIME 2009 II #11'
+    where: https://artofproblemsolving.com/wiki/index.php/2009_AIME_II_Problems#Problem_11
     kind: answer
     answer: '125'
     tracks: [number-theory]
@@ -522,8 +522,8 @@ problems:
         mn.
   - id: aime-2011-i-11
     source: aime
-    label: AIME 2011 I
-    where: https://artofproblemsolving.com/wiki/index.php/2011_AIME_I_Problems/Problem_11
+    label: 'AIME 2011 I #11'
+    where: https://artofproblemsolving.com/wiki/index.php/2011_AIME_I_Problems#Problem_11
     kind: answer
     answer: '7'
     tracks: [number-theory]
@@ -541,8 +541,8 @@ problems:
         = 2^3 mod 1000.
   - id: aime-2011-i-13
     source: aime
-    label: AIME 2011 I
-    where: https://artofproblemsolving.com/wiki/index.php/2011_AIME_I_Problems/Problem_13
+    label: 'AIME 2011 I #13'
+    where: https://artofproblemsolving.com/wiki/index.php/2011_AIME_I_Problems#Problem_13
     kind: answer
     answer: '330'
     tracks: [geometry]
@@ -560,8 +560,8 @@ problems:
         is the lowest vertex.
   - id: aime-2008-ii-12
     source: aime
-    label: AIME 2008 II
-    where: https://artofproblemsolving.com/wiki/index.php/2008_AIME_II_Problems/Problem_12
+    label: 'AIME 2008 II #12'
+    where: https://artofproblemsolving.com/wiki/index.php/2008_AIME_II_Problems#Problem_12
     kind: answer
     answer: '310'
     tracks: [combinatorics]
@@ -580,8 +580,8 @@ problems:
         of those has 11 gaps for the greens. So N = 11*C(12,9) - 2*C(11,9); take it mod 1000.'
   - id: aime-2009-ii-12
     source: aime
-    label: AIME 2009 II
-    where: https://artofproblemsolving.com/wiki/index.php/2009_AIME_II_Problems/Problem_12
+    label: 'AIME 2009 II #12'
+    where: https://artofproblemsolving.com/wiki/index.php/2009_AIME_II_Problems#Problem_12
     kind: answer
     answer: '803'
     tracks: [combinatorics]
@@ -600,8 +600,8 @@ problems:
         with a decreasing run of the largest numbers, so the pair sums run through consecutive integers in two blocks.'
   - id: aime-2009-ii-13
     source: aime
-    label: AIME 2009 II
-    where: https://artofproblemsolving.com/wiki/index.php/2009_AIME_II_Problems/Problem_13
+    label: 'AIME 2009 II #13'
+    where: https://artofproblemsolving.com/wiki/index.php/2009_AIME_II_Problems#Problem_13
     kind: answer
     answer: '672'
     tracks: [geometry]
@@ -612,16 +612,17 @@ problems:
     hints:
       - Each chord from an endpoint of the diameter to a point on the circle can be written as the distance between
         two complex numbers on the unit circle; think of the division points as roots of unity.
-      - Scale the radius to 1 (multiply the final product by 2^12). Reflecting the points C_i across the diameter
-        turns each chord from A into a chord from B, so all twelve chords become segments from the single point
-        1 to the 14th roots of unity other than 1 and -1.
+      - Scale the radius to 1 (multiply the final product by 2^12). Put B at 1 and A at -1. A half-turn about the
+        centre swaps A and B, so each chord AC_i has the same length as the chord from B to the antipode of C_i;
+        hence the twelve chords become segments from the single point 1 to the 14th roots of unity other than 1
+        and -1.
       - The product of (x - w) over the 14th roots of unity w other than 1 and -1 is (x^14 - 1)/(x^2 - 1) = x^12
         + x^10 + ... + x^2 + 1. At x = 1 this equals 7, so the radius-1 product is 7 and the radius-2 product is
         7 * 2^12. Reduce mod 1000.
   - id: aime-2008-i-13
     source: aime
-    label: AIME 2008 I
-    where: https://artofproblemsolving.com/wiki/index.php/2008_AIME_I_Problems/Problem_13
+    label: 'AIME 2008 I #13'
+    where: https://artofproblemsolving.com/wiki/index.php/2008_AIME_I_Problems#Problem_13
     kind: answer
     answer: '40'
     tracks: [algebra]
@@ -640,8 +641,8 @@ problems:
         quadratic in x, and discard the root that is the given point (2,2).
   - id: aime-2009-ii-14
     source: aime
-    label: AIME 2009 II
-    where: https://artofproblemsolving.com/wiki/index.php/2009_AIME_II_Problems/Problem_14
+    label: 'AIME 2009 II #14'
+    where: https://artofproblemsolving.com/wiki/index.php/2009_AIME_II_Problems#Problem_14
     kind: answer
     answer: '983'
     tracks: [algebra]
@@ -659,8 +660,8 @@ problems:
         on and b_10 = 24/25. Then a_10 = 1024 * 24/25; take the floor.
   - id: aime-2011-i-15
     source: aime
-    label: AIME 2011 I
-    where: https://artofproblemsolving.com/wiki/index.php/2011_AIME_I_Problems/Problem_15
+    label: 'AIME 2011 I #15'
+    where: https://artofproblemsolving.com/wiki/index.php/2011_AIME_I_Problems#Problem_15
     kind: answer
     answer: '98'
     tracks: [algebra]
@@ -678,8 +679,8 @@ problems:
         then add their absolute values.
   - id: aime-2008-ii-15
     source: aime
-    label: AIME 2008 II
-    where: https://artofproblemsolving.com/wiki/index.php/2008_AIME_II_Problems/Problem_15
+    label: 'AIME 2008 II #15'
+    where: https://artofproblemsolving.com/wiki/index.php/2008_AIME_II_Problems#Problem_15
     kind: answer
     answer: '181'
     tracks: [number-theory]
@@ -696,8 +697,8 @@ problems:
         the factorization giving the largest n, and check that the resulting m is an integer.
   - id: aime-2016-i-13
     source: aime
-    label: AIME 2016 I
-    where: https://artofproblemsolving.com/wiki/index.php/2016_AIME_I_Problems/Problem_13
+    label: 'AIME 2016 I #13'
+    where: https://artofproblemsolving.com/wiki/index.php/2016_AIME_I_Problems#Problem_13
     kind: answer
     answer: '273'
     tracks: [combinatorics]
@@ -715,8 +716,8 @@ problems:
         differences for n=21, 22, 23 to get the expected number of jumps from height 21.
   - id: aime-2016-i-15
     source: aime
-    label: AIME 2016 I
-    where: https://artofproblemsolving.com/wiki/index.php/2016_AIME_I_Problems/Problem_15
+    label: 'AIME 2016 I #15'
+    where: https://artofproblemsolving.com/wiki/index.php/2016_AIME_I_Problems#Problem_15
     kind: answer
     answer: '270'
     tracks: [geometry]
@@ -733,8 +734,8 @@ problems:
         and ZY = (y+47)/2, and power of the point Z gives AB^2 = 4 * ZX * ZY = y^2 - 47^2.
   - id: aime-2017-i-11
     source: aime
-    label: AIME 2017 I
-    where: https://artofproblemsolving.com/wiki/index.php/2017_AIME_I_Problems/Problem_11
+    label: 'AIME 2017 I #11'
+    where: https://artofproblemsolving.com/wiki/index.php/2017_AIME_I_Problems#Problem_11
     kind: answer
     answer: '360'
     tracks: [combinatorics]
@@ -753,8 +754,8 @@ problems:
         freely in 6! ways. Multiply and reduce mod 1000.'
   - id: aime-2017-i-12
     source: aime
-    label: AIME 2017 I
-    where: https://artofproblemsolving.com/wiki/index.php/2017_AIME_I_Problems/Problem_12
+    label: 'AIME 2017 I #12'
+    where: https://artofproblemsolving.com/wiki/index.php/2017_AIME_I_Problems#Problem_12
     kind: answer
     answer: '252'
     tracks: [combinatorics]
@@ -772,8 +773,8 @@ problems:
         2*5=10 inside them; count each group and multiply. Add the three cases.
   - id: aime-2017-i-14
     source: aime
-    label: AIME 2017 I
-    where: https://artofproblemsolving.com/wiki/index.php/2017_AIME_I_Problems/Problem_14
+    label: 'AIME 2017 I #14'
+    where: https://artofproblemsolving.com/wiki/index.php/2017_AIME_I_Problems#Problem_14
     kind: answer
     answer: '896'
     tracks: [algebra]
@@ -790,8 +791,8 @@ problems:
         The second equation then expresses x as a power of 2; finish by computing it mod 8 and mod 125 and combining.
   - id: aime-2017-i-15
     source: aime
-    label: AIME 2017 I
-    where: https://artofproblemsolving.com/wiki/index.php/2017_AIME_I_Problems/Problem_15
+    label: 'AIME 2017 I #15'
+    where: https://artofproblemsolving.com/wiki/index.php/2017_AIME_I_Problems#Problem_15
     kind: answer
     answer: '145'
     tracks: [geometry]
@@ -808,8 +809,8 @@ problems:
         distance from the origin to this line (or use Cauchy-Schwarz); the area is (sqrt(3)/4) times that.
   - id: aime-2022-i-12
     source: aime
-    label: AIME 2022 I
-    where: https://artofproblemsolving.com/wiki/index.php/2022_AIME_I_Problems/Problem_12
+    label: 'AIME 2022 I #12'
+    where: https://artofproblemsolving.com/wiki/index.php/2022_AIME_I_Problems#Problem_12
     kind: answer
     answer: '245'
     tracks: [combinatorics]
@@ -826,8 +827,8 @@ problems:
         S_2022/S_2021, cancel factorials, reduce the fraction, and add numerator and denominator mod 1000.
   - id: aime-2022-i-13
     source: aime
-    label: AIME 2022 I
-    where: https://artofproblemsolving.com/wiki/index.php/2022_AIME_I_Problems/Problem_13
+    label: 'AIME 2022 I #13'
+    where: https://artofproblemsolving.com/wiki/index.php/2022_AIME_I_Problems#Problem_13
     kind: answer
     answer: '392'
     tracks: [number-theory]
@@ -844,8 +845,8 @@ problems:
         the forbidden prime factors), add, and reduce mod 1000.
   - id: aime-2022-i-15
     source: aime
-    label: AIME 2022 I
-    where: https://artofproblemsolving.com/wiki/index.php/2022_AIME_I_Problems/Problem_15
+    label: 'AIME 2022 I #15'
+    where: https://artofproblemsolving.com/wiki/index.php/2022_AIME_I_Problems#Problem_15
     kind: answer
     answer: '33'
     tracks: [algebra]
@@ -863,8 +864,8 @@ problems:
         similarly for y, z, evaluate the product of the three cosines and square it.
   - id: aime-2024-ii-13
     source: aime
-    label: AIME 2024 II
-    where: https://artofproblemsolving.com/wiki/index.php/2024_AIME_II_Problems/Problem_13
+    label: 'AIME 2024 II #13'
+    where: https://artofproblemsolving.com/wiki/index.php/2024_AIME_II_Problems#Problem_13
     kind: answer
     answer: '321'
     tracks: [algebra]
@@ -880,8 +881,8 @@ problems:
         So the quantity is ((1+i)^13 - 1)((1-i)^13 - 1); compute (1+i)^13 using (1+i)^2 = 2i, then reduce mod 1000.
   - id: aime-2024-ii-14
     source: aime
-    label: AIME 2024 II
-    where: https://artofproblemsolving.com/wiki/index.php/2024_AIME_II_Problems/Problem_14
+    label: 'AIME 2024 II #14'
+    where: https://artofproblemsolving.com/wiki/index.php/2024_AIME_II_Problems#Problem_14
     kind: answer
     answer: '211'
     tracks: [number-theory]
@@ -899,8 +900,8 @@ problems:
         2^w - 1 valid z. You need more than ten, so find the smallest b-1 with enough distinct prime factors.
   - id: aime-2025-ii-12
     source: aime
-    label: AIME 2025 II
-    where: https://artofproblemsolving.com/wiki/index.php/2025_AIME_II_Problems/Problem_12
+    label: 'AIME 2025 II #12'
+    where: https://artofproblemsolving.com/wiki/index.php/2025_AIME_II_Problems#Problem_12
     kind: answer
     answer: '19'
     tracks: [geometry]
@@ -919,8 +920,8 @@ problems:
         root that works.
   - id: aime-2025-ii-13
     source: aime
-    label: AIME 2025 II
-    where: https://artofproblemsolving.com/wiki/index.php/2025_AIME_II_Problems/Problem_13
+    label: 'AIME 2025 II #13'
+    where: https://artofproblemsolving.com/wiki/index.php/2025_AIME_II_Problems#Problem_13
     kind: answer
     answer: '248'
     tracks: [number-theory]

@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { plan } from "../src/plan.ts";
 import { replay } from "../src/replay.ts";
 import { LEVEL_RATING_WINDOW, priorRating, TRACKS, type Track } from "../src/rules.ts";
+import { buildQuiz } from "../src/quiz.ts";
+import { nextPlacementProblem } from "../src/placement.ts";
 import { Log } from "./helpers.ts";
 import { bundledContent } from "../src/bundledContent.ts";
 
@@ -18,7 +20,9 @@ describe("contest problems", () => {
     for (const p of [...bySource("amc12"), ...bySource("aime")]) {
       expect(p.hints, p.id).toHaveLength(3);
       expect(p.statement, p.id).toBeUndefined();
-      expect(p.where, p.id).toMatch(/^https:\/\/artofproblemsolving\.com\/wiki\//);
+      expect(p.where, p.id).toMatch(/^https:\/\/artofproblemsolving\.com\/wiki\/index\.php\/[^#]+_(AMC_12[AB]?|AIME_I{1,2})_Problems#Problem_\d+$/);
+      expect(p.solutionUrl, p.id).toMatch(/^https:\/\/artofproblemsolving\.com\/wiki\/index\.php\/[^#]+_(AMC_12[AB]?|AIME_I{1,2})_Problems\/Problem_\d+$/);
+      expect(p.solutionUrl, p.id).not.toBe(p.where);
       if (p.source === "aime") expect(p.answer, p.id).toMatch(/^(0|[1-9]\d{0,2})$/);
       else expect(p.answer, p.id).toMatch(/^[A-E]$/);
     }
@@ -47,13 +51,15 @@ describe("contest problems", () => {
 describe("Putnam catalog", () => {
   const putnam = bySource("putnam");
 
-  it("lists every problem of 1985-2026 by label and link, 12 a year, with no statement", () => {
-    expect(putnam).toHaveLength(504);
-    const years = new Set(putnam.map((p) => p.id.split("-")[1]));
-    expect([...years]).toHaveLength(42);
+  // Source: the contest's numbering: A1-A6 and B1-B6 through 2025, and from 2026 four sessions A-D of three problems.
+  it("lists exactly the contest's problems of 1985-2026 by label and link, with no statement", () => {
+    const expected: string[] = [];
+    for (let y = 1985; y <= 2025; y++) for (const part of ["a", "b"]) for (let n = 1; n <= 6; n++) expected.push(`putnam-${y}-${part}${n}`);
+    for (const part of ["a", "b", "c", "d"]) for (let n = 1; n <= 3; n++) expected.push(`putnam-2026-${part}${n}`);
+    expect(putnam.map((p) => p.id).sort()).toEqual(expected.sort());
     for (const p of putnam) {
       expect(p.statement, p.id).toBeUndefined();
-      expect(p.where, p.id).toMatch(/^https:\/\/kskedlaya\.org\/putnam-archive\/\d{4}\.pdf$/);
+      expect(p.where, p.id).toBe(`https://kskedlaya.org/putnam-archive/${p.id.split("-")[1]}.pdf`);
     }
   });
 
@@ -103,6 +109,11 @@ describe("technique cards", () => {
     }
   });
 
+  // Review finding: three rungs were empty, so the planner had nothing to offer at that step of the ladder.
+  it("fills every rung of every ladder", () => {
+    for (const t of shipped.techniques) for (const [rung, ids] of Object.entries(t.ladder)) expect(ids.length, `${t.id} ${rung}`).toBeGreaterThan(0);
+  });
+
   it("keeps ladders in rising difficulty across rungs", () => {
     for (const t of shipped.techniques) {
       const top = (ids: string[]) => Math.max(0, ...ids.map((i) => byId.get(i)?.rating ?? 0));
@@ -129,18 +140,27 @@ describe("roadmap content", () => {
     expect(shipped.roadmap.weeks.map((w) => w.week)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
   });
 
-  it("names a 12-problem placement set that samples all six tracks and reaches level 3", () => {
+  // Review finding: the set must reach level 1, since a placement that starts at level 2 cannot place a beginner.
+  it("names a 12-problem placement set of two per track that spans levels 1 to 3", () => {
     const set = shipped.roadmap.placement.map((id) => byId.get(id));
     expect(set).toHaveLength(12);
-    expect(new Set(set.flatMap((p) => p?.tracks ?? [])).size).toBe(6);
-    expect(Math.max(...set.map((p) => p?.level ?? 0))).toBe(3);
-    for (const t of TRACKS) expect(set.filter((p) => p?.tracks.includes(t)).length, t).toBeGreaterThanOrEqual(2);
+    expect(new Set(set.map((p) => p?.level))).toEqual(new Set([1, 2, 3]));
+    for (const t of TRACKS) expect(set.filter((p) => p?.tracks[0] === t), t).toHaveLength(2);
   });
 });
 
 describe("free bridge practice", () => {
   const bridge: Track[] = ["analysis", "linear-algebra"];
   const placementIds = new Set(shipped.roadmap.placement);
+
+  // Review finding: practice for levels 1-3 comes from AMC and AIME; own problems fill only the analysis and linear algebra bridge,
+  // and ladder-only own problems stay out of the frontier.
+  it("keeps own problems out of the frontier unless they are bridge practice", () => {
+    for (const p of bySource("own")) {
+      const bridgeOnly = p.tracks.every((t) => bridge.includes(t));
+      if (!bridgeOnly && p.kind !== "proof") expect(p.ladderOnly, p.id).toBe(true);
+    }
+  });
 
   it("keeps ten or more own level 3 problems per bridge track outside the placement set", () => {
     for (const t of bridge) {
@@ -161,15 +181,17 @@ describe("free bridge practice", () => {
     log.add("packet.started", { packetId: "pl", kind: "placement", problemIds: shipped.roadmap.placement });
     for (const id of shipped.roadmap.placement) log.attempt(id, { mode: "placement", minutes: 12 });
     log.add("packet.finished", { packetId: "pl", minutes: 150 });
-    log.openProofGate();
     const solved: string[] = [];
     let day = new Date("2026-12-14T12:00:00Z");
-    for (let i = 0; i < 40 && solved.length < 3; i++) {
+    for (let i = 0; i < 60 && (solved.length < 3 || !replay(log.events, shipped).proofGate.open); i++) {
       const date = day.toISOString().slice(0, 10);
       log.day(date);
       const s = replay(log.events, shipped);
-      const frontier = plan(s, date, { ...s.settings, weeklyHours: 20, trackFocus: [track] }).items.find((x) => x.kind === "frontier");
-      if (frontier?.problemId) {
+      const today = plan(s, date, { ...s.settings, weeklyHours: 20, trackFocus: [track] });
+      // The learner opens the proof gate only through the proofs the planner offers.
+      for (const proof of today.items.filter((x) => x.reason.code === "proof-gate")) if (proof.problemId) log.attempt(proof.problemId, { selfGrade: 8, minutes: 20 });
+      const frontier = today.items.find((x) => x.kind === "frontier" && x.reason.code !== "proof-gate");
+      if (frontier?.problemId && solved.length < 3) {
         log.attempt(frontier.problemId, { minutes: 12 });
         solved.push(frontier.problemId);
       }
@@ -195,5 +217,61 @@ describe("free bridge practice", () => {
     const s = replay(log.events, shipped);
     for (const t of bridge) expect(s.ratings[t].rating).toBeGreaterThanOrEqual(1712.5);
     expect(priorRating(5.5)).toBe(1675);
+  });
+});
+
+// Review finding: Putnam problems must stay out of quizzes and placement probes until the proof gate is open.
+describe("Putnam problems before the proof gate", () => {
+  it("never appear as a placement probe, however many problems the learner misses", () => {
+    const log = new Log();
+    log.add("packet.started", { packetId: "pl", kind: "placement", problemIds: shipped.roadmap.placement });
+    for (const id of shipped.roadmap.placement) log.attempt(id, { mode: "placement", minutes: 30, outcome: "read-solution", stuckOn: "the first step" });
+    const probes: string[] = [];
+    for (let i = 0; i < 60; i++) {
+      const next = nextPlacementProblem(replay(log.events, shipped));
+      if (!next) break;
+      probes.push(next.id);
+      log.attempt(next.id, { mode: "placement", minutes: 30, outcome: "read-solution", stuckOn: "the first step" });
+    }
+    expect(probes.length).toBeGreaterThan(0);
+    for (const id of probes) {
+      expect(byId.get(id)?.source, id).not.toBe("putnam");
+      expect(byId.get(id)?.ladderOnly, id).toBeFalsy();
+    }
+  });
+
+  // With every non-Putnam problem of the technique attempted, only Putnam problems can fill the quiz; the open gate is the control.
+  it("never appear in a quiz while the gate is closed, though they fill one once it is open", () => {
+    const id = "am-gm";
+    const quizIds = (open: boolean): string[] => {
+      const log = new Log();
+      for (const p of shipped.problems) if (p.source !== "putnam" && p.techniques.includes(id)) log.attempt(p.id, { minutes: 10, idea: 2 });
+      if (open) log.openProofGate();
+      const s = replay(log.events, shipped);
+      expect(s.skills[id]?.status).toBe("mastered");
+      expect(s.proofGate.open).toBe(open);
+      return buildQuiz(s)?.problemIds ?? [];
+    };
+    expect(quizIds(true).filter((x) => byId.get(x)?.source === "putnam").length).toBeGreaterThan(0);
+    expect(quizIds(false).filter((x) => byId.get(x)?.source === "putnam")).toEqual([]);
+  });
+});
+
+describe("hinted Putnam problems", () => {
+  // Review finding: the 40 hinted problems (A1, A2, B1, B2 of 2016-2025) are the early practice set, so each carries a technique tag.
+  it("carry a technique in all but five of the 40 cases, so the planner can place them", () => {
+    const hinted = shipped.problems.filter((p) => p.source === "putnam" && p.hints);
+    expect(hinted).toHaveLength(40);
+    expect(hinted.filter((p) => p.techniques.length === 0).length).toBeLessThanOrEqual(5);
+  });
+});
+
+describe("references", () => {
+  it("index 20 of Prof. Omar's sections with seven exercises each, and map the AoPS Volume 2 chapters to a track and levels", () => {
+    const refs = shipped.references;
+    expect(refs?.omar.sections.map((x) => x.section)).toEqual(Array.from({ length: 20 }, (_, i) => i + 1));
+    for (const sec of refs?.omar.sections ?? []) expect(sec.exercises, `section ${sec.section}`).toBe(7);
+    expect(refs?.aops2.chapters.length).toBeGreaterThan(10);
+    for (const ch of refs?.aops2.chapters ?? []) expect(ch.levels.length, `chapter ${ch.chapter}`).toBe(2);
   });
 });

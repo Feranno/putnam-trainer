@@ -200,16 +200,16 @@ nodes:
     title: Putnam linear algebra, final slots
     focus: 'Slot 5-6: structure theory and constructions of matrices.'
 placement:
+  - aime-2022-i-1
+  - aime-2017-i-2
+  - aime-2014-ii-2
   - aime-2013-ii-7
-  - aime-2013-ii-9
-  - aime-2016-i-10
   - aime-2022-i-8
   - own-la-01
   - own-ana-01
   - own-la-02
   - own-ana-02
   - aime-2017-i-14
-  - aime-2022-i-13
   - aime-2022-i-12
   - aime-2017-i-15
 weeks:

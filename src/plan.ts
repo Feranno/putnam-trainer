@@ -17,6 +17,8 @@ import {
   WEEK8_RESOLVE_NEED,
   expectedScore,
   PROOF_GATE_GRADE,
+  PROOF_ROUTE_WEEK,
+  EARLY_WEEKS,
   type Track,
 } from "./rules.ts";
 import type { Problem } from "./content.ts";
@@ -38,7 +40,8 @@ export type ReasonCode =
   | "skill-review"
   | "lesson"
   | "quiz"
-  | "prerequisite-gap";
+  | "prerequisite-gap"
+  | "proof-gate";
 
 export interface PlanReason {
   code: ReasonCode;
@@ -132,11 +135,14 @@ function pickInBand(
   avoid: ReadonlySet<string>,
   exclude: ReadonlySet<string>,
   maxMinutes = Infinity,
+  preferHinted = false,
 ): { problem: Problem; expected: number } | undefined {
   const rating = state.ratings[track].rating;
   let best: { problem: Problem; expected: number; dist: number } | undefined;
   for (const p of Object.values(state.catalog)) {
     if (!p.tracks.includes(track) || state.byProblem[p.id]?.length || exclude.has(p.id)) continue;
+    // Ladder-only practice serves its technique's lessons and reviews, never the daily frontier or stretch.
+    if (p.ladderOnly) continue;
     if (!nodeOpen(state, track, p.level) || problemMinutes(p) > maxMinutes) continue;
     if (p.techniques.some((t) => avoid.has(t))) continue;
     // A problem needs every technique it uses to be ready, being learned or mastered: none waits on a prerequisite.
@@ -144,7 +150,9 @@ function pickInBand(
     const expected = expectedScore(rating, p.rating);
     if (expected < band.min || expected > band.max) continue;
     const dist = Math.abs(expected - band.target);
-    if (!best || dist < best.dist - 1e-12 || (Math.abs(dist - best.dist) <= 1e-12 && p.id < best.problem.id)) {
+    // Among Putnam problems that all fit the band, the hinted ones come first: the early weeks have hints only for them.
+    const hintedFirst = preferHinted && p.source === "putnam" && best?.problem.source === "putnam" && (p.hints !== undefined) !== (best.problem.hints !== undefined);
+    if (hintedFirst ? p.hints !== undefined : !best || dist < best.dist - 1e-12 || (Math.abs(dist - best.dist) <= 1e-12 && p.id < best.problem.id)) {
       best = { problem: p, expected, dist };
     }
   }
@@ -173,6 +181,7 @@ export function plan(state: State, today: Day, settings: Settings = state.settin
     return true;
   };
   const planned = new Set<string>();
+  const early = week <= EARLY_WEEKS;
   const trackOf = (p: Problem): Track => p.tracks[0] ?? "algebra";
   const expectedOf = (p: Problem): number => expectedScore(view.ratings[trackOf(p)].rating, p.rating);
 
@@ -283,13 +292,13 @@ export function plan(state: State, today: Day, settings: Settings = state.settin
   for (const t of order) {
     // The least recently practised track with any candidate wins; within it a problem that fits the day is preferred,
     // and the frontier is still served when none fits because it is mandatory.
-    const pick = pickInBand(view, t, FRONTIER_BAND, avoid, planned, dayMinutes - total) ?? pickInBand(view, t, FRONTIER_BAND, avoid, planned);
+    const pick = pickInBand(view, t, FRONTIER_BAND, avoid, planned, dayMinutes - total, early) ?? pickInBand(view, t, FRONTIER_BAND, avoid, planned, Infinity, early);
     if (!pick) continue;
     frontierTrack = t;
     frontierTech = pick.problem.techniques;
     planned.add(pick.problem.id);
     const since = last[t];
-    const alt = alternateFor(view, FRONTIER_BAND, order, avoid, planned);
+    const alt = alternateFor(view, FRONTIER_BAND, order, avoid, planned, early);
     add(
       {
         kind: "frontier",
@@ -354,9 +363,9 @@ export function plan(state: State, today: Day, settings: Settings = state.settin
       const others = order.filter((t) => t !== frontierTrack);
       let placed = false;
       for (const t of others) {
-        const pick = pickInBand(view, t, STRETCH_BAND, exclude, planned, dayMinutes - total);
+        const pick = pickInBand(view, t, STRETCH_BAND, exclude, planned, dayMinutes - total, early);
         if (!pick) continue;
-        const alt = alternateFor(view, STRETCH_BAND, others, exclude, new Set([...planned, pick.problem.id]));
+        const alt = alternateFor(view, STRETCH_BAND, others, exclude, new Set([...planned, pick.problem.id]), early);
         take({ kind: "stretch", problemId: pick.problem.id, minutes: problemMinutes(pick.problem), ...(alt ? { alternate: alt } : {}), reason: { code: "stretch", expected: pick.expected, track: t, detail: "a stretch problem from a different track, harder than your usual" } }, pick.problem.id);
         placed = true;
         break;
@@ -365,7 +374,7 @@ export function plan(state: State, today: Day, settings: Settings = state.settin
       // rather than dropped (the captain's choice), so the required plan and frontier stay intact.
       if (!placed) {
         for (const t of others) {
-          const pick = pickInBand(view, t, STRETCH_BAND, exclude, planned, Infinity);
+          const pick = pickInBand(view, t, STRETCH_BAND, exclude, planned, Infinity, early);
           if (!pick) continue;
           items.push({ kind: "stretch", problemId: pick.problem.id, minutes: problemMinutes(pick.problem), optional: true, reason: { code: "stretch", expected: pick.expected, track: t, detail: `optional extra: a stretch problem from a different track; it does not fit in today's ${dayMinutes} minutes, so do it only if you have the time` } });
           planned.add(pick.problem.id);
@@ -383,6 +392,22 @@ export function plan(state: State, today: Day, settings: Settings = state.settin
     take({ kind: "parked", problemId: parkedProblem.id, minutes: problemMinutes(parkedProblem), reason: { code: "parked-return", expected: expectedOf(parkedProblem), track: trackOf(parkedProblem), detail: `parked on ${parked.since}: you said you would come back` } }, parkedProblem.id);
   }
 
+  // Mandatory like the frontier it stands in for, but placed after the follow-ups so a due re-solve or parked problem keeps its minutes.
+  // The gate proofs are easy for a placed learner, so the 55-75% band skips them: the route offers them by name.
+  const route = week >= PROOF_ROUTE_WEEK ? proofRoute(view, planned) : undefined;
+  if (route) {
+    const item: PlanItem = {
+      kind: "frontier",
+      problemId: route.problem.id,
+      minutes: problemMinutes(route.problem),
+      techniqueIds: route.problem.techniques,
+      reason: { code: "proof-gate", expected: expectedOf(route.problem), track: trackOf(route.problem), detail: `proof ${route.index} of ${view.proofGate.need} for the proof gate: read the technique's worked example, write the proof, grade it against the Putnam rubric` },
+    };
+    add(item, true);
+    planned.add(route.problem.id);
+  }
+
+
   const timed = dueFollowups.find((f) => f.kind === "timed-packet");
   if (timed) {
     // Fill the packet only up to the minutes still free, so it is never built too big to fit and dropped.
@@ -390,7 +415,7 @@ export function plan(state: State, today: Day, settings: Settings = state.settin
     const taken = new Set(planned);
     let minutes = 0;
     for (const t of order) {
-      const pick = pickInBand(view, t, FRONTIER_BAND, avoid, taken, dayMinutes - total - minutes);
+      const pick = pickInBand(view, t, FRONTIER_BAND, avoid, taken, dayMinutes - total - minutes, early);
       if (!pick) continue;
       ids.push(pick.problem.id);
       taken.add(pick.problem.id);
@@ -440,6 +465,20 @@ function firstAttemptInWeek1(state: State, problemId: string): boolean {
   return daysBetween(state.startDay, dayOf(first.startedAt)) < 7;
 }
 
+/**
+ * The next written proof below Putnam level that has not yet reached the gate grade, unattempted ones first and then
+ * those awaiting a rewrite, so a learner whose rating puts them out of the band still meets every gate proof.
+ */
+function proofRoute(state: State, planned: ReadonlySet<string>): { problem: Problem; index: number } | undefined {
+  if (state.proofGate.open) return undefined;
+  const qualified = new Set(state.proofGate.grades.filter((g) => g.bestSolved >= PROOF_GATE_GRADE).map((g) => g.problemId));
+  const open = Object.values(state.catalog)
+    .filter((p) => p.kind === "proof" && p.source !== "putnam" && p.level <= 3 && !qualified.has(p.id) && !planned.has(p.id))
+    .sort((a, b) => Number((state.byProblem[a.id]?.length ?? 0) > 0) - Number((state.byProblem[b.id]?.length ?? 0) > 0) || a.rating - b.rating || (a.id < b.id ? -1 : 1));
+  const problem = open[0];
+  return problem && { problem, index: Math.min(qualified.size + 1, state.proofGate.need) };
+}
+
 function weakProof(state: State, planned: ReadonlySet<string>, fits: (p: Problem | undefined) => boolean): { problem: Problem; grade: number; completed: boolean } | undefined {
   const weak = state.proofGate.grades.filter((g) => g.bestSolved < 8 && !planned.has(g.problemId) && fits(state.catalog[g.problemId]));
   weak.sort((a, b) => (a.problemId < b.problemId ? -1 : 1));
@@ -485,9 +524,10 @@ function alternateFor(
   tracks: readonly Track[],
   avoid: ReadonlySet<string>,
   exclude: ReadonlySet<string>,
+  early: boolean,
 ): PlanItem["alternate"] {
   for (const t of tracks) {
-    const pick = pickInBand(state, t, band, avoid, exclude);
+    const pick = pickInBand(state, t, band, avoid, exclude, Infinity, early);
     if (pick) return { problemId: pick.problem.id, track: t, expected: pick.expected };
   }
   return undefined;

@@ -46,7 +46,7 @@ techniques:
       apply: [own-extremal-choice-01, amc12b-2013-15, own-extremal-choice-02]
       choose: [aime-2022-i-7, own-extremal-choice-03]
       combine: [aime-2009-ii-12]
-      hidden: [putnam-1992-b1, putnam-1993-b4, putnam-1995-a4, putnam-2016-b3]
+      hidden: [putnam-1992-b1, putnam-2010-a1, putnam-2013-a2, putnam-2014-b2]
     sources:
       - title: Yufei Zhao, combinatorics handout (algcomb)
         url: https://yufeizhao.com/olympiad/algcomb.pdf
@@ -69,7 +69,7 @@ techniques:
       apply: [own-pigeonhole-partial-sums-01, own-pigeonhole-partial-sums-02, own-pigeonhole-partial-sums-03]
       choose: [own-pigeonhole-partial-sums-04, own-pigeonhole-partial-sums-05]
       combine: [own-pigeonhole-partial-sums-06]
-      hidden: [putnam-2006-b2, putnam-1993-a4]
+      hidden: [putnam-1995-b1, putnam-2002-a2, putnam-2006-b2, putnam-1993-a4]
     sources:
       - title: Yufei Zhao, combinatorics handout (comb1)
         url: https://yufeizhao.com/olympiad/comb1.pdf
@@ -92,7 +92,7 @@ techniques:
       apply: [own-induction-minimal-counterexample-01, own-proof-01, own-induction-minimal-counterexample-02]
       choose: [own-induction-minimal-counterexample-03, own-induction-minimal-counterexample-04]
       combine: [own-induction-minimal-counterexample-05]
-      hidden: [putnam-2002-b1, putnam-2005-a1, putnam-2009-b1, putnam-2017-a1]
+      hidden: [putnam-2002-b1, putnam-2005-a1, putnam-2009-b1, putnam-2014-b1]
     sources:
       - title: Lerma, Easy Putnam Problems (Northwestern)
         url: https://putnam.math.northwestern.edu/easy_putnam_problems.pdf
@@ -116,7 +116,7 @@ techniques:
       apply: [own-am-gm-01, own-proof-04, own-am-gm-02]
       choose: [own-am-gm-03, own-am-gm-04]
       combine: [own-alg-03]
-      hidden: [putnam-1998-b1, putnam-2003-a2, putnam-2021-b2, putnam-2019-a3]
+      hidden: [putnam-1998-b1, putnam-2003-a2, putnam-2007-a2, putnam-2021-b2]
     sources:
       - title: Yufei Zhao, inequalities handout
         url: https://yufeizhao.com/olympiad/wc08/ineq.pdf
@@ -140,7 +140,7 @@ techniques:
       apply: [own-cauchy-schwarz-engel-01, amc12b-2013-17, own-cauchy-schwarz-engel-02]
       choose: [own-cauchy-schwarz-engel-03, own-cauchy-schwarz-engel-04]
       combine: [aime-2017-i-15]
-      hidden: [putnam-2005-b2, putnam-2005-a4, putnam-2023-b4, putnam-2011-b5]
+      hidden: [putnam-2005-b2, putnam-2010-b1, putnam-2012-b2, putnam-2005-a4]
     sources:
       - title: Yufei Zhao, inequalities handout
         url: https://yufeizhao.com/olympiad/wc08/ineq.pdf
@@ -210,7 +210,7 @@ techniques:
       apply: [own-roots-of-unity-01, amc12a-2019-21, own-roots-of-unity-02]
       choose: [aime-2014-ii-10, aime-2009-ii-13]
       combine: [aime-2024-ii-13]
-      hidden: [putnam-2026-b1, putnam-2015-a3, putnam-1999-b5, putnam-2006-a5]
+      hidden: [putnam-2013-b2, putnam-2026-b1, putnam-2015-a3, putnam-1999-b5]
     sources:
       - title: Yufei Zhao, combinatorics handout (algcomb)
         url: https://yufeizhao.com/olympiad/algcomb.pdf
@@ -252,10 +252,10 @@ techniques:
         The powers of $2$ repeat with period $12$ ($2^{12}\equiv1$ by Fermat), so $2^{70}=2^{60}\cdot2^{10}\equiv2^{10}=1024=13\cdot78+10\equiv10$.
         The sum is $\equiv3+10=13\equiv0\pmod{13}$.
     ladder:
-      apply: [aime-2017-i-2, own-nt-01, amc12a-2019-21, own-proof-03, aime-2013-ii-7]
-      choose: [amc12b-2014-23, aime-2017-i-9, aime-2011-i-11]
-      combine: [aime-2025-ii-13, aime-2017-i-14]
-      hidden: [putnam-2015-a2, putnam-2020-a1, putnam-2023-b2, putnam-2024-a1]
+      apply: [aime-2017-i-2, amc12a-2019-21, aime-2013-ii-7, amc12b-2014-23]
+      choose: [aime-2017-i-9, aime-2011-i-11, aime-2025-ii-13]
+      combine: [aime-2017-i-14]
+      hidden: [putnam-2000-a2, putnam-2011-b2, putnam-2015-a2, putnam-2018-a1]
     sources:
       - title: Yufei Zhao, exponent lifting (olympiad handout)
         url: https://yufeizhao.com/olympiad/exponent_lifting.pdf
@@ -277,7 +277,7 @@ techniques:
       apply: [amc12b-2013-15, amc12b-2017-16, aime-2009-ii-7]
       choose: [own-p-adic-valuation-01, amc12a-2019-24]
       combine: [own-nt-03]
-      hidden: [putnam-2000-b2, putnam-2016-a1, putnam-2022-b1, putnam-2026-c1]
+      hidden: [putnam-2000-b2, putnam-2014-a1, putnam-2016-a1, putnam-2022-b1]
     sources:
       - title: Yufei Zhao, exponent lifting (olympiad handout)
         url: https://yufeizhao.com/olympiad/exponent_lifting.pdf
@@ -324,7 +324,7 @@ techniques:
       apply: [own-double-counting-01, amc12a-2015-17, aime-2017-i-7]
       choose: [own-double-counting-02, amc12a-2019-24]
       combine: [aime-2022-i-12]
-      hidden: [putnam-2013-a1, putnam-1985-b3, putnam-2000-b6, putnam-2007-a6]
+      hidden: [putnam-2013-a1, putnam-2024-b1, putnam-1985-b3, putnam-2000-b6]
     sources:
       - title: Yufei Zhao, double counting (olympiad handout)
         url: https://yufeizhao.com/olympiad/doublecounting_mop.pdf
@@ -347,7 +347,7 @@ techniques:
       apply: [own-bijections-01, own-bijections-02, own-bijections-03]
       choose: [amc12a-2022-24, own-comb-03]
       combine: [aime-2008-ii-12]
-      hidden: [putnam-1996-b1, putnam-2023-b1, putnam-1993-a3, putnam-2002-a3]
+      hidden: [putnam-1996-b1, putnam-2003-a1, putnam-2023-b1, putnam-1993-a3]
     sources:
       - title: Yufei Zhao, bijections (olympiad handout)
         url: https://yufeizhao.com/olympiad/bijections.pdf
@@ -368,7 +368,7 @@ techniques:
       apply: [own-inclusion-exclusion-01, own-inclusion-exclusion-02, own-inclusion-exclusion-04]
       choose: [own-inclusion-exclusion-03, aime-2013-ii-9]
       combine: [aime-2022-i-13]
-      hidden: []
+      hidden: [putnam-2015-a5, putnam-2017-b6]
     sources:
       - title: Yufei Zhao, combinatorics handout (comb3)
         url: https://yufeizhao.com/olympiad/comb3.pdf
@@ -411,10 +411,10 @@ techniques:
         which cut it into $n$ pieces, and each piece splits one existing region in two. So $R_n=R_{n-1}+n$ with
         $R_0=1$. Summing, $R_n=1+(1+2+\dots+n)=1+\dfrac{n(n+1)}2$. For $n=3$ this gives $7$, as expected.
     ladder:
-      apply: [own-comb-02, amc12a-2017-22, amc12b-2014-22, aime-2017-i-9, aime-2008-i-11]
-      choose: [aime-2016-i-10, amc12a-2019-25, aime-2016-i-13]
-      combine: [aime-2025-ii-13, aime-2009-ii-14]
-      hidden: [putnam-1990-a1, putnam-1993-a2, putnam-1996-b1, putnam-2005-a2]
+      apply: [amc12a-2017-22, amc12b-2014-22, aime-2017-i-9, aime-2008-i-11, aime-2016-i-10]
+      choose: [amc12a-2019-25, aime-2016-i-13, aime-2025-ii-13]
+      combine: [aime-2009-ii-14]
+      hidden: [putnam-1990-a1, putnam-1993-a2, putnam-1996-b1, putnam-2002-a1]
     sources:
       - title: Wilf, generatingfunctionology (free download page)
         url: http://www.math.upenn.edu/~wilf/DownldGF.html
@@ -462,7 +462,7 @@ techniques:
       apply: [own-coordinates-and-vectors-01, amc12a-2015-21, own-coordinates-and-vectors-02]
       choose: [aime-2022-i-8, aime-2011-i-13]
       combine: [aime-2017-i-15]
-      hidden: [putnam-1996-a2, putnam-1997-a1, putnam-2017-b1, putnam-2019-a2]
+      hidden: [putnam-1996-a2, putnam-1997-a1, putnam-2009-a1, putnam-2017-b1]
     sources:
       - title: Yufei Zhao, geometry lemmas (olympiad handout)
         url: https://yufeizhao.com/olympiad/three_geometry_lemmas.pdf
@@ -511,7 +511,7 @@ techniques:
       apply: [amc12b-2014-22, aime-2014-ii-7, amc12b-2014-23]
       choose: [own-ana-05, aime-2016-i-13]
       combine: [own-ana-14]
-      hidden: [putnam-1990-b2, putnam-1992-a2, putnam-2001-a2, putnam-2011-a2]
+      hidden: [putnam-1990-b2, putnam-1992-a2, putnam-2001-a2, putnam-2009-b2]
     sources:
       - title: Lerma, Easy Putnam Problems (Northwestern)
         url: https://putnam.math.northwestern.edu/easy_putnam_problems.pdf
@@ -576,9 +576,9 @@ techniques:
         the determinant by $(-1)^n$. So $\det A=\det A^T=\det(-A)=(-1)^n\det A=-\det A$ because $n$ is odd. Hence
         $2\det A=0$ and $\det A=0$.
     ladder:
-      apply: [own-la-01, own-la-03, own-la-02, own-la-14, own-la-10]
-      choose: [own-la-05, own-la-12, own-la-11]
-      combine: [own-la-09]
+      apply: [own-la-01, own-la-03, own-la-02]
+      choose: [own-la-14, own-la-10]
+      combine: [own-la-05]
       hidden: [putnam-1991-a2, putnam-2003-b1, putnam-2008-a2, putnam-2014-a2]
     sources:
       - title: Yufei Zhao, linear algebra for the Putnam
@@ -601,7 +601,7 @@ techniques:
       apply: [own-working-backward-01, own-working-backward-02, own-working-backward-03]
       choose: [amc12a-2013-22, own-working-backward-04]
       combine: [own-working-backward-05]
-      hidden: []
+      hidden: [putnam-2023-b1, putnam-2006-a3]
     sources:
       - title: Lerma, Easy Putnam Problems (Northwestern)
         url: https://putnam.math.northwestern.edu/easy_putnam_problems.pdf
@@ -620,10 +620,10 @@ techniques:
         the sum with all plus signs, $1+2+\dots+10=55$, which is odd. A total of $0$ is even, so no choice of signs
         works.
     ladder:
-      apply: [own-parity-01, own-parity-02, own-parity-03, own-parity-04]
-      choose: [own-parity-05, own-pigeonhole-partial-sums-05, aime-2022-i-9]
-      combine: []
-      hidden: [putnam-2010-b2, putnam-2018-b1, putnam-2021-a1, putnam-1990-a3]
+      apply: [own-parity-01, own-parity-02, own-parity-03]
+      choose: [own-parity-04, own-parity-05]
+      combine: [aime-2022-i-9]
+      hidden: [putnam-2010-b2, putnam-2017-b2, putnam-2018-b1, putnam-2021-a1]
     sources:
       - title: Yufei Zhao, working modulo 2 (olympiad handout)
         url: https://yufeizhao.com/olympiad/mod2.pdf
@@ -672,7 +672,7 @@ techniques:
       apply: [own-symmetry-and-transformations-01, amc12b-2017-15, own-symmetry-and-transformations-02]
       choose: [amc12b-2014-18, amc12a-2017-22]
       combine: [own-symmetry-and-transformations-03]
-      hidden: [putnam-1987-b1, putnam-1994-a2, putnam-1998-b2, putnam-2007-a1]
+      hidden: [putnam-1987-b1, putnam-1994-a2, putnam-1998-b2, putnam-1999-b1]
     sources:
       - title: Yufei Zhao, geometry lemmas (olympiad handout)
         url: https://yufeizhao.com/olympiad/three_geometry_lemmas.pdf

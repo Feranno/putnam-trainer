@@ -1063,6 +1063,7 @@ problems:
     tracks: [combinatorics]
     level: 4
     difficulty: 7
+    techniques: [pigeonhole-partial-sums]
     solutionUrl: https://kskedlaya.org/putnam-archive/1995s.pdf
   - id: putnam-1995-b2
     source: putnam
@@ -1518,6 +1519,7 @@ problems:
     tracks: [geometry, analysis]
     level: 4
     difficulty: 7
+    techniques: [symmetry-and-transformations]
     solutionUrl: https://kskedlaya.org/putnam-archive/1999s.pdf
   - id: putnam-1999-b2
     source: putnam
@@ -1584,6 +1586,7 @@ problems:
     tracks: [number-theory]
     level: 4
     difficulty: 7
+    techniques: [residues-and-orders]
     solutionUrl: https://kskedlaya.org/putnam-archive/2000s.pdf
   - id: putnam-2000-a3
     source: putnam
@@ -1805,6 +1808,7 @@ problems:
     tracks: [analysis]
     level: 4
     difficulty: 7
+    techniques: [recurrences]
     solutionUrl: https://kskedlaya.org/putnam-archive/2002s.pdf
   - id: putnam-2002-a2
     source: putnam
@@ -1814,6 +1818,7 @@ problems:
     tracks: [geometry, combinatorics]
     level: 4
     difficulty: 7
+    techniques: [pigeonhole-partial-sums]
     solutionUrl: https://kskedlaya.org/putnam-archive/2002s.pdf
   - id: putnam-2002-a3
     source: putnam
@@ -1920,6 +1925,7 @@ problems:
     tracks: [combinatorics]
     level: 4
     difficulty: 7
+    techniques: [bijections]
     solutionUrl: https://kskedlaya.org/putnam-archive/2003s.pdf
   - id: putnam-2003-a2
     source: putnam
@@ -1987,6 +1993,7 @@ problems:
     tracks: [algebra, analysis]
     level: 4
     difficulty: 7
+    techniques: [recurrences]
     solutionUrl: https://kskedlaya.org/putnam-archive/2003s.pdf
   - id: putnam-2003-b3
     source: putnam
@@ -2280,7 +2287,7 @@ problems:
     tracks: [algebra, number-theory]
     level: 5
     difficulty: 8
-    techniques: [recurrences]
+    techniques: [recurrences, working-backward]
     solutionUrl: https://kskedlaya.org/putnam-archive/2006s.pdf
   - id: putnam-2006-a4
     source: putnam
@@ -2387,6 +2394,7 @@ problems:
     tracks: [geometry]
     level: 4
     difficulty: 7
+    techniques: [am-gm]
     solutionUrl: https://kskedlaya.org/putnam-archive/2007s.pdf
   - id: putnam-2007-a3
     source: putnam
@@ -2605,6 +2613,7 @@ problems:
     tracks: [geometry, algebra]
     level: 4
     difficulty: 7
+    techniques: [coordinates-and-vectors]
     solutionUrl: https://kskedlaya.org/putnam-archive/2009s.pdf
   - id: putnam-2009-a2
     source: putnam
@@ -2671,6 +2680,7 @@ problems:
     tracks: [analysis, algebra]
     level: 4
     difficulty: 7
+    techniques: [telescoping]
     solutionUrl: https://kskedlaya.org/putnam-archive/2009s.pdf
   - id: putnam-2009-b3
     source: putnam
@@ -2717,6 +2727,7 @@ problems:
     tracks: [combinatorics, number-theory]
     level: 4
     difficulty: 7
+    techniques: [extremal-choice]
     solutionUrl: https://kskedlaya.org/putnam-archive/2010s.pdf
   - id: putnam-2010-a2
     source: putnam
@@ -2774,6 +2785,7 @@ problems:
     tracks: [analysis, algebra]
     level: 4
     difficulty: 7
+    techniques: [cauchy-schwarz-engel]
     solutionUrl: https://kskedlaya.org/putnam-archive/2010s.pdf
   - id: putnam-2010-b2
     source: putnam
@@ -2895,6 +2907,7 @@ problems:
     tracks: [number-theory]
     level: 4
     difficulty: 7
+    techniques: [residues-and-orders]
     solutionUrl: https://kskedlaya.org/putnam-archive/2011s.pdf
   - id: putnam-2011-b3
     source: putnam
@@ -3006,6 +3019,7 @@ problems:
     tracks: [geometry, analysis]
     level: 4
     difficulty: 7
+    techniques: [cauchy-schwarz-engel]
     solutionUrl: https://kskedlaya.org/putnam-archive/2012s.pdf
   - id: putnam-2012-b3
     source: putnam
@@ -3064,6 +3078,7 @@ problems:
     tracks: [number-theory]
     level: 4
     difficulty: 7
+    techniques: [extremal-choice]
     solutionUrl: https://kskedlaya.org/putnam-archive/2013s.pdf
   - id: putnam-2013-a3
     source: putnam
@@ -3121,6 +3136,7 @@ problems:
     tracks: [analysis, algebra]
     level: 4
     difficulty: 7
+    techniques: [roots-of-unity]
     solutionUrl: https://kskedlaya.org/putnam-archive/2013s.pdf
   - id: putnam-2013-b3
     source: putnam
@@ -3169,6 +3185,7 @@ problems:
     tracks: [analysis, number-theory]
     level: 4
     difficulty: 7
+    techniques: [p-adic-valuation]
     solutionUrl: https://kskedlaya.org/putnam-archive/2014s.pdf
   - id: putnam-2014-a2
     source: putnam
@@ -3227,6 +3244,7 @@ problems:
     tracks: [number-theory]
     level: 4
     difficulty: 7
+    techniques: [induction-minimal-counterexample]
     solutionUrl: https://kskedlaya.org/putnam-archive/2014s.pdf
   - id: putnam-2014-b2
     source: putnam
@@ -3236,6 +3254,7 @@ problems:
     tracks: [analysis]
     level: 4
     difficulty: 7
+    techniques: [extremal-choice]
     solutionUrl: https://kskedlaya.org/putnam-archive/2014s.pdf
   - id: putnam-2014-b3
     source: putnam
@@ -3322,6 +3341,7 @@ problems:
     tracks: [number-theory]
     level: 6
     difficulty: 9
+    techniques: [inclusion-exclusion]
     solutionUrl: https://kskedlaya.org/putnam-archive/2015s.pdf
   - id: putnam-2015-a6
     source: putnam
@@ -3351,6 +3371,7 @@ problems:
     tracks: [number-theory]
     level: 4
     difficulty: 7
+    techniques: [induction-minimal-counterexample]
     solutionUrl: https://kskedlaya.org/putnam-archive/2015s.pdf
   - id: putnam-2015-b3
     source: putnam
@@ -3632,6 +3653,7 @@ problems:
     tracks: [number-theory]
     level: 4
     difficulty: 7
+    techniques: [parity]
     solutionUrl: https://kskedlaya.org/putnam-archive/2017s.pdf
     hints:
       - Write $N$ as an arithmetic sum and multiply by 2, so that $2N$ becomes a product of two factors involving
@@ -3676,7 +3698,7 @@ problems:
     tracks: [number-theory, combinatorics]
     level: 6
     difficulty: 9
-    techniques: [symmetry-and-transformations]
+    techniques: [inclusion-exclusion, symmetry-and-transformations]
     solutionUrl: https://kskedlaya.org/putnam-archive/2017s.pdf
   - id: putnam-2018-a1
     source: putnam
@@ -3686,6 +3708,7 @@ problems:
     tracks: [number-theory]
     level: 4
     difficulty: 7
+    techniques: [residues-and-orders]
     solutionUrl: https://kskedlaya.org/putnam-archive/2018s.pdf
     hints:
       - Clear the denominators and look at the shape of the resulting equation in a and b; 2018 factors as 2 times
@@ -3780,6 +3803,7 @@ problems:
     tracks: [algebra]
     level: 4
     difficulty: 7
+    techniques: [telescoping]
     solutionUrl: https://kskedlaya.org/putnam-archive/2018s.pdf
     hints:
       - Multiply f_n by a simple factor, such as (z-1), and see what the coefficients become.
@@ -3835,6 +3859,7 @@ problems:
     tracks: [number-theory, algebra]
     level: 4
     difficulty: 7
+    techniques: [residues-and-orders]
     solutionUrl: https://kskedlaya.org/putnam-archive/2019s.pdf
     hints:
       - Try small nonnegative triples and list the values you get. Notice which residues mod 9 seem to be missing.
@@ -3908,6 +3933,7 @@ problems:
     tracks: [combinatorics, number-theory]
     level: 4
     difficulty: 7
+    techniques: [residues-and-orders]
     solutionUrl: https://kskedlaya.org/putnam-archive/2019s.pdf
     hints:
       - List P_0, P_1 and P_2 explicitly and look at which points appear. What does x^2 + y^2 = 2^k force modulo
@@ -3987,9 +4013,10 @@ problems:
     hints:
       - Describe every number whose digits are a block of ones followed by a block of zeros as a difference of two
         powers of 10 divided by 9. Then factor 2020 and see what each prime-power factor demands of the two exponents.
-      - Write N as 10^b times a repunit with a-b ones, where a is the digit count and b the number of trailing zeros.
-        Divisibility by 4 and 5 constrains b only (the repunit is odd), while divisibility by 9 is automatic, so
-        the real work is divisibility by 101.
+      - 'Write N as 10^b times a repunit with a-b ones, where a is the digit count and b the number of trailing
+        zeros. Divisibility by 4 and 5 constrains b only (the repunit is odd), and 9 causes no trouble because gcd(9,
+        2020) = 1: the repunit (10^(a-b) - 1)/9 is divisible by 101 exactly when 101 divides 10^(a-b) - 1, so the
+        real work is divisibility by 101.'
       - Since 10^2 is congruent to -1 mod 101, the powers of 10 mod 101 cycle with period 4, so 101 divides 10^(a-b)
         - 1 exactly when 4 divides a-b. You are left counting pairs (a,b) with 2 <= b < a <= 2020 and a-b a multiple
         of 4; sum over b.
@@ -4211,6 +4238,7 @@ problems:
     tracks: [geometry, analysis]
     level: 4
     difficulty: 7
+    techniques: [coordinates-and-vectors]
     solutionUrl: https://kskedlaya.org/putnam-archive/2021s.pdf
     hints:
       - Fix one checkerboard square and drop the new square on it; by symmetry you may take the new square's centre
@@ -4237,10 +4265,10 @@ problems:
         sum. That suggests an inequality that bounds a geometric mean by an arithmetic mean.
       - Apply AM-GM to the numbers 4^k a_k for k = 1..n; their geometric mean equals 2^(n+1) times (a_1...a_n)^(1/n).
         Then swap the order of summation in the resulting double sum.
-      - After AM-GM, each term of S is bounded by an average of the 4^k a_k divided by a power of 4, and exchanging
-        the sums yields a coefficient for each a_k that is a geometric series total, so S is at most a constant
-        multiple of the sum of the a_k. Equality needs all 4^k a_k equal, which determines the sequence a_k proportional
-        to 4^(-k), and this sequence is admissible after normalising.
+      - After AM-GM, each term of 2S is at most (4^1 a_1 + ... + 4^n a_n)/4^n; summing over n and swapping the order
+        of summation gives each a_k the coefficient 4^k times the sum of 4^(-n) over n >= k, a geometric series,
+        so 2S is at most (4/3) times the sum of the a_k. Equality needs all 4^k a_k equal, which determines the
+        sequence a_k proportional to 4^(-k), and this sequence is admissible after normalising.
   - id: putnam-2021-b3
     source: putnam
     label: Putnam 2021 B3
@@ -4288,6 +4316,7 @@ problems:
     tracks: [analysis]
     level: 4
     difficulty: 7
+    techniques: [symmetry-and-transformations]
     solutionUrl: https://kskedlaya.org/putnam-archive/2022s.pdf
     hints:
       - Let $f(x)=\ln(1+x^2)$ and study $g(x)=f(x)-ax$, so that intersections with the line correspond to solutions
@@ -4308,6 +4337,7 @@ problems:
     tracks: [algebra]
     level: 4
     difficulty: 7
+    techniques: [induction-minimal-counterexample]
     solutionUrl: https://kskedlaya.org/putnam-archive/2022s.pdf
     hints:
       - Write $p(x)^2=\sum b_i x^i$ and note that the two end coefficients $b_0=a_0^2$ and $b_{2n}=a_n^2$ can never
@@ -4516,7 +4546,7 @@ problems:
     tracks: [combinatorics]
     level: 4
     difficulty: 7
-    techniques: [bijections]
+    techniques: [bijections, working-backward]
     solutionUrl: https://kskedlaya.org/putnam-archive/2023s.pdf
     hints:
       - Try small grids, say $2\times 2$, $2\times 3$, $3\times 3$, and track the empty squares rather than the
@@ -4671,6 +4701,7 @@ problems:
     tracks: [combinatorics, algebra]
     level: 4
     difficulty: 7
+    techniques: [double-counting]
     solutionUrl: https://kskedlaya.org/putnam-archive/2024s.pdf
     hints:
       - Try a small case such as $n=3$, writing out the grid for a few values of $k$, and try to pick three squares
@@ -4701,8 +4732,8 @@ problems:
         only finitely many non-congruent convex quadrilaterals have a given area and a given multiset of side lengths.
         The side lengths can be arranged around the quadrilateral in only a few orders.'
       - Fix the ordered sides $a,b,c,d$ and the area $K$. The shape is determined by the length of one diagonal,
-        and as that diagonal grows the angles opposite each other at the endpoints of the other diagonal both shrink
-        (so their sum is strictly monotone). Bretschneider's formula ties the area to that angle sum through $\cos^2$,
+        and as the diagonal $AC$ grows, the angles at $B$ and $D$, which face it, both grow by the law of cosines,
+        so their sum is strictly increasing. Bretschneider's formula ties the area to that angle sum through $\cos^2$,
         so $K$ leaves at most two possibilities for the angle sum, hence at most two shapes.
   - id: putnam-2024-b3
     source: putnam
@@ -4837,8 +4868,10 @@ problems:
         through known coloured points, so that each new point lies on a circle whose centre has a known colour.
       - 'With unit side, call the apexes $P_3$ (red) and $P_4$ (green). Reflecting $P_2$ over $P_1P_4$ gives a red
         point $P_5$ (circle centred at $P_1$). Then reflect $P_1$ across $P_4P_5$, across $P_2P_4$ and across $P_2P_3$:
-        the first two lie on a circle centred at $P_4$ (green), the last on one centred at $P_2$ (green), so all
-        three are green, yet they lie on a circle centred at the red point $P_1$, a contradiction.'
+        the first two lie on the circle centred at $P_4$ that also contains the red points $P_1$ and $P_5$, so neither
+        can be red (else $P_4$ would be red) and both are green; the last lies on the circle centred at $P_2$ that
+        also contains the red points $P_1$ and $P_3$, so it is green too. All three are at distance $\sqrt3$ from
+        the red point $P_1$, so $P_1$ would have to be green, a contradiction.'
   - id: putnam-2025-b2
     source: putnam
     label: Putnam 2025 B2

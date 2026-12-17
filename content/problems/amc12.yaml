@@ -4,7 +4,7 @@ problems:
   - id: amc12b-2013-17
     source: amc12
     label: AMC 12B 2013
-    where: https://artofproblemsolving.com/wiki/index.php/2013_AMC_12B_Problems/Problem_17
+    where: https://artofproblemsolving.com/wiki/index.php/2013_AMC_12B_Problems#Problem_17
     kind: answer
     answer: D
     tracks: [algebra]
@@ -22,7 +22,7 @@ problems:
   - id: amc12b-2014-16
     source: amc12
     label: AMC 12B 2014
-    where: https://artofproblemsolving.com/wiki/index.php/2014_AMC_12B_Problems/Problem_16
+    where: https://artofproblemsolving.com/wiki/index.php/2014_AMC_12B_Problems#Problem_16
     kind: answer
     answer: E
     tracks: [algebra]
@@ -39,7 +39,7 @@ problems:
   - id: amc12b-2014-20
     source: amc12
     label: AMC 12B 2014
-    where: https://artofproblemsolving.com/wiki/index.php/2014_AMC_12B_Problems/Problem_20
+    where: https://artofproblemsolving.com/wiki/index.php/2014_AMC_12B_Problems#Problem_20
     kind: answer
     answer: B
     tracks: [algebra]
@@ -56,7 +56,7 @@ problems:
   - id: amc12b-2013-15
     source: amc12
     label: AMC 12B 2013
-    where: https://artofproblemsolving.com/wiki/index.php/2013_AMC_12B_Problems/Problem_15
+    where: https://artofproblemsolving.com/wiki/index.php/2013_AMC_12B_Problems#Problem_15
     kind: answer
     answer: B
     tracks: [number-theory]
@@ -74,7 +74,7 @@ problems:
   - id: amc12a-2015-18
     source: amc12
     label: AMC 12A 2015
-    where: https://artofproblemsolving.com/wiki/index.php/2015_AMC_12A_Problems/Problem_18
+    where: https://artofproblemsolving.com/wiki/index.php/2015_AMC_12A_Problems#Problem_18
     kind: answer
     answer: C
     tracks: [number-theory]
@@ -91,7 +91,7 @@ problems:
   - id: amc12b-2017-16
     source: amc12
     label: AMC 12B 2017
-    where: https://artofproblemsolving.com/wiki/index.php/2017_AMC_12B_Problems/Problem_16
+    where: https://artofproblemsolving.com/wiki/index.php/2017_AMC_12B_Problems#Problem_16
     kind: answer
     answer: B
     tracks: [number-theory]
@@ -109,7 +109,7 @@ problems:
   - id: amc12a-2015-17
     source: amc12
     label: AMC 12A 2015
-    where: https://artofproblemsolving.com/wiki/index.php/2015_AMC_12A_Problems/Problem_17
+    where: https://artofproblemsolving.com/wiki/index.php/2015_AMC_12A_Problems#Problem_17
     kind: answer
     answer: A
     tracks: [combinatorics]
@@ -128,7 +128,7 @@ problems:
   - id: amc12b-2014-18
     source: amc12
     label: AMC 12B 2014
-    where: https://artofproblemsolving.com/wiki/index.php/2014_AMC_12B_Problems/Problem_18
+    where: https://artofproblemsolving.com/wiki/index.php/2014_AMC_12B_Problems#Problem_18
     kind: answer
     answer: B
     tracks: [combinatorics]
@@ -147,7 +147,7 @@ problems:
   - id: amc12b-2017-17
     source: amc12
     label: AMC 12B 2017
-    where: https://artofproblemsolving.com/wiki/index.php/2017_AMC_12B_Problems/Problem_17
+    where: https://artofproblemsolving.com/wiki/index.php/2017_AMC_12B_Problems#Problem_17
     kind: answer
     answer: D
     tracks: [combinatorics]
@@ -164,7 +164,7 @@ problems:
   - id: amc12a-2015-16
     source: amc12
     label: AMC 12A 2015
-    where: https://artofproblemsolving.com/wiki/index.php/2015_AMC_12A_Problems/Problem_16
+    where: https://artofproblemsolving.com/wiki/index.php/2015_AMC_12A_Problems#Problem_16
     kind: answer
     answer: C
     tracks: [geometry]
@@ -182,7 +182,7 @@ problems:
   - id: amc12b-2013-19
     source: amc12
     label: AMC 12B 2013
-    where: https://artofproblemsolving.com/wiki/index.php/2013_AMC_12B_Problems/Problem_19
+    where: https://artofproblemsolving.com/wiki/index.php/2013_AMC_12B_Problems#Problem_19
     kind: answer
     answer: B
     tracks: [geometry]
@@ -200,7 +200,7 @@ problems:
   - id: amc12b-2017-15
     source: amc12
     label: AMC 12B 2017
-    where: https://artofproblemsolving.com/wiki/index.php/2017_AMC_12B_Problems/Problem_15
+    where: https://artofproblemsolving.com/wiki/index.php/2017_AMC_12B_Problems#Problem_15
     kind: answer
     answer: E
     tracks: [geometry]
@@ -218,7 +218,7 @@ problems:
   - id: amc12a-2013-22
     source: amc12
     label: AMC 12A 2013
-    where: https://artofproblemsolving.com/wiki/index.php/2013_AMC_12A_Problems/Problem_22
+    where: https://artofproblemsolving.com/wiki/index.php/2013_AMC_12A_Problems#Problem_22
     kind: answer
     answer: E
     tracks: [number-theory, combinatorics]
@@ -237,7 +237,7 @@ problems:
   - id: amc12b-2014-23
     source: amc12
     label: AMC 12B 2014
-    where: https://artofproblemsolving.com/wiki/index.php/2014_AMC_12B_Problems/Problem_23
+    where: https://artofproblemsolving.com/wiki/index.php/2014_AMC_12B_Problems#Problem_23
     kind: answer
     answer: C
     tracks: [number-theory]
@@ -255,7 +255,7 @@ problems:
   - id: amc12a-2013-25
     source: amc12
     label: AMC 12A 2013
-    where: https://artofproblemsolving.com/wiki/index.php/2013_AMC_12A_Problems/Problem_25
+    where: https://artofproblemsolving.com/wiki/index.php/2013_AMC_12A_Problems#Problem_25
     kind: answer
     answer: A
     tracks: [algebra]
@@ -274,7 +274,7 @@ problems:
   - id: amc12a-2017-23
     source: amc12
     label: AMC 12A 2017
-    where: https://artofproblemsolving.com/wiki/index.php/2017_AMC_12A_Problems/Problem_23
+    where: https://artofproblemsolving.com/wiki/index.php/2017_AMC_12A_Problems#Problem_23
     kind: answer
     answer: C
     tracks: [algebra]
@@ -292,7 +292,7 @@ problems:
   - id: amc12a-2017-22
     source: amc12
     label: AMC 12A 2017
-    where: https://artofproblemsolving.com/wiki/index.php/2017_AMC_12A_Problems/Problem_22
+    where: https://artofproblemsolving.com/wiki/index.php/2017_AMC_12A_Problems#Problem_22
     kind: answer
     answer: E
     tracks: [combinatorics]
@@ -312,7 +312,7 @@ problems:
   - id: amc12b-2014-22
     source: amc12
     label: AMC 12B 2014
-    where: https://artofproblemsolving.com/wiki/index.php/2014_AMC_12B_Problems/Problem_22
+    where: https://artofproblemsolving.com/wiki/index.php/2014_AMC_12B_Problems#Problem_22
     kind: answer
     answer: C
     tracks: [combinatorics]
@@ -331,7 +331,7 @@ problems:
   - id: amc12a-2015-21
     source: amc12
     label: AMC 12A 2015
-    where: https://artofproblemsolving.com/wiki/index.php/2015_AMC_12A_Problems/Problem_21
+    where: https://artofproblemsolving.com/wiki/index.php/2015_AMC_12A_Problems#Problem_21
     kind: answer
     answer: D
     tracks: [geometry, algebra]
@@ -351,7 +351,7 @@ problems:
   - id: amc12b-2014-21
     source: amc12
     label: AMC 12B 2014
-    where: https://artofproblemsolving.com/wiki/index.php/2014_AMC_12B_Problems/Problem_21
+    where: https://artofproblemsolving.com/wiki/index.php/2014_AMC_12B_Problems#Problem_21
     kind: answer
     answer: C
     tracks: [geometry]
@@ -360,18 +360,18 @@ problems:
     techniques: []
     solutionUrl: https://artofproblemsolving.com/wiki/index.php/2014_AMC_12B_Problems/Problem_21
     hints:
-      - The tilted rectangle sits inside the unit square, cutting off four right triangles at the corners. Compare
-        those triangles with each other.
-      - The four corner triangles are similar, and the congruence of the two rectangles makes pairs of corresponding
-        legs equal. Name the two leg lengths along the bottom side and use that they sum to the side length of the
-        square.
+      - The tilted rectangle sits inside the unit square with three vertices on its sides, leaving four right triangles
+        around it. Compare those triangles with each other.
+      - The four triangles are similar, and the congruence of the two rectangles makes corresponding legs equal.
+        Call x = BE = HG and y = EJ = HD. Dropping the altitude from H to the bottom side, the pieces of the bottom
+        side have lengths x, y, x, y, so 2(x + y) = 1.
       - Show that a vertex of the tilted rectangle is the midpoint of a side of the square. That makes one of the
         triangles a 30-60-90 triangle, so you can chain the side lengths along the bottom edge to get the length
         asked for.
   - id: amc12a-2016-21
     source: amc12
     label: AMC 12A 2016
-    where: https://artofproblemsolving.com/wiki/index.php/2016_AMC_12A_Problems/Problem_21
+    where: https://artofproblemsolving.com/wiki/index.php/2016_AMC_12A_Problems#Problem_21
     kind: answer
     answer: E
     tracks: [geometry]
@@ -390,7 +390,7 @@ problems:
   - id: amc12a-2019-21
     source: amc12
     label: 'AMC 12A 2019 #21'
-    where: https://artofproblemsolving.com/wiki/index.php/2019_AMC_12A_Problems/Problem_21
+    where: https://artofproblemsolving.com/wiki/index.php/2019_AMC_12A_Problems#Problem_21
     kind: answer
     answer: C
     tracks: [algebra]
@@ -409,7 +409,7 @@ problems:
   - id: amc12a-2019-22
     source: amc12
     label: 'AMC 12A 2019 #22'
-    where: https://artofproblemsolving.com/wiki/index.php/2019_AMC_12A_Problems/Problem_22
+    where: https://artofproblemsolving.com/wiki/index.php/2019_AMC_12A_Problems#Problem_22
     kind: answer
     answer: E
     tracks: [geometry]
@@ -427,7 +427,7 @@ problems:
   - id: amc12a-2019-24
     source: amc12
     label: 'AMC 12A 2019 #24'
-    where: https://artofproblemsolving.com/wiki/index.php/2019_AMC_12A_Problems/Problem_24
+    where: https://artofproblemsolving.com/wiki/index.php/2019_AMC_12A_Problems#Problem_24
     kind: answer
     answer: D
     tracks: [number-theory]
@@ -446,7 +446,7 @@ problems:
   - id: amc12a-2019-25
     source: amc12
     label: 'AMC 12A 2019 #25'
-    where: https://artofproblemsolving.com/wiki/index.php/2019_AMC_12A_Problems/Problem_25
+    where: https://artofproblemsolving.com/wiki/index.php/2019_AMC_12A_Problems#Problem_25
     kind: answer
     answer: E
     tracks: [geometry]
@@ -465,7 +465,7 @@ problems:
   - id: amc12a-2018-21
     source: amc12
     label: 'AMC 12A 2018 #21'
-    where: https://artofproblemsolving.com/wiki/index.php/2018_AMC_12A_Problems/Problem_21
+    where: https://artofproblemsolving.com/wiki/index.php/2018_AMC_12A_Problems#Problem_21
     kind: answer
     answer: B
     tracks: [algebra]
@@ -485,7 +485,7 @@ problems:
   - id: amc12a-2018-25
     source: amc12
     label: 'AMC 12A 2018 #25'
-    where: https://artofproblemsolving.com/wiki/index.php/2018_AMC_12A_Problems/Problem_25
+    where: https://artofproblemsolving.com/wiki/index.php/2018_AMC_12A_Problems#Problem_25
     kind: answer
     answer: D
     tracks: [number-theory]
@@ -503,7 +503,7 @@ problems:
   - id: amc12a-2022-24
     source: amc12
     label: 'AMC 12A 2022 #24'
-    where: https://artofproblemsolving.com/wiki/index.php/2022_AMC_12A_Problems/Problem_24
+    where: https://artofproblemsolving.com/wiki/index.php/2022_AMC_12A_Problems#Problem_24
     kind: answer
     answer: E
     tracks: [combinatorics]
@@ -514,16 +514,18 @@ problems:
     hints:
       - 'Try small versions first: count strings of length 1, 2, 3 over digits 0 to n-1 with the analogous condition,
         and look at the numbers you get.'
-      - The condition forces all digits to be below 5, so you may also allow the digit 5 without changing the count.
-        Now think of the string as parking preferences of cars on a circle of spots, where the condition says the
-        cars park with a particular spot left empty; cyclically shifting all entries is a natural bijection.
+      - The digits are already 0 to 4. Add the automatically true requirement j = 5 (at least five digits below
+        5) and allow strings over the six digits 0 to 5 satisfying j = 1 to 5; the j = 5 requirement forces every
+        digit below 5, so the count is unchanged. Now think of the string as parking preferences of cars on a circle
+        of spots, where the condition says the cars park with a particular spot left empty; cyclically shifting
+        all entries is a natural bijection.
       - Over all strings of length n with n+1 allowed digits, adding 1 mod n+1 to every entry splits them into orbits
         of size n+1, and exactly one string in each orbit satisfies the condition. So the count is the total number
         of strings divided by n+1; apply it with n = 5.
   - id: amc12b-2023-22
     source: amc12
     label: 'AMC 12B 2023 #22'
-    where: https://artofproblemsolving.com/wiki/index.php/2023_AMC_12B_Problems/Problem_22
+    where: https://artofproblemsolving.com/wiki/index.php/2023_AMC_12B_Problems#Problem_22
     kind: answer
     answer: E
     tracks: [algebra]
@@ -541,7 +543,7 @@ problems:
   - id: amc12b-2023-23
     source: amc12
     label: 'AMC 12B 2023 #23'
-    where: https://artofproblemsolving.com/wiki/index.php/2023_AMC_12B_Problems/Problem_23
+    where: https://artofproblemsolving.com/wiki/index.php/2023_AMC_12B_Problems#Problem_23
     kind: answer
     answer: A
     tracks: [combinatorics]
