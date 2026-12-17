@@ -26,6 +26,7 @@ import {
 } from "./rules.ts";
 import type { Problem } from "./content.ts";
 import type { Settings, State } from "./state.ts";
+import { problemReached } from "./skills.ts";
 import { ancestorDepths, hasGraph } from "./graph.ts";
 import { buildQuiz, quizStatus } from "./quiz.ts";
 import { openQuiz } from "./replay.ts";
@@ -33,6 +34,7 @@ import { nextExamOffer, openExam } from "./exams.ts";
 
 export type ReasonCode =
   | "least-recent-track"
+  | "easy-start"
   | "stretch"
   | "proof-rewrite"
   | "resolve-due"
@@ -166,6 +168,21 @@ function pickInBand(
     }
   }
   return best && { problem: best.problem, expected: best.expected };
+}
+
+/**
+ * The easiest unattempted AMC 8 problem on an open node. Every shipped level 1 prior is at or above the 1000 start rating,
+ * so a beginner has no problem in the 55-75% band; this is the offered first task, outside the usual range.
+ */
+function easyStart(state: State, exclude: ReadonlySet<string>): { problem: Problem; expected: number; track: Track } | undefined {
+  let best: { problem: Problem; track: Track } | undefined;
+  for (const p of Object.values(state.catalog)) {
+    if (p.source !== "amc8" || p.exam || p.ladderOnly || state.byProblem[p.id]?.length || exclude.has(p.id)) continue;
+    const track = p.tracks.find((t) => nodeOpen(state, t, p.level));
+    if (!track || p.techniques.some((t) => state.skills[t]?.status === "locked")) continue;
+    if (!best || p.rating < best.problem.rating || (p.rating === best.problem.rating && p.id < best.problem.id)) best = { problem: p, track };
+  }
+  return best && { ...best, expected: expectedScore(state.ratings[best.track].rating, best.problem.rating) };
 }
 
 function mondayOf(day: Day): Day {
@@ -340,6 +357,15 @@ function planDay(state: State, today: Day, settings: Settings): TodayPlan {
       true,
     );
     break;
+  }
+  if (!frontierTrack) {
+    const easy = easyStart(view, planned);
+    if (easy) {
+      frontierTrack = easy.track;
+      frontierTech = easy.problem.techniques;
+      planned.add(easy.problem.id);
+      add({ kind: "frontier", problemId: easy.problem.id, minutes: problemMinutes(easy.problem), reason: { code: "easy-start", expected: easy.expected, track: easy.track, detail: "no problem sits in your usual 55-75% range yet, so this is the easiest AMC 8 problem: a first task outside that range" } }, true);
+    }
   }
   if (!frontierTrack) notices.push("No unattempted problem sits in the 55-75% band for any open track; add problems or open another node.");
 
@@ -638,7 +664,7 @@ function dueReviews(state: State, today: Day, order: readonly Track[], skip: Rea
 function reviewItem(state: State, techniqueIds: string[], code: "skill-review" | "prerequisite-gap", detail: string): PlanItem | undefined {
   const byId = new Map(state.content.techniques.map((t) => [t.id, t]));
   const problemIds = techniqueIds.flatMap((id) => {
-    const pid = byId.get(id)?.ladder.choose.find((x) => state.catalog[x]);
+    const pid = byId.get(id)?.ladder.choose.find((x) => state.catalog[x] && problemReached(state, state.catalog[x]));
     return pid ? [pid] : [];
   });
   const first = byId.get(techniqueIds[0] ?? "");
@@ -655,7 +681,7 @@ function reviewItem(state: State, techniqueIds: string[], code: "skill-review" |
 function lessonFor(state: State, techniqueId: string, code: "lesson" | "prerequisite-gap", detail: string): PlanItem | undefined {
   const t = state.content.techniques.find((x) => x.id === techniqueId);
   if (!t) return undefined;
-  const problemIds = t.ladder.apply.filter((id) => state.catalog[id] && !state.byProblem[id]?.length).slice(0, LESSON_MAX_PROBLEMS);
+  const problemIds = t.ladder.apply.filter((id) => state.catalog[id] && problemReached(state, state.catalog[id]) && !state.byProblem[id]?.length).slice(0, LESSON_MAX_PROBLEMS);
   if (problemIds.length === 0) return undefined;
   return {
     kind: "lesson",

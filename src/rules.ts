@@ -14,7 +14,7 @@ export type Track = (typeof TRACKS)[number];
 export const LEVELS = [1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
 export type Level = (typeof LEVELS)[number];
 
-export const SOURCES = ["putnam", "aime", "amc8", "amc10", "amc12", "lerma", "loh26", "zhao", "chen", "aops2", "omar", "own"] as const;
+export const SOURCES = ["putnam", "aime", "amc8", "amc10", "amc12", "lerma", "loh26", "zhao", "chen", "aops2", "omar", "own", "retired"] as const;
 export type Source = (typeof SOURCES)[number];
 
 /** Problem-id prefix each source's ids must start with. */
@@ -31,6 +31,7 @@ export const SOURCE_PREFIX: Record<Source, string> = {
   aops2: "aops2-",
   omar: "omar-",
   own: "own-",
+  retired: "own-",
 };
 
 export const MISS_TYPES = ["knowledge", "recognition", "execution", "triage"] as const;

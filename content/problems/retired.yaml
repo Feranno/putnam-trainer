@@ -1,0 +1,1494 @@
+# Problems an earlier version of this trainer shipped, kept as bare records (no statement, answer or hints) so an old attempt log
+# replays with its attempts, journals and credit intact. They are ladderOnly and in no ladder, so nothing offers them again.
+source: retired
+problems:
+- id: own-alg-01
+  source: retired
+  label: Square of a reciprocal pair
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [algebra]
+  level: 2
+  rating: 1180
+  techniques: [vieta]
+  ladderOnly: true
+- id: own-alg-02
+  source: retired
+  label: Two absolute values
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [algebra]
+  level: 3
+  rating: 1350
+  techniques: []
+  ladderOnly: true
+- id: own-alg-03
+  source: retired
+  label: Product of pair sums
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [algebra]
+  level: 5
+  rating: 1675
+  techniques: [am-gm]
+  ladderOnly: true
+- id: own-proof-04
+  source: retired
+  label: Squares dominate cross terms
+  where: content/problems/retired.yaml
+  kind: proof
+  tracks: [algebra]
+  level: 2
+  rating: 1175
+  techniques: [am-gm]
+  ladderOnly: true
+- id: own-proof-01
+  source: retired
+  label: Sum of the first odd numbers
+  where: content/problems/retired.yaml
+  kind: proof
+  tracks: [algebra]
+  level: 2
+  rating: 1150
+  techniques: [induction-minimal-counterexample]
+  ladderOnly: true
+- id: own-nt-01
+  source: retired
+  label: A power modulo 5
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [number-theory]
+  level: 2
+  rating: 1150
+  techniques: [residues-and-orders]
+  ladderOnly: true
+- id: own-nt-02
+  source: retired
+  label: Divisors of 360
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [number-theory]
+  level: 3
+  rating: 1325
+  techniques: []
+  ladderOnly: true
+- id: own-nt-03
+  source: retired
+  label: Trailing zeros in base 12
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [number-theory]
+  level: 5
+  rating: 1550
+  techniques: [p-adic-valuation]
+  ladderOnly: true
+- id: own-proof-02
+  source: retired
+  label: The square root of 2 is irrational
+  where: content/problems/retired.yaml
+  kind: proof
+  tracks: [number-theory]
+  level: 2
+  rating: 1175
+  techniques: [descent]
+  ladderOnly: true
+- id: own-proof-03
+  source: retired
+  label: Three of five sum to a multiple of 3
+  where: content/problems/retired.yaml
+  kind: proof
+  tracks: [number-theory, combinatorics]
+  level: 4
+  rating: 1400
+  techniques: [residues-and-orders]
+  ladderOnly: true
+- id: own-comb-01
+  source: retired
+  label: Two friends side by side
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [combinatorics]
+  level: 2
+  rating: 1175
+  techniques: []
+  ladderOnly: true
+- id: own-comb-02
+  source: retired
+  label: Binary strings without adjacent ones
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [combinatorics]
+  level: 3
+  rating: 1350
+  techniques: [recurrences]
+  ladderOnly: true
+- id: own-comb-03
+  source: retired
+  label: Subsets with no neighbours
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [combinatorics]
+  level: 5
+  rating: 1625
+  techniques: [bijections]
+  ladderOnly: true
+- id: own-geo-01
+  source: retired
+  label: Area of the 13-14-15 triangle
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [geometry]
+  level: 2
+  rating: 1200
+  techniques: []
+  ladderOnly: true
+- id: own-geo-02
+  source: retired
+  label: Inradius of the 13-14-15 triangle
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [geometry]
+  level: 3
+  rating: 1375
+  techniques: []
+  ladderOnly: true
+- id: own-geo-03
+  source: retired
+  label: Circumradius of the 13-14-15 triangle
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [geometry]
+  level: 5
+  rating: 1650
+  techniques: []
+  ladderOnly: true
+- id: own-ana-01
+  source: retired
+  label: A limit that grows into e cubed
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [analysis]
+  level: 5
+  rating: 1625
+  techniques: []
+  ladderOnly: true
+- id: own-ana-02
+  source: retired
+  label: Integral of x e^x
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [analysis]
+  level: 5
+  rating: 1650
+  techniques: []
+  ladderOnly: true
+- id: own-la-01
+  source: retired
+  label: A 3 by 3 determinant
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [linear-algebra]
+  level: 5
+  rating: 1625
+  techniques: [rank-and-determinant]
+  ladderOnly: true
+- id: own-la-02
+  source: retired
+  label: Rank of a dependent matrix
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [linear-algebra]
+  level: 5
+  rating: 1650
+  techniques: [rank-and-determinant]
+  ladderOnly: true
+- id: own-ana-03
+  source: retired
+  label: Sine minus a cosine
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [analysis]
+  level: 5
+  rating: 1630
+  techniques: []
+  ladderOnly: true
+- id: own-ana-04
+  source: retired
+  label: Integral of x squared times e to the x
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [analysis]
+  level: 5
+  rating: 1640
+  techniques: []
+  ladderOnly: true
+- id: own-ana-05
+  source: retired
+  label: Reciprocal of three consecutive integers
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [analysis]
+  level: 5
+  rating: 1650
+  techniques: [telescoping]
+  ladderOnly: true
+- id: own-ana-06
+  source: retired
+  label: A square root recursion
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [analysis]
+  level: 5
+  rating: 1660
+  techniques: [monotone-bounded-sequences]
+  ladderOnly: true
+- id: own-ana-07
+  source: retired
+  label: Roots of a cubic
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [analysis]
+  level: 5
+  rating: 1670
+  techniques: [mean-value-theorem]
+  ladderOnly: true
+- id: own-ana-08
+  source: retired
+  label: Cube of the sine
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [analysis]
+  level: 5
+  rating: 1635
+  techniques: []
+  ladderOnly: true
+- id: own-ana-09
+  source: retired
+  label: Solutions of e to the x equals x squared
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [analysis]
+  level: 6
+  rating: 1680
+  techniques: [mean-value-theorem]
+  ladderOnly: true
+- id: own-ana-10
+  source: retired
+  label: A weighted geometric series
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [analysis]
+  level: 5
+  rating: 1645
+  techniques: []
+  ladderOnly: true
+- id: own-ana-11
+  source: retired
+  label: A sum that is a Riemann sum
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [analysis]
+  level: 6
+  rating: 1700
+  techniques: []
+  ladderOnly: true
+- id: own-ana-12
+  source: retired
+  label: Square root minus n
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [analysis]
+  level: 5
+  rating: 1628
+  techniques: []
+  ladderOnly: true
+- id: own-ana-13
+  source: retired
+  label: Gamma of three
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [analysis]
+  level: 6
+  rating: 1690
+  techniques: []
+  ladderOnly: true
+- id: own-ana-14
+  source: retired
+  label: A telescoping logarithm
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [analysis]
+  level: 6
+  rating: 1720
+  techniques: [telescoping]
+  ladderOnly: true
+- id: own-la-03
+  source: retired
+  label: A tridiagonal determinant
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [linear-algebra]
+  level: 5
+  rating: 1630
+  techniques: [rank-and-determinant]
+  ladderOnly: true
+- id: own-la-04
+  source: retired
+  label: Trace of a square
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [linear-algebra]
+  level: 5
+  rating: 1640
+  techniques: []
+  ladderOnly: true
+- id: own-la-05
+  source: retired
+  label: Identity plus all ones
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [linear-algebra]
+  level: 5
+  rating: 1675
+  techniques: [rank-and-determinant]
+  ladderOnly: true
+- id: own-la-06
+  source: retired
+  label: Invertible matrices over two elements
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [linear-algebra]
+  level: 6
+  rating: 1685
+  techniques: []
+  ladderOnly: true
+- id: own-la-07
+  source: retired
+  label: Traceless symmetric matrices
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [linear-algebra]
+  level: 5
+  rating: 1650
+  techniques: []
+  ladderOnly: true
+- id: own-la-08
+  source: retired
+  label: A power of a shear
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [linear-algebra]
+  level: 5
+  rating: 1640
+  techniques: []
+  ladderOnly: true
+- id: own-la-09
+  source: retired
+  label: The minimum matrix
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [linear-algebra]
+  level: 6
+  rating: 1705
+  techniques: [rank-and-determinant]
+  ladderOnly: true
+- id: own-la-10
+  source: retired
+  label: Rank of a projection
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [linear-algebra]
+  level: 5
+  rating: 1660
+  techniques: [rank-and-determinant]
+  ladderOnly: true
+- id: own-la-11
+  source: retired
+  label: A Vandermonde determinant
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [linear-algebra]
+  level: 6
+  rating: 1695
+  techniques: [rank-and-determinant]
+  ladderOnly: true
+- id: own-la-12
+  source: retired
+  label: When a tridiagonal matrix is singular
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [linear-algebra]
+  level: 6
+  rating: 1690
+  techniques: [rank-and-determinant]
+  ladderOnly: true
+- id: own-la-13
+  source: retired
+  label: The larger eigenvalue
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [linear-algebra]
+  level: 5
+  rating: 1628
+  techniques: []
+  ladderOnly: true
+- id: own-la-14
+  source: retired
+  label: Kernel of the all-ones matrix
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [linear-algebra]
+  level: 5
+  rating: 1655
+  techniques: [rank-and-determinant]
+  ladderOnly: true
+- id: own-invariants-and-colouring-01
+  source: retired
+  label: Dominoes on a clipped board
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [combinatorics]
+  level: 2
+  rating: 1130
+  techniques: [invariants-and-colouring]
+  ladderOnly: true
+- id: own-invariants-and-colouring-02
+  source: retired
+  label: Merging numbers on a board
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [algebra]
+  level: 2
+  rating: 1200
+  techniques: [invariants-and-colouring]
+  ladderOnly: true
+- id: own-invariants-and-colouring-03
+  source: retired
+  label: Flipping adjacent coins
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [combinatorics]
+  level: 3
+  rating: 1260
+  techniques: [invariants-and-colouring]
+  ladderOnly: true
+- id: own-invariants-and-colouring-04
+  source: retired
+  label: Straight bars on a square board
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [combinatorics]
+  level: 4
+  rating: 1390
+  techniques: [invariants-and-colouring]
+  ladderOnly: true
+- id: own-invariants-and-colouring-05
+  source: retired
+  label: Pairs grown from one-one
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [number-theory]
+  level: 4
+  rating: 1470
+  techniques: [invariants-and-colouring]
+  ladderOnly: true
+- id: own-invariants-and-colouring-06
+  source: retired
+  label: Final cell of a full walk
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [combinatorics]
+  level: 5
+  rating: 1550
+  techniques: [invariants-and-colouring]
+  ladderOnly: true
+- id: own-pigeonhole-partial-sums-01
+  source: retired
+  label: Blocks divisible by fifteen
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [number-theory]
+  level: 2
+  rating: 1120
+  techniques: [pigeonhole-partial-sums]
+  ladderOnly: true
+- id: own-pigeonhole-partial-sums-02
+  source: retired
+  label: Even steps and a ten
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [number-theory]
+  level: 2
+  rating: 1190
+  techniques: [pigeonhole-partial-sums]
+  ladderOnly: true
+- id: own-pigeonhole-partial-sums-03
+  source: retired
+  label: Multiples of three, blocks of twelve
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [number-theory]
+  level: 3
+  rating: 1260
+  techniques: [pigeonhole-partial-sums]
+  ladderOnly: true
+- id: own-pigeonhole-partial-sums-04
+  source: retired
+  label: Two sums at once
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [number-theory]
+  level: 4
+  rating: 1400
+  techniques: [pigeonhole-partial-sums]
+  ladderOnly: true
+- id: own-pigeonhole-partial-sums-05
+  source: retired
+  label: Block products that are squares
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [number-theory]
+  level: 4
+  rating: 1480
+  techniques: [pigeonhole-partial-sums, parity]
+  ladderOnly: true
+- id: own-pigeonhole-partial-sums-06
+  source: retired
+  label: Even-length blocks mod six
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [number-theory]
+  level: 5
+  rating: 1560
+  techniques: [pigeonhole-partial-sums]
+  ladderOnly: true
+- id: own-parity-01
+  source: retired
+  label: Four-element subsets with even sum
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [combinatorics]
+  level: 2
+  rating: 1130
+  techniques: [parity]
+  ladderOnly: true
+- id: own-parity-02
+  source: retired
+  label: Values of a signed sum
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [number-theory]
+  level: 2
+  rating: 1170
+  techniques: [parity]
+  ladderOnly: true
+- id: own-parity-03
+  source: retired
+  label: Lighting sixteen lamps by threes
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [combinatorics]
+  level: 3
+  rating: 1240
+  techniques: [parity]
+  ladderOnly: true
+- id: own-parity-04
+  source: retired
+  label: Grids with even rows and columns
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [combinatorics]
+  level: 4
+  rating: 1390
+  techniques: [parity]
+  ladderOnly: true
+- id: own-parity-05
+  source: retired
+  label: Sliding tiles in a tray
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [combinatorics]
+  level: 4
+  rating: 1470
+  techniques: [parity]
+  ladderOnly: true
+- id: own-extremal-choice-01
+  source: retired
+  label: Numbers on a circle
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [algebra]
+  level: 2
+  rating: 1160
+  techniques: [extremal-choice]
+  ladderOnly: true
+- id: own-extremal-choice-02
+  source: retired
+  label: A set closed under differences
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [number-theory]
+  level: 3
+  rating: 1250
+  techniques: [extremal-choice]
+  ladderOnly: true
+- id: own-extremal-choice-03
+  source: retired
+  label: Triangle-free graph on seven vertices
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [combinatorics]
+  level: 4
+  rating: 1430
+  techniques: [extremal-choice]
+  ladderOnly: true
+- id: own-induction-minimal-counterexample-01
+  source: retired
+  label: Cubes from a growing recurrence
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [algebra]
+  level: 2
+  rating: 1120
+  techniques: [induction-minimal-counterexample]
+  ladderOnly: true
+- id: own-induction-minimal-counterexample-02
+  source: retired
+  label: Remainder of a factorial-weighted sum
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [number-theory]
+  level: 2
+  rating: 1190
+  techniques: [induction-minimal-counterexample]
+  ladderOnly: true
+- id: own-induction-minimal-counterexample-03
+  source: retired
+  label: A telescoping product of squares
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [algebra]
+  level: 3
+  rating: 1260
+  techniques: [induction-minimal-counterexample]
+  ladderOnly: true
+- id: own-induction-minimal-counterexample-04
+  source: retired
+  label: A squaring recurrence and its last digits
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [number-theory]
+  level: 4
+  rating: 1390
+  techniques: [induction-minimal-counterexample]
+  ladderOnly: true
+- id: own-induction-minimal-counterexample-05
+  source: retired
+  label: Fewest Fibonacci numbers for a sum
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [combinatorics]
+  level: 4
+  rating: 1520
+  techniques: [induction-minimal-counterexample]
+  ladderOnly: true
+- id: own-descent-01
+  source: retired
+  label: Pairs with a sum of squares divisible by 343
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [number-theory]
+  level: 2
+  rating: 1130
+  techniques: [descent]
+  ladderOnly: true
+- id: own-descent-02
+  source: retired
+  label: Pairs with a sum of squares divisible by 81
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [number-theory]
+  level: 3
+  rating: 1240
+  techniques: [descent]
+  ladderOnly: true
+- id: own-descent-03
+  source: retired
+  label: Which n make x^2 + y^2 = n z^2 solvable
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [number-theory]
+  level: 3
+  rating: 1350
+  techniques: [descent]
+  ladderOnly: true
+- id: own-descent-04
+  source: retired
+  label: Pairs where ab+1 divides a^2+b^2
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [number-theory]
+  level: 4
+  rating: 1450
+  techniques: [descent]
+  ladderOnly: true
+- id: own-descent-05
+  source: retired
+  label: Counting small Markov triples
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [number-theory]
+  level: 5
+  rating: 1560
+  techniques: [descent]
+  ladderOnly: true
+- id: own-working-backward-01
+  source: retired
+  label: Undoing five doubling steps
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [algebra]
+  level: 2
+  rating: 1110
+  techniques: [working-backward]
+  ladderOnly: true
+- id: own-working-backward-02
+  source: retired
+  label: A frog that adds two or doubles
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [combinatorics]
+  level: 2
+  rating: 1200
+  techniques: [working-backward]
+  ladderOnly: true
+- id: own-working-backward-03
+  source: retired
+  label: Three friends and the money-doubling rounds
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [algebra]
+  level: 3
+  rating: 1260
+  techniques: [working-backward]
+  ladderOnly: true
+- id: own-working-backward-04
+  source: retired
+  label: Stone game with take 1, 4 or 6
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [combinatorics]
+  level: 4
+  rating: 1380
+  techniques: [working-backward]
+  ladderOnly: true
+- id: own-working-backward-05
+  source: retired
+  label: Numbers a machine can reach from 1
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [number-theory]
+  level: 4
+  rating: 1510
+  techniques: [working-backward]
+  ladderOnly: true
+- id: own-graph-encoding-01
+  source: retired
+  label: A tree with high degree vertices
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [combinatorics]
+  level: 2
+  rating: 1180
+  techniques: [graph-encoding]
+  ladderOnly: true
+- id: own-graph-encoding-02
+  source: retired
+  label: Most groups with at least six friends each
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [combinatorics]
+  level: 3
+  rating: 1230
+  techniques: [graph-encoding]
+  ladderOnly: true
+- id: own-graph-encoding-03
+  source: retired
+  label: A polyhedron with triangles and squares
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [geometry]
+  level: 3
+  rating: 1280
+  techniques: [graph-encoding]
+  ladderOnly: true
+- id: own-graph-encoding-04
+  source: retired
+  label: Edges that force a connected network
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [combinatorics]
+  level: 3
+  rating: 1340
+  techniques: [graph-encoding]
+  ladderOnly: true
+- id: own-graph-encoding-05
+  source: retired
+  label: Drawing a complete two-colour network in few strokes
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [combinatorics]
+  level: 4
+  rating: 1450
+  techniques: [graph-encoding]
+  ladderOnly: true
+- id: own-graph-encoding-06
+  source: retired
+  label: Acquaintances without a mutual trio
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [combinatorics]
+  level: 5
+  rating: 1560
+  techniques: [graph-encoding]
+  ladderOnly: true
+- id: own-am-gm-01
+  source: retired
+  label: Minimum of a linear form on a hyperbola
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [algebra]
+  level: 2
+  rating: 1150
+  techniques: [am-gm]
+  ladderOnly: true
+- id: own-am-gm-02
+  source: retired
+  label: Splitting a term to balance degrees
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [algebra]
+  level: 3
+  rating: 1240
+  techniques: [am-gm]
+  ladderOnly: true
+- id: own-am-gm-03
+  source: retired
+  label: Weighted maximum with a fixed sum
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [algebra]
+  level: 4
+  rating: 1400
+  techniques: [am-gm]
+  ladderOnly: true
+- id: own-am-gm-04
+  source: retired
+  label: Product of three mixed sums
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [algebra]
+  level: 4
+  rating: 1520
+  techniques: [am-gm]
+  ladderOnly: true
+- id: own-cauchy-schwarz-engel-01
+  source: retired
+  label: Two fractions with a fixed denominator sum
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [algebra]
+  level: 2
+  rating: 1130
+  techniques: [cauchy-schwarz-engel]
+  ladderOnly: true
+- id: own-cauchy-schwarz-engel-02
+  source: retired
+  label: Cyclic sum of squares over the next variable
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [algebra]
+  level: 3
+  rating: 1260
+  techniques: [cauchy-schwarz-engel]
+  ladderOnly: true
+- id: own-cauchy-schwarz-engel-03
+  source: retired
+  label: Weighted reciprocals under a linear constraint
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [algebra]
+  level: 4
+  rating: 1380
+  techniques: [cauchy-schwarz-engel]
+  ladderOnly: true
+- id: own-cauchy-schwarz-engel-04
+  source: retired
+  label: A homogeneous cyclic fraction sum
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [algebra]
+  level: 5
+  rating: 1560
+  techniques: [cauchy-schwarz-engel]
+  ladderOnly: true
+- id: own-smoothing-01
+  source: retired
+  label: Largest product of integers with a given sum
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [algebra]
+  level: 2
+  rating: 1110
+  techniques: [smoothing]
+  ladderOnly: true
+- id: own-smoothing-02
+  source: retired
+  label: Four integers with the smallest sum of squares
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [algebra]
+  level: 2
+  rating: 1180
+  techniques: [smoothing]
+  ladderOnly: true
+- id: own-smoothing-03
+  source: retired
+  label: Smallest sum of fourth powers with a fixed sum
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [algebra]
+  level: 3
+  rating: 1270
+  techniques: [smoothing]
+  ladderOnly: true
+- id: own-smoothing-04
+  source: retired
+  label: Best integer product, then the last three digits
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [algebra]
+  level: 3
+  rating: 1350
+  techniques: [smoothing]
+  ladderOnly: true
+- id: own-smoothing-05
+  source: retired
+  label: Cyclic cubic with a product term
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [algebra]
+  level: 4
+  rating: 1500
+  techniques: [smoothing]
+  ladderOnly: true
+- id: own-smoothing-06
+  source: retired
+  label: Five distinct integers with the smallest sum of squares
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [algebra]
+  level: 4
+  rating: 1430
+  techniques: [smoothing]
+  ladderOnly: true
+- id: own-interpolation-01
+  source: retired
+  label: Monic cubic through three values
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [algebra]
+  level: 2
+  rating: 1200
+  techniques: [interpolation]
+  ladderOnly: true
+- id: own-interpolation-02
+  source: retired
+  label: Reciprocal values of a quadratic
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [algebra]
+  level: 4
+  rating: 1450
+  techniques: [interpolation]
+  ladderOnly: true
+- id: own-interpolation-03
+  source: retired
+  label: Extending powers of two by a polynomial
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [algebra]
+  level: 2
+  rating: 1140
+  techniques: [interpolation]
+  ladderOnly: true
+- id: own-interpolation-04
+  source: retired
+  label: A rational pattern on five points
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [algebra]
+  level: 5
+  rating: 1560
+  techniques: [interpolation]
+  ladderOnly: true
+- id: own-polynomial-remainder-01
+  source: retired
+  label: Coefficients forced by divisibility
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [algebra]
+  level: 2
+  rating: 1120
+  techniques: [polynomial-remainder]
+  ladderOnly: true
+- id: own-polynomial-remainder-02
+  source: retired
+  label: High powers modulo x^2 - 1
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [algebra]
+  level: 3
+  rating: 1230
+  techniques: [polynomial-remainder]
+  ladderOnly: true
+- id: own-polynomial-remainder-03
+  source: retired
+  label: Remainder from three linear remainders
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [algebra]
+  level: 3
+  rating: 1330
+  techniques: [polynomial-remainder]
+  ladderOnly: true
+- id: own-polynomial-remainder-04
+  source: retired
+  label: Remainder of x^20 modulo a quadratic
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [algebra]
+  level: 4
+  rating: 1480
+  techniques: [polynomial-remainder]
+  ladderOnly: true
+- id: own-polynomial-remainder-05
+  source: retired
+  label: A remainder fixed by a quadratic and a linear condition
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [algebra]
+  level: 5
+  rating: 1550
+  techniques: [polynomial-remainder]
+  ladderOnly: true
+- id: own-double-counting-01
+  source: retired
+  label: Pairs with a bounded product
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [combinatorics]
+  level: 2
+  rating: 1180
+  techniques: [double-counting]
+  ladderOnly: true
+- id: own-double-counting-02
+  source: retired
+  label: Total size of the smaller set
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [combinatorics]
+  level: 4
+  rating: 1450
+  techniques: [double-counting]
+  ladderOnly: true
+- id: own-bijections-01
+  source: retired
+  label: Subsets with no neighbours
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [combinatorics]
+  level: 2
+  rating: 1200
+  techniques: [bijections]
+  ladderOnly: true
+- id: own-bijections-02
+  source: retired
+  label: Three distinct parts
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [combinatorics]
+  level: 3
+  rating: 1260
+  techniques: [bijections]
+  ladderOnly: true
+- id: own-bijections-03
+  source: retired
+  label: Paths that stay away from a line
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [combinatorics]
+  level: 4
+  rating: 1520
+  techniques: [bijections]
+  ladderOnly: true
+- id: own-inclusion-exclusion-01
+  source: retired
+  label: Coprime to three small primes
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [combinatorics]
+  level: 2
+  rating: 1150
+  techniques: [inclusion-exclusion]
+  ladderOnly: true
+- id: own-inclusion-exclusion-02
+  source: retired
+  label: Strings using all three letters
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [combinatorics]
+  level: 3
+  rating: 1240
+  techniques: [inclusion-exclusion]
+  ladderOnly: true
+- id: own-inclusion-exclusion-03
+  source: retired
+  label: No consecutive neighbours in a permutation
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [combinatorics]
+  level: 4
+  rating: 1500
+  techniques: [inclusion-exclusion]
+  ladderOnly: true
+- id: own-inclusion-exclusion-04
+  source: retired
+  label: Bounded sum of four numbers
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [combinatorics]
+  level: 4
+  rating: 1410
+  techniques: [inclusion-exclusion]
+  ladderOnly: true
+- id: own-generating-functions-01
+  source: retired
+  label: Four dice summing to 14
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [combinatorics]
+  level: 2
+  rating: 1130
+  techniques: [generating-functions]
+  ladderOnly: true
+- id: own-generating-functions-02
+  source: retired
+  label: Splitting 16 into distinct parts
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [combinatorics]
+  level: 3
+  rating: 1280
+  techniques: [generating-functions]
+  ladderOnly: true
+- id: own-generating-functions-03
+  source: retired
+  label: Compositions with three part sizes
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [combinatorics]
+  level: 4
+  rating: 1380
+  techniques: [generating-functions]
+  ladderOnly: true
+- id: own-generating-functions-04
+  source: retired
+  label: Digit strings with a given sum
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [combinatorics]
+  level: 4
+  rating: 1470
+  techniques: [generating-functions]
+  ladderOnly: true
+- id: own-generating-functions-05
+  source: retired
+  label: Fruit basket with restrictions
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [combinatorics]
+  level: 5
+  rating: 1560
+  techniques: [generating-functions]
+  ladderOnly: true
+- id: own-linearity-of-expectation-01
+  source: retired
+  label: Adjacent heads
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [combinatorics]
+  level: 2
+  rating: 1170
+  techniques: [linearity-of-expectation]
+  ladderOnly: true
+- id: own-linearity-of-expectation-02
+  source: retired
+  label: Adjacent S in a word
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [combinatorics]
+  level: 3
+  rating: 1260
+  techniques: [linearity-of-expectation]
+  ladderOnly: true
+- id: own-linearity-of-expectation-03
+  source: retired
+  label: Record highs in a shuffle
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [combinatorics]
+  level: 4
+  rating: 1390
+  techniques: [linearity-of-expectation]
+  ladderOnly: true
+- id: own-linearity-of-expectation-04
+  source: retired
+  label: Pairs with sum divisible by 3
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [combinatorics]
+  level: 4
+  rating: 1490
+  techniques: [linearity-of-expectation]
+  ladderOnly: true
+- id: own-linearity-of-expectation-05
+  source: retired
+  label: Empty restaurants
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [combinatorics]
+  level: 3
+  rating: 1270
+  techniques: [linearity-of-expectation]
+  ladderOnly: true
+- id: own-roots-of-unity-01
+  source: retired
+  label: Subset sums divisible by 5
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [combinatorics]
+  level: 3
+  rating: 1260
+  techniques: [roots-of-unity]
+  ladderOnly: true
+- id: own-roots-of-unity-02
+  source: retired
+  label: Subset sums divisible by 7
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [combinatorics]
+  level: 4
+  rating: 1500
+  techniques: [roots-of-unity]
+  ladderOnly: true
+- id: own-complex-numbers-in-geometry-01
+  source: retired
+  label: Square from a vertex and its centre
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [geometry]
+  level: 2
+  rating: 1150
+  techniques: [complex-numbers-in-geometry]
+  ladderOnly: true
+- id: own-complex-numbers-in-geometry-02
+  source: retired
+  label: Rotating a point a quarter turn
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [geometry]
+  level: 3
+  rating: 1230
+  techniques: [complex-numbers-in-geometry]
+  ladderOnly: true
+- id: own-complex-numbers-in-geometry-03
+  source: retired
+  label: Centres of outward squares
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [geometry]
+  level: 4
+  rating: 1450
+  techniques: [complex-numbers-in-geometry]
+  ladderOnly: true
+- id: own-complex-numbers-in-geometry-04
+  source: retired
+  label: Two Napoleon triangles
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [geometry]
+  level: 5
+  rating: 1540
+  techniques: [complex-numbers-in-geometry]
+  ladderOnly: true
+- id: own-coordinates-and-vectors-01
+  source: retired
+  label: Distances from a point inside a rectangle
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [geometry]
+  level: 3
+  rating: 1240
+  techniques: [coordinates-and-vectors]
+  ladderOnly: true
+- id: own-coordinates-and-vectors-02
+  source: retired
+  label: Orthocentre to circumcentre distance
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [geometry]
+  level: 4
+  rating: 1480
+  techniques: [coordinates-and-vectors]
+  ladderOnly: true
+- id: own-symmetry-and-transformations-01
+  source: retired
+  label: Shortest broken path
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [geometry]
+  level: 2
+  rating: 1170
+  techniques: [symmetry-and-transformations]
+  ladderOnly: true
+- id: own-symmetry-and-transformations-02
+  source: retired
+  label: Lattice points in a disc
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [geometry]
+  level: 3
+  rating: 1260
+  techniques: [symmetry-and-transformations]
+  ladderOnly: true
+- id: own-symmetry-and-transformations-03
+  source: retired
+  label: Bouncing off two axes
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [geometry]
+  level: 4
+  rating: 1420
+  techniques: [symmetry-and-transformations]
+  ladderOnly: true
+- id: own-vieta-01
+  source: retired
+  label: A product of shifted squares
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [algebra]
+  level: 3
+  rating: 1280
+  techniques: [vieta]
+  ladderOnly: true
+- id: own-p-adic-valuation-01
+  source: retired
+  label: Powers of three in a central binomial
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [number-theory]
+  level: 4
+  rating: 1450
+  techniques: [p-adic-valuation]
+  ladderOnly: true
+- id: own-monotone-bounded-sequences-01
+  source: retired
+  label: A quadratic recurrence
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [analysis]
+  level: 5
+  rating: 1600
+  techniques: [monotone-bounded-sequences]
+  ladderOnly: true
+- id: own-monotone-bounded-sequences-02
+  source: retired
+  label: A continued fraction recurrence
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [analysis]
+  level: 5
+  rating: 1635
+  techniques: [monotone-bounded-sequences]
+  ladderOnly: true
+- id: own-monotone-bounded-sequences-03
+  source: retired
+  label: A square root iteration
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [analysis]
+  level: 5
+  rating: 1660
+  techniques: [monotone-bounded-sequences]
+  ladderOnly: true
+- id: own-monotone-bounded-sequences-04
+  source: retired
+  label: Two sequences averaging each other
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [analysis]
+  level: 6
+  rating: 1685
+  techniques: [monotone-bounded-sequences]
+  ladderOnly: true
+- id: own-monotone-bounded-sequences-05
+  source: retired
+  label: A square root of the previous term
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [analysis]
+  level: 6
+  rating: 1700
+  techniques: [monotone-bounded-sequences]
+  ladderOnly: true
+- id: own-mean-value-theorem-01
+  source: retired
+  label: Real solutions of a cubic and exponential
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [analysis]
+  level: 5
+  rating: 1605
+  techniques: [mean-value-theorem]
+  ladderOnly: true
+- id: own-mean-value-theorem-02
+  source: retired
+  label: Bounds from a derivative range
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [analysis]
+  level: 5
+  rating: 1630
+  techniques: [mean-value-theorem]
+  ladderOnly: true
+- id: own-mean-value-theorem-03
+  source: retired
+  label: Parameter for three real roots
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [analysis]
+  level: 5
+  rating: 1655
+  techniques: [mean-value-theorem]
+  ladderOnly: true
+- id: own-mean-value-theorem-04
+  source: retired
+  label: The point promised by the mean value theorem
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [analysis]
+  level: 6
+  rating: 1680
+  techniques: [mean-value-theorem]
+  ladderOnly: true

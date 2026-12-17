@@ -30,14 +30,13 @@ function withOpenAttempt(): { text: string; attemptId: string } {
 
 describe("start, hint, finish and journal", () => {
   it("starts the first planned problem with exactly one attempt.started and opens it with its hints still locked", async () => {
-    // A beginner starts at 1000 with level 1 open; the shipped catalog has no level-1 problem until its content build, so one is added.
+    // A beginner starts at 1000 on the shipped catalog; every level 1 prior is at least 1000, so the first task is the easy AMC 8 start.
     const l = log().settings({ experience: "none" });
-    l.addProblem({ id: "own-j-start", label: "First problem", tracks: ["algebra"], level: 1, rating: 950, answer: "1", hints: ["a", "b", "c"], techniques: [] });
     h = await mount({ text: l.text(), hash: "#/today" });
     // Today starts whichever task the plan lists first; the attempt it opens is the one on screen.
     const item = model.value!.plan.items.find((i) => i.kind === "frontier")!;
     await h.click("Start");
-    expect(h.store.events().slice(2).map((e) => ({ type: e.type, problemId: e.problemId, mode: e.mode }))).toEqual([{ type: "attempt.started", problemId: item.problemId, mode: "learn" }]);
+    expect(h.store.events().slice(1).map((e) => ({ type: e.type, problemId: e.problemId, mode: e.mode }))).toEqual([{ type: "attempt.started", problemId: item.problemId, mode: "learn" }]);
     expect(location.hash).toMatch(/^#\/problem\//);
     expect(h.text()).toContain("Hints open after 10 working minutes");
   });
@@ -90,7 +89,11 @@ describe("a lesson", () => {
   it("masters a technique after two correct in a row, with the exact events", async () => {
     h = await mount({ text: log().placeAt(2).text(), content: graphContent(), hash: "#/lesson/am-gm" });
     expect(h.text()).toContain("Worked example:");
-    expect(h.root.querySelector('a[href^="https://kskedlaya.org/"]')).toBeTruthy();
+    // Source: PUT-23, "each technique gets a teaching link and a worked-example link": both open from the lesson, each under its own label.
+    const root = h.root;
+    const link = (label: string) => [...root.querySelectorAll("li")].find((li) => li.textContent?.startsWith(label))?.querySelector("a")?.getAttribute("href");
+    expect(link("Read:")).toBe("https://web.evanchen.cc/handouts/Ineq/en.pdf");
+    expect(link("Worked example:")).toBe("https://putnam.math.northwestern.edu/training_problems-2023.pdf");
     for (const [n, answer] of [["1", "2"], ["2", "4"]] as const) {
       await h.click(`Start practice problem ${n}`);
       await h.type("Answer", answer);
@@ -389,5 +392,35 @@ describe("the outage", () => {
     advance(20);
     await retry();
     expect(model.value!.today).toBe("2026-12-22");
+  });
+});
+
+// Source: PUT-26's review: a locked lesson offers no teach or worked-example link, and the MAA's own PDF opens beside the archive's.
+describe("links and locks", () => {
+  it("shows no teach or worked-example link on a locked lesson", async () => {
+    h = await mount({ text: log().placeAt(2).text(), content: graphContent(), hash: "#/lesson/smoothing" });
+    expect(model.value!.loaded.state.skills["smoothing"]?.status).toBe("locked");
+    expect(h.text()).not.toContain("Worked example:");
+    expect(h.root.querySelector('a[href="https://web.evanchen.cc/handouts/Ineq/en.pdf"]')).toBeNull();
+  });
+
+  it("renders the MAA's own PDF on a Putnam problem that has one", async () => {
+    const l = log();
+    const id = l.add("attempt.started", { problemId: "putnam-2018-a1", mode: "learn" });
+    h = await mount({ text: l.text(), hash: `#/problem/${id}` });
+    expect(h.root.querySelector('a[href="https://maa.org/wp-content/uploads/2024/10/2018PutnamProblems.pdf"]')).not.toBeNull();
+    expect(h.root.querySelector('a[href="https://kskedlaya.org/putnam-archive/2018.pdf"]')).not.toBeNull();
+  });
+
+  it("lists no exam problem and no retired stub in the Level Map", async () => {
+    h = await mount({ text: log().placeAt(2).text(), hash: "#/graph?tab=map&cell=algebra:1" });
+    const state = model.value!.loaded.state;
+    const hidden = Object.values(state.catalog).filter((p) => p.tracks.includes("algebra") && p.level === 1 && (p.exam || p.source === "retired"));
+    expect(hidden.length).toBeGreaterThan(0);
+    const listed = Object.values(state.catalog).filter((p) => p.tracks.includes("algebra") && p.level === 1 && !p.exam && p.source !== "retired");
+    expect(listed.length).toBeGreaterThan(0);
+    const text = h.text();
+    expect(listed.filter((p) => text.includes(p.label)).length).toBeGreaterThan(0);
+    for (const p of hidden) expect(text, p.id).not.toContain(p.label);
   });
 });

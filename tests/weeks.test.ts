@@ -43,6 +43,13 @@ describe("contest problems", () => {
       const w = WIKI_URL.exec(p.solutionUrl ?? "");
       expect(w, p.id).toBeTruthy();
       expect([w?.[1], w?.[3]], p.id).toEqual([year, n]);
+      // The id names the sitting (amc10a-2002-9, aime-2017-i-2, amc8-2002-1); both links must name that contest, year and sitting.
+      const [idContest, idYear, idHalf] = p.id.split("-") as [string, string, string];
+      const sitting = p.source === "aime" ? (idHalf ?? "").toUpperCase() : p.source === "amc8" ? "" : idContest.slice(-1).toUpperCase();
+      expect([p.source === "aime" ? "aime" : idContest.replace(/[ab]$/, ""), idYear, p.source === "amc8" ? undefined : sitting], p.id).toEqual([contest, year, half]);
+      const wikiContest = p.source === "amc8" ? "AMC_8" : p.source === "aime" ? `AIME_${sitting}` : `${p.source.toUpperCase().replace("AMC", "AMC_")}${sitting}`;
+      expect(p.solutionUrl, p.id).toBe(`https://artofproblemsolving.com/wiki/index.php/${year}_${wikiContest}_Problems/Problem_${n}`);
+      expect(p.id.endsWith(`-${n}`), p.id).toBe(true);
       expect(p.label, p.id).toContain(`Problem ${n}`);
       expect(p.where, p.id).not.toBe(p.solutionUrl);
       expect(half === undefined, p.id).toBe(contest === "amc8");
@@ -200,13 +207,19 @@ describe("free bridge practice", () => {
   const bridge: Track[] = ["analysis", "linear-algebra"];
   const placementIds = new Set(shipped.roadmap.placement);
 
-  // Review finding: practice for levels 1-3 comes from AMC and AIME; own problems fill only the analysis and linear algebra bridge,
-  // and ladder-only own problems stay out of the frontier.
-  it("keeps own problems out of the frontier unless they are bridge practice", () => {
-    for (const p of bySource("own")) {
-      const bridgeOnly = p.tracks.every((t) => bridge.includes(t));
-      if (!bridgeOnly && p.kind !== "proof") expect(p.ladderOnly, p.id).toBe(true);
+  // Source: PUT-26's review: the bundled own.yaml problems are removed, not kept beside the linked ones; only bare retired stubs remain so old logs replay.
+  it("ships no own records: the old problems exist only as retired stubs, outside every ladder, frontier and listing", () => {
+    expect(bySource("own")).toEqual([]);
+    expect(shipped.problems.filter((p) => p.id.startsWith("own-") && p.source !== "retired")).toEqual([]);
+    const stubs = bySource("retired");
+    expect(stubs.length).toBe(149);
+    for (const p of stubs) {
+      expect(p.ladderOnly, p.id).toBe(true);
+      expect(p.answer, p.id).toBeUndefined();
+      expect(p.hints, p.id).toBeUndefined();
+      expect(p.id.startsWith("own-"), p.id).toBe(true);
     }
+    for (const t of shipped.techniques) for (const id of [...t.ladder.apply, ...t.ladder.choose]) expect(byId.get(id)?.source, `${t.id} ${id}`).not.toBe("retired");
   });
 
   // Source: the plan's "analysis and linear algebra: 12 per level at L5-L6 from Lerma, Loh and Zhao".
@@ -345,10 +358,21 @@ describe("practice coverage", () => {
     }
   });
 
-  it("offers twenty or more level 1 contest problems per core track that Loh rates 965 or lower", () => {
+  // Source: the captain's choice "Offer an easy AMC 8 problem when the usual range is empty" on the review of PUT-26: every shipped level 1
+  // prior is 1000 or higher, so a beginner at 1000 has nothing in the 55-75% band and is offered the easiest AMC 8 problem instead.
+  it("offers twenty or more level 1 contest problems per core track that Loh rates 1000 or lower", () => {
     for (const t of core) {
-      expect(practice.filter((p) => p.tracks[0] === t && p.level === 1 && p.loh && p.loh.rating <= 965).length, t).toBeGreaterThanOrEqual(20);
+      expect(practice.filter((p) => p.tracks[0] === t && p.level === 1 && p.loh && p.loh.rating <= 1000).length, t).toBeGreaterThanOrEqual(20);
     }
+  });
+
+  it("gives a beginner at 1000 the easiest AMC 8 problem as the first task, outside the usual range", () => {
+    const state = replay(new Log().settings({ experience: "none" }).events, shipped);
+    const first = plan(state, "2026-12-21").items.find((i) => i.kind === "frontier");
+    expect(first?.reason.code).toBe("easy-start");
+    const easiest = Math.min(...bySource("amc8").filter((p) => !p.exam && !p.ladderOnly).map((p) => p.rating));
+    expect(byId.get(first!.problemId!)?.source).toBe("amc8");
+    expect(byId.get(first!.problemId!)?.rating).toBe(easiest);
   });
 
   it("holds the exam papers out of practice: three AMC 8, three AMC 12, three AIME and the 2012 and 2014 Putnams", () => {

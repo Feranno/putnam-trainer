@@ -113,11 +113,11 @@ The cache lives in `content/private/statements/` (git-ignored): `statements.json
 newest snapshot if the Web Archive holds one. The converter deliberately leaves figures out, so a statement with one shows
 a note instead; the PDF is where the figure is. The lookup is not a promise of a copy, and the Web Archive has none of the
 2026 PDF yet, so for 2026 C3 and D1 the figure is reachable only once the archive's certificate is renewed. Solutions are linked
-only by `solutionUrl(year)` for the attempt timer's own gate; a statement view never carries the link. The debug page shows
-the statement of each planned problem beside the plan (add `?problem=putnam-2019-a1,putnam-2026-d3` to the page address to
-show others). For the attempt screen, `loadStatementCache()` reads the cache and `statementViewFor(cache, problemId)` gives
-the rendered statement of the started problem. `withStatements(content, cache)` attaches the text to each Putnam problem's
-`statement`.
+only by `solutionUrl(year)`; a statement view never carries the link.
+
+The importer is a separate local tool. No screen renders the cache: the attempt and debug screens show a link to the problem, never its
+text. `loadStatementCache()`, `statementViewFor(cache, problemId)` and `withStatements(content, cache)` in `src/statements/` read it for
+tools run on this machine, and the content schema still rejects a `statement` field.
 
 ## Event types
 
@@ -139,6 +139,14 @@ No problem statement is stored; each problem links to where it lives for free.
 - Handouts (Lerma, Loh's 2026 seminar, Zhao, Chen): `where` is the handout PDF at the problem's page; proofs outside analysis and linear algebra are `ladderOnly`.
 - Technique cards link a page that teaches the idea and a page that works an example. `scripts/check-links.ts` opens every link once with a browser
   user agent; run it by hand when content changes, since third-party sites can fail without any change here.
+- `scripts/check-links.ts` prints one row per committed link: status, address, final address after redirects, and a note. A certificate failure
+  prints `CERT-<code>`, never 200; AoPS and maa.org answer 403 to scripts and are noted as such, so open a sample of them in a browser. It exits 1 if
+  a committed link is missing from its output. `scripts/verify-keys.ts` compares each AIME key with three public datasets and exits 1 on a mismatch;
+  AMC keys have no independent copy and are reported as unconfirmed.
+- `content/problems/retired.yaml` holds bare stubs for the removed own problems so a log written before the links keeps its attempts and credit.
+  They have no answer or hints, are `ladderOnly`, and appear in no ladder or listing. A `problem.added` record that still carries a `statement` replays with the text dropped.
+- A beginner at 1000 has no problem in the 55-75% band, because every shipped level 1 prior is 1000 or more. The plan then offers the easiest
+  unattempted AMC 8 problem as the first task (reason `easy-start`), and the published scale and bands are unchanged.
 - `exam: true` problems belong to the exam papers in `exams.yaml` and are never practice: three AMC 8, three AMC 12, three AIME and the 2012 and 2014 Putnams.
 
 ## Calls the spec left open

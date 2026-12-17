@@ -1,4 +1,5 @@
 import { LESSON_MAX_PROBLEMS, MASTERY_STREAK } from "../../rules.ts";
+import { problemReached } from "../../skills.ts";
 import { openAttemptFor, startAttempt } from "../actions.ts";
 import { Button, Link, Md, SafeLink, techName } from "../common.tsx";
 import { model } from "../model.ts";
@@ -11,7 +12,9 @@ export function LessonScreen({ techniqueId }: { techniqueId: string }) {
   if (!t) return <section class="panel"><p>No technique called {techniqueId}.</p><Link to="graph">Skill graph</Link></section>;
   const sk = state.skills[t.id];
   const missing = t.prerequisites.filter((q) => state.skills[q]?.status !== "mastered");
-  const problems = t.ladder.apply.filter((id) => state.catalog[id]).slice(0, LESSON_MAX_PROBLEMS);
+  const locked = sk?.status === "locked";
+  // A locked technique shows its name and what it needs, and nothing it teaches: no links and no practice.
+  const problems = locked ? [] : t.ladder.apply.filter((id) => state.catalog[id] && problemReached(state, state.catalog[id])).slice(0, LESSON_MAX_PROBLEMS);
   const attemptsOn = (id: string) => (state.byProblem[id] ?? []).map((a) => state.attempts[a]);
   const tried = problems.filter((id) => attemptsOn(id).some((a) => a?.finishedAt));
   // An unfinished exercise is continued before the next one is offered.
@@ -28,14 +31,16 @@ export function LessonScreen({ techniqueId }: { techniqueId: string }) {
           <span class="eyebrow">1 · The trigger</span>
           <p><Md text={t.trigger} /></p>
         </section>
-        <section class="panel">
-          <span class="eyebrow">2 · A worked example</span>
-          <ul>
-            <li>Read: <SafeLink url={t.teach.url}>{t.teach.title}</SafeLink></li>
-            <li>Worked example: <SafeLink url={t.example.url}>{t.example.title}</SafeLink></li>
-          </ul>
-          {t.sources.length > 0 ? <ul>{t.sources.map((s) => <li key={s.title}><SafeLink url={s.url}>{s.title}</SafeLink></li>)}</ul> : null}
-        </section>
+        {locked ? null : (
+          <section class="panel">
+            <span class="eyebrow">2 · A worked example</span>
+            <ul>
+              <li>Read: <SafeLink url={t.teach.url}>{t.teach.title}</SafeLink></li>
+              <li>Worked example: <SafeLink url={t.example.url}>{t.example.title}</SafeLink></li>
+            </ul>
+            {t.sources.length > 0 ? <ul>{t.sources.map((s) => <li key={s.title}><SafeLink url={s.url}>{s.title}</SafeLink></li>)}</ul> : null}
+          </section>
+        )}
         <section class="panel">
           <span class="eyebrow">3 · Practice</span>
           <p>{MASTERY_STREAK} correct in a row masters the technique, with at most {LESSON_MAX_PROBLEMS} problems. You have {sk?.streak ?? 0} in a row after {tried.length} of {problems.length} problems.</p>

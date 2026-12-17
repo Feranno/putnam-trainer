@@ -25,6 +25,7 @@ import { settingsSchema } from "../src/schema.ts";
 import type { State } from "../src/state.ts";
 import { slotDifficulty } from "./examFixture.ts";
 import { Log, content } from "./helpers.ts";
+import { bundledContent } from "../src/bundledContent.ts";
 import { readFileSync } from "node:fs";
 
 const node = (s: State, track: string, level: number) => {
@@ -343,13 +344,21 @@ describe("exams", () => {
     expect(other.state().issues.map((i) => i.code)).toContain("exam-invalid");
   });
 
-  it("keeps exam problems out of practice: no attempt outside an exam and no plan pick", () => {
+  // Source: PUT-23's exam rule, "exam problems never enter practice", and its old-log rule: an attempt written before the problem became an exam
+  // problem is history and keeps its credit, so only an attempt after an exam packet holds the problem is refused.
+  it("keeps exam problems out of practice once an exam holds them, and out of every plan pick", () => {
     const paper = content().exams[0];
-    const log = new Log().settings({ experience: "none" });
-    log.attempt(paper?.problemIds[0] ?? "", { minutes: 5 });
-    const s = log.state();
-    expect(s.attemptOrder).toEqual([]);
+    const id = paper?.problemIds[0] ?? "";
+    const before = new Log().settings({ experience: "none" });
+    before.attempt(id, { minutes: 5 });
+    expect(before.state().attemptOrder).toHaveLength(1);
+    expect(before.state().issues).toEqual([]);
+    const after = new Log().placeAt(2);
+    after.exam("genin", 25);
+    after.attempt(id, { minutes: 5 });
+    const s = after.state();
     expect(s.issues.map((i) => i.code)).toContain("exam-attempt-outside-exam");
+    expect((s.byProblem[id] ?? []).filter((a) => s.attempts[a]?.activity !== "exam")).toEqual([]);
     const items = plan(new Log().placeAt(8).state(), "2026-12-08").items.filter((i) => i.problemId);
     for (const i of items) expect(s.catalog[i.problemId ?? ""]?.exam).toBeUndefined();
   });
@@ -629,5 +638,30 @@ describe("replay of an older log", () => {
     const s = log.state();
     expect(s.issues).toEqual([]);
     expect(s.catalog["own-old-1"]?.level).toBe(3);
+  });
+});
+
+// Source: PUT-26's review, "preserve old attempts, journals, proofs and credit on replay": the removed own problems stay known as retired stubs and a
+// problem.added record that still carries a statement replays with the statement dropped.
+describe("a log written before the content was linked", () => {
+  const shipped = bundledContent();
+  it("keeps an attempt on a removed own problem, with its rating credit", () => {
+    const l = new Log("2026-12-21", 18).settings({ experience: "none" });
+    const id = l.attempt("own-alg-01", { mode: "learn", minutes: 10 });
+    const s = replay(l.events, shipped);
+    expect(s.issues).toEqual([]);
+    expect(s.attempts[id]?.outcome).toBe("solved");
+    expect(s.ratings.algebra.attempts).toBe(1);
+  });
+
+  it("drops a legacy statement from a problem.added record instead of rejecting the log", () => {
+    const l = new Log("2026-12-21", 18);
+    l.addProblem({ id: "own-old-1", label: "Old", tracks: ["algebra"], level: 1, rating: 1000, answer: "1", statement: "Compute 1+0.", hints: ["a", "b", "c"] });
+    const id = l.attempt("own-old-1", { minutes: 5 });
+    const s = replay(l.events, shipped);
+    expect(s.issues).toEqual([]);
+    expect(s.catalog["own-old-1"]).toBeDefined();
+    expect(Object.keys(s.catalog["own-old-1"] as object)).not.toContain("statement");
+    expect(s.attempts[id]?.outcome).toBe("solved");
   });
 });

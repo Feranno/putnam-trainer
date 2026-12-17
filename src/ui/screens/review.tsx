@@ -1,5 +1,6 @@
 import { useState } from "preact/hooks";
 import type { RecallCard } from "../../state.ts";
+import { problemReached } from "../../skills.ts";
 import { startAttempt } from "../actions.ts";
 import { Button, Link, levelWord, Md, techName } from "../common.tsx";
 import { dayOf } from "../../dates.ts";
@@ -39,7 +40,7 @@ export function ReviewScreen() {
   const skillItems = m.plan.items.filter((i) => i.kind === "skill-review");
   const recallIds = new Set(m.plan.items.filter((i) => i.kind === "recall").flatMap((i) => i.cardIds ?? []));
   // A technique review with no short problem falls back to its recall card so it is never a dead end.
-  const skillCards = skillItems.flatMap((i) => i.techniqueIds ?? []).filter((t) => !state.content.techniques.find((x) => x.id === t)?.ladder.choose.some((p) => state.catalog[p])).flatMap((t) => (state.skills[t]?.cardId ? [state.skills[t]!.cardId as string] : []));
+  const skillCards = skillItems.flatMap((i) => i.techniqueIds ?? []).filter((t) => !state.content.techniques.find((x) => x.id === t)?.ladder.choose.some((p) => state.catalog[p] && problemReached(state, state.catalog[p]))).flatMap((t) => (state.skills[t]?.cardId ? [state.skills[t]!.cardId as string] : []));
   const flash = [...recallIds, ...skillCards].map((id) => state.cards[id]).filter((c): c is RecallCard => !!c).slice(0, 10);
   const resolves = state.resolveQueue.filter((r) => r.dueDay <= m.today);
   const parked = state.parked.filter((p) => p.returnOn <= m.today);
@@ -56,7 +57,7 @@ export function ReviewScreen() {
           <h2>Technique reviews</h2>
           <ul class="tasks">
             {skillItems.flatMap((i) => i.techniqueIds ?? []).map((t) => {
-              const pid = state.content.techniques.find((x) => x.id === t)?.ladder.choose.find((p) => state.catalog[p]);
+              const pid = state.content.techniques.find((x) => x.id === t)?.ladder.choose.find((p) => state.catalog[p] && problemReached(state, state.catalog[p]));
               const p = pid ? state.catalog[pid] : undefined;
               return (
                 <li key={t} class="task">

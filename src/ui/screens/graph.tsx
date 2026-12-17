@@ -11,6 +11,9 @@ import { go } from "../router.ts";
 
 type NodeView = "locked" | "ready" | "learning" | "mastered" | "due";
 
+/** Exam problems stay hidden until their exam, and retired ones only exist so an old log replays; neither is listed as practice. */
+const listable = (p: { exam?: boolean | undefined; source: string }): boolean => !p.exam && p.source !== "retired";
+
 export const viewOf = (state: State, id: string, today: string): NodeView => {
   const sk = state.skills[id];
   if (!sk) return "locked";
@@ -141,7 +144,7 @@ function SkillGraph({ state, today, plan, selected }: { state: State; today: str
           const step = nextStep(state, sel.id, plan);
           const sk = state.skills[sel.id];
           const unlocks = techs.filter((x) => x.prerequisites.includes(sel.id));
-          const problems = Object.values(state.catalog).filter((p) => p.techniques.includes(sel.id));
+          const problems = Object.values(state.catalog).filter((p) => listable(p) && p.techniques.includes(sel.id));
           return (
             <div class="panel">
               <span class="eyebrow">{viewOf(state, sel.id, today)}</span>
@@ -195,7 +198,7 @@ function LevelMap({ state, plan, cell }: { state: State; plan: TodayPlan; cell: 
   const gate = state.proofGate;
   const [selT, selL] = (cell ?? "").split(":");
   const sel = state.nodes.find((n) => n.track === selT && String(n.level) === selL && n.status !== "absent");
-  const problems = sel ? Object.values(state.catalog).filter((p) => p.tracks.includes(sel.track) && p.level === sel.level).sort((a, b) => a.rating - b.rating) : [];
+  const problems = sel ? Object.values(state.catalog).filter((p) => listable(p) && p.tracks.includes(sel.track) && p.level === sel.level).sort((a, b) => a.rating - b.rating) : [];
   const step = sel?.status === "locked" ? unlockItem(state, plan, sel.track, sel.level, sel.blockedBy) : undefined;
   const left = sel ? state.nodes.find((n) => n.track === sel.track && n.level === sel.level - 1) : undefined;
   return (

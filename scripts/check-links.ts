@@ -5,8 +5,8 @@
 //   node scripts/check-links.ts > link-check.txt
 //
 // The AoPS Wiki sits behind a Cloudflare challenge that answers scripts with 403 and a browser with the page, so those
-// lines are reported as "blocked to scripts" and must be opened in a browser instead. Kedlaya's archive has an expired
-// certificate: the check reports it, then reads the page anyway so a missing file still shows.
+// lines are reported as "blocked to scripts" and must be opened in a browser instead. A page whose certificate does not verify
+// (Kedlaya's archive at the time of writing) is reported as CERT-<code>, never as 200: the check reads it anyway so a missing file shows.
 import { execFile } from "node:child_process";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -50,14 +50,19 @@ async function curl(url: string, insecure: boolean): Promise<{ code: string; fin
 
 async function check(url: string): Promise<string> {
   let r = await curl(url, false);
-  let note = "";
+  let status = r.code;
+  const notes: string[] = [];
   if (r.exit === 60) {
-    note = "certificate not trusted by a browser; ";
-    r = await curl(url, true);
-  } else if (r.exit !== 0) note = `curl exit ${r.exit}; `;
-  if (r.code === "403" && new URL(url).hostname.endsWith("artofproblemsolving.com")) note += "blocked to scripts, open in a browser; ";
-  if (r.code === "403" && new URL(url).hostname.endsWith("maa.org")) note += "blocked to scripts, open in a browser; ";
-  return `${r.code}\t${url}\t${note.trim()}`;
+    // The page answered only with verification switched off, so a browser would warn: it is reported as CERT, never as a plain 200.
+    const unchecked = await curl(url, true);
+    status = `CERT-${unchecked.code}`;
+    r = unchecked;
+    notes.push("certificate not trusted; a browser shows a warning");
+  } else if (r.exit !== 0) notes.push(`curl exit ${r.exit}`);
+  const host = new URL(url).hostname;
+  if (r.code === "403" && (host.endsWith("artofproblemsolving.com") || host.endsWith("maa.org"))) notes.push("blocked to scripts, open in a browser");
+  if (r.final !== url && r.final.split("#")[0] !== url.split("#")[0]) notes.push("redirected");
+  return `${status}\t${url}\t${r.final}\t${notes.join("; ")}`;
 }
 
 const all = collect();
@@ -72,9 +77,14 @@ async function worker(): Promise<void> {
   }
 }
 await Promise.all(Array.from({ length: 8 }, worker));
-console.log(`# link check ${new Date().toISOString().slice(0, 10)}: ${list.length} distinct links, browser User-Agent`);
-console.log("# status\turl\tnote");
+console.log(`# link check ${new Date().toISOString().slice(0, 10)}: ${list.length} distinct links in content, browser User-Agent`);
+console.log("# status\turl\tfinal address\tnote");
 for (const line of out) console.log(line);
 const counts = new Map<string, number>();
-for (const line of out) counts.set(line.slice(0, 3), (counts.get(line.slice(0, 3)) ?? 0) + 1);
+for (const line of out) counts.set(line.split("\t")[0] as string, (counts.get(line.split("\t")[0] as string) ?? 0) + 1);
 console.log(`# totals: ${[...counts].sort().map(([c, n]) => `${c} x${n}`).join(", ")}`);
+// The report must name every committed address exactly once, so a link added after the run cannot hide from it.
+const reported = new Set(out.map((l) => l.split("\t")[1]));
+const absent = list.filter((u) => !reported.has(u));
+console.log(`# every committed link reported: ${absent.length === 0 && reported.size === list.length}`);
+process.exit(absent.length === 0 ? 0 : 1);

@@ -208,7 +208,9 @@ function onStart(s: State, e: EventOf<"attempt.started">): void {
   if (s.attempts[e.id]) return;
   // Exam problems exist only for their exam, and an exam attempt needs the open exam packet that holds its problem.
   const exam = Object.values(s.packets).find((p) => p.kind === "exam" && p.finishedAt === undefined);
-  if (problem.exam && e.mode !== "exam") return issue(s, "exam-attempt-outside-exam", `${e.problemId} is an exam problem and can only be attempted in an exam`, e.id);
+  // A practice attempt made before any exam packet holds the problem is history from a catalog where it was ordinary practice, and keeps its credit.
+  const examHolds = Object.values(s.packets).some((p) => p.kind === "exam" && p.problemIds.includes(e.problemId));
+  if (problem.exam && e.mode !== "exam" && examHolds) return issue(s, "exam-attempt-outside-exam", `${e.problemId} is an exam problem and can only be attempted in an exam`, e.id);
   if (e.mode === "exam" && !(exam && exam.problemIds.includes(e.problemId))) return issue(s, "exam-attempt-outside-exam", `no open exam holds ${e.problemId}`, e.id);
   // An exam problem takes one answer: a second attempt, even one started before the first finishes, would let a revealed key be guessed until right.
   if (e.mode === "exam" && exam && (s.byProblem[e.problemId] ?? []).some((id) => s.attempts[id]?.packetId === exam.id)) {
