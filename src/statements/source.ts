@@ -110,8 +110,8 @@ export class YearSource {
     const url = statementsUrl(year);
     if (!this.directBlocked) {
       try {
-        const tex = (await this.getApproved(url, year)).text;
-        return { tex, via: "archive", url };
+        const { text, finalUrl } = await this.getApproved(url, year);
+        return { tex: text, via: viaOf(finalUrl), url: finalUrl };
       } catch (e) {
         if (isCertificateFailure(e)) {
           // One expired certificate affects every year; skip the direct attempt for the rest of this run.
@@ -127,21 +127,24 @@ export class YearSource {
     // A timestamp far in the future makes the Web Archive answer with its newest snapshot; "id_" asks for the original bytes.
     const wayback = `${WEB_ARCHIVE}29991231000000id_/${url}`;
     let last: unknown;
+    // A transport failure after a 429 must not hide the rate limit: the importer stops the run only on RateLimited.
+    let limited: RateLimited | undefined;
     for (let attempt = 1; attempt <= ATTEMPTS; attempt++) {
       try {
         const { text, finalUrl } = await this.getApproved(wayback, year);
         if (!text.trimStart().startsWith("\\documentclass")) throw new SourceError("the Web Archive answered with a page that is not the TeX file");
         await this.sleep(POLITE_MS);
-        return { tex: text, via: "web-archive", url: finalUrl };
+        return { tex: text, via: viaOf(finalUrl), url: finalUrl };
       } catch (e) {
         last = e;
+        if (e instanceof RateLimited) limited = e;
         if (e instanceof RateLimited && (e.retryAfterMs ?? 0) > MAX_WAIT_MS) throw e;
         this.log(`${wayback}: ${(e as Error).message} (attempt ${attempt} of ${ATTEMPTS})`);
         // The Web Archive limits request rates (429); wait as long as it asks, or longer with each attempt.
         if (attempt < ATTEMPTS) await this.sleep((e as SourceError).retryAfterMs ?? attempt * 20_000);
       }
     }
-    if (last instanceof RateLimited) throw last;
+    if (limited) throw limited;
     throw new SourceError(`could not read ${url} directly or from the Web Archive: ${(last as Error).message}`);
   }
 
@@ -163,6 +166,11 @@ export class YearSource {
     }
     throw new SourceError(`more than ${MAX_HOPS} redirects from ${start}`);
   }
+}
+
+/** Where a read really came from: the address that answered, not the one first asked. */
+function viaOf(finalUrl: string): Via {
+  return new URL(finalUrl).hostname === "web.archive.org" ? "web-archive" : "archive";
 }
 
 function certCode(e: unknown): string {

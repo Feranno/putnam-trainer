@@ -117,10 +117,15 @@ describe("converting a statement", () => {
     expect(got.markdown).toBe(`Use the tiles:\n\n${FIGURE_NOTE}\n\nCover the board.`);
   });
 
-  it("turns a table into a KaTeX array and centres a cell that spans columns over them", () => {
-    const md = one("The weights:\n\\begin{center}\n\\begin{tabular}{|c|ccc|}\n\\hline\n$s$ & \\multicolumn{3}{|c|}{$b$} \\\\\n$a$ & 1 & 2 & 3 \\\\\n\\hline\n\\end{tabular}\n\\end{center}").markdown;
-    expect(md).toBe("The weights:\n\n$$\n\\begin{array}{|c|ccc|}\n\\hline\ns &  & b &  \\\\\na & 1 & 2 & 3 \\\\\n\\hline\n\\end{array}\n$$");
+  it("turns a table into a KaTeX array and says which columns and rows each spanning heading covers", () => {
+    const md = one("The weights:\n\\begin{center}\n\\begin{tabular}{|cc|ccc|}\n\\hline\n\\multicolumn{2}{|c|}{\\multirow{2}{*}{$w$}} & \\multicolumn{3}{|c|}{$b$} \\\\\n & & 1 & 2 & 3 \\\\\n$a$ & 0 & 4 & 5 & 6 \\\\\n\\hline\n\\end{tabular}\n\\end{center}").markdown;
+    expect(md).toBe("The weights:\n\n$$\n\\begin{array}{|cc|ccc|}\n\\hline\nw &  & b &  &  \\\\\n & & 1 & 2 & 3 \\\\\na & 0 & 4 & 5 & 6 \\\\\n\\hline\n\\end{array}\n$$\n\n*[In the table, $w$ covers columns 1-2 and rows 1-2; $b$ covers columns 3-5.]*");
   });
+
+  it("adds no table note when no heading spans", () => {
+    expect(one("\\begin{tabular}{cc}\n$a$ & $b$ \\\\\n\\end{tabular}").markdown).toBe("$$\n\\begin{array}{cc}\na & b \\\\\n\\end{array}\n$$");
+  });
+
 
   it("keeps an editor's footnote as a parenthetical note", () => {
     expect(one("Let $f_N$\\footnote{Corrected from $F_N$.} be given.").markdown).toBe("Let $f_N$ (note: Corrected from $F_N$.) be given.");

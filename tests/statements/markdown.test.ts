@@ -33,6 +33,10 @@ describe("rendering a statement", () => {
     expect(html.indexOf("katex-display")).toBeLessThan(html.indexOf("(iii)"));
   });
 
+  it("ends a bulleted list where a numbered one starts, and the reverse", () => {
+    expect(renderMarkdown("- a\n- b\n1. c\n2. d\n- e")).toBe("<ul><li><p>a</p></li><li><p>b</p></li></ul>\n<ol><li><p>c</p></li><li><p>d</p></li></ol>\n<ul><li><p>e</p></li></ul>");
+  });
+
   it("numbers an ordered list", () => {
     expect(renderMarkdown("1. one\n2. two")).toBe("<ol><li><p>one</p></li><li><p>two</p></li></ol>");
   });

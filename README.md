@@ -72,13 +72,15 @@ ids of that year (A1-B6 up to 2025, A1-D3 from 2026) and every math span renders
 problem, and the year's earlier statements, saved TeX and provenance stay as they were. The TeX is saved before the cache
 changes, and a saved TeX is reused only while its sha256 still matches the one recorded with where it came from.
 
-The importer writes only inside `content/private/`; `--dir` pointing anywhere else is refused. The Vite dev server denies
+The importer writes only inside `content/private/`; `--dir` pointing anywhere else is refused, as is a folder that reaches outside it through a link. Files are written through a new temporary file and never through an existing link. Each year's provenance records the address that finally answered. A table whose heading spans columns or rows is followed by a note naming which ones. The Vite dev server denies
 that folder, and `GET /api/statements` answers only a connection from this machine (403 otherwise, 404 with no cache).
 
 The cache lives in `content/private/statements/` (git-ignored): `statements.json`, keyed by problem id
 (`putnam-2019-a1`; 2026 uses `putnam-2026-a1` to `d3`), and `raw/YYYY.tex`. Each entry holds the Markdown with `$...$` and
-`$$...$$` KaTeX math, and links to the year's problem PDF, direct and as a Web Archive copy (the TeX holds no figures, so a
-statement with one shows a short note and these links; the Web Archive has no copy of the 2026 PDF yet). Solutions are linked
+`$$...$$` KaTeX math, and two links to the year's problem PDF: the archive's own, and a Web Archive lookup that opens the
+newest snapshot if the Web Archive holds one. The converter deliberately leaves figures out, so a statement with one shows
+a note instead; the PDF is where the figure is. The lookup is not a promise of a copy, and the Web Archive has none of the
+2026 PDF yet, so for 2026 C3 and D1 the figure is reachable only once the archive's certificate is renewed. Solutions are linked
 only by `solutionUrl(year)` for the attempt timer's own gate; a statement view never carries the link. The debug page shows
 the statement of each planned problem beside the plan (add `?problem=putnam-2019-a1,putnam-2026-d3` to the page address to
 show others). For the attempt screen, `loadStatementCache()` reads the cache and `statementViewFor(cache, problemId)` gives

@@ -108,6 +108,14 @@ describe("redirects and rate limits", () => {
     expect(h2.requests.every((r) => r.init?.redirect === "manual")).toBe(true);
   });
 
+  it("records the address that answered and where it is, whatever address was asked first", async () => {
+    const snapshot = "https://web.archive.org/web/20261209174331id_/https://kskedlaya.org/putnam-archive/2019.tex";
+    const h = harness((u) => (u === direct ? redirect(snapshot) : ok(u)));
+    expect(await h.source.fetchYear(2019)).toEqual({ tex: TEX, via: "web-archive", url: snapshot });
+    const h2 = harness((u) => (u.startsWith("https://kskedlaya.org") ? certError() : ok(u)));
+    expect(await h2.source.fetchYear(2019)).toMatchObject({ via: "web-archive", url: "https://web.archive.org/web/29991231000000id_/https://kskedlaya.org/putnam-archive/2019.tex" });
+  });
+
   it("approves only the statements file of the given year", () => {
     expect(approvedUrl(direct, 2019)).toBe(true);
     expect(approvedUrl(direct, 2020)).toBe(false);
@@ -126,6 +134,15 @@ describe("redirects and rate limits", () => {
     const h = harness((u) => (u.startsWith("https://kskedlaya.org") ? certError() : new Response("no", { status: 429, headers: { "retry-after": "3600" } })));
     await expect(h.source.fetchYear(2019)).rejects.toBeInstanceOf(RateLimited);
     expect(h.requests.filter((r) => r.url.includes("web.archive.org"))).toHaveLength(1);
+  });
+
+  it("still raises RateLimited when a transport failure ends the retries after a 429", async () => {
+    let n = 0;
+    const h = harness((u) => {
+      if (u.startsWith("https://kskedlaya.org")) return certError();
+      return ++n === 1 ? new Response("no", { status: 429, headers: { "retry-after": "1" } }) : new Error("socket hang up");
+    });
+    await expect(h.source.fetchYear(2019)).rejects.toBeInstanceOf(RateLimited);
   });
 
   it("raises RateLimited, not a plain failure, when every attempt was a 429", async () => {

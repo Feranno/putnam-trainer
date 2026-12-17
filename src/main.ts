@@ -95,7 +95,7 @@ async function statementPanel(todays: TodayPlan | undefined, hasServer: boolean)
       // renderMarkdown escapes all text and KaTeX runs with trust off, so this HTML carries nothing from the TeX but math.
       body.innerHTML = v.html;
       const links = document.createElement("p");
-      for (const [label, href] of [["problem PDF", v.pdfUrl], ["problem PDF, Web Archive copy", v.pdfArchiveUrl]] as const) {
+      for (const [label, href] of [["problem PDF", v.pdfUrl], ["problem PDF, Web Archive lookup (may have no copy)", v.pdfArchiveUrl]] as const) {
         const a = document.createElement("a");
         a.href = href;
         a.textContent = label;

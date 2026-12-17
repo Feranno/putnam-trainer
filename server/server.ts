@@ -16,6 +16,13 @@ const LOOPBACK = new Set(["127.0.0.1", "::1", "::ffff:127.0.0.1"]);
 /** True when the connection itself came from this machine, whatever Host header it carries (a dev proxy may forward others). */
 export const fromThisMachine = (address: string | undefined): boolean => address !== undefined && LOOPBACK.has(address);
 
+/**
+ * The dev proxy's bypass hook: returning false makes Vite answer 404 instead of forwarding. Started with --host, the
+ * dev server would otherwise pass any visitor's statement request on from this machine's own loopback address.
+ */
+export const refuseStatementsFromElsewhere = (req: { url?: string; socket: { remoteAddress?: string } }): false | undefined =>
+  req.url?.startsWith("/api/statements") && !fromThisMachine(req.socket.remoteAddress) ? false : undefined;
+
 export interface ServerOptions {
   dir: string;
   /** The private statement cache written by `npm run statements:import`; absent in tests that do not use it. */

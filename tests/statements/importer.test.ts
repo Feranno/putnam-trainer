@@ -1,11 +1,11 @@
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { bundledContent } from "../../src/bundledContent.ts";
 import { CACHE_FILE, CACHE_SUBDIR, emptyCache, missingYears, parseCache, withStatements } from "../../src/statements/cache.ts";
-import { assertPrivateDir, importYears } from "../../src/statements/importer.ts";
+import { assertPrivateDir, importYears, writeAtomic } from "../../src/statements/importer.ts";
 import { RateLimited, type Fetched } from "../../src/statements/source.ts";
 import { texFile } from "./texFixtures.ts";
 
@@ -139,6 +139,46 @@ describe("where the importer may write", () => {
     for (const bad of ["/work/trainer", "/work/trainer/content", "/work/trainer/content/private", "/work/trainer/content/public/statements", "/work/trainer/content/private/../statements", "/tmp/statements"]) {
       expect(() => assertPrivateDir(bad, root), bad).toThrow(/must be inside \/work\/trainer\/content\/private/);
     }
+  });
+});
+
+describe("links cannot lead the writes out of the private folder", () => {
+  it("refuses a cache folder whose real path is outside content/private, and a content/private that is itself a link", () => {
+    const root = scratch();
+    const outside = scratch();
+    mkdirSync(join(root, "content/private"), { recursive: true });
+    symlinkSync(outside, join(root, "content/private/statements"));
+    expect(() => assertPrivateDir(join(root, "content/private/statements"), root)).toThrow(/resolves outside/);
+    expect(() => assertPrivateDir(join(root, "content/private/statements/deeper"), root)).toThrow(/resolves outside/);
+    const root2 = scratch();
+    mkdirSync(join(root2, "content"), { recursive: true });
+    symlinkSync(outside, join(root2, "content/private"));
+    expect(() => assertPrivateDir(join(root2, "content/private/statements"), root2)).toThrow(/resolves outside/);
+    const fine = scratch();
+    mkdirSync(join(fine, "content/private"), { recursive: true });
+    expect(assertPrivateDir(join(fine, "content/private/statements"), fine)).toBe(join(fine, "content/private/statements"));
+  });
+
+  it("refuses to save a year's TeX through a raw folder that is a link, leaving the other folder empty", async () => {
+    const dir = scratch();
+    const outside = scratch();
+    symlinkSync(outside, join(dir, "raw"));
+    const { failures } = await importYears({ dir, years: [2019], fetchYear: async (y) => web(y, texFile({ year: y })) });
+    expect(failures[0]).toContain("resolves outside");
+    expect(readdirSync(outside)).toEqual([]);
+  });
+
+  it("does not write through a target that is a link", () => {
+    const dir = scratch();
+    const outside = scratch();
+    writeFileSync(join(outside, "victim"), "keep");
+    symlinkSync(join(outside, "victim"), join(dir, "statements.json"));
+    expect(() => writeAtomic(join(dir, "statements.json"), "new", dir)).toThrow(/is a link/);
+    expect(readFileSync(join(outside, "victim"), "utf8")).toBe("keep");
+    rmSync(join(dir, "statements.json"));
+    writeAtomic(join(dir, "statements.json"), "new", dir);
+    expect(readFileSync(join(outside, "victim"), "utf8")).toBe("keep");
+    expect(readFileSync(join(dir, "statements.json"), "utf8")).toBe("new");
   });
 });
 

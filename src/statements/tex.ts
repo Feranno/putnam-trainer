@@ -168,7 +168,9 @@ function convertBody(src: string): Block[] {
           blocks.push(...convertBody(inner));
         } else if (name === "tabular") {
           flush();
-          blocks.push({ kind: "math", tex: tabularToArray(inner) });
+          const table = tabularToArray(inner);
+          blocks.push({ kind: "math", tex: table.tex });
+          if (table.note) blocks.push({ kind: "p", text: table.note });
         } else throw new TexError(`unsupported environment ${name}`);
         i = after;
       } else {
@@ -271,21 +273,49 @@ function mathBody(s: string): string {
 
 /**
  * The one table in the archive (the weights of 2013 A6) becomes a KaTeX array. KaTeX has no \multicolumn, so a
- * cell spanning n columns sits in the middle one of its n and the others are empty; \multirow keeps its text.
+ * cell spanning n columns sits in the first of its n and the others are empty. That alone would assign a heading to
+ * one cell, so a note after the table says which columns and rows each spanning heading covers in the source.
  */
 function spanCell(n: number, cell: string): string {
-  const at = Math.floor((n - 1) / 2);
-  return Array.from({ length: n }, (_, i) => (i === at ? cell : "")).join(" & ");
+  return Array.from({ length: n }, (_, i) => (i === 0 ? cell : "")).join(" & ");
 }
 
-function tabularToArray(inner: string): string {
+const MULTICOLUMN = /\\multicolumn\s*\{(\d+)\}\s*\{[^}]*\}\s*\{((?:[^{}]|\{[^{}]*\})*)\}/g;
+const MULTIROW = /\\multirow\s*\{(\d+)\}\s*\{[^}]*\}\s*\{((?:[^{}]|\{[^{}]*\})*)\}/g;
+const range = (from: number, count: number, unit: string): string => (count === 1 ? `${unit} ${from}` : `${unit}s ${from}-${from + count - 1}`);
+
+/** One sentence naming the columns and rows each spanning heading of a table covers, or "" when none spans. */
+function spanNote(body: string): string {
+  const rows = body.replace(/\\hline/g, "").split("\\\\").map((r) => r.trim()).filter((r) => r !== "");
+  const notes: string[] = [];
+  rows.forEach((row, r) => {
+    let col = 1;
+    for (const cell of row.split("&")) {
+      const wide = [...cell.matchAll(MULTICOLUMN)][0];
+      const width = wide ? Number(wide[1]) : 1;
+      const inside = wide ? wide[2]! : cell;
+      const tall = [...inside.matchAll(MULTIROW)][0];
+      const height = tall ? Number(tall[1]) : 1;
+      const text = (tall ? tall[2]! : inside).replace(/\$/g, "").trim();
+      if (width > 1 || height > 1) {
+        const where = [width > 1 ? range(col, width, "column") : "", height > 1 ? range(r + 1, height, "row") : ""].filter(Boolean).join(" and ");
+        notes.push(`$${text}$ covers ${where}`);
+      }
+      col += width;
+    }
+  });
+  return notes.length === 0 ? "" : `*[In the table, ${notes.join("; ")}.]*`;
+}
+
+function tabularToArray(inner: string): { tex: string; note: string } {
   const specEnd = matchBrace(inner, inner.indexOf("{"));
   const spec = inner.slice(inner.indexOf("{") + 1, specEnd);
   let body = inner.slice(specEnd + 1);
-  body = body.replace(/\\multicolumn\s*\{(\d+)\}\s*\{[^}]*\}\s*\{((?:[^{}]|\{[^{}]*\})*)\}/g, (_m, n: string, cell: string) => spanCell(Number(n), cell));
-  body = body.replace(/\\multirow\s*\{\d+\}\s*\{[^}]*\}\s*\{((?:[^{}]|\{[^{}]*\})*)\}/g, "$1");
+  const note = spanNote(body);
+  body = body.replace(MULTICOLUMN, (_m, n: string, cell: string) => spanCell(Number(n), cell));
+  body = body.replace(MULTIROW, (_m, _n: string, cell: string) => cell);
   body = body.replace(/\$/g, "");
-  return `\\begin{array}{${spec}}\n${body.trim()}\n\\end{array}`;
+  return { tex: `\\begin{array}{${spec}}\n${body.trim()}\n\\end{array}`, note };
 }
 
 // ---------- Markdown out ----------

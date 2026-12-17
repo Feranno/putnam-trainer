@@ -1,5 +1,5 @@
-import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { createHash, randomBytes } from "node:crypto";
+import { existsSync, lstatSync, mkdirSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { CACHE_FILE, emptyCache, parseCache, type StatementCache } from "./cache.ts";
 import { mathProblems } from "./markdown.ts";
@@ -24,11 +24,36 @@ export interface ImportResult {
   failures: string[];
 }
 
-export function writeAtomic(path: string, text: string): void {
+const isInside = (child: string, parent: string): boolean => {
+  const rel = relative(parent, child);
+  return rel === "" || (!rel.startsWith("..") && !isAbsolute(rel));
+};
+
+/** The real path of `p`, resolving links in the part that exists and keeping the rest as written. */
+function realResolve(p: string): string {
+  const target = resolve(p);
+  let existing = target;
+  while (!existsSync(existing)) existing = dirname(existing);
+  return join(realpathSync(existing), relative(existing, target));
+}
+
+/**
+ * Writes `text` to `path` through a temporary file that is created new (never through an existing link) and renamed
+ * into place. With `within`, the file's real folder must be inside that folder's real path and the target must not
+ * itself be a link, so a link planted in the cache folder cannot send the text elsewhere.
+ */
+export function writeAtomic(path: string, text: string, within?: string): void {
   mkdirSync(dirname(path), { recursive: true });
-  const tmp = `${path}.tmp`;
-  writeFileSync(tmp, text);
-  renameSync(tmp, path);
+  if (within !== undefined && !isInside(realResolve(dirname(path)), realResolve(within))) throw new Error(`refusing to write ${path}: it resolves outside ${within}`);
+  if (existsSync(path) && lstatSync(path).isSymbolicLink()) throw new Error(`refusing to write ${path}: it is a link`);
+  const tmp = `${path}.${randomBytes(6).toString("hex")}.tmp`;
+  try {
+    writeFileSync(tmp, text, { flag: "wx" });
+    renameSync(tmp, path);
+  } catch (e) {
+    rmSync(tmp, { force: true });
+    throw e;
+  }
 }
 
 export function readCache(dir: string): StatementCache {
@@ -64,7 +89,7 @@ export async function importYears({ dir, years, fetchYear, refresh = false, log 
       const bad = parsed.flatMap((s) => mathProblems(s.markdown).map((p) => `${s.id}: ${p}`));
       if (bad.length > 0) throw new Error(`math KaTeX rejects:\n    ${bad.join("\n    ")}`);
       // The TeX is saved first: if that fails the year's statements and provenance are left as they were.
-      writeAtomic(rawPath, tex);
+      writeAtomic(rawPath, tex, dir);
       for (const k of Object.keys(cache.statements)) if (cache.statements[k]!.year === year) delete cache.statements[k];
       const solutions = solutionUrl(year);
       for (const s of parsed) {
@@ -83,15 +108,22 @@ export async function importYears({ dir, years, fetchYear, refresh = false, log 
     }
   }
   const sorted: StatementCache = { ...cache, statements: Object.fromEntries(Object.entries(cache.statements).sort(([a], [b]) => a.localeCompare(b))) };
-  writeAtomic(join(dir, CACHE_FILE), `${JSON.stringify(sorted, null, 1)}\n`);
+  writeAtomic(join(dir, CACHE_FILE), `${JSON.stringify(sorted, null, 1)}\n`, dir);
   return { cache: sorted, failures };
 }
 
-/** The private folder is the only place the importer may write: git ignores it and the build and dev server never serve it. */
+/**
+ * The private folder is the only place the importer may write: git ignores it and the build and dev server never
+ * serve it. Links are resolved, so a folder that only looks like it is inside content/private is refused.
+ */
 export function assertPrivateDir(dir: string, root: string): string {
   const base = resolve(root, "content/private");
   const target = resolve(dir);
   const rel = relative(base, target);
   if (rel.startsWith("..") || isAbsolute(rel) || rel === "") throw new Error(`refusing to write the statement cache to ${target}: it must be inside ${base}`);
+  const realBase = join(realResolve(root), "content/private");
+  if (!isInside(realResolve(target), realBase) || realResolve(target) === realBase) {
+    throw new Error(`refusing to write the statement cache to ${target}: it resolves outside ${realBase}`);
+  }
   return target;
 }
