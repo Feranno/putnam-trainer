@@ -2960,6 +2960,7 @@ problems:
   difficulty: 6.5
   techniques: [recurrences]
   solutionUrl: https://kskedlaya.org/putnam-archive/2012s.pdf
+  officialUrl: https://web.archive.org/web/20260606013234/https://kskedlaya.org/putnam-archive/2012.pdf
   exam: true
 - id: putnam-2012-a2
   source: putnam
@@ -2970,6 +2971,7 @@ problems:
   level: 7
   difficulty: 6.5
   solutionUrl: https://kskedlaya.org/putnam-archive/2012s.pdf
+  officialUrl: https://web.archive.org/web/20260606013234/https://kskedlaya.org/putnam-archive/2012.pdf
   exam: true
 - id: putnam-2012-a3
   source: putnam
@@ -2980,6 +2982,7 @@ problems:
   level: 8
   difficulty: 8
   solutionUrl: https://kskedlaya.org/putnam-archive/2012s.pdf
+  officialUrl: https://web.archive.org/web/20260606013234/https://kskedlaya.org/putnam-archive/2012.pdf
   exam: true
 - id: putnam-2012-a4
   source: putnam
@@ -2990,6 +2993,7 @@ problems:
   level: 8
   difficulty: 8
   solutionUrl: https://kskedlaya.org/putnam-archive/2012s.pdf
+  officialUrl: https://web.archive.org/web/20260606013234/https://kskedlaya.org/putnam-archive/2012.pdf
   exam: true
 - id: putnam-2012-a5
   source: putnam
@@ -3000,6 +3004,7 @@ problems:
   level: 9
   difficulty: 9
   solutionUrl: https://kskedlaya.org/putnam-archive/2012s.pdf
+  officialUrl: https://web.archive.org/web/20260606013234/https://kskedlaya.org/putnam-archive/2012.pdf
   exam: true
 - id: putnam-2012-a6
   source: putnam
@@ -3010,6 +3015,7 @@ problems:
   level: 9
   difficulty: 9.5
   solutionUrl: https://kskedlaya.org/putnam-archive/2012s.pdf
+  officialUrl: https://web.archive.org/web/20260606013234/https://kskedlaya.org/putnam-archive/2012.pdf
   exam: true
 - id: putnam-2012-b1
   source: putnam
@@ -3020,6 +3026,7 @@ problems:
   level: 7
   difficulty: 6.5
   solutionUrl: https://kskedlaya.org/putnam-archive/2012s.pdf
+  officialUrl: https://web.archive.org/web/20260606013234/https://kskedlaya.org/putnam-archive/2012.pdf
   exam: true
 - id: putnam-2012-b2
   source: putnam
@@ -3031,6 +3038,7 @@ problems:
   difficulty: 7
   techniques: [cauchy-schwarz-engel]
   solutionUrl: https://kskedlaya.org/putnam-archive/2012s.pdf
+  officialUrl: https://web.archive.org/web/20260606013234/https://kskedlaya.org/putnam-archive/2012.pdf
   exam: true
 - id: putnam-2012-b3
   source: putnam
@@ -3042,6 +3050,7 @@ problems:
   difficulty: 8
   techniques: [graph-encoding]
   solutionUrl: https://kskedlaya.org/putnam-archive/2012s.pdf
+  officialUrl: https://web.archive.org/web/20260606013234/https://kskedlaya.org/putnam-archive/2012.pdf
   exam: true
 - id: putnam-2012-b4
   source: putnam
@@ -3053,6 +3062,7 @@ problems:
   difficulty: 8
   techniques: [telescoping]
   solutionUrl: https://kskedlaya.org/putnam-archive/2012s.pdf
+  officialUrl: https://web.archive.org/web/20260606013234/https://kskedlaya.org/putnam-archive/2012.pdf
   exam: true
 - id: putnam-2012-b5
   source: putnam
@@ -3063,6 +3073,7 @@ problems:
   level: 9
   difficulty: 9.5
   solutionUrl: https://kskedlaya.org/putnam-archive/2012s.pdf
+  officialUrl: https://web.archive.org/web/20260606013234/https://kskedlaya.org/putnam-archive/2012.pdf
   exam: true
 - id: putnam-2012-b6
   source: putnam
@@ -3074,6 +3085,7 @@ problems:
   difficulty: 9
   techniques: [residues-and-orders]
   solutionUrl: https://kskedlaya.org/putnam-archive/2012s.pdf
+  officialUrl: https://web.archive.org/web/20260606013234/https://kskedlaya.org/putnam-archive/2012.pdf
   exam: true
 - id: putnam-2013-a1
   source: putnam
@@ -3202,6 +3214,7 @@ problems:
   difficulty: 6.5
   techniques: [p-adic-valuation]
   solutionUrl: https://kskedlaya.org/putnam-archive/2014s.pdf
+  officialUrl: https://www.karlin.mff.cuni.cz/~barta/contests/Putnam2014.pdf
   exam: true
 - id: putnam-2014-a2
   source: putnam
@@ -3213,6 +3226,7 @@ problems:
   difficulty: 6.5
   techniques: [rank-and-determinant]
   solutionUrl: https://kskedlaya.org/putnam-archive/2014s.pdf
+  officialUrl: https://www.karlin.mff.cuni.cz/~barta/contests/Putnam2014.pdf
   exam: true
 - id: putnam-2014-a3
   source: putnam
@@ -3224,6 +3238,7 @@ problems:
   difficulty: 7.5
   techniques: [telescoping]
   solutionUrl: https://kskedlaya.org/putnam-archive/2014s.pdf
+  officialUrl: https://www.karlin.mff.cuni.cz/~barta/contests/Putnam2014.pdf
   exam: true
 - id: putnam-2014-a4
   source: putnam
@@ -3234,6 +3249,7 @@ problems:
   level: 8
   difficulty: 8
   solutionUrl: https://kskedlaya.org/putnam-archive/2014s.pdf
+  officialUrl: https://www.karlin.mff.cuni.cz/~barta/contests/Putnam2014.pdf
   exam: true
 - id: putnam-2014-a5
   source: putnam
@@ -3245,6 +3261,7 @@ problems:
   difficulty: 9.5
   techniques: [polynomial-remainder]
   solutionUrl: https://kskedlaya.org/putnam-archive/2014s.pdf
+  officialUrl: https://www.karlin.mff.cuni.cz/~barta/contests/Putnam2014.pdf
   exam: true
 - id: putnam-2014-a6
   source: putnam
@@ -3256,6 +3273,7 @@ problems:
   difficulty: 9.5
   techniques: [rank-and-determinant]
   solutionUrl: https://kskedlaya.org/putnam-archive/2014s.pdf
+  officialUrl: https://www.karlin.mff.cuni.cz/~barta/contests/Putnam2014.pdf
   exam: true
 - id: putnam-2014-b1
   source: putnam
@@ -3267,6 +3285,7 @@ problems:
   difficulty: 6.5
   techniques: [induction-minimal-counterexample]
   solutionUrl: https://kskedlaya.org/putnam-archive/2014s.pdf
+  officialUrl: https://www.karlin.mff.cuni.cz/~barta/contests/Putnam2014.pdf
   exam: true
 - id: putnam-2014-b2
   source: putnam
@@ -3278,6 +3297,7 @@ problems:
   difficulty: 7
   techniques: [extremal-choice]
   solutionUrl: https://kskedlaya.org/putnam-archive/2014s.pdf
+  officialUrl: https://www.karlin.mff.cuni.cz/~barta/contests/Putnam2014.pdf
   exam: true
 - id: putnam-2014-b3
   source: putnam
@@ -3289,6 +3309,7 @@ problems:
   difficulty: 8
   techniques: [rank-and-determinant]
   solutionUrl: https://kskedlaya.org/putnam-archive/2014s.pdf
+  officialUrl: https://www.karlin.mff.cuni.cz/~barta/contests/Putnam2014.pdf
   exam: true
 - id: putnam-2014-b4
   source: putnam
@@ -3299,6 +3320,7 @@ problems:
   level: 8
   difficulty: 8
   solutionUrl: https://kskedlaya.org/putnam-archive/2014s.pdf
+  officialUrl: https://www.karlin.mff.cuni.cz/~barta/contests/Putnam2014.pdf
   exam: true
 - id: putnam-2014-b5
   source: putnam
@@ -3310,6 +3332,7 @@ problems:
   difficulty: 9.5
   techniques: [symmetry-and-transformations]
   solutionUrl: https://kskedlaya.org/putnam-archive/2014s.pdf
+  officialUrl: https://www.karlin.mff.cuni.cz/~barta/contests/Putnam2014.pdf
   exam: true
 - id: putnam-2014-b6
   source: putnam
@@ -3320,6 +3343,7 @@ problems:
   level: 9
   difficulty: 9.5
   solutionUrl: https://kskedlaya.org/putnam-archive/2014s.pdf
+  officialUrl: https://www.karlin.mff.cuni.cz/~barta/contests/Putnam2014.pdf
   exam: true
 - id: putnam-2015-a1
   source: putnam

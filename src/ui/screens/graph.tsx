@@ -1,6 +1,6 @@
 import { ancestorDepths, hasGraph } from "../../graph.ts";
 import { HAT_NAME, LEVELS, PASS_SOLVES, PROOF_GATE_LEVEL, TRACKS, UNLOCK_SOLVES, hatForLevel, type Track } from "../../rules.ts";
-import { lockReason } from "../../skills.ts";
+import { lockReason, problemReached } from "../../skills.ts";
 import type { State } from "../../state.ts";
 import type { Technique } from "../../schema.ts";
 import type { TodayPlan } from "../../plan.ts";
@@ -60,7 +60,7 @@ export function nextStep(state: State, id: string, plan: TodayPlan): { text: str
   const sk = state.skills[id];
   const t = state.content.techniques.find((x) => x.id === id);
   if (!t) return { text: "Unknown technique." };
-  const lessonable = (x: Technique): boolean => x.ladder.apply.some((p) => state.catalog[p] && !state.byProblem[p]?.length);
+  const lessonable = (x: Technique): boolean => x.ladder.apply.some((p) => state.catalog[p] && problemReached(state, state.catalog[p]) && !state.byProblem[p]?.length);
   if (sk?.status === "locked") {
     const why = lockReason(state, t);
     if (why?.kind === "node") {

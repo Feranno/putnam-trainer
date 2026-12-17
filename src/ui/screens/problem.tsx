@@ -254,10 +254,14 @@ export function ProblemScreen({ attemptId, from }: { attemptId: string; from: st
         </div>
         {timedId && m.loaded.state.packets[timedId] && !m.loaded.state.packets[timedId]?.finishedAt ? <TimedBanner state={m.loaded.state} packetId={timedId} now={now} /> : null}
         <section class="panel statement" aria-label="Problem statement">
-          <p>
-            The statement is not stored here. Open it at its source: <SafeLink url={p.where}>{p.label}</SafeLink>.
-            {p.officialUrl ? <> If that archive does not open, use the MAA's own copy: <SafeLink url={p.officialUrl}>{p.label} (MAA)</SafeLink>.</> : null}
-          </p>
+          {p.source === "retired" ? (
+            <p>This problem was removed from the course. Your attempt and its credit are kept; it has no source to open.</p>
+          ) : (
+            <p>
+              The statement is not stored here. Open it at its source: <SafeLink url={p.where}>{p.label}</SafeLink>.
+              {p.officialUrl ? <> If that archive does not open, use a second copy of the statements: <SafeLink url={p.officialUrl}>{p.label} (second copy)</SafeLink>.</> : null}
+            </p>
+          )}
         </section>
         {p.kind === "answer" && !finished && !closedView ? (
           <form class="row" onSubmit={(e) => { e.preventDefault(); if (lockedNow()) return; setChecked(p.answer ? (norm(answer) === norm(p.answer) ? "ok" : "no") : undefined); }}>

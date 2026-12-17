@@ -101,12 +101,19 @@ describe("Putnam catalog", () => {
   });
 
   // Source: "Putnam: where = Kedlaya's {Y}.pdf, solution {Y}s.pdf, the MAA official PDF as second link for 2018-2025"; the archive has solutions from 1995.
-  it("links Kedlaya's solutions from 1995 and the MAA's own PDF for 2018-2025 only", () => {
+  // Source: PUT-30's review: the 2012 and 2014 Kage papers get a free statement-only copy that opens with a valid certificate, not the solutions.
+  const KAGE_COPY: Record<string, string> = {
+    "2012": "https://web.archive.org/web/20260606013234/https://kskedlaya.org/putnam-archive/2012.pdf",
+    "2014": "https://www.karlin.mff.cuni.cz/~barta/contests/Putnam2014.pdf",
+  };
+  it("links Kedlaya's solutions from 1995, the MAA's own PDF for 2018-2025, and a second statement copy for the two Kage papers, and no other second link", () => {
     for (const p of putnam) {
       const year = Number(p.id.split("-")[1]);
       expect(p.solutionUrl, p.id).toBe(year < 1995 ? undefined : `https://kskedlaya.org/putnam-archive/${year}s.pdf`);
-      expect(p.officialUrl === undefined, p.id).toBe(year < 2018 || year > 2025);
-      if (p.officialUrl) expect(p.officialUrl, p.id).toMatch(/^https:\/\/maa\.org\/wp-content\/uploads\/.+\.pdf$/);
+      const kage = String(year) in KAGE_COPY;
+      expect(p.officialUrl === undefined, p.id).toBe(!kage && (year < 2018 || year > 2025));
+      if (kage) expect(p.officialUrl, p.id).toBe(KAGE_COPY[String(year)]);
+      else if (p.officialUrl) expect(p.officialUrl, p.id).toMatch(/^https:\/\/maa\.org\/wp-content\/uploads\/.+\.pdf$/);
     }
   });
 
@@ -146,6 +153,15 @@ describe("Putnam catalog", () => {
 
 describe("technique cards", () => {
   // Source: the plan's "each technique gets a level, a teaching link and a worked-example link; add L1-L2 basics": 30 cards plus six basics.
+  // Source: PUT-30's review: lesson levels and exercise locks must work together. Mastery takes two correct apply exercises in a row, so a
+  // technique taught at level L needs two apply problems of level L or lower (analysis and linear algebra only open at level 5).
+  it("has two apply exercises at or below the level it is taught at, so its lesson is never empty", () => {
+    for (const t of shipped.techniques) {
+      const reached = t.ladder.apply.filter((id) => { const p = byId.get(id); return p && p.level <= t.level && p.tracks.some((x) => t.level >= 5 || !["analysis", "linear-algebra"].includes(x)); });
+      expect(reached.length, `${t.id} taught at level ${t.level}`).toBeGreaterThanOrEqual(2);
+    }
+  });
+
   it("each has a teaching link and a worked-example link, known prerequisites, and a ladder whose problems use the technique", () => {
     expect(shipped.techniques).toHaveLength(36);
     const ids = new Set(shipped.techniques.map((t) => t.id));
@@ -212,12 +228,13 @@ describe("free bridge practice", () => {
     expect(bySource("own")).toEqual([]);
     expect(shipped.problems.filter((p) => p.id.startsWith("own-") && p.source !== "retired")).toEqual([]);
     const stubs = bySource("retired");
-    expect(stubs.length).toBe(149);
+    // The 149 own problems, plus the three contest problems that were practice before the reserved-year and duplicate rules removed them.
+    expect(stubs.filter((p) => p.id.startsWith("own-")).length).toBe(149);
+    expect(stubs.filter((p) => !p.id.startsWith("own-")).map((p) => p.id).sort()).toEqual(["aime-2024-ii-13", "aime-2024-ii-14", "amc12b-2014-22"]);
     for (const p of stubs) {
       expect(p.ladderOnly, p.id).toBe(true);
       expect(p.answer, p.id).toBeUndefined();
       expect(p.hints, p.id).toBeUndefined();
-      expect(p.id.startsWith("own-"), p.id).toBe(true);
     }
     for (const t of shipped.techniques) for (const id of [...t.ladder.apply, ...t.ladder.choose]) expect(byId.get(id)?.source, `${t.id} ${id}`).not.toBe("retired");
   });
@@ -368,11 +385,13 @@ describe("practice coverage", () => {
 
   it("gives a beginner at 1000 the easiest AMC 8 problem as the first task, outside the usual range", () => {
     const state = replay(new Log().settings({ experience: "none" }).events, shipped);
-    const first = plan(state, "2026-12-21").items.find((i) => i.kind === "frontier");
+    const first = plan(state, "2026-12-21").items[0];
+    expect(first?.kind).toBe("frontier");
     expect(first?.reason.code).toBe("easy-start");
     const easiest = Math.min(...bySource("amc8").filter((p) => !p.exam && !p.ladderOnly).map((p) => p.rating));
     expect(byId.get(first!.problemId!)?.source).toBe("amc8");
     expect(byId.get(first!.problemId!)?.rating).toBe(easiest);
+    expect(byId.get(first!.problemId!)?.where).toMatch(/^https:\/\/live\.poshenloh\.com\/past-contests\/amc8\//);
   });
 
   it("holds the exam papers out of practice: three AMC 8, three AMC 12, three AIME and the 2012 and 2014 Putnams", () => {

@@ -664,4 +664,49 @@ describe("a log written before the content was linked", () => {
     expect(Object.keys(s.catalog["own-old-1"] as object)).not.toContain("statement");
     expect(s.attempts[id]?.outcome).toBe("solved");
   });
+
+  // Source: PUT-30's review: aime-2024-ii-13, aime-2024-ii-14 and amc12b-2014-22 were practice before the rules that removed them.
+  it("replays attempts on the three contest problems that left practice, with credit and no issue", () => {
+    const l = new Log("2026-12-21", 18);
+    const ids = ["aime-2024-ii-13", "aime-2024-ii-14", "amc12b-2014-22"].map((p) => l.attempt(p, { minutes: 10 }));
+    const s = replay(l.events, shipped);
+    expect(s.issues).toEqual([]);
+    for (const id of ids) expect(s.attempts[id]?.outcome).toBe("solved");
+  });
+
+  // Source: PUT-30's review, "retired records stay out of new work" and "reserved IDs are excluded from new re-solves, parks, rewrites":
+  // an old partial, parked or rewrite-worthy attempt keeps its credit but queues nothing, before any exam packet and after it.
+  it("queues no re-solve, park or rewrite for a retired stub or a reserved exam problem, and still credits the attempt", () => {
+    for (const problem of ["own-alg-01", "aime-2025-ii-12"]) {
+      const l = new Log("2026-12-21", 18);
+      const partial = l.attempt(problem, { outcome: "partial", missType: "execution", minutes: 10 });
+      const parked = l.attempt(problem, { outcome: "parked", minutes: 10 });
+      const s = replay(l.events, shipped);
+      expect(s.issues, problem).toEqual([]);
+      expect(s.attempts[partial]?.outcome, problem).toBe("partial");
+      expect(s.attempts[parked]?.outcome, problem).toBe("parked");
+      expect(s.resolveQueue, problem).toEqual([]);
+      expect(s.parked, problem).toEqual([]);
+      expect(s.followups.filter((f) => f.kind === "rewrite"), problem).toEqual([]);
+    }
+  });
+
+  it("queues a re-solve for ordinary practice, so the check above can fail", () => {
+    const l = new Log("2026-12-21", 18);
+    l.attempt("amc8-2002-1", { outcome: "partial", missType: "execution", minutes: 10 });
+    const s = replay(l.events, shipped);
+    expect(s.resolveQueue.map((r) => r.problemId)).toEqual(["amc8-2002-1"]);
+    expect(s.followups.filter((f) => f.kind === "rewrite").map((f) => f.problemId)).toEqual(["amc8-2002-1"]);
+  });
+
+  it("routes no retired stub into the proof gate in week 3 or later", () => {
+    const l = new Log("2026-12-21", 18).settings({ experience: "some" }).placeAt(2);
+    l.attempt("amc8-2002-1", { minutes: 10 });
+    for (const day of ["2027-01-11", "2027-01-12", "2027-01-13"]) {
+      const items = plan(replay(l.events, shipped), day).items;
+      for (const it of items) for (const id of [it.problemId, ...(it.problemIds ?? [])]) if (id) expect(shipped.problems.find((p) => p.id === id)?.source, `${day} ${id}`).not.toBe("retired");
+    }
+    const s = replay(l.events, shipped);
+    expect(s.nodes.some((n) => n.track === "algebra" && n.level === 2 && n.status === "unlocked")).toBe(true);
+  });
 });

@@ -26,7 +26,7 @@ import {
 } from "./rules.ts";
 import type { Problem } from "./content.ts";
 import type { Settings, State } from "./state.ts";
-import { problemReached } from "./skills.ts";
+import { offerable, problemReached } from "./skills.ts";
 import { ancestorDepths, hasGraph } from "./graph.ts";
 import { buildQuiz, quizStatus } from "./quiz.ts";
 import { openQuiz } from "./replay.ts";
@@ -365,6 +365,8 @@ function planDay(state: State, today: Day, settings: Settings): TodayPlan {
       frontierTech = easy.problem.techniques;
       planned.add(easy.problem.id);
       add({ kind: "frontier", problemId: easy.problem.id, minutes: problemMinutes(easy.problem), reason: { code: "easy-start", expected: easy.expected, track: easy.track, detail: "no problem sits in your usual 55-75% range yet, so this is the easiest AMC 8 problem: a first task outside that range" } }, true);
+      // A learner with no attempt yet starts here: the lesson already placed follows it instead of filling the first day.
+      if (Object.keys(view.attempts).length === 0) items.unshift(items.pop() as PlanItem);
     }
   }
   if (!frontierTrack) notices.push("No unattempted problem sits in the 55-75% band for any open track; add problems or open another node.");
@@ -404,7 +406,7 @@ function planDay(state: State, today: Day, settings: Settings): TodayPlan {
   } else if (week >= SESSION_START_WEEK && view.resolveComparisons.length < WEEK8_RESOLVE_NEED) {
     const compared = new Set(view.resolveComparisons.map((c) => c.problemId));
     const p = Object.values(view.catalog)
-      .filter((c) => !c.exam && !planned.has(c.id) && !compared.has(c.id) && fits(c) && firstAttemptInWeek1(view, c.id))
+      .filter((c) => offerable(c) && !planned.has(c.id) && !compared.has(c.id) && fits(c) && firstAttemptInWeek1(view, c.id))
       .sort((a, b) => (a.id < b.id ? -1 : 1))[0];
     if (p) take({ kind: "resolve", problemId: p.id, minutes: problemMinutes(p), reason: { code: "resolve-due", expected: expectedOf(p), track: trackOf(p), detail: "then-versus-now: re-solve a week-1 problem and compare time to first idea" } }, p.id);
   }
@@ -529,7 +531,7 @@ function proofRoute(state: State, planned: ReadonlySet<string>): { problem: Prob
   if (state.proofGate.open) return undefined;
   const qualified = new Set(state.proofGate.grades.filter((g) => g.bestSolved >= PROOF_GATE_GRADE).map((g) => g.problemId));
   const open = Object.values(state.catalog)
-    .filter((p) => p.kind === "proof" && !p.exam && p.source !== "putnam" && p.level < PROOF_GATE_LEVEL && p.tracks.some((t) => nodeOpen(state, t, p.level)) && !qualified.has(p.id) && !planned.has(p.id))
+    .filter((p) => p.kind === "proof" && offerable(p) && p.source !== "putnam" && p.level < PROOF_GATE_LEVEL && p.tracks.some((t) => nodeOpen(state, t, p.level)) && !qualified.has(p.id) && !planned.has(p.id))
     .sort((a, b) => Number((state.byProblem[a.id]?.length ?? 0) > 0) - Number((state.byProblem[b.id]?.length ?? 0) > 0) || a.rating - b.rating || (a.id < b.id ? -1 : 1));
   const problem = open[0];
   return problem && { problem, index: Math.min(qualified.size + 1, state.proofGate.need) };

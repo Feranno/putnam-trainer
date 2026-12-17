@@ -34,7 +34,8 @@ describe("start, hint, finish and journal", () => {
     const l = log().settings({ experience: "none" });
     h = await mount({ text: l.text(), hash: "#/today" });
     // Today starts whichever task the plan lists first; the attempt it opens is the one on screen.
-    const item = model.value!.plan.items.find((i) => i.kind === "frontier")!;
+    const item = model.value!.plan.items[0]!;
+    expect(item).toMatchObject({ kind: "frontier", reason: { code: "easy-start" } });
     await h.click("Start");
     expect(h.store.events().slice(1).map((e) => ({ type: e.type, problemId: e.problemId, mode: e.mode }))).toEqual([{ type: "attempt.started", problemId: item.problemId, mode: "learn" }]);
     expect(location.hash).toMatch(/^#\/problem\//);

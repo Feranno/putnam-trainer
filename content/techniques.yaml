@@ -5,7 +5,7 @@
 techniques:
 - id: invariants-and-colouring
   name: Invariants and colouring
-  level: 2
+  level: 3
   trigger: Colour the board or find a quantity that never changes, then compare it at the start and the goal.
   tracks: [combinatorics, number-theory]
   prerequisites: [parity]
@@ -77,7 +77,7 @@ techniques:
     url: https://web.evanchen.cc/excerpts.html
 - id: induction-minimal-counterexample
   name: Induction and minimal counterexample
-  level: 2
+  level: 4
   trigger: Strengthen the statement for induction, or take the smallest counterexample and shrink it.
   tracks: [algebra, number-theory, combinatorics]
   prerequisites: []
@@ -101,7 +101,7 @@ techniques:
     url: https://web.evanchen.cc/excerpts.html
 - id: am-gm
   name: AM-GM
-  level: 2
+  level: 4
   trigger: Bound a sum below by the product of its terms when the terms are positive and the equality case is symmetric.
   tracks: [algebra]
   prerequisites: []
@@ -125,7 +125,7 @@ techniques:
     url: https://web.evanchen.cc/excerpts.html
 - id: cauchy-schwarz-engel
   name: Cauchy-Schwarz in Engel form
-  level: 2
+  level: 4
   trigger: Rewrite a sum of fractions as squares over positives, then bound it below by the square of the total over the
     total.
   tracks: [algebra]
@@ -150,7 +150,7 @@ techniques:
     url: https://ocw.mit.edu/courses/18-a34-mathematical-problem-solving-putnam-seminar-fall-2018/pages/assignments/
 - id: smoothing
   name: Smoothing
-  level: 2
+  level: 5
   trigger: Move two variables toward each other, show the expression improves, and conclude the extreme sits at equal values.
   tracks: [algebra, analysis]
   prerequisites: [am-gm]
@@ -222,7 +222,7 @@ techniques:
     url: https://ocw.mit.edu/courses/18-a34-mathematical-problem-solving-putnam-seminar-fall-2018/pages/assignments/
 - id: interpolation
   name: Interpolation
-  level: 2
+  level: 3
   trigger: Fix a polynomial by its values at enough points, then compare it with a second polynomial that agrees there.
   tracks: [algebra]
   prerequisites: [polynomial-remainder]
@@ -246,7 +246,7 @@ techniques:
     url: https://web.evanchen.cc/excerpts.html
 - id: residues-and-orders
   name: Residues and orders
-  level: 2
+  level: 3
   trigger: Pass to residues modulo a well-chosen number when a process repeats, then use the order of an element.
   tracks: [number-theory]
   prerequisites: [parity]
@@ -270,7 +270,7 @@ techniques:
     url: https://web.evanchen.cc/napkin.html
 - id: p-adic-valuation
   name: p-adic valuation
-  level: 2
+  level: 3
   trigger: Compare the power of each prime on both sides, or count it with Legendre's formula.
   tracks: [number-theory]
   prerequisites: [residues-and-orders]
@@ -294,7 +294,7 @@ techniques:
     url: https://web.evanchen.cc/excerpts.html
 - id: descent
   name: Infinite descent
-  level: 2
+  level: 5
   trigger: Assume a solution exists, build a smaller one from it, and contradict the minimum.
   tracks: [number-theory]
   prerequisites: [extremal-choice, residues-and-orders]
@@ -377,7 +377,7 @@ techniques:
     title: 'AoPS Wiki solutions: AMC 10B 2017, Problem 13'
     url: https://artofproblemsolving.com/wiki/index.php/2017_AMC_10B_Problems/Problem_13
   ladder:
-    apply: [amc10a-2010-17, amc12b-2012-12, aime-2021-ii-6, amc10b-2021-22]
+    apply: [amc8-2011-6, amc10a-2010-17, amc12b-2012-12, aime-2021-ii-6, amc10b-2021-22]
     choose: [aime-2002-ii-9, aime-2013-ii-9, aime-2009-ii-9]
     combine: [amc12a-2011-22, aime-2016-ii-11, aime-2022-i-13]
     hidden: [putnam-2015-a5, putnam-2017-b6]
@@ -390,7 +390,7 @@ techniques:
     url: https://web.evanchen.cc/excerpts.html
 - id: generating-functions
   name: Generating functions
-  level: 3
+  level: 4
   trigger: Encode the sequence as a power series and turn the counting rule into an equation for it.
   tracks: [combinatorics, algebra]
   prerequisites: [recurrences]
@@ -406,8 +406,8 @@ techniques:
     combine: [aime-2026-i-13, chen-otis-183]
     hidden: [putnam-1992-b2, putnam-2015-b4, putnam-2018-b6, putnam-2024-a6]
   sources:
-  - title: Wilf, generatingfunctionology (free download page)
-    url: http://www.math.upenn.edu/~wilf/DownldGF.html
+  - title: Wilf, generatingfunctionology (free PDF)
+    url: https://www2.math.upenn.edu/~wilf/gfology2.pdf
   - title: Yufei Zhao, combinatorics handout (algcomb)
     url: https://yufeizhao.com/olympiad/algcomb.pdf
   - title: MIT 18.A34 Putnam Seminar problem sets (OpenCourseWare)
@@ -430,15 +430,15 @@ techniques:
     combine: [amc10b-2014-25, aime-2017-i-9, aime-2020-ii-8]
     hidden: [putnam-1996-b1, putnam-1999-a3, putnam-2020-a4, putnam-2021-b6]
   sources:
-  - title: Wilf, generatingfunctionology (free download page)
-    url: http://www.math.upenn.edu/~wilf/DownldGF.html
+  - title: Wilf, generatingfunctionology (free PDF)
+    url: https://www2.math.upenn.edu/~wilf/gfology2.pdf
   - title: Lerma, Putnam Training Problems (Northwestern)
     url: https://putnam.math.northwestern.edu/training_problems-2023.pdf
   - title: Evan Chen, OTIS Excerpts
     url: https://web.evanchen.cc/excerpts.html
 - id: graph-encoding
   name: Graph encoding
-  level: 2
+  level: 3
   trigger: Encode the situation as vertices and edges, then apply degree counts, connectivity or colouring.
   tracks: [combinatorics]
   prerequisites: [double-counting]
@@ -654,7 +654,7 @@ techniques:
     url: https://web.evanchen.cc/excerpts.html
 - id: linearity-of-expectation
   name: Linearity of expectation
-  level: 2
+  level: 3
   trigger: Write the count as a sum of indicator variables and add their expectations without independence.
   tracks: [combinatorics]
   prerequisites: [double-counting]
@@ -702,7 +702,7 @@ techniques:
     url: https://ocw.mit.edu/courses/18-a34-mathematical-problem-solving-putnam-seminar-fall-2018/pages/assignments/
 - id: polynomial-remainder
   name: Polynomial remainder
-  level: 2
+  level: 4
   trigger: Divide by a linear or quadratic factor and read the remainder to get a condition on the coefficients.
   tracks: [algebra]
   prerequisites: []
@@ -816,7 +816,7 @@ techniques:
   sources: []
 - id: similar-triangles-pythagoras
   name: Similar triangles and the Pythagorean theorem
-  level: 1
+  level: 2
   trigger: Find equal angles to get similar triangles, or a right angle to apply the Pythagorean theorem, and then compare
     lengths.
   tracks: [geometry]

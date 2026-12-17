@@ -4,9 +4,9 @@
 //
 //   node scripts/check-links.ts > link-check.txt
 //
-// The AoPS Wiki sits behind a Cloudflare challenge that answers scripts with 403 and a browser with the page, so those
-// lines are reported as "blocked to scripts" and must be opened in a browser instead. A page whose certificate does not verify
-// (Kedlaya's archive at the time of writing) is reported as CERT-<code>, never as 200: the check reads it anyway so a missing file shows.
+// Only a 200 at a trusted address counts as opened. The AoPS Wiki and maa.org sit behind a Cloudflare challenge that answers scripts with 403 and a
+// browser with the page, so those rows are BLOCKED, not passed: they stay unproven until a person opens them. A page whose certificate does not verify
+// is CERT-<code>, never 200. Any other non-200 is a failure and exits 1.
 import { execFile } from "node:child_process";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -18,23 +18,24 @@ const run = promisify(execFile);
 const root = fileURLToPath(new URL("../content/", import.meta.url));
 const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36";
 
-function collect(): Map<string, string[]> {
-  const urls = new Map<string, string[]>();
-  const add = (url: unknown, from: string) => {
-    if (typeof url !== "string" || !url.startsWith("http")) return;
-    urls.set(url, [...(urls.get(url) ?? []), from]);
+function collect(): string[] {
+  const urls = new Set<string>();
+  const add = (url: unknown) => {
+    if (typeof url === "string" && url.startsWith("http")) urls.add(url);
   };
   for (const f of readdirSync(join(root, "problems")).filter((x) => x.endsWith(".yaml"))) {
-    const doc = parse(readFileSync(join(root, "problems", f), "utf8")) as { problems: { id: string; where?: string; solutionUrl?: string; officialUrl?: string }[] };
-    for (const p of doc.problems) for (const u of [p.where, p.solutionUrl, p.officialUrl]) add(u, p.id);
+    const doc = parse(readFileSync(join(root, "problems", f), "utf8")) as { problems: { where?: string; solutionUrl?: string; officialUrl?: string }[] };
+    for (const p of doc.problems) for (const u of [p.where, p.solutionUrl, p.officialUrl]) add(u);
   }
-  const tech = parse(readFileSync(join(root, "techniques.yaml"), "utf8")) as { techniques: { id: string; teach: { url: string }; example: { url: string }; sources: { url?: string }[] }[] };
+  const tech = parse(readFileSync(join(root, "techniques.yaml"), "utf8")) as { techniques: { teach: { url: string }; example: { url: string }; sources: { url?: string }[] }[] };
   for (const t of tech.techniques) {
-    add(t.teach.url, `${t.id} teach`);
-    add(t.example.url, `${t.id} example`);
-    for (const s of t.sources) add(s.url, `${t.id} source`);
+    add(t.teach.url);
+    add(t.example.url);
+    for (const s of t.sources) add(s.url);
   }
-  return urls;
+  const exams = parse(readFileSync(join(root, "exams.yaml"), "utf8")) as Record<string, unknown>;
+  for (const v of JSON.stringify(exams).match(/https?:\/\/[^"]+/g) ?? []) add(v);
+  return [...urls];
 }
 
 async function curl(url: string, insecure: boolean): Promise<{ code: string; final: string; exit: number }> {
@@ -48,43 +49,60 @@ async function curl(url: string, insecure: boolean): Promise<{ code: string; fin
   }
 }
 
-async function check(url: string): Promise<string> {
+type Verdict = "OK" | "MOVED" | "CERT" | "BLOCKED" | "FAIL";
+
+/**
+ * OK: 200 at the committed address with a trusted certificate. MOVED: 200 after a redirect to another host, listed with its final address.
+ * CERT: the page answers only with verification off. BLOCKED: AoPS and maa.org answer scripts 403 behind a challenge, so the script proves nothing there.
+ * FAIL: anything else, including a 403 from any other host.
+ */
+async function check(url: string): Promise<{ verdict: Verdict; line: string }> {
   let r = await curl(url, false);
-  let status = r.code;
-  const notes: string[] = [];
-  if (r.exit === 60) {
-    // The page answered only with verification switched off, so a browser would warn: it is reported as CERT, never as a plain 200.
-    const unchecked = await curl(url, true);
-    status = `CERT-${unchecked.code}`;
-    r = unchecked;
-    notes.push("certificate not trusted; a browser shows a warning");
-  } else if (r.exit !== 0) notes.push(`curl exit ${r.exit}`);
+  // A timeout is retried once: the sites are third-party and a slow answer is not a missing page.
+  if (r.exit === 28) r = await curl(url, false);
   const host = new URL(url).hostname;
-  if (r.code === "403" && (host.endsWith("artofproblemsolving.com") || host.endsWith("maa.org"))) notes.push("blocked to scripts, open in a browser");
-  if (r.final !== url && r.final.split("#")[0] !== url.split("#")[0]) notes.push("redirected");
-  return `${status}\t${url}\t${r.final}\t${notes.join("; ")}`;
+  const finalHost = new URL(r.final).hostname;
+  const sameHost = finalHost.replace(/^www2?\./, "") === host.replace(/^www2?\./, "");
+  const blockedHost = host.endsWith("artofproblemsolving.com") || host.endsWith("maa.org");
+  let verdict: Verdict;
+  let note = "";
+  if (r.exit === 60) {
+    const unchecked = await curl(url, true);
+    verdict = "CERT";
+    note = `certificate not trusted; a browser shows a warning; with verification off the page answers ${unchecked.code}`;
+    return { verdict, line: `CERT-${unchecked.code}\t${url}\t${unchecked.final}\t${note}` };
+  }
+  if (r.exit !== 0) {
+    verdict = "FAIL";
+    note = `curl exit ${r.exit}`;
+  } else if (r.code === "403" && blockedHost) {
+    verdict = "BLOCKED";
+    note = "blocked to scripts; open it in a browser";
+  } else if (r.code !== "200") verdict = "FAIL";
+  else if (!sameHost) {
+    verdict = "MOVED";
+    note = "redirected to another host";
+  } else verdict = "OK";
+  if (r.final.split("#")[0] !== url.split("#")[0] && note === "") note = "redirected within the host";
+  return { verdict, line: `${r.code}\t${url}\t${r.final}\t${note}` };
 }
 
-const all = collect();
-const list = [...all.keys()];
-const out: string[] = [];
+const list = collect();
+const results: { verdict: Verdict; line: string }[] = [];
 let next = 0;
 async function worker(): Promise<void> {
   for (;;) {
     const i = next++;
     if (i >= list.length) return;
-    out[i] = await check(list[i] as string);
+    results[i] = await check(list[i] as string);
   }
 }
 await Promise.all(Array.from({ length: 8 }, worker));
 console.log(`# link check ${new Date().toISOString().slice(0, 10)}: ${list.length} distinct links in content, browser User-Agent`);
 console.log("# status\turl\tfinal address\tnote");
-for (const line of out) console.log(line);
-const counts = new Map<string, number>();
-for (const line of out) counts.set(line.split("\t")[0] as string, (counts.get(line.split("\t")[0] as string) ?? 0) + 1);
-console.log(`# totals: ${[...counts].sort().map(([c, n]) => `${c} x${n}`).join(", ")}`);
-// The report must name every committed address exactly once, so a link added after the run cannot hide from it.
-const reported = new Set(out.map((l) => l.split("\t")[1]));
-const absent = list.filter((u) => !reported.has(u));
-console.log(`# every committed link reported: ${absent.length === 0 && reported.size === list.length}`);
-process.exit(absent.length === 0 ? 0 : 1);
+for (const r of results) console.log(r.line);
+const count = (v: Verdict): number => results.filter((r) => r.verdict === v).length;
+console.log(`# opened by this script: ${count("OK")} at their own address, ${count("MOVED")} after a move to another host`);
+console.log(`# not proven by this script: ${count("CERT")} with an untrusted certificate, ${count("BLOCKED")} blocked to scripts (open a sample in a browser)`);
+console.log(`# failed: ${count("FAIL")}`);
+process.exit(count("FAIL") === 0 ? 0 : 1);

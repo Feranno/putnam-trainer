@@ -134,15 +134,17 @@ No problem statement is stored; each problem links to where it lives for free.
 - AMC 8, 10, 12 and AIME: `where` is Po-Shen Loh's past-contest page (`live.poshenloh.com`), `solutionUrl` the Art of Problem Solving wiki page,
   and the answer key is the official one. The prior comes from the AoPS difficulty range of the problem's number, placed inside the range by Loh's
   per-problem rating with one linear map per section (`loh.rating` and `loh.read` record the input and the day it was read).
-- Putnam: `where` is Kedlaya's archive PDF of the year, `solutionUrl` its solutions PDF (from 1995), and `officialUrl` the MAA's own PDF for 2018-2025.
+- Putnam: `where` is Kedlaya's archive PDF of the year, `solutionUrl` its solutions PDF (from 1995), and `officialUrl` the MAA's own PDF for 2018-2025. The two exam papers (2012, 2014) carry a second statements-only copy instead, one that opens with a valid certificate (a Web Archive snapshot of the archive's 2012 PDF and a university mirror of 2014).
   Slots 1-2, 3-4 and 5-6 sit at AoPS 7, 8 and 9, moved by half a point where half or more of the top scorers had full marks, or 2% or fewer.
 - Handouts (Lerma, Loh's 2026 seminar, Zhao, Chen): `where` is the handout PDF at the problem's page; proofs outside analysis and linear algebra are `ladderOnly`.
 - Technique cards link a page that teaches the idea and a page that works an example. `scripts/check-links.ts` opens every link once with a browser
   user agent; run it by hand when content changes, since third-party sites can fail without any change here.
-- `scripts/check-links.ts` prints one row per committed link: status, address, final address after redirects, and a note. A certificate failure
-  prints `CERT-<code>`, never 200; AoPS and maa.org answer 403 to scripts and are noted as such, so open a sample of them in a browser. It exits 1 if
-  a committed link is missing from its output. `scripts/verify-keys.ts` compares each AIME key with three public datasets and exits 1 on a mismatch;
-  AMC keys have no independent copy and are reported as unconfirmed.
+- `scripts/check-links.ts` prints one row per committed problem and technique link: status, address, final address and a note. Only a 200 at a trusted
+  address counts as opened. A certificate failure prints `CERT-<code>`, and AoPS and maa.org answer scripts 403 behind a challenge, so those rows are
+  counted as not proven by the script and need a person to open a sample in a browser. Any other non-200 fails the run (exit 1).
+- `scripts/verify-keys.ts` compares every committed answer key, practice and exam, with two readings that are not the source of the keys: the AoPS Wiki
+  answer-key page of each sitting (`scripts/answer-readings.json`, read in a browser) and, for AIME, three public datasets. It exits 1 on a mismatch or on
+  two readings that disagree, and 2 when some key has no reading, so incomplete coverage never reads as a pass.
 - `content/problems/retired.yaml` holds bare stubs for the removed own problems so a log written before the links keeps its attempts and credit.
   They have no answer or hints, are `ladderOnly`, and appear in no ladder or listing. A `problem.added` record that still carries a `statement` replays with the text dropped.
 - A beginner at 1000 has no problem in the 55-75% band, because every shipped level 1 prior is 1000 or more. The plan then offers the easiest
@@ -160,6 +162,7 @@ No problem statement is stored; each problem links to where it lives for free.
 - Level n's window for a problem's rating prior is 925+150(n-1) to 1075+150(n-1), for nine levels (AoPS 1-9); a level passes at its window top plus 5 solves. Load rejects a problem whose declared level's window does not hold its prior.
 - Even levels (2, 4, 6, 8) also need the Genin, Chunin, Jonin or Kage hat, earned only by a passed rank exam from `content/exams.yaml` (pass at 1075/1375/1675/1975 performance; eligible after passing L1/L3/L5 in 3 of 4 core tracks, L7 in 3 of 6; 7-day retake). Exam problems never enter practice, and exam attempts allow no hints.
 - Daily XP: `settings.dailyXpGoal` (20-120, default 45) is the day's budget; `xpOf` reports today and per-day XP, `courseOf` the whole-course progress and finish date, `focusOf` the level k focus at 50k(k+1) XP.
+- A technique is taught at a level where at least two of its `apply` exercises are already reached (their level is open), so a lesson is never empty: the lesson, the graph's lesson readiness, reviews, quizzes and the knowledge-miss follow-up all offer only reached exercises.
 - Statements are never stored in the content files, and the schema rejects a `statement` field; the private cache described above is a separate tool.
 - A written proof without a self-grade earns no rating or solve credit and is reported, but its re-solve and miss follow-ups still happen.
 - Analysis and linear algebra have no nodes at levels 1-4. Their level 5 node opens with any core level 5 node and lifts their rating to 1600 if it is lower.

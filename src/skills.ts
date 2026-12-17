@@ -87,6 +87,11 @@ export function nodeOpenFor(s: State, t: Technique): boolean {
   return n?.status === "unlocked" || n?.status === "passed";
 }
 
+/** New work may only be a live practice problem: exam papers and retired stubs stay readable in history but are never queued or offered again. */
+export function offerable(p: Problem | undefined): p is Problem {
+  return p !== undefined && !p.exam && p.source !== "retired";
+}
+
 /** A problem the learner has reached: its level's node is open on one of its tracks. Lessons, reviews and quizzes offer only these. */
 export function problemReached(s: State, p: Problem): boolean {
   return p.tracks.some((t) => s.nodes.some((n) => n.track === t && n.level === p.level && (n.status === "unlocked" || n.status === "passed")));

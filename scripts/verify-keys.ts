@@ -1,11 +1,15 @@
-// One-off cross-check of the committed AIME answer keys against three published datasets that are not the source of the keys
-// (they came from Po-Shen Loh's contest pages): di-zhang-fdu/AIME_1983_2024, Maxwell-Jia/AIME_2024 and opencompass/AIME2025, read from the Hugging Face dataset
-// server. Run by hand when content changes; it is not part of `npm run check` because it needs the network.
+// Cross-check of every committed answer key (practice and exam papers) against readings that are not the source of the keys. The keys came from
+// Po-Shen Loh's contest pages. Two independent readings are used:
+//   scripts/answer-readings.json  the AoPS Wiki "Answer Key" page of each sitting (AMC 8, AMC 10A/B, AMC 12A/B, AIME I/II), read in a browser
+//                                 because the wiki answers scripts with 403; sitting id -> list of answers in problem order;
+//   Hugging Face datasets         AIME only: di-zhang-fdu/AIME_1983_2024, Maxwell-Jia/AIME_2024 and opencompass/AIME2025.
+// Run by hand when content changes; it needs the network for the datasets and is not part of `npm run check`.
 //
 //   node scripts/verify-keys.ts > key-check.txt
 //
-// It exits 1 on any mismatch. The AMC keys are letters, and no free dataset reachable from a script lists AMC answers by contest, year and
-// number, so the AMC keys are reported as unchecked here, not as confirmed.
+// FLAWED lists a key the wiki records as having no correct choice; it is reported, never counted as agreement.
+// Exit 0: every key is covered by at least one reading and no reading disagrees. Exit 1: some reading disagrees with a committed key, or two
+// readings disagree with each other (both are printed, neither is preferred). Exit 2: no mismatch, but some keys have no reading, so the check is incomplete.
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -32,37 +36,78 @@ async function rows<T>(dataset: string, config: string, split: string): Promise<
 
 // The 2025 dataset writes some answers with a trailing unit, such as 336^\circ.
 const integer = (text: string): string => String(Number.parseInt(text, 10));
-const reference = new Map<string, string>();
+
+/** problem id -> reading, per named source. */
+const readings = new Map<string, Map<string, string>>();
+const reading = (name: string): Map<string, string> => {
+  let m = readings.get(name);
+  if (!m) readings.set(name, (m = new Map()));
+  return m;
+};
+
+const wiki = JSON.parse(readFileSync(fileURLToPath(new URL("./answer-readings.json", import.meta.url)), "utf8")) as Record<string, string[]>;
+for (const [sitting, answers] of Object.entries(wiki)) answers.forEach((a, i) => reading("AoPS Wiki answer key").set(`${sitting}-${i + 1}`, a));
+
+const datasets = reading("AIME datasets");
 for (const r of await rows<{ Year: number; "Problem Number": number; Answer: string; Part: string }>("di-zhang-fdu/AIME_1983_2024", "default", "train")) {
-  if (r.Year >= 2000) reference.set(`aime-${r.Year}-${r.Part.toLowerCase()}-${r["Problem Number"]}`, integer(r.Answer));
+  if (r.Year >= 2000) datasets.set(`aime-${r.Year}-${r.Part.toLowerCase()}-${r["Problem Number"]}`, integer(r.Answer));
 }
 for (const r of await rows<{ ID: string; Answer: number }>("Maxwell-Jia/AIME_2024", "default", "train")) {
   const [year, part, n] = r.ID.split("-");
-  reference.set(`aime-${year}-${part?.toLowerCase()}-${n}`, integer(String(r.Answer)));
+  datasets.set(`aime-${year}-${part?.toLowerCase()}-${n}`, integer(String(r.Answer)));
 }
 for (const part of ["I", "II"]) {
-  (await rows<{ answer: string }>("opencompass/AIME2025", `AIME2025-${part}`, "test")).forEach((r, i) => reference.set(`aime-2025-${part.toLowerCase()}-${i + 1}`, integer(r.answer)));
+  (await rows<{ answer: string }>("opencompass/AIME2025", `AIME2025-${part}`, "test")).forEach((r, i) => datasets.set(`aime-2025-${part.toLowerCase()}-${i + 1}`, integer(r.answer)));
 }
 
-let checked = 0;
-let aime = 0;
-let amc = 0;
-const bad: string[] = [];
-const missing: string[] = [];
+const sittingOf = (id: string): string => id.replace(/-\d+$/, "");
+const norm = (source: string, answer: string): string => (source === "aime" ? integer(answer) : answer.toUpperCase());
+/** The wiki sometimes records that the contest accepted two choices ("D OR E (BOTH WERE ACCEPTED)") or none; every other reading is one answer. */
+const accepted = (source: string, reading: string): string[] | undefined => {
+  if (/NONE OF THE/i.test(reading)) return undefined;
+  if (source !== "aime" && /\bOR\b/.test(reading)) return reading.toUpperCase().match(/\b[A-E]\b/g) ?? [];
+  return [norm(source, reading)];
+};
+
+let keys = 0;
+let covered = 0;
+const mismatches: string[] = [];
+const flawed: string[] = [];
+const conflicts: string[] = [];
+const uncovered: string[] = [];
+const bySitting = new Map<string, { keys: number; read: number }>();
 for (const f of readdirSync(root).filter((x) => x.endsWith(".yaml"))) {
   const doc = parse(readFileSync(join(root, f), "utf8")) as { problems: { id: string; source: string; kind: string; answer?: string; exam?: boolean }[] };
   for (const p of doc.problems.filter((x) => x.kind === "answer" && x.answer !== undefined)) {
-    if (p.source === "aime") {
-      aime++;
-      const ref = reference.get(p.id);
-      if (ref === undefined) missing.push(p.id);
-      else if (ref !== integer(p.answer ?? "")) bad.push(`${p.id}: committed ${p.answer}, reference ${ref}`);
-      else checked++;
-    } else if (p.source.startsWith("amc")) amc++;
+    keys++;
+    const committed = norm(p.source, p.answer ?? "");
+    const got: [string, string][] = [];
+    for (const [name, m] of readings) {
+      const v = m.get(p.id);
+      if (v !== undefined) got.push([name, norm(p.source, v)]);
+    }
+    const sit = bySitting.get(sittingOf(p.id)) ?? { keys: 0, read: 0 };
+    sit.keys++;
+    if (got.length > 0) sit.read++;
+    bySitting.set(sittingOf(p.id), sit);
+    if (got.length === 0) {
+      uncovered.push(p.id);
+      continue;
+    }
+    covered++;
+    for (const [name, v] of got) {
+      const ok = accepted(p.source, v);
+      if (ok === undefined) flawed.push(`${p.id}${p.exam ? " (exam)" : ""}: committed ${committed}; ${name} says no choice was correct`);
+      else if (!ok.includes(committed)) mismatches.push(`${p.id}${p.exam ? " (exam)" : ""}: committed ${committed}, ${name} ${v}`);
+    }
+    const singles = new Set(got.flatMap(([, v]) => (accepted(p.source, v)?.length === 1 ? accepted(p.source, v) ?? [] : [])));
+    if (singles.size > 1) conflicts.push(`${p.id}: ${got.map(([n, v]) => `${n} ${v}`).join(", ")}`);
   }
 }
-console.log(`# AIME keys: ${aime}; confirmed against the datasets: ${checked}; mismatches: ${bad.length}; not covered by either dataset: ${missing.length}`);
-console.log(`# AMC keys: ${amc}; not checkable from a script, so unconfirmed`);
-for (const b of bad) console.log(`MISMATCH ${b}`);
-for (const m of missing) console.log(`UNCOVERED ${m}`);
-process.exit(bad.length > 0 ? 1 : 0);
+console.log(`# keys: ${keys}; with at least one independent reading: ${covered}; without: ${uncovered.length}; mismatches: ${mismatches.length}; readings in conflict: ${conflicts.length}; flawed by the contest: ${flawed.length}`);
+for (const [sitting, s] of [...bySitting].sort()) if (s.read < s.keys) console.log(`# ${sitting}: ${s.read} of ${s.keys} keys read`);
+for (const m of mismatches) console.log(`MISMATCH ${m}`);
+for (const f of flawed) console.log(`FLAWED ${f}`);
+for (const c of conflicts) console.log(`CONFLICT ${c}`);
+for (const u of uncovered) console.log(`UNCOVERED ${u}`);
+process.exit(mismatches.length > 0 || conflicts.length > 0 ? 1 : uncovered.length > 0 ? 2 : 0);

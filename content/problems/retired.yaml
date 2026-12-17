@@ -1,4 +1,4 @@
-# Problems an earlier version of this trainer shipped, kept as bare records (no statement, answer or hints) so an old attempt log
+# Problems an earlier version of this trainer shipped (own-* ids, and three contest ids the reserved-year and duplicate rules later removed), kept as bare records (no statement, answer or hints) so an old attempt log
 # replays with its attempts, journals and credit intact. They are ladderOnly and in no ladder, so nothing offers them again.
 source: retired
 problems:
@@ -1491,4 +1491,34 @@ problems:
   level: 6
   rating: 1680
   techniques: [mean-value-theorem]
+  ladderOnly: true
+- id: aime-2024-ii-13
+  source: retired
+  label: 'AIME 2024 II #13'
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [algebra]
+  level: 6
+  rating: 1715
+  techniques: [roots-of-unity]
+  ladderOnly: true
+- id: aime-2024-ii-14
+  source: retired
+  label: 'AIME 2024 II #14'
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [number-theory]
+  level: 6
+  rating: 1770
+  techniques: []
+  ladderOnly: true
+- id: amc12b-2014-22
+  source: retired
+  label: AMC 12B 2014 #22
+  where: content/problems/retired.yaml
+  kind: answer
+  tracks: [combinatorics]
+  level: 3
+  rating: 1375
+  techniques: [recurrences, telescoping]
   ladderOnly: true

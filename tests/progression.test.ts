@@ -171,14 +171,21 @@ describe("proof gate", () => {
 // Spec: knowledge -> technique card and a level-1 ladder problem; recognition -> extra recall cards;
 // execution -> a proof rewrite the next day; triage -> more timed packets.
 describe("miss-type responses", () => {
-  it("queues the technique's first ladder problem after a knowledge miss, until it is attempted", () => {
-    const log = new Log();
+  it("queues the technique's first reached ladder problem after a knowledge miss, until it is attempted", () => {
+    const log = new Log().placeAt(2);
     log.attempt("own-alg-03", { outcome: "read-solution", minutes: 40, missType: "knowledge" });
     const f = log.state().followups;
     expect(f).toHaveLength(1);
-    expect(f[0]).toMatchObject({ kind: "knowledge", problemId: "own-proof-04", techniqueIds: ["am-gm"], dueDay: "2026-12-07" });
+    expect(f[0]).toMatchObject({ kind: "knowledge", problemId: "own-proof-04", techniqueIds: ["am-gm"] });
     log.attempt("own-proof-04", { selfGrade: 7 });
     expect(log.state().followups).toEqual([]);
+  });
+
+  // Source: PUT-30's review: the knowledge-miss path uses the lesson's eligibility, so it never queues a problem on a level that is still locked.
+  it("queues no ladder problem whose level node is still locked", () => {
+    const log = new Log();
+    log.attempt("own-alg-03", { outcome: "read-solution", minutes: 40, missType: "knowledge" });
+    expect(log.state().followups[0]).toMatchObject({ kind: "knowledge", problemId: null });
   });
 
   it("lets a knowledge follow-up with no ladder problem lapse the day after it was due", () => {

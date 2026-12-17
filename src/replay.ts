@@ -1,7 +1,7 @@
 import { type Grade } from "ts-fsrs";
 import { addCard, scheduler } from "./cards.ts";
 import { nextPlacementProblem } from "./placement.ts";
-import { creditAttempt, emptySkills, evaluateSkills, placeSolved, techniqueCardId } from "./skills.ts";
+import { creditAttempt, emptySkills, evaluateSkills, offerable, placeSolved, problemReached, techniqueCardId } from "./skills.ts";
 import { checkProblem, nodeKey, resolveProblem, ABSENT_NODES, type Content, type Problem } from "./content.ts";
 import { examOffer, examOnTime, examPerformance, examProblemScore, paperOf } from "./exams.ts";
 import { addDays, dayAtOffset, dayOf, daysBetween, offsetMinutes } from "./dates.ts";
@@ -316,7 +316,7 @@ function onFinish(s: State, e: EventOf<"attempt.finished">): void {
   if (a.mode === "exam") return finishExamAttempt(s, a, problem, e);
 
   if (e.outcome === "parked") {
-    s.parked.push({ problemId: a.problemId, since: day, returnOn: addDays(day, PARKED_DAYS) });
+    if (offerable(problem)) s.parked.push({ problemId: a.problemId, since: day, returnOn: addDays(day, PARKED_DAYS) });
     return;
   }
 
@@ -338,7 +338,7 @@ function onFinish(s: State, e: EventOf<"attempt.finished">): void {
 
   if (e.outcome === "solved" && a.hints === 0) {
     s.resolveQueue = s.resolveQueue.filter((r) => r.problemId !== a.problemId);
-  } else {
+  } else if (offerable(problem)) {
     s.resolveQueue.push({ problemId: a.problemId, dueDay: addDays(day, RESOLVE_DAYS), fromAttempt: a.id });
   }
 
@@ -474,7 +474,7 @@ function missResponse(s: State, a: AttemptRecord, p: Problem, miss: NonNullable<
       let ladderProblem: string | null = null;
       for (const tid of p.techniques) {
         const t = s.content.techniques.find((x) => x.id === tid);
-        const pick = t?.ladder.apply.find((id) => id !== p.id && s.catalog[id]);
+        const pick = t?.ladder.apply.find((id) => id !== p.id && s.catalog[id] && problemReached(s, s.catalog[id] as Problem));
         if (pick) {
           ladderProblem = pick;
           break;
@@ -490,7 +490,7 @@ function missResponse(s: State, a: AttemptRecord, p: Problem, miss: NonNullable<
       }
       return;
     case "execution":
-      s.followups.push({ id: `rewrite:${a.id}`, kind: "rewrite", problemId: p.id, techniqueIds: [], dueDay: addDays(day, 1), fromAttempt: a.id });
+      if (offerable(p)) s.followups.push({ id: `rewrite:${a.id}`, kind: "rewrite", problemId: p.id, techniqueIds: [], dueDay: addDays(day, 1), fromAttempt: a.id });
       return;
     case "triage":
       s.followups.push({ id: `timed-packet:${a.id}`, kind: "timed-packet", problemId: null, techniqueIds: [], dueDay: addDays(day, 1), fromAttempt: a.id });

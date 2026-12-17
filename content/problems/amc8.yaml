@@ -394,7 +394,7 @@ problems:
   loh:
     rating: 870
     read: '2026-12-16'
-  techniques: []
+  techniques: [inclusion-exclusion]
   solutionUrl: https://artofproblemsolving.com/wiki/index.php/2011_AMC_8_Problems/Problem_6
   hints:
   - Everyone owns a car or a motorcycle, so each adult falls in exactly one of a few groups.

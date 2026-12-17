@@ -10,8 +10,10 @@ import { loadContent, type Content } from "../src/content.ts";
 export function graphContent(): Content {
   const files = bundledContentFiles();
   const key = Object.keys(files).find((k) => k.endsWith("techniques.yaml")) as string;
-  const doc = parse(files[key] as string) as { techniques: { id: string; prerequisites?: string[]; ladder: { apply: string[]; choose: string[] }}[] };
+  const doc = parse(files[key] as string) as { techniques: { id: string; level?: number; prerequisites?: string[]; ladder: { apply: string[]; choose: string[] }}[] };
   for (const t of doc.techniques) {
+    // The shipped ladders hold no level 1-2 exercise for these two, so the fixture teaches them at level 2 with its own.
+    if (t.id === "am-gm" || t.id === "smoothing") (t as { level?: number }).level = 2;
     if (t.id === "am-gm") {
       t.ladder.apply = ["own-fx-1", "own-fx-2"];
       t.ladder.choose = ["own-fx-1"];

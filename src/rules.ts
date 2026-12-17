@@ -31,7 +31,7 @@ export const SOURCE_PREFIX: Record<Source, string> = {
   aops2: "aops2-",
   omar: "omar-",
   own: "own-",
-  retired: "own-",
+  retired: "",
 };
 
 export const MISS_TYPES = ["knowledge", "recognition", "execution", "triage"] as const;
