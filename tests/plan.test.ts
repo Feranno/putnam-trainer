@@ -39,7 +39,6 @@ describe("today's plan targets the solve-chance band", () => {
     expect(s?.reason.code).toBe("stretch");
   });
 
-  // Captain's choice on the stretch budget: an in-band stretch that cannot fit the day is shown as optional extra practice.
   it("shows an in-band stretch that does not fit the day as optional extra practice outside the minute budget", () => {
     const tight = { ...state.settings, weeklyHours: 3 }; // a 30-minute day: the 30-minute frontier fills it
     const p = plan(state, "2026-12-10", tight);
@@ -49,7 +48,7 @@ describe("today's plan targets the solve-chance band", () => {
     expect(s?.reason.expected).toBeGreaterThanOrEqual(0.35);
     expect(s?.reason.expected).toBeLessThanOrEqual(0.5);
     expect(s?.reason.track).not.toBe(frontier(p.items)?.reason.track);
-    expect(p.items.filter((i) => !i.optional).map((i) => i.kind)).toEqual(["recall", "frontier"]); // the required plan is unchanged
+    expect(p.items.filter((i) => !i.optional).map((i) => i.kind)).toEqual(["recall", "frontier"]);
     expect(plan(state, "2026-12-09", tight).items.some((i) => i.kind === "stretch")).toBe(false); // not a stretch day
   });
 

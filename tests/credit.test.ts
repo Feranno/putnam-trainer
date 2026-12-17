@@ -421,3 +421,30 @@ describe("frontier rotation under a tight budget", () => {
     expect(f?.minutes).toBe(30);
   });
 });
+
+// Captain's choice "optional-extra" on the stretch budget (SCR-105: 60-75 minute days, a 45-minute level 4 Putnam stretch).
+describe("a 45-minute Putnam stretch against the day's minutes", () => {
+  const log = (): Log => {
+    const l = new Log().settings({ startRatings: { algebra: 1900 } }).openProofGate();
+    for (const n of [1, 2, 3]) l.addProblem({ id: `own-l3-${n}`, label: `L3 ${n}`, tracks: ["algebra"], level: 3, rating: 1700 });
+    for (const id of ["own-l3-1", "own-l3-2", "own-l3-3"]) l.attempt(id, { minutes: 15 });
+    const r = l.state().ratings.algebra.rating;
+    l.addProblem({ id: "putnam-2014-a1", source: "putnam", label: "P", kind: "proof", tracks: ["algebra"], level: 4, rating: Math.round(r + 30) });
+    l.day("2026-12-30");
+    return l;
+  };
+  const stretchOn = (hours: number) => {
+    const s = log().state();
+    return plan(s, "2026-12-30", { ...s.settings, weeklyHours: hours }).items.find((i) => i.kind === "stretch");
+  };
+
+  it("is optional and unbudgeted on a 60-minute day that holds a 20-minute frontier but not 65 minutes", () => {
+    expect(stretchOn(6)).toMatchObject({ problemId: "putnam-2014-a1", minutes: 45, optional: true });
+  });
+
+  it("stays a budgeted item on a 75-minute day that holds the frontier and the stretch", () => {
+    const item = stretchOn(20);
+    expect(item).toMatchObject({ problemId: "putnam-2014-a1", minutes: 45 });
+    expect(item?.optional).toBeUndefined();
+  });
+});
