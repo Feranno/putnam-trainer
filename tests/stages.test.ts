@@ -4,7 +4,7 @@ import { Log } from "./helpers.ts";
 
 // Intent (PUT-19, chosen by the captain): the four Naruto scenes are an achievement system unlocked by milestones the
 // kernel already computes: the bell test from the start, the Chunin Exams at the four-proof gate, the Valley of the
-// End at the line into Putnam L4, and Hokage Rock at L6 mastery.
+// End at the line into the Putnam levels (L7), and Hokage Rock at L9 mastery.
 
 const unlocked = (log: Log): string[] => stagesOf(log.state()).filter((s) => s.unlocked).map((s) => s.id);
 
@@ -36,28 +36,25 @@ describe("stages follow the kernel's milestones", () => {
     expect(unlocked(log)).toEqual(["bell", "chunin"]);
   });
 
-  it("opens the Valley of the End when a level-4 node opens: gate open and three solves in the L3 node to its left", () => {
-    const log = new Log().openProofGate();
-    solveAt(log, 3, 1700, 3, "a");
+  it("opens the Valley of the End when a level-7 node opens: gate open and three solves in the L6 node to its left", () => {
+    const log = new Log().openProofGate().placeAt(6);
+    solveAt(log, 6, 1750, 3, "a");
     expect(unlocked(log)).toEqual(["bell", "chunin", "valley"]);
   });
 
-  it("keeps the Valley of the End closed with three L3 solves but a closed gate", () => {
-    const log = new Log();
-    solveAt(log, 3, 1700, 3, "a");
+  it("keeps the Valley of the End closed with three L6 solves but a closed gate", () => {
+    const log = new Log().placeAt(6);
+    solveAt(log, 6, 1750, 3, "a");
     expect(unlocked(log)).toEqual(["bell"]);
   });
 
-  it("opens Hokage Rock only when a level-6 node is passed: five solves and the rating threshold", () => {
-    const log = new Log().settings({ startRatings: { algebra: 2300 } }).openProofGate();
-    solveAt(log, 3, 1700, 3, "a");
-    solveAt(log, 4, 1900, 3, "a");
-    solveAt(log, 5, 2100, 3, "a");
-    solveAt(log, 6, 2200, 4, "a");
+  it("opens Hokage Rock only when a level-9 node is passed: five solves and the rating threshold", () => {
+    const log = new Log().settings({ startRatings: { algebra: 2300 } }).openProofGate().placeAt(9);
+    solveAt(log, 9, 2200, 3, "a");
     const before = stagesOf(log.state()).find((s) => s.id === "hokage");
     expect(before?.unlocked).toBe(false);
-    expect(before?.detail).toBe("The best level-6 node has 4 of 5 solves and also needs its rating threshold.");
-    solveAt(log, 6, 2200, 1, "b");
+    expect(before?.detail).toBe("The best level-9 node has 4 of 5 solves and also needs its rating threshold.");
+    solveAt(log, 9, 2200, 1, "b");
     expect(unlocked(log)).toEqual(["bell", "chunin", "valley", "hokage"]);
   });
 });

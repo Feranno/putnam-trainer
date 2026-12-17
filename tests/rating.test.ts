@@ -107,14 +107,15 @@ describe("outcome scores", () => {
   });
 });
 
-// Spec: hints unlock after 10 minutes at L1-L2, 15 at L3, 30 at L4+; the solution link at twice that.
+// Spec: hints unlock after 10 minutes at L1-L3, 15 at L4-L6, 30 at L7-L9; the solution link at twice that.
 describe("hint timing", () => {
   it.each([
     [1, 10],
-    [2, 10],
-    [3, 15],
-    [4, 30],
-    [6, 30],
+    [3, 10],
+    [4, 15],
+    [6, 15],
+    [7, 30],
+    [9, 30],
   ])("level %i unlocks hints at %i minutes and the solution at twice that", (level, minutes) => {
     expect(hintUnlockMinutes(level)).toBe(minutes);
     expect(solutionUnlockMinutes(level)).toBe(2 * minutes);

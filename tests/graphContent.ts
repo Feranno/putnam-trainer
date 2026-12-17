@@ -23,8 +23,8 @@ export function graphContent(): Content {
   const fx = {
     source: "own",
     problems: [
-      { id: "own-fx-1", source: "own", label: "Sum of a number and its reciprocal", where: "test", kind: "answer", answer: "2", tracks: ["algebra"], level: 1, rating: 1200, techniques: ["am-gm"], statement: "For $x>0$, find the minimum of $x + 1/x$.", hints: ["Compare $x$ and $1/x$.", "Use $(\\sqrt x - 1/\\sqrt x)^2 \\ge 0$.", "Equality at $x=1$."] },
-      { id: "own-fx-2", source: "own", label: "Sum of two squares and a product", where: "test", kind: "answer", answer: "4", tracks: ["algebra"], level: 1, rating: 1220, techniques: ["am-gm"], statement: "For $a,b>0$ with $ab=4$, find the minimum of $a+b$." },
+      { id: "own-fx-1", source: "own", label: "Sum of a number and its reciprocal", where: "test", kind: "answer", answer: "2", tracks: ["algebra"], level: 1, rating: 1000, techniques: ["am-gm"], statement: "For $x>0$, find the minimum of $x + 1/x$.", hints: ["Compare $x$ and $1/x$.", "Use $(\\sqrt x - 1/\\sqrt x)^2 \\ge 0$.", "Equality at $x=1$."] },
+      { id: "own-fx-2", source: "own", label: "Sum of two squares and a product", where: "test", kind: "answer", answer: "4", tracks: ["algebra"], level: 1, rating: 1020, techniques: ["am-gm"], statement: "For $a,b>0$ with $ab=4$, find the minimum of $a+b$." },
     ],
   };
   files["/content/problems/fixture.yaml"] = stringify(fx);

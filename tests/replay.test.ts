@@ -141,13 +141,14 @@ describe("milestones carry progress", () => {
 });
 
 describe("placement", () => {
-  it("opens start nodes at the highest level solved in the placement packet, keeping analysis at L3", () => {
+  it("opens start nodes at the highest level solved in the placement packet, keeping analysis and linear algebra at L5", () => {
     const s = week2State();
     expect(s.placement.done).toBe(true);
     expect(s.placement.problemIds).toHaveLength(8);
     expect(s.placement.results).toHaveLength(8);
-    expect(s.placement.startNodes).toEqual({ algebra: 2, "number-theory": 2, combinatorics: 2, geometry: 2, analysis: 3, "linear-algebra": 3 });
-    expect(s.nodes.find((n) => n.track === "geometry" && n.level === 2)?.status).toBe("unlocked");
+    expect(s.placement.startNodes).toEqual({ algebra: 3, "number-theory": 3, combinatorics: 3, geometry: 3, analysis: 5, "linear-algebra": 5 });
+    expect(s.nodes.find((n) => n.track === "geometry" && n.level === 3)?.status).toBe("unlocked");
+    expect(s.nodes.find((n) => n.track === "geometry" && n.level === 4)?.status).toBe("locked");
   });
 
   it("stays open until the packet finishes", () => {

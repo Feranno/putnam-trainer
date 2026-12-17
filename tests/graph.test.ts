@@ -20,6 +20,7 @@ const tech = (id: string, tracks: Track[], prerequisites: string[], apply: strin
   trigger: "Notice the structure, then apply the technique.",
   tracks,
   prerequisites,
+  level: 1,
   ladder: { apply, choose, combine: [], hidden: [] },
   sources: [],
 });
@@ -32,6 +33,7 @@ function graph(): Content {
   const c = bundled();
   return {
     roadmap: c.roadmap,
+    exams: [],
     techniques: [
       tech("t-base", ["algebra"], [], ["own-base-1", "own-base-2", "own-base-3"], ["own-qbase-1"]),
       tech("t-mid", ["algebra"], ["t-base"], ["own-mid-1", "own-mid-2"], ["own-qmid-1"]),
@@ -79,7 +81,7 @@ describe("K1: prerequisites in content", () => {
     }
     return "";
   };
-  const t = (id: string, pre: string) => `  - id: ${id}\n    name: ${id}\n    trigger: "Notice the structure, then apply it."\n    tracks: [algebra]\n    prerequisites: [${pre}]\n    ladder: {apply: [], choose: [], combine: [], hidden: []}\n`;
+  const t = (id: string, pre: string) => `  - id: ${id}\n    name: ${id}\n    trigger: "Notice the structure, then apply it."\n    tracks: [algebra]\n    level: 1\n    prerequisites: [${pre}]\n    ladder: {apply: [], choose: [], combine: [], hidden: []}\n`;
 
   it("defaults prerequisites to none and accepts an example", () => {
     const c = loadContent(bundledContentFiles());
@@ -179,6 +181,7 @@ describe("K3: the prerequisites-first planner", () => {
     const log = new Log();
     for (const id of ["own-base", "own-mid", "own-comb"]) twice(log, id);
     twice(log, "own-nt"); // t-nt is taught today; t-nt2 shares its track
+    log.settings({ dailyXpGoal: 90 }); // the 45-minute default day has no room left for a lesson beside the due reviews
     const lessonToday = plan(st(log), "2026-12-07").items.find((i) => i.kind === "lesson");
     expect(lessonToday).toBeUndefined();
     expect(plan(st(log), "2026-12-08").items.find((i) => i.kind === "lesson")?.techniqueIds).toEqual(["t-nt2"]);
@@ -300,7 +303,7 @@ describe("K6: xpOf", () => {
     expect(a).toBeTruthy();
     expect(xpOf(st(log)).total).toBeCloseTo(before + 0.25, 10);
   });
-  it("totals per program week, shows quiet weeks as 0, and sets the goal to weeklyHours x 60", () => {
+  it("totals per program week, shows quiet weeks as 0, and sets the goal to seven days of the daily XP goal (a 5-hour week gives 50 a day)", () => {
     const log = new Log("2026-12-07"); // a Monday: week 1
     log.attempt("own-nt-3", { minutes: 20 });
     log.day("2026-12-28"); // week 4
@@ -308,7 +311,7 @@ describe("K6: xpOf", () => {
     log.settings({ weeklyHours: 5 });
     const x = xpOf(st(log));
     expect(x.weeks.map((w) => [w.week, Math.round(w.xp)])).toEqual([[1, 10], [2, 0], [3, 0], [4, 10]]);
-    expect(x.goal).toBe(300);
+    expect(x.goal).toBe(350);
   });
 });
 

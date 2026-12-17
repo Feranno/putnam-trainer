@@ -213,8 +213,8 @@ describe("the roadmap and Today share their steps", () => {
   });
 
   it("gives a locked level the unlock condition and its past problems once it is open", async () => {
-    h = await mount({ text: gateLog(), hash: "#/map?cell=algebra:4" });
-    expect(h.text()).toContain("It needs 3 solves in L3 Genin: 0 so far.");
+    h = await mount({ text: gateLog(), content: graphContent(), hash: "#/map?cell=algebra:5" });
+    expect(h.text()).toContain("It needs 3 solves in L4 Chūnin: 0 so far.");
     await h.go("#/map?cell=algebra:1");
     expect(h.text()).toContain("Any problem here can be started, new or old.");
     await h.click("Start");
@@ -615,7 +615,7 @@ describe("a proof too large to store", () => {
 
 describe("one next step for a missing prerequisite", () => {
   it("makes the graph name the lesson Today lists", async () => {
-    h = await mount({ text: log().text(), content: graphContent(), hash: "#/graph?node=smoothing" });
+    h = await mount({ text: log().placeAt(2).text(), content: graphContent(), hash: "#/graph?node=smoothing" });
     const lesson = model.value!.plan.items.find((i) => i.kind === "lesson")!;
     expect(lesson.techniqueIds).toEqual(["am-gm"]);
     expect(h.text()).toContain("It is on Today's list");
@@ -734,7 +734,7 @@ describe("a triage problem begun in time and finished late", () => {
 describe("the graph opens what Today's planned item opens", () => {
   const item = (kind: string, extra: Record<string, unknown>) => ({ kind, minutes: 15, reason: { code: "miss-response", expected: null, track: null, detail: "" }, ...extra });
   const base = async (): Promise<{ state: import("../src/state.ts").State; plan: import("../src/plan.ts").TodayPlan }> => {
-    h = await mount({ text: log().text(), content: graphContent(), hash: "#/graph?node=smoothing" });
+    h = await mount({ text: log().placeAt(2).text(), content: graphContent(), hash: "#/graph?node=smoothing" });
     return { state: model.value!.loaded.state, plan: model.value!.plan };
   };
 
@@ -847,7 +847,7 @@ describe("a triage packet counts only its own work", () => {
 
 describe("the graph opens the lesson Today opens for a multi-technique follow-up", () => {
   it("opens the item's first technique even when a later one is the node's prerequisite", async () => {
-    h = await mount({ text: log().text(), content: graphContent(), hash: "#/graph?node=smoothing" });
+    h = await mount({ text: log().placeAt(2).text(), content: graphContent(), hash: "#/graph?node=smoothing" });
     const { state, plan } = { state: model.value!.loaded.state, plan: model.value!.plan };
     const it = { kind: "knowledge", minutes: 15, reason: { code: "miss-response", expected: null, track: null, detail: "" }, techniqueIds: ["cauchy", "am-gm"] };
     const step = nextStep(state, "smoothing", { ...plan, items: [it] as never });

@@ -8,137 +8,157 @@ const node = (s: State, track: string, level: number) => {
   return n;
 };
 
-// Level-1 algebra problems, each rated 1150-1225 so a clean solve at the default 1300 rating is easy.
-const addL1Algebra = (log: Log, n: number): string[] => {
+// Level-n algebra problems rated at the centre of the level's window, so a clean solve earns a full score at the start rating.
+const addAlgebra = (log: Log, level: number, n: number, kind: "answer" | "proof" = "answer"): string[] => {
   const ids: string[] = [];
   for (let i = 1; i <= n; i++) {
-    const id = `own-extra-a${i}`;
+    const id = `own-extra-${kind}-l${level}-${i}`;
     ids.push(id);
-    log.addProblem({ id, label: `Extra algebra ${i}`, tracks: ["algebra"], level: 1, rating: 1150 });
+    log.addProblem({ id, label: `Extra algebra L${level} ${i}`, tracks: ["algebra"], level, rating: 1000 + 150 * (level - 1), kind });
   }
   return ids;
 };
 
-// Spec: "Unlock: three solves scoring 0.6 or more in the node to the left."
+// The beginner start: every core track at 1000 with level 1 open and no placement.
+const beginner = (): Log => new Log().settings({ experience: "none" });
+
+// Spec: "Unlock: three solves scoring 0.6 or more in the node to the left." Even levels also need their hat (tests/ladder.test.ts).
 describe("unlock", () => {
   it("opens the next node on the third solve scoring 0.6, not the second", () => {
-    const log = new Log();
-    log.attempt("own-alg-01");
-    log.attempt("own-proof-01", { selfGrade: 9 });
-    expect(node(log.state(), "algebra", 2).status).toBe("locked");
-    expect(node(log.state(), "algebra", 2).blockedBy).toBe("left-node");
-    log.attempt("own-proof-04", { selfGrade: 6 }); // exactly 0.6 counts
+    const log = new Log().placeAt(2); // algebra L2 is open with one placement solve; L3 needs no hat
+    const [a, b] = addAlgebra(log, 2, 1).concat(addAlgebra(log, 2, 1, "proof")) as [string, string];
+    log.attempt(a);
+    expect(node(log.state(), "algebra", 3).status).toBe("locked");
+    expect(node(log.state(), "algebra", 3).blockedBy).toBe("left-node");
+    expect(node(log.state(), "algebra", 2).solves).toBe(2);
+    log.attempt(b, { selfGrade: 6 }); // exactly 0.6 counts
     const s = log.state();
-    expect(node(s, "algebra", 1).solves).toBe(3);
-    expect(node(s, "algebra", 2).status).toBe("unlocked");
+    expect(node(s, "algebra", 2).solves).toBe(3);
+    expect(node(s, "algebra", 3).status).toBe("unlocked");
+  });
+
+  it("blocks an even level on its hat once the three solves are in", () => {
+    const log = beginner();
+    const ids = addAlgebra(log, 1, 2).concat(addAlgebra(log, 1, 1, "proof"));
+    for (const id of ids) log.attempt(id, { selfGrade: 6 });
+    const n = node(log.state(), "algebra", 2);
+    expect(node(log.state(), "algebra", 1).solves).toBe(3);
+    expect([n.status, n.blockedBy]).toEqual(["locked", "hat"]);
   });
 
   it("does not count a 0.4 solve, a read solution, a parked attempt, or one problem solved three times", () => {
-    const log = new Log();
-    log.attempt("own-alg-01");
-    log.attempt("own-proof-01", { selfGrade: 5 });
-    log.attempt("own-proof-04", { selfGrade: 9, outcome: "read-solution" });
-    log.attempt("own-alg-01");
-    log.attempt("own-alg-01");
+    const log = beginner();
+    const [a1, a2, a3] = addAlgebra(log, 1, 3) as [string, string, string];
+    const [p1] = addAlgebra(log, 1, 1, "proof") as [string];
+    log.attempt(a1);
+    log.attempt(p1, { selfGrade: 5 });
+    log.attempt(a2, { outcome: "read-solution", minutes: 25 });
+    log.attempt(a3, { outcome: "parked", minutes: 25 });
+    log.attempt(a1);
+    log.attempt(a1);
     const s = log.state();
     expect(node(s, "algebra", 1).solves).toBe(1);
     expect(node(s, "algebra", 2).status).toBe("locked");
   });
 
   it("counts a hinted solve at H3 (0.4) as no solve, and an H2 solve (0.6) as one", () => {
-    const log = new Log();
-    log.attempt("own-alg-01", { hints: [[1, 10], [2, 11], [3, 12]], minutes: 15 });
-    log.attempt("own-proof-01", { selfGrade: 9 });
-    log.attempt("own-proof-04", { selfGrade: 9 });
+    const log = beginner();
+    const [a1, a2, a3] = addAlgebra(log, 1, 3) as [string, string, string];
+    log.attempt(a1, { hints: [[1, 10], [2, 11], [3, 12]], minutes: 15 });
+    log.attempt(a2);
+    log.attempt(a3);
     expect(node(log.state(), "algebra", 1).solves).toBe(2);
-    log.attempt("own-alg-01", { hints: [[1, 10], [2, 11]], minutes: 15 });
+    log.attempt(a1, { hints: [[1, 10], [2, 11]], minutes: 15 });
     expect(node(log.state(), "algebra", 1).solves).toBe(3);
   });
 
-  it("starts analysis and linear algebra at L3 and marks L1-L2 of both absent", () => {
+  it("opens analysis and linear algebra only at level 5, leaving levels 1-4 of both absent", () => {
     const s = new Log().state();
     expect(s.nodes.filter((n) => n.status === "absent").map((n) => `${n.track}:${n.level}`)).toEqual([
       "analysis:1",
       "analysis:2",
+      "analysis:3",
+      "analysis:4",
       "linear-algebra:1",
       "linear-algebra:2",
+      "linear-algebra:3",
+      "linear-algebra:4",
     ]);
-    expect(node(s, "analysis", 3).status).toBe("unlocked");
-    expect(node(s, "linear-algebra", 3).status).toBe("unlocked");
+    expect(node(s, "analysis", 5)).toMatchObject({ status: "locked", blockedBy: "core-level-5" });
+    expect(node(s, "linear-algebra", 5)).toMatchObject({ status: "locked", blockedBy: "core-level-5" });
     expect(node(s, "algebra", 1).status).toBe("unlocked");
-    expect(node(s, "algebra", 3).status).toBe("locked");
+    expect(node(s, "algebra", 2).status).toBe("locked");
   });
 
   it("keeps a node unlocked once earned", () => {
-    const log = new Log();
-    log.attempt("own-alg-01");
-    log.attempt("own-proof-01", { selfGrade: 9 });
-    log.attempt("own-proof-04", { selfGrade: 9 });
-    for (let i = 0; i < 5; i++) log.attempt("own-alg-02", { outcome: "read-solution", minutes: 25 });
-    expect(node(log.state(), "algebra", 2).status).toBe("unlocked");
+    const log = new Log().placeAt(2);
+    const ids = addAlgebra(log, 2, 2);
+    for (const id of ids) log.attempt(id);
+    expect(node(log.state(), "algebra", 3).status).toBe("unlocked");
+    const [hard] = addAlgebra(log, 3, 1) as [string];
+    for (let i = 0; i < 5; i++) log.attempt(hard, { outcome: "read-solution", minutes: 25 });
+    expect(node(log.state(), "algebra", 3).status).toBe("unlocked");
   });
 });
 
 // Spec: "Pass: track rating at or above the level threshold and five solves."
 describe("pass", () => {
-  it("passes level 1 on the fifth solve with a rating at or above 1150", () => {
-    const log = new Log();
-    const extra = addL1Algebra(log, 2);
-    for (const p of ["own-alg-01", "own-proof-01", "own-proof-04", ...extra.slice(0, 1)]) log.attempt(p, { selfGrade: 9 });
+  it("passes level 1 on the fifth solve with a rating at or above 1075", () => {
+    const log = beginner();
+    const ids = addAlgebra(log, 1, 5);
+    for (const id of ids.slice(0, 4)) log.attempt(id);
     expect(node(log.state(), "algebra", 1).status).toBe("unlocked");
-    log.attempt(extra[1] as string);
+    log.attempt(ids[4] as string);
     const s = log.state();
     expect(node(s, "algebra", 1).solves).toBe(5);
-    expect(s.ratings.algebra.rating).toBeGreaterThanOrEqual(1150);
+    expect(s.ratings.algebra.rating).toBeGreaterThanOrEqual(1075);
     expect(node(s, "algebra", 1).status).toBe("passed");
   });
 
   it("holds at unlocked with five solves while the rating is below the threshold", () => {
-    const log = new Log();
-    log.settings({ startRatings: { algebra: 1000 } });
-    const extra = addL1Algebra(log, 2);
-    for (const p of ["own-alg-01", "own-proof-01", "own-proof-04", ...extra]) {
-      // H2 solves score 0.6: five solves, but each moves a 1000 rating only a few points
-      log.attempt(p, p.startsWith("own-proof") ? { selfGrade: 6 } : { hints: [[1, 10], [2, 11]], minutes: 15 });
-    }
+    const log = beginner();
+    const ids = addAlgebra(log, 1, 5);
+    // H2 solves score 0.6: five solves, but each moves a 1000 rating only a few points
+    for (const id of ids) log.attempt(id, { hints: [[1, 10], [2, 11]], minutes: 15 });
     const s = log.state();
     expect(node(s, "algebra", 1).solves).toBe(5);
-    expect(s.ratings.algebra.rating).toBeLessThan(1150);
+    expect(s.ratings.algebra.rating).toBeLessThan(1075);
     expect(node(s, "algebra", 1).status).toBe("unlocked");
   });
 });
 
-// Spec: "L4 needs the proof gate: four written proofs self-graded 8 or more."
+// Spec: "L7 needs the proof gate: four written proofs self-graded 8 or more."
 describe("proof gate", () => {
-  const solveL3Algebra = (log: Log): void => {
-    for (let i = 1; i <= 3; i++) log.addProblem({ id: `own-extra-l3-${i}`, label: `L3 ${i}`, tracks: ["algebra"], level: 3, rating: 1650 });
-    for (let i = 1; i <= 3; i++) log.attempt(`own-extra-l3-${i}`, { minutes: 30 });
+  const solveL6Algebra = (log: Log): void => {
+    log.placeAt(6); // opens L6 with no hat, with one placement solve
+    const ids = addAlgebra(log, 6, 2);
+    for (const id of ids) log.attempt(id, { minutes: 40 });
   };
 
-  it("keeps level 4 locked behind the gate even with three level-3 solves", () => {
+  it("keeps level 7 locked behind the gate even with three level-6 solves", () => {
     const log = new Log();
-    solveL3Algebra(log);
+    solveL6Algebra(log);
     const s = log.state();
-    expect(node(s, "algebra", 3).solves).toBe(3);
-    expect(node(s, "algebra", 4).status).toBe("locked");
-    expect(node(s, "algebra", 4).blockedBy).toBe("proof-gate");
+    expect(node(s, "algebra", 6).solves).toBe(3);
+    expect(node(s, "algebra", 7).status).toBe("locked");
+    expect(node(s, "algebra", 7).blockedBy).toBe("proof-gate");
     expect(s.proofGate).toMatchObject({ have: 0, need: 4, open: false });
   });
 
   it("opens on the fourth proof graded 8 or more and not on three", () => {
     const log = new Log();
-    solveL3Algebra(log);
+    solveL6Algebra(log);
     log.attempt("own-proof-01", { selfGrade: 9 });
     log.attempt("own-proof-02", { selfGrade: 8 });
     log.attempt("own-proof-03", { selfGrade: 7.9 });
     expect(log.state().proofGate).toMatchObject({ have: 2, open: false });
     log.attempt("own-proof-04", { selfGrade: 10 });
     expect(log.state().proofGate).toMatchObject({ have: 3, open: false });
-    expect(node(log.state(), "algebra", 4).status).toBe("locked");
+    expect(node(log.state(), "algebra", 7).status).toBe("locked");
     log.attempt("own-proof-03", { selfGrade: 8 }); // the rewrite lifts its best grade
     const s = log.state();
     expect(s.proofGate).toMatchObject({ have: 4, open: true });
-    expect(node(s, "algebra", 4).status).toBe("unlocked");
+    expect(node(s, "algebra", 7).status).toBe("unlocked");
   });
 
   it("counts a proof once however often it is written", () => {

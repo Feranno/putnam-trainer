@@ -30,11 +30,14 @@ function withOpenAttempt(): { text: string; attemptId: string } {
 
 describe("start, hint, finish and journal", () => {
   it("starts the first planned problem with exactly one attempt.started and opens it with its hints still locked", async () => {
-    h = await mount({ text: "", hash: "#/today" });
+    // A beginner starts at 1000 with level 1 open; the shipped catalog has no level-1 problem until its content build, so one is added.
+    const l = log().settings({ experience: "none" });
+    l.addProblem({ id: "own-j-start", label: "First problem", tracks: ["algebra"], level: 1, rating: 950, answer: "1", statement: "One.", hints: ["a", "b", "c"], techniques: [] });
+    h = await mount({ text: l.text(), hash: "#/today" });
     // Today starts whichever task the plan lists first; the attempt it opens is the one on screen.
     const item = model.value!.plan.items.find((i) => i.kind === "frontier")!;
     await h.click("Start");
-    expect(h.store.events().map((e) => ({ type: e.type, problemId: e.problemId, mode: e.mode }))).toEqual([{ type: "attempt.started", problemId: item.problemId, mode: "learn" }]);
+    expect(h.store.events().slice(2).map((e) => ({ type: e.type, problemId: e.problemId, mode: e.mode }))).toEqual([{ type: "attempt.started", problemId: item.problemId, mode: "learn" }]);
     expect(location.hash).toMatch(/^#\/problem\//);
     expect(h.text()).toContain("Hints open after 10 working minutes");
   });

@@ -28,18 +28,21 @@ const errorsOf = (f: Record<string, string>): string => {
   return "";
 };
 
-// Spec: "roadmap of 36 track-by-level nodes with four absent"; "about 30 technique cards".
+// Spec: "nine levels on the AoPS ladder, 46 nodes: 36 core plus analysis and linear algebra at L5-L9"; "about 30 technique cards".
 describe("the committed content", () => {
   const c = loadContent(files());
 
-  it("has a 6 x 6 roadmap of 36 nodes with analysis and linear algebra absent at L1-L2", () => {
-    expect(c.roadmap.nodes).toHaveLength(36);
+  it("has a 6 x 9 roadmap of 46 nodes with analysis and linear algebra absent at L1-L4", () => {
+    expect(c.roadmap.nodes).toHaveLength(54);
+    expect(c.roadmap.nodes.filter((n) => !n.absent)).toHaveLength(46);
     expect(c.roadmap.tracks.map((t) => t.id)).toEqual([...TRACKS]);
-    expect(c.roadmap.nodes.filter((n) => n.absent).map((n) => `${n.track}:${n.level}`)).toEqual(["analysis:1", "analysis:2", "linear-algebra:1", "linear-algebra:2"]);
+    expect(c.roadmap.nodes.filter((n) => n.absent).map((n) => `${n.track}:${n.level}`)).toEqual([
+      "analysis:1", "analysis:2", "analysis:3", "analysis:4", "linear-algebra:1", "linear-algebra:2", "linear-algebra:3", "linear-algebra:4",
+    ]);
   });
 
   it("uses the spec's level thresholds", () => {
-    expect(c.roadmap.levels.map((l) => [l.level, l.threshold])).toEqual([[1, 1150], [2, 1300], [3, 1600], [4, 1900], [5, 2050], [6, 2200]]);
+    expect(c.roadmap.levels.map((l) => [l.level, l.threshold])).toEqual([[1, 1075], [2, 1225], [3, 1375], [4, 1525], [5, 1675], [6, 1825], [7, 1975], [8, 2125], [9, 2275]]);
   });
 
   it("has about thirty technique cards, each with a verb trigger and four ladder rungs", () => {
@@ -79,7 +82,7 @@ describe("content validation rejects, naming the problem", () => {
   });
 
   it("a rating outside its level's window", () => {
-    expect(errorsOf(mutated("own.yaml", "rating: 1350", "rating: 1700"))).toMatch(/own-alg-02: rating 1700 is outside level 2's window 1300-1600/);
+    expect(errorsOf(mutated("own.yaml", "rating: 1350", "rating: 1700"))).toMatch(/own-alg-02: prior 1700 is outside level 3's window 1225-1375/);
   });
 
   it("two hints where three are required", () => {
@@ -88,7 +91,7 @@ describe("content validation rejects, naming the problem", () => {
   });
 
   it("a problem in a track that has no node at its level", () => {
-    expect(errorsOf(mutated("own.yaml", /(id: own-ana-01[\s\S]*?level: )3/, "$12"))).toMatch(/analysis has no node at level 2/);
+    expect(errorsOf(mutated("own.yaml", /(id: own-ana-01[\s\S]*?level: )5/, "$14"))).toMatch(/own-ana-01: analysis has no node at level 4/);
   });
 
   it("an unknown technique on a problem and an unknown problem on a ladder", () => {

@@ -5,7 +5,7 @@ import type { State } from "../state.ts";
 import { clock } from "./clock.ts";
 import { go } from "./router.ts";
 
-export const BAND: Record<number, string> = { 1: "Genin", 2: "Genin", 3: "Genin", 4: "Chūnin", 5: "Chūnin", 6: "Jōnin" };
+export const BAND: Record<number, string> = { 1: "Genin", 2: "Genin", 3: "Chūnin", 4: "Chūnin", 5: "Jōnin", 6: "Jōnin", 7: "Kage", 8: "Kage", 9: "Kage" };
 export const levelWord = (l: number): string => `L${l} ${BAND[l] ?? ""}`.trim();
 
 export const TRACK_NAME: Record<string, string> = {

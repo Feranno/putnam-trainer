@@ -36,14 +36,16 @@ describe("contest problems", () => {
       expect(p.rating, p.id).toBeGreaterThanOrEqual(lo);
       expect(p.rating, p.id).toBeLessThanOrEqual(hi);
       expect(Math.abs(p.rating - (lo + ((n - from) * (hi - lo)) / (to - from))), p.id).toBeLessThanOrEqual(75 / 2 + 2.5);
-      expect(p.level, p.id).toBe(n <= 20 ? 1 : 2);
+      expect(p.rating, p.id).toBeLessThanOrEqual(LEVEL_RATING_WINDOW[p.level][1]);
+      expect(p.rating, p.id).toBeGreaterThanOrEqual(LEVEL_RATING_WINDOW[p.level][0]);
     }
     for (const p of bySource("aime")) {
       const n = Number(p.id.split("-").pop());
-      const [lo, hi, level] = n <= 5 ? [1075, 1300, 1] : n <= 10 ? [1375, 1600, 2] : [1600, 1825, 3];
+      const [lo, hi] = n <= 5 ? [1075, 1300] : n <= 10 ? [1375, 1600] : [1600, 1825];
       expect(p.rating, p.id).toBeGreaterThanOrEqual(lo);
       expect(p.rating, p.id).toBeLessThanOrEqual(hi);
-      expect(p.level, p.id).toBe(level);
+      expect(p.rating, p.id).toBeGreaterThanOrEqual(LEVEL_RATING_WINDOW[p.level][0]);
+      expect(p.rating, p.id).toBeLessThanOrEqual(LEVEL_RATING_WINDOW[p.level][1]);
     }
   });
 });
@@ -140,11 +142,14 @@ describe("roadmap content", () => {
     expect(shipped.roadmap.weeks.map((w) => w.week)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
   });
 
-  // Review finding: the set must reach level 1, since a placement that starts at level 2 cannot place a beginner.
-  it("names a 12-problem placement set of two per track that spans levels 1 to 3", () => {
+  // Review finding: the set must reach level 1, since a placement that starts at level 2 cannot place a beginner. It stops at
+  // level 6: level 7 waits behind the proof gate, so a placement can never open it.
+  it("names a 12-problem placement set of two per track that spans levels 1 to 6", () => {
     const set = shipped.roadmap.placement.map((id) => byId.get(id));
     expect(set).toHaveLength(12);
-    expect(new Set(set.map((p) => p?.level))).toEqual(new Set([1, 2, 3]));
+    const levels = set.map((p) => p?.level ?? 0);
+    expect(Math.min(...levels)).toBe(1);
+    expect(Math.max(...levels)).toBe(6);
     for (const t of TRACKS) expect(set.filter((p) => p?.tracks[0] === t), t).toHaveLength(2);
   });
 });
@@ -162,12 +167,12 @@ describe("free bridge practice", () => {
     }
   });
 
-  it("keeps ten or more own level 3 problems per bridge track outside the placement set", () => {
+  it("keeps ten or more own level 5-6 problems per bridge track outside the placement set", () => {
     for (const t of bridge) {
-      const free = shipped.problems.filter((p) => p.source === "own" && p.level === 3 && p.tracks.includes(t) && !placementIds.has(p.id));
+      const free = shipped.problems.filter((p) => p.source === "own" && (p.level === 5 || p.level === 6) && p.tracks.includes(t) && !placementIds.has(p.id));
       expect(free.length, t).toBeGreaterThanOrEqual(10);
       for (const p of free) {
-        expect(p.rating, p.id).toBeGreaterThanOrEqual(LEVEL_RATING_WINDOW[3][0]);
+        expect(p.rating, p.id).toBeGreaterThanOrEqual(LEVEL_RATING_WINDOW[5][0]);
         expect(p.statement, p.id).toBeTruthy();
         expect(p.answer, p.id).toBeTruthy();
         expect(p.hints, p.id).toHaveLength(3);
@@ -176,7 +181,7 @@ describe("free bridge practice", () => {
   });
 
   // PUT-7: placement must not use up the free practice before three distinct solves unlock level 4.
-  it.each(bridge)("a learner who solved the whole placement set still reaches three new %s solves and unlocks level 4", (track) => {
+  it.each(bridge)("a learner who solved the whole placement set still reaches a new %s solve and meets level 6's left-node rule", (track) => {
     const log = new Log();
     log.add("packet.started", { packetId: "pl", kind: "placement", problemIds: shipped.roadmap.placement });
     for (const id of shipped.roadmap.placement) log.attempt(id, { mode: "placement", minutes: 12 });
@@ -190,33 +195,36 @@ describe("free bridge practice", () => {
       const today = plan(s, date, { ...s.settings, weeklyHours: 20, trackFocus: [track] });
       // The learner opens the proof gate only through the proofs the planner offers.
       for (const proof of today.items.filter((x) => x.reason.code === "proof-gate")) if (proof.problemId) log.attempt(proof.problemId, { selfGrade: 8, minutes: 20 });
-      const frontier = today.items.find((x) => x.kind === "frontier" && x.reason.code !== "proof-gate");
-      if (frontier?.problemId && solved.length < 3) {
-        log.attempt(frontier.problemId, { minutes: 12 });
-        solved.push(frontier.problemId);
+      // The lift to 1600 puts the 1625-1675 bridge problems at about a 40-50% chance, so they arrive as stretch items, not frontier,
+      // and the planner rotates tracks: the learner follows every practice item it offers and counts the bridge ones.
+      for (const x of today.items.filter((i) => (i.kind === "frontier" || i.kind === "stretch") && i.reason.code !== "proof-gate" && i.problemId)) {
+        log.attempt(x.problemId as string, { minutes: 12 });
+        if (x.reason.track === track && solved.length < 3) solved.push(x.problemId as string);
       }
       day = new Date(day.getTime() + 86_400_000);
     }
     const s = replay(log.events, shipped);
     expect(s.issues).toEqual([]);
-    expect(solved).toHaveLength(3);
-    expect(new Set(solved).size).toBe(3);
+    // The placement set's two bridge solves count toward the node's three, so one new solve completes the rule.
+    expect(solved.length).toBeGreaterThanOrEqual(1);
+    expect(new Set(solved).size).toBe(solved.length);
     for (const id of solved) {
       expect(placementIds.has(id), id).toBe(false);
       expect(byId.get(id)?.tracks, id).toContain(track);
     }
-    expect(s.nodes.find((n) => n.track === track && n.level === 3)?.solves).toBeGreaterThanOrEqual(3);
-    expect(s.nodes.find((n) => n.track === track && n.level === 4)?.status).toBe("unlocked");
+    expect(s.nodes.find((n) => n.track === track && n.level === 5)?.solves).toBeGreaterThanOrEqual(3);
+    // Level 6 then waits only for its Jonin hat, never for the left node: the next step is the exam.
+    expect(s.nodes.find((n) => n.track === track && n.level === 6)).toMatchObject({ status: "locked", blockedBy: "hat" });
   });
 
-  it("starts the bridge ratings in the middle of level 3 after placement, so level 3 practice is in band", () => {
+  it("starts the bridge ratings at the middle of level 5 after placement, so level 5 practice is in band", () => {
     const log = new Log();
     log.add("packet.started", { packetId: "pl", kind: "placement", problemIds: shipped.roadmap.placement });
     for (const id of shipped.roadmap.placement) log.attempt(id, { mode: "placement", minutes: 12 });
     log.add("packet.finished", { packetId: "pl", minutes: 150 });
     const s = replay(log.events, shipped);
-    for (const t of bridge) expect(s.ratings[t].rating).toBeGreaterThanOrEqual(1712.5);
-    expect(priorRating(5.5)).toBe(1675);
+    for (const t of bridge) expect(s.ratings[t].rating).toBeGreaterThanOrEqual(priorRating(5));
+    expect(priorRating(5)).toBe(1600);
   });
 });
 

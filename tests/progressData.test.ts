@@ -8,8 +8,8 @@ import { Log, week2State } from "./helpers.ts";
 describe("transferByWeek", () => {
   it("counts only each problem's first attempt", () => {
     const log = new Log("2026-12-07");
-    log.addProblem({ id: "own-t-l1", label: "t1", tracks: ["algebra"], level: 1, rating: 1200 });
-    log.addProblem({ id: "own-t-l3", label: "t3", tracks: ["algebra"], level: 3, rating: 1700 });
+    log.addProblem({ id: "own-t-l1", label: "t1", tracks: ["algebra"], level: 1, rating: 1000 });
+    log.addProblem({ id: "own-t-l3", label: "t3", tracks: ["algebra"], level: 3, rating: 1300 });
     log.attempt("own-t-l1", { outcome: "partial", minutes: 20 });
     // Week 2: the same problem solved is a re-solve, so it does not count; the L3 problem is new.
     log.day("2026-12-15");

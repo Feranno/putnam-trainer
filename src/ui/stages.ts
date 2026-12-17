@@ -21,10 +21,10 @@ export interface Stage {
  */
 export function stagesOf(state: State): Stage[] {
   const level = (n: number) => state.nodes.filter((x) => x.level === n && x.status !== "absent");
-  const l4 = level(PROOF_GATE_LEVEL).filter((n) => n.status === "unlocked" || n.status === "passed");
-  const l6 = level(6);
-  const l6Passed = l6.filter((n) => n.status === "passed");
-  const l6Best = Math.max(0, ...l6.map((n) => n.solves));
+  const l7 = level(PROOF_GATE_LEVEL).filter((n) => n.status === "unlocked" || n.status === "passed");
+  const l9 = level(9);
+  const l9Passed = l9.filter((n) => n.status === "passed");
+  const l9Best = Math.max(0, ...l9.map((n) => n.solves));
   const gate = state.proofGate;
   return [
     {
@@ -48,20 +48,20 @@ export function stagesOf(state: State): Stage[] {
     {
       id: "valley",
       name: "Valley of the End",
-      milestone: "The line into Putnam L4: a level-4 node opens",
-      unlocked: l4.length > 0,
-      have: Math.min(l4.length, 1),
+      milestone: "The line into the Putnam levels: a level-7 node opens",
+      unlocked: l7.length > 0,
+      have: Math.min(l7.length, 1),
       need: 1,
-      detail: l4.length > 0 ? `${l4.length} level-4 node${l4.length === 1 ? " is" : "s are"} open.` : gate.open ? "The gate is open; a level-4 node still needs three solves in the L3 node to its left." : "Level 4 waits for the proof gate and three solves in the L3 node to its left.",
+      detail: l7.length > 0 ? `${l7.length} level-7 node${l7.length === 1 ? " is" : "s are"} open.` : gate.open ? "The gate is open; a level-7 node still needs three solves in the L6 node to its left." : "Level 7 waits for the proof gate and three solves in the L6 node to its left.",
     },
     {
       id: "hokage",
       name: "Hokage Rock",
-      milestone: "L6 mastery: a level-6 node passed",
-      unlocked: l6Passed.length > 0,
-      have: Math.min(l6Passed.length, 1),
+      milestone: "L9 mastery: a level-9 node passed",
+      unlocked: l9Passed.length > 0,
+      have: Math.min(l9Passed.length, 1),
       need: 1,
-      detail: l6Passed.length > 0 ? `${l6Passed.length} level-6 node${l6Passed.length === 1 ? " is" : "s are"} passed.` : `The best level-6 node has ${l6Best} of ${PASS_SOLVES} solves and also needs its rating threshold.`,
+      detail: l9Passed.length > 0 ? `${l9Passed.length} level-9 node${l9Passed.length === 1 ? " is" : "s are"} passed.` : `The best level-9 node has ${l9Best} of ${PASS_SOLVES} solves and also needs its rating threshold.`,
     },
   ];
 }

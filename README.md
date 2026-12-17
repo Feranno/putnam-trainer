@@ -7,7 +7,7 @@ app themed as the Konoha Field Manual, where four scenes are unlocked by milesto
 
 Two inputs, everything else derived:
 
-- **Content** (`content/`, YAML, versioned): `roadmap.yaml` (36 track-by-level nodes, four absent, a 12-problem
+- **Content** (`content/`, YAML, versioned): `roadmap.yaml` (nine AoPS levels, 46 track-by-level nodes, eight absent, a 12-problem
   `placement` set and the eight `weeks`), `techniques.yaml` (30 technique cards with `prerequisites`, one worked
   `example` and a four-rung `ladder`), `problems/<source>.yaml` (one file per source: `own` practice, `amc12`, `aime`,
   and `putnam`, a label and link for each archived problem with hints on the slot 1-2 problems of 2016-2025).
@@ -74,8 +74,8 @@ Stages are derived from the replayed state only, with no currency, streak or ran
 | --- | --- |
 | Team 7 bell test | always (level 1, Genin) |
 | Chūnin Exams | the four-proof gate is open |
-| Valley of the End | a level-4 node is unlocked or passed |
-| Hokage Rock | a level-6 node is passed |
+| Valley of the End | a level-7 node is unlocked or passed |
+| Hokage Rock | a level-9 node is passed |
 
 The screens also read two event types the engine ignores: `proof.saved` (a typed proof version) and `latex.drilled`
 (one LaTeX drill attempt; two correct in a row is mastery).
@@ -135,18 +135,19 @@ and hints. Worked examples and technique notes cite free sources only.
 
 ## Calls the spec left open
 
-- A new track starts at rating 1300 (an AIME-level start; lower starts leave no level-1 problem in the 55-75% band).
-  `settings.changed` with `startRatings` overrides it for a track that has no attempts yet.
+- `settings.experience`: `none` starts the four core tracks at 1000 with level 1 open and no placement; `some` (or unset) starts at 1300 and offers placement over levels 1-6. `settings.changed` with `startRatings` overrides either for a track that has no attempts yet.
 - Outcomes: `solved`, `partial` (half the score of a solve at the same hint depth; for a written proof the score is the self-grade divided by 10, whatever the outcome), `read-solution` (always 0.1), `parked`
   (no rating change; returns after 7 days).
 - A re-solve is due 14 days after any finish that was not a clean solve; any later attempt on the problem answers it.
 - Placement: the highest level at which a placement problem was completed as a solve (finished as solved, and for a proof graded 6 or more) scoring 0.6 or more becomes that track's start node. A partial result is recorded but sets no node.
 - The week-8 then-versus-now milestone needs six week-1 problems successfully re-solved from week 8 on with a first-idea time on both attempts.
-- Level windows for a problem's rating prior: L1 1075-1300, L2 1300-1600, L3 1600-1825, L4 1825-2000, L5 2000-2150, L6 2150-2300.
+- Level n's window for a problem's rating prior is 925+150(n-1) to 1075+150(n-1), for nine levels (AoPS 1-9); a level passes at its window top plus 5 solves. Load rejects a problem whose declared level's window does not hold its prior.
+- Even levels (2, 4, 6, 8) also need the Genin, Chunin, Jonin or Kage hat, earned only by a passed rank exam from `content/exams.yaml` (pass at 1075/1375/1675/1975 performance; eligible after passing L1/L3/L5 in 3 of 4 core tracks, L7 in 3 of 6; 7-day retake). Exam problems never enter practice, and exam attempts allow no hints. `exams.yaml` ships empty until the content build adds papers.
+- Daily XP: `settings.dailyXpGoal` (20-120, default 45) is the day's budget; `xpOf` reports today and per-day XP, `courseOf` the whole-course progress and finish date, `focusOf` the level k focus at 50k(k+1) XP.
 - Statements are optional and never stored in the content files; the private cache described above holds them.
 - A written proof without a self-grade earns no rating or solve credit and is reported, but its re-solve and miss follow-ups still happen.
-- Analysis and linear algebra have only level 3 practice (no contest source below it). When placement finishes, their rating rises to the middle of their start level's window (1712.5 at level 3) if it is lower, so the free level 3 problems are in the frontier band.
-- From week 8 the weekly session waits until the proof gate is open (four proofs graded 8 or more) and the plan says how many are missing; a session already started is resumed regardless.
+- Analysis and linear algebra have no nodes at levels 1-4. Their level 5 node opens with any core level 5 node and lifts their rating to 1600 if it is lower.
+- From week 8 the weekly session waits until the proof gate is open (four proofs graded 8 or more) and a level 7 node is open and the plan says how many are missing; a session already started is resumed regardless.
 - On a stretch day a fitting rewrite of a weak graded proof takes the slot first; otherwise an in-band stretch problem that does not fit the minutes remaining after the work already scheduled that day is still listed, marked `optional` and outside the budget, so the required plan is unchanged and the learner chooses whether to take the extra time.
 - Once a Putnam problem is unlocked, none of the unlocked ones falls in the stretch (35-50%) or frontier (55-75%) band for any track that unlocked it, and none has been tried, the plan adds one optional `putnam-intro` item for the easiest unlocked Putnam problem that has hints (untimed, hints allowed, outside the day's minutes); with no hinted candidate nothing is offered, and its reason says harder than usual below 35%, easier above 75%, otherwise outside the bands.
 - The weekly session is one recorded packet of six problems from one old Putnam half. The plan keeps the session listed, in any week or weekday, until its packet is finished: it lists the problems with no finished session-mode attempt begun inside the session (learn-mode and placement attempts of the same problem do not count), and a finish action once all six are done; a packet id or finish is recorded once.
@@ -163,5 +164,5 @@ and hints. Worked examples and technique notes cite free sources only.
 - The planner orders recall, quiz, prerequisite gap (the weakest prerequisite after a knowledge miss), technique reviews (5 at most, 15 minutes, mixed across tracks), one lesson (a technique with `ladder.apply` problems, not a sibling of one taught that day), then the existing items. Frontier and stretch problems never use a locked technique. New kinds: `lesson`, `skill-review`, `quiz`; frontier and stretch items may carry an `alternate`.
 - Placement: a solved placement problem masters its techniques and their prerequisites (first review after 7 and 14 days). After a miss, `nextPlacementProblem` picks a problem from the nearest unmastered prerequisite; attempts on it in placement mode count.
 - Quiz: packets whose id starts with `quiz-` and kind `timed`. Due after 150 XP since the last quiz started. Missed, hinted or unfinished problems return their techniques as a review the next day.
-- `xpOf(state)`: problem attempts earn working minutes (at most 1.5x planned) at half on finish and half when the journal is saved; lessons, reviews and quizzes earn minutes x score; a flashcard earns rating/4 of a minute. Goal is weeklyHours x 60.
+- `xpOf(state)`: problem attempts earn working minutes (at most 1.5x planned) at half on finish and half when the journal is saved; lessons, reviews and quizzes earn minutes x score; a flashcard earns rating/4 of a minute. Goal is dailyXpGoal x 7.
 - Until the content has at least one prerequisite edge (PUT-4), technique cards, lessons, reviews and quizzes stay out of the plan so today's plans are unchanged; mastery is still tracked.

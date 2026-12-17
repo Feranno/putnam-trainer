@@ -173,12 +173,15 @@ describe("week 8 comparison and session half", () => {
   });
 
   it("offers only a full, untouched Putnam half", () => {
-    const log = new Log("2026-12-07");
-    log.attempt("own-alg-01", { minutes: 5 });
-    log.openProofGate();
-    for (let n = 1; n <= 5; n++) log.addProblem({ id: `putnam-2020-a${n}`, source: "putnam", label: `P ${n}`, kind: "proof", tracks: ["algebra"], level: 4, rating: 1900 });
+    const log = new Log("2026-12-07").settings({ experience: "some" }).placeAt(6).openProofGate();
+    for (let n = 1; n <= 3; n++) {
+      log.addProblem({ id: `own-sess-${n}`, label: `s${n}`, tracks: ["algebra"], level: 6, rating: 1750 });
+      log.attempt(`own-sess-${n}`, { minutes: 20 });
+    }
+    const putnam = (n: number) => ({ id: `putnam-2020-a${n}`, source: "putnam", label: `P ${n}`, kind: "proof", tracks: ["algebra"], level: n <= 2 ? 7 : n <= 4 ? 8 : 9, rating: n <= 2 ? 1900 : n <= 4 ? 2050 : 2200 });
+    for (let n = 1; n <= 5; n++) log.addProblem(putnam(n));
     expect(plan(log.state(), "2027-01-30").items.some((i) => i.kind === "session")).toBe(false);
-    log.addProblem({ id: "putnam-2020-a6", source: "putnam", label: "P 6", kind: "proof", tracks: ["algebra"], level: 4, rating: 1900 });
+    log.addProblem(putnam(6));
     expect(plan(log.state(), "2027-01-30").items.some((i) => i.kind === "session")).toBe(true);
     log.attempt("putnam-2020-a3", { minutes: 20, outcome: "partial", selfGrade: 1 });
     expect(plan(log.state(), "2027-01-30").items.some((i) => i.kind === "session")).toBe(false);
