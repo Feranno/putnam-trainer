@@ -150,13 +150,17 @@ function SkillGraph({ state, today, plan, selected }: { state: State; today: str
             <div class="panel">
               <span class="eyebrow">{viewOf(state, sel.id, today)}</span>
               <h3>{sel.name}</h3>
-              <p>{sel.trigger}</p>
+              {sk?.status === "locked" ? null : <p>{sel.trigger}</p>}
               <p class="eyebrow">Needs</p>
               <ul class="list">{sel.prerequisites.length ? sel.prerequisites.map((q) => <li key={q}>{techName(state, q)} <small class="muted">{state.skills[q]?.status}</small></li>) : <li class="muted">Nothing</li>}</ul>
               <p class="eyebrow">Unlocks</p>
               <ul class="list">{unlocks.length ? unlocks.map((x) => <li key={x.id}>{x.name}</li>) : <li class="muted">Nothing yet</li>}</ul>
-              <p class="eyebrow">Problems ({problems.length})</p>
-              <ul class="list">{problems.slice(0, 5).map((p) => <li key={p.id}>{p.label} <small class="muted">{levelWord(p.level)}</small></li>)}</ul>
+              {sk?.status === "locked" ? null : (
+                <>
+                  <p class="eyebrow">Problems ({problems.length})</p>
+                  <ul class="list">{problems.slice(0, 5).map((p) => <li key={p.id}>{p.label} <small class="muted">{levelWord(p.level)}</small></li>)}</ul>
+                </>
+              )}
               <p class="eyebrow">Next review</p>
               <p>{sk?.dueDay ?? "Not yet mastered"}</p>
               <p class="why">{step.text}</p>

@@ -409,6 +409,30 @@ describe("links and locks", () => {
     expect(h.root.querySelector('a[href="https://web.evanchen.cc/handouts/Ineq/en.pdf"]')).toBeNull();
   });
 
+  // Source: PUT-30's review: a locked skill shows its name and what it needs, so its trigger appears on no screen, including after a recognition miss.
+  it("keeps the trigger of a locked technique off its lesson page, the Level Map and Review, and offers it no step", async () => {
+    const l = log();
+    l.placeAt(3, ["algebra"]);
+    l.attempt("amc10a-2003-18", { outcome: "partial", missType: "recognition" });
+    h = await mount({ text: l.text(), hash: "#/lesson/polynomial-remainder" });
+    const s = model.value!.loaded.state;
+    const trigger = s.content.techniques.find((t) => t.id === "polynomial-remainder")!.trigger;
+    expect(s.skills["polynomial-remainder"]?.status).toBe("locked");
+    // The missed problem is tagged Vieta, whose own prerequisite is the locked Polynomial remainder.
+    expect(s.skills["vieta"]?.status).toBe("locked");
+    expect(s.cards["technique-vieta"]).toBeUndefined();
+    expect(h.text()).toContain("Polynomial remainder");
+    const vieta = s.content.techniques.find((t) => t.id === "vieta")!.trigger;
+    for (const hash of ["#/lesson/polynomial-remainder", "#/lesson/vieta", "#/graph?node=polynomial-remainder", "#/graph?node=vieta", "#/review"]) {
+      await h.go(hash);
+      expect(h.text(), hash).not.toContain(trigger);
+      expect(h.text(), hash).not.toContain(vieta);
+      expect(h.root.querySelector('a[href^="http"]'), hash).toBeNull();
+    }
+    await h.go("#/graph?node=polynomial-remainder");
+    expect(h.text()).toContain("Locked until");
+  });
+
   it("renders the MAA's own PDF on a Putnam problem that has one", async () => {
     const l = log();
     const id = l.add("attempt.started", { problemId: "putnam-2018-a1", mode: "learn" });
@@ -523,6 +547,8 @@ describe("links and locks", () => {
     it("shows the saved proof versions and journal of an old attempt on a problem that has left practice, with no way to edit them", async () => {
       const l = log();
       const id = l.attempt("own-la-01", { outcome: "solved", minutes: 20 });
+      // A blank save comes first; the entry that holds the learner's text is a later save.
+      l.add("journal.saved", { attemptId: id, firstMove: "", failedIdea: "", keyLemma: "", tool: "", memoryTag: "", explainIt: "" });
       l.add("journal.saved", { attemptId: id, firstMove: "Row reduce first.", failedIdea: "", keyLemma: "", tool: "", memoryTag: "", explainIt: "" });
       const open = l.add("attempt.started", { problemId: "own-la-02", mode: "learn" });
       // The kernel's log parser ignores proof.saved, so Log cannot write it; the lines go in beside its text.
@@ -538,6 +564,14 @@ describe("links and locks", () => {
       await h.go(`#/problem/${open}`);
       expect(h.text()).toContain("Unfinished draft.");
       expect(h.root.querySelector("input, textarea")).toBeNull();
+      // Text typed on this device and never saved as a version stays readable too, with no editor.
+      const { getStore } = await import("../src/ui/model.ts");
+      localStorage.setItem(`putnam.draft.${getStore().kind}.${open}`, "Only on this device.");
+      await h.go("#/today");
+      await h.go(`#/problem/${open}`);
+      expect(h.text()).toContain("Only on this device.");
+      expect(h.root.querySelector("input, textarea")).toBeNull();
+      localStorage.removeItem(`putnam.draft.${getStore().kind}.${open}`);
       await h.go(`#/journal/${id}`);
       expect(h.text()).toContain("Row reduce first.");
       expect(h.root.querySelector("input, textarea")).toBeNull();

@@ -27,10 +27,12 @@ export function LessonScreen({ techniqueId }: { techniqueId: string }) {
       <div>
         <span class="eyebrow">Lesson · {sk?.status ?? "ready"}</span>
         <h2>{t.name}</h2>
-        <section class="panel">
-          <span class="eyebrow">1 · The trigger</span>
-          <p><Md text={t.trigger} /></p>
-        </section>
+        {locked ? null : (
+          <section class="panel">
+            <span class="eyebrow">1 · The trigger</span>
+            <p><Md text={t.trigger} /></p>
+          </section>
+        )}
         {locked ? null : (
           <section class="panel">
             <span class="eyebrow">2 · A worked example</span>

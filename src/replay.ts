@@ -1,4 +1,5 @@
 import { type Grade } from "ts-fsrs";
+import { hasGraph } from "./graph.ts";
 import { addCard, scheduler } from "./cards.ts";
 import { nextPlacementProblem } from "./placement.ts";
 import { creditAttempt, emptySkills, evaluateSkills, offerable, placeSolved, lockReason, problemReached, techniqueCardId } from "./skills.ts";
@@ -495,7 +496,8 @@ function missResponse(s: State, a: AttemptRecord, p: Problem, miss: NonNullable<
     case "recognition":
       for (const tid of p.techniques) {
         const t = s.content.techniques.find((x) => x.id === tid);
-        if (t) addCard(s, { id: `technique-${tid}`, kind: "technique", techniqueId: tid, prompt: `${t.name}: when do you reach for it?`, answer: t.trigger }, at);
+        // A locked technique shows its name and what it needs, so its trigger stays out of Review until its lesson opens.
+        if (t && !(hasGraph(s.content.techniques) && s.skills[tid]?.status === "locked")) addCard(s, { id: `technique-${tid}`, kind: "technique", techniqueId: tid, prompt: `${t.name}: when do you reach for it?`, answer: t.trigger }, at);
       }
       return;
     case "execution":

@@ -1,5 +1,6 @@
 import { z } from "zod";
-import { journalFieldsSchema } from "../schema.ts";
+import { decodeLine } from "../log.ts";
+import type { journalFieldsSchema } from "../schema.ts";
 
 // The kernel's log parser ignores event types it does not know, so replayed State cannot hold a proof draft or a LaTeX
 // drill. These two types are read here, from the same log text, and the kernel never sees them.
@@ -17,7 +18,7 @@ export interface Extras {
   /** Saved drafts by attempt, oldest version first. */
   drafts: Record<string, ProofSaved[]>;
   drills: LatexDrilled[];
-  /** The first journal entry saved for each attempt; the kernel keeps only when it was saved, and later saves add nothing. */
+  /** The latest journal entry with any text saved for each attempt; the kernel keeps only when the first save happened. */
   journals: Record<string, JournalFields>;
 }
 
@@ -40,11 +41,13 @@ export function readExtras(text: string): Extras {
       seen.add(r.data.id);
       (out.drafts[r.data.attemptId] ??= []).push(r.data);
     } else if (type === "journal.saved") {
-      const r = z.object({ id, attemptId: id }).extend(journalFieldsSchema.shape).safeParse(json);
-      if (!r.success || seen.has(r.data.id)) continue;
-      seen.add(r.data.id);
-      const { id: _i, attemptId: aid, ...fields } = r.data;
-      out.journals[aid] ??= fields;
+      // Only a line the kernel's own parser accepts counts, and a blank save never hides the entry a later save completes.
+      const d = decodeLine(raw);
+      if (d.kind !== "event" || d.event.type !== "journal.saved" || seen.has(d.event.id)) continue;
+      seen.add(d.event.id);
+      const { firstMove, failedIdea, keyLemma, tool, memoryTag, explainIt } = d.event;
+      const fields = { firstMove, failedIdea, keyLemma, tool, memoryTag, explainIt };
+      if (Object.values(fields).some((v) => v.trim() !== "")) out.journals[d.event.attemptId] = fields;
     } else if (type === "latex.drilled") {
       const r = latexDrilledSchema.safeParse(json);
       if (!r.success || seen.has(r.data.id)) continue;

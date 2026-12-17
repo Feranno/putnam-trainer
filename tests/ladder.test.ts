@@ -759,6 +759,22 @@ describe("a log written before the content was linked", () => {
     }
   });
 
+  // Source: PUT-30's review: a prerequisite whose own level is closed is not offered as the step before a missed technique.
+  it("offers no locked prerequisite lesson after a knowledge miss on a Vieta problem while Algebra level 4 is closed", () => {
+    const l = new Log("2026-12-21", 18);
+    l.placeAt(3, ["algebra"]);
+    l.attempt("amc10a-2003-18", { outcome: "partial", missType: "knowledge" });
+    const s = replay(l.events, shipped);
+    expect(s.nodes.find((n) => n.track === "algebra" && n.level === 3)?.status).toBe("unlocked");
+    expect(s.nodes.find((n) => n.track === "algebra" && n.level === 4)?.status).toBe("locked");
+    expect(s.skills["polynomial-remainder"]?.status).toBe("locked");
+    const wide = { ...s.settings, dailyXpGoal: 120 };
+    for (const day of ["2026-12-21", "2026-12-22"]) {
+      const items = plan(s, day, wide).items;
+      expect(items.filter((i) => i.techniqueIds?.some((t) => s.skills[t]?.status === "locked")), day).toEqual([]);
+    }
+  });
+
   // Source: PUT-30's review: solving a locked lesson's early problems keeps the credit but does not master the lesson before its level opens.
   it("does not master Modular arithmetic from two solves of its level 1 problems while its level is closed", () => {
     const l = new Log("2026-12-21", 18);

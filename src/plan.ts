@@ -629,9 +629,8 @@ function weakestPrerequisite(state: State, techniqueIds: readonly string[]): str
   const rank = (id: string): [number, number] => {
     const sk = state.skills[id];
     if (sk?.status !== "mastered") {
-      // Only one whose own prerequisites are mastered can be learned now.
-      const open = (byId.get(id)?.prerequisites ?? []).every((q) => state.skills[q]?.status === "mastered");
-      return [open ? 0 : 3, 0];
+      // Only one whose lesson is open (prerequisites mastered, its level node and exercises reached) can be learned now.
+      return [sk && sk.status !== "locked" ? 0 : 3, 0];
     }
     return [1, state.cards[sk.cardId ?? ""]?.fsrs.stability ?? 0];
   };

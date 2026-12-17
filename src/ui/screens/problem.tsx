@@ -10,7 +10,7 @@ import { clock, localIso } from "../clock.ts";
 import { act, makeEvent, model } from "../model.ts";
 import { prefs, setPref } from "../prefs.ts";
 import { go } from "../router.ts";
-import { pendingProofEvent, ProofEditor, ProofHistory, ProofVersions } from "./proof.tsx";
+import { pendingProofEvent, ProofEditor, ProofHistory, ProofVersions, unsavedProof } from "./proof.tsx";
 import { SavedJournal } from "./journal.tsx";
 import { quizLeftMs } from "./quiz.tsx";
 import { sessionCutoffMs, sessionTimeUp } from "./session.tsx";
@@ -200,7 +200,7 @@ export function ProblemScreen({ attemptId, from }: { attemptId: string; from: st
             <Link to="today">Back to Today</Link>
           </div>
         </section>
-        <ProofVersions drafts={saved} />
+        <ProofVersions drafts={saved} kept={unsavedProof(a.id)} />
         {journal ? <SavedJournal fields={journal} /> : null}
       </>
     );

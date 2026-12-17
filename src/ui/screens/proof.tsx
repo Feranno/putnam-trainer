@@ -70,11 +70,18 @@ export function ProofHistory({ attemptId, assessment = false }: { attemptId: str
   );
 }
 
-export function ProofVersions({ drafts }: { drafts: ProofSaved[] }) {
-  if (drafts.length === 0) return null;
+/** Saved versions as a record; `kept` is text still only on this device, shown with no editor. */
+export function ProofVersions({ drafts, kept }: { drafts: ProofSaved[]; kept?: string | undefined }) {
+  if (drafts.length === 0 && !kept) return null;
   return (
     <section class="panel" aria-label="Saved proof">
       <span class="eyebrow">Your saved proof</span>
+      {kept ? (
+        <details open>
+          <summary>Draft kept on this device, not saved as a version</summary>
+          <div class="preview-box"><Markdown text={kept} /></div>
+        </details>
+      ) : null}
       {[...drafts].reverse().map((d, i) => (
         <details key={d.version} open={i === 0}>
           <summary>Version {d.version}</summary>
