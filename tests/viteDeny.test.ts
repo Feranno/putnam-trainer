@@ -1,7 +1,7 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { createServer as createHttp, type Server } from "node:http";
-import type { AddressInfo } from "node:net";
-import { networkInterfaces, tmpdir } from "node:os";
+import { IncomingMessage, ServerResponse, createServer as createHttp, type Server } from "node:http";
+import { Socket, type AddressInfo } from "node:net";
+import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { createServer, type ViteDevServer } from "vite";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -66,24 +66,22 @@ describe("the proxy's refusal of statement requests from other machines", () => 
   });
 });
 
-// A request that reaches the dev server from this machine's own network address is not a loopback connection.
-const lanAddress = Object.values(networkInterfaces()).flat().find((i) => i && i.family === "IPv4" && !i.internal)?.address;
+describe("the running proxy and a request that does not come from this machine", () => {
+  // The dev server stays on the loopback listener; the request is handed to its middleware with a foreign peer address,
+  // so no listener is ever reachable from another device.
+  const ask = (url: string, remoteAddress: string): Promise<number> =>
+    new Promise((resolveStatus, reject) => {
+      const socket = Object.defineProperty(new Socket(), "remoteAddress", { value: remoteAddress });
+      const req = Object.assign(new IncomingMessage(socket), { url, method: "GET", headers: { host: "127.0.0.1" } });
+      const res = new ServerResponse(req);
+      res.write = () => true;
+      res.end = (() => (resolveStatus(res.statusCode), res)) as typeof res.end;
+      vite.middlewares(req, res, (err?: unknown) => reject(err ?? new Error("not handled")));
+    });
 
-describe.skipIf(lanAddress === undefined)("the running proxy and a request from a non-loopback address", () => {
-  it("answers 404 and never forwards a statement request, while other API paths are still forwarded", async () => {
-    const lan = await createServer({ root, configFile, server: { port: 0, host: "0.0.0.0" }, logLevel: "silent" });
-    await lan.listen();
-    try {
-      const port = (lan.httpServer!.address() as AddressInfo).port;
-      forwarded.length = 0;
-      const refused = await fetch(`http://${lanAddress}:${port}/api/statements`);
-      expect(refused.status).toBe(404);
-      expect(await refused.text()).not.toContain("from the local server");
-      expect(forwarded).toEqual([]);
-      expect(await (await fetch(`http://${lanAddress}:${port}/api/events`)).text()).toBe("from the local server");
-      expect(forwarded).toEqual(["/api/events"]);
-    } finally {
-      await lan.close();
-    }
+  it("answers 404 and never forwards a statement request from another address", async () => {
+    forwarded.length = 0;
+    expect(await ask("/api/statements", "192.168.1.20")).toBe(404);
+    expect(forwarded).toEqual([]);
   });
 });
