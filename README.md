@@ -29,6 +29,8 @@ src/skills.ts      State.skills: status, memory (technique recall card), implici
 src/placement.ts   placementReport() and nextPlacementProblem(): placement over the graph
 src/quiz.ts        quizStatus() and buildQuiz(): a quiz after each 150 XP
 src/xp.ts          xpOf(): per-week XP, a pure function of the state
+src/statements/    private Putnam statement import: tex.ts (TeX to Markdown), markdown.ts (KaTeX rendering), source.ts, importer.ts, cache.ts, panel.ts
+scripts/           import-statements.ts: the importer's command line
 src/storage/       FileStore (local server client), IdbStore (IndexedDB) with JSONL import
 server/server.ts   ~150-line Node server (the spec said ~100; it also fsyncs, recovers a torn last line and backs up on start): GET/POST /api/events
 ```
@@ -49,6 +51,44 @@ page cannot write), appends and fsyncs, skips events whose id is already stored,
 
 File mode never switches to another store. If the server is down the page shows an error and nothing is imported or exported;
 start the server and reload. Use `?store=browser` (or `VITE_PROGRESS_STORE=browser`) to choose the IndexedDB store on purpose.
+
+## Putnam statements (private copy)
+
+Statements are MAA copyright, shown on Kedlaya's archive with permission and not redistributable. The importer keeps a
+copy for this machine only: it is never committed, bundled into a build or served beyond this computer's loopback
+address, and solutions are never fetched (the authors ask for links, not copies), only linked.
+
+```
+npm run statements:import                       # all of 1985-2026
+node scripts/import-statements.ts --years 2026  # one year, or 1990-2000, or 2019,2026
+node scripts/import-statements.ts --refresh     # fetch again even where a year is cached
+npm run statements:check                        # every year has 12 statements and every math span renders
+```
+
+It reads each year's `YYYY.tex` from `https://kskedlaya.org/putnam-archive/`. That site's certificate expired on December 12, 2026;
+while it fails verification the import reads the Web Archive copy of the same file instead. Certificate checks are never
+relaxed: the script refuses to run with `NODE_TLS_REJECT_UNAUTHORIZED=0`. Redirects are followed by hand and every address,
+the first and each hop, must be that year's statements file (a solutions file, another year, plain http or another host is
+refused). If the Web Archive answers 429 it is waited out as it asks (Retry-After in seconds or as a date); a wait over five
+minutes stops the whole run, and the years not reached are reported. A year converts only if its file has exactly the problem
+ids of that year (A1-B6 up to 2025, A1-D3 from 2026) and every math span renders in KaTeX; otherwise it is reported by year and
+problem, and the year's earlier statements, saved TeX and provenance stay as they were. The TeX is saved before the cache
+changes, and a saved TeX is reused only while its sha256 still matches the one recorded with where it came from.
+
+The importer writes only inside `content/private/`; `--dir` pointing anywhere else is refused, as is a folder that reaches outside it through a link. Files are written through a new temporary file and never through an existing link. Each year's provenance records the address that finally answered. A table whose heading spans columns or rows is followed by a note naming which ones. The Vite dev server denies
+that folder, and `GET /api/statements` answers only a connection from this machine (403 otherwise, 404 with no cache).
+
+The cache lives in `content/private/statements/` (git-ignored): `statements.json`, keyed by problem id
+(`putnam-2019-a1`; 2026 uses `putnam-2026-a1` to `d3`), and `raw/YYYY.tex`. Each entry holds the Markdown with `$...$` and
+`$$...$$` KaTeX math, and two links to the year's problem PDF: the archive's own, and a Web Archive lookup that opens the
+newest snapshot if the Web Archive holds one. The converter deliberately leaves figures out, so a statement with one shows
+a note instead; the PDF is where the figure is. The lookup is not a promise of a copy, and the Web Archive has none of the
+2026 PDF yet, so for 2026 C3 and D1 the figure is reachable only once the archive's certificate is renewed. Solutions are linked
+only by `solutionUrl(year)` for the attempt timer's own gate; a statement view never carries the link. The debug page shows
+the statement of each planned problem beside the plan (add `?problem=putnam-2019-a1,putnam-2026-d3` to the page address to
+show others). For the attempt screen, `loadStatementCache()` reads the cache and `statementViewFor(cache, problemId)` gives
+the rendered statement of the started problem. `withStatements(content, cache)` attaches the text to each Putnam problem's
+`statement`.
 
 ## Event types
 
@@ -75,7 +115,7 @@ and hints. Worked examples and technique notes cite free sources only.
 - Placement: the highest level at which a placement problem was completed as a solve (finished as solved, and for a proof graded 6 or more) scoring 0.6 or more becomes that track's start node. A partial result is recorded but sets no node.
 - The week-8 then-versus-now milestone needs six week-1 problems successfully re-solved from week 8 on with a first-idea time on both attempts.
 - Level windows for a problem's rating prior: L1 1075-1300, L2 1300-1600, L3 1600-1825, L4 1825-2000, L5 2000-2150, L6 2150-2300.
-- Statements are optional and never stored for Putnam problems; the private statement cache belongs to the import part.
+- Statements are optional and never stored in the content files; the private cache described above holds them.
 - A written proof without a self-grade earns no rating or solve credit and is reported, but its re-solve and miss follow-ups still happen.
 - Analysis and linear algebra have only level 3 practice (no contest source below it). When placement finishes, their rating rises to the middle of their start level's window (1712.5 at level 3) if it is lower, so the free level 3 problems are in the frontier band.
 - From week 8 the weekly session waits until the proof gate is open (four proofs graded 8 or more) and the plan says how many are missing; a session already started is resumed regardless.

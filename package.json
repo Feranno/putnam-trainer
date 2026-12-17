@@ -9,7 +9,9 @@
     "build": "tsc --noEmit && vite build",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "check": "tsc --noEmit && vitest run"
+    "check": "tsc --noEmit && vitest run",
+    "statements:import": "node scripts/import-statements.ts",
+    "statements:check": "node scripts/import-statements.ts --check"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
@@ -20,5 +22,8 @@
     "vitest": "^5.1.2",
     "yaml": "^2.9.1",
     "zod": "^4.6.7"
+  },
+  "dependencies": {
+    "katex": "^0.19.1"
   }
 }

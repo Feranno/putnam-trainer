@@ -12,14 +12,27 @@ const MAX_BODY = 1_000_000;
 
 const localDay = (d: Date): string => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
+const LOOPBACK = new Set(["127.0.0.1", "::1", "::ffff:127.0.0.1"]);
+/** True when the connection itself came from this machine, whatever Host header it carries (a dev proxy may forward others). */
+export const fromThisMachine = (address: string | undefined): boolean => address !== undefined && LOOPBACK.has(address);
+
+/**
+ * The dev proxy's bypass hook: returning false makes Vite answer 404 instead of forwarding. Started with --host, the
+ * dev server would otherwise pass any visitor's statement request on from this machine's own loopback address.
+ */
+export const refuseStatementsFromElsewhere = (req: { url?: string; socket: { remoteAddress?: string } }): false | undefined =>
+  req.url?.startsWith("/api/statements") && !fromThisMachine(req.socket.remoteAddress) ? false : undefined;
+
 export interface ServerOptions {
   dir: string;
+  /** The private statement cache written by `npm run statements:import`; absent in tests that do not use it. */
+  statementsFile?: string;
   now?: () => Date;
   /** Replaced only by tests, to make the flush after a complete write fail. */
   flush?: (fd: number) => void;
 }
 
-export function createApp({ dir, now = () => new Date(), flush = fsyncSync }: ServerOptions): Server {
+export function createApp({ dir, statementsFile, now = () => new Date(), flush = fsyncSync }: ServerOptions): Server {
   const file = join(dir, "attempts.jsonl");
   const backups = join(dir, "backups");
   mkdirSync(backups, { recursive: true });
@@ -78,6 +91,17 @@ export function createApp({ dir, now = () => new Date(), flush = fsyncSync }: Se
     // Reject requests whose Host is not this machine's loopback name, which blocks DNS rebinding.
     const host = (req.headers.host ?? "").replace(/:\d+$/, "");
     if (host !== "127.0.0.1" && host !== "localhost") return send(403, '{"error":"forbidden host"}');
+    if (req.url === "/api/statements") {
+      // Read-only and local: the cache holds MAA-copyright text for this machine's own use.
+      if (!fromThisMachine(req.socket.remoteAddress)) return send(403, '{"error":"forbidden"}');
+      if (req.method !== "GET") return send(405, '{"error":"method not allowed"}');
+      if (!statementsFile || !existsSync(statementsFile)) return send(404, '{"error":"no private statement cache; run npm run statements:import"}');
+      try {
+        return send(200, readFileSync(statementsFile, "utf8"));
+      } catch (e) {
+        return fail(e);
+      }
+    }
     if (req.url !== "/api/events") return send(404, '{"error":"not found"}');
 
     if (req.method === "GET") {
@@ -153,5 +177,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const dir = process.env.PUTNAM_DATA_DIR ?? join(homedir(), "Documents", "Putnam Trainer");
   const port = Number(process.env.PORT ?? 5179);
   mkdirSync(dir, { recursive: true });
-  createApp({ dir }).listen(port, "127.0.0.1", () => console.log(`Putnam Trainer data: ${dir}\nListening on http://127.0.0.1:${port}`));
+  const statementsFile = process.env.PUTNAM_STATEMENTS_FILE ?? fileURLToPath(new URL("../content/private/statements/statements.json", import.meta.url));
+  createApp({ dir, statementsFile }).listen(port, "127.0.0.1", () => console.log(`Putnam Trainer data: ${dir}\nListening on http://127.0.0.1:${port}`));
 }
