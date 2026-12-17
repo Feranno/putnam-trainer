@@ -7,7 +7,7 @@ import { nextPlacementProblem, placementReport } from "../../placement.ts";
 import type { State } from "../../state.ts";
 import { startAttempt, openAttemptFor } from "../actions.ts";
 import { Button, levelWord, Tex, techName, TRACK_NAME } from "../common.tsx";
-import { DRILLS, nextTarget, sameMath, type DrillState } from "../latex.ts";
+import { DRILLS, sameMath } from "../latex.ts";
 import { act, makeEvent, model } from "../model.ts";
 
 export const placementSkipped = signal(typeof localStorage !== "undefined" && localStorage.getItem("putnam.placementSkipped") === "1");
@@ -30,29 +30,32 @@ export function pickPlacement(state: State): string[] {
   return out;
 }
 
+const CHECK_DRILLS = DRILLS.slice(0, 4);
+
+/** How many of the four expressions have been answered, read from the log so leaving and returning never repeats one. */
+export const checkAnswered = (diagnosed: Set<string>): number => CHECK_DRILLS.filter((d) => diagnosed.has(d.id)).length;
+
 /** The first four drills' first targets: a notation check that tells the editor which snippets to hide. */
-function NotationCheck({ drills, onDone }: { drills: Record<string, DrillState>; onDone: () => void }) {
-  const items = DRILLS.slice(0, 4).map((d) => ({ d, t: nextTarget(d, drills[d.id] as DrillState) }));
-  const [i, setI] = useState(0);
+function NotationCheck({ answered, onSkip }: { answered: number; onSkip: () => void }) {
+  const cur = CHECK_DRILLS[answered];
   const [val, setVal] = useState("");
-  const cur = items[i];
   if (!cur) return null;
-  const submit = async (): Promise<void> => {
-    await act([makeEvent("latex.drilled", { drillId: cur.d.id, correct: sameMath(cur.t.tex, val), diagnostic: true })]);
+  const target = cur.targets[0] as { tex: string };
+  const answer = async (correct: boolean): Promise<void> => {
+    await act([makeEvent("latex.drilled", { drillId: cur.id, correct, diagnostic: true })]);
     setVal("");
-    if (i + 1 >= items.length) onDone();
-    else setI(i + 1);
   };
   return (
     <div class="panel">
-      <span class="eyebrow">Notation check {i + 1} of {items.length}</span>
+      <span class="eyebrow">Notation check {answered + 1} of {CHECK_DRILLS.length}</span>
       <p>Type the LaTeX for this expression. Notation you know is skipped later in the proof editor.</p>
-      <div class="target"><Tex tex={cur.t.tex} display /></div>
+      <div class="target"><Tex tex={target.tex} display /></div>
       <input aria-label="LaTeX for the expression" value={val} onInput={(e) => setVal((e.target as HTMLInputElement).value)} />
       <div class="preview"><Tex tex={val} /></div>
       <div class="row">
-        <Button onClick={submit}>{i + 1 >= items.length ? "Finish the check" : "Next"}</Button>
-        <Button kind="ghost" onClick={async () => { await act([makeEvent("latex.drilled", { drillId: cur.d.id, correct: false, diagnostic: true })]); setVal(""); if (i + 1 >= items.length) onDone(); else setI(i + 1); }}>I don't know this</Button>
+        <Button onClick={() => answer(sameMath(target.tex, val))}>{answered + 1 >= CHECK_DRILLS.length ? "Finish the check" : "Next"}</Button>
+        <Button kind="ghost" onClick={() => answer(false)}>I don't know this</Button>
+        <Button kind="ghost" onClick={onSkip}>Skip the check</Button>
       </div>
     </div>
   );
@@ -60,7 +63,7 @@ function NotationCheck({ drills, onDone }: { drills: Record<string, DrillState>;
 
 export function Placement() {
   const m = model.value;
-  const [checked, setChecked] = useState(false);
+  const [skipped, setSkipped] = useState(false);
   if (!m) return null;
   const state = m.loaded.state;
   const pl = state.placement;
@@ -85,6 +88,9 @@ export function Placement() {
   const resultOf = (id: string) => pl.results.find((r) => r.problemId === id);
   const pending = entries.filter((e) => !resultOf(e.p.id));
   const report = placementReport(state);
+  // The notation check comes before finishing, whether the packet is complete or ended early.
+  const answered = checkAnswered(new Set(m.extras.drills.filter((d) => d.diagnostic).map((d) => d.drillId)));
+  const checkOpen = !skipped && answered < CHECK_DRILLS.length && (pending.length === 0 || pl.results.length > 0);
   const finish = (): Promise<void> => act([makeEvent("packet.finished", { packetId: pl.packetId })]);
   return (
     <section class="panel placement" aria-labelledby="pl-h">
@@ -106,8 +112,8 @@ export function Placement() {
           );
         })}
       </ul>
-      {pending.length === 0 && !checked ? <NotationCheck drills={m.drills} onDone={() => setChecked(true)} /> : null}
-      {(pending.length === 0 && checked) || (pending.length > 0 && pl.results.length > 0) ? (
+      {checkOpen ? <NotationCheck answered={answered} onSkip={() => setSkipped(true)} /> : null}
+      {!checkOpen && (pending.length === 0 || pl.results.length > 0) ? (
         <div class="row">
           <Button onClick={finish}>{pending.length === 0 ? "Finish placement" : "Finish placement now"}</Button>
           {pending.length > 0 ? <small class="muted">Problems you leave out do not count either way.</small> : null}

@@ -1,9 +1,10 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from "vitest";
-import { OUTBOX_KEY, load, outboxKey, retry } from "../src/ui/model.ts";
+import { OUTBOX_KEY, sendIssue, load, outboxKey, retry } from "../src/ui/model.ts";
 import { advance, flush, mount, model, unsaved, type Harness } from "./ui.ts";
 import { graphContent } from "./graphContent.ts";
 import { Log } from "./helpers.ts";
+import { plan } from "../src/plan.ts";
 
 // Intent (PUT-5 Tests): browser journeys that each check the exact events appended: start, hint, finish and journal; a
 // lesson mastered after two correct in a row; a quiz miss producing a review the next day; a session appending
@@ -106,7 +107,7 @@ describe("a quiz", () => {
     const ids = ["own-q-1", "own-q-2", "own-q-3", "own-q-4"];
     ids.forEach((id, i) => l.addProblem({ id, label: `Quiz ${i + 1}`, tracks: ["algebra"], level: 1, rating: 1200, answer: "1", statement: "One.", techniques: ["am-gm"] }));
     l.add("packet.started", { packetId: "quiz-1", kind: "timed", problemIds: ids });
-    h = await mount({ text: l.text(), content: graphContent(), hash: "#/quiz/quiz-1" });
+    h = await mount({ text: l.text(), content: graphContent(), hash: "#/quiz/quiz-1", now: "2026-12-21T18:05:00-08:00" });
     for (let i = 0; i < 4; i++) {
       await h.click(/^(Start|Continue)$/);
       if (i < 3) {
@@ -126,6 +127,8 @@ describe("a quiz", () => {
     expect(state.followups.find((f) => f.kind === "quiz-miss")).toMatchObject({ techniqueIds: ["am-gm"], dueDay: "2026-12-22" });
     expect(h.text()).toContain("missed");
     expect(h.text()).toContain("come back as reviews tomorrow");
+    const tomorrow = plan(state, "2026-12-22");
+    expect(tomorrow.items.some((i) => i.techniqueIds?.includes("am-gm") || i.reason.code.includes("miss"))).toBe(true);
   });
 });
 
@@ -304,11 +307,37 @@ describe("the outage", () => {
     await h.click(/^Mark first idea/);
     const stored = h.store.events().find((e) => e.type === "idea.marked")!;
     localStorage.setItem(outboxKey(), JSON.stringify([JSON.stringify(stored)]));
-    const posts = h.store.posts;
     await load();
-    expect(h.store.posts).toBe(posts);
     expect(idea(h.store)).toBe(1);
     expect(localStorage.getItem(outboxKey())).toBeNull();
+  });
+
+  it("keeps a waiting event through a reload that reads it back while writes still fail, and clears it only once a send is acknowledged", async () => {
+    const { text, attemptId } = withOpenAttempt();
+    h = await mount({ text, hash: `#/problem/${attemptId}` });
+    h.store.failAppend = true;
+    await h.click(/^Mark first idea/);
+    // The bytes came back readable although the write was not acknowledged.
+    h.store.text += `${JSON.parse(localStorage.getItem(outboxKey())!)[0]}\n`;
+    await load();
+    expect(JSON.parse(localStorage.getItem(outboxKey())!)).toHaveLength(1);
+    h.store.failAppend = false;
+    await retry();
+    expect(localStorage.getItem(outboxKey())).toBeNull();
+    expect(idea(h.store)).toBe(1);
+  });
+
+  it("sends a queue larger than the server's body limit in ordered batches and reports, without discarding it, a single event that can never fit", async () => {
+    const { text, attemptId } = withOpenAttempt();
+    h = await mount({ text, hash: `#/problem/${attemptId}` });
+    const mk = (id: string, pad: number): string => JSON.stringify({ v: 1, id, at: "2026-12-21T18:30:00-08:00", type: "idea.marked", attemptId, pad: "x".repeat(pad) });
+    h.store.down = true;
+    localStorage.setItem(outboxKey(), JSON.stringify([mk("e-a", 400_000), mk("e-b", 400_000), mk("e-c", 400_000), mk("e-huge", 950_000), mk("e-d", 10)]));
+    h.store.down = false;
+    await retry();
+    expect(h.store.events().map((e) => e.id).filter((i) => i.startsWith("e-"))).toEqual(["e-a", "e-b", "e-c", "e-d"]);
+    expect(JSON.parse(localStorage.getItem(outboxKey())!).map((l: string) => JSON.parse(l).id)).toEqual(["e-huge"]);
+    expect(sendIssue.value).toContain("too large");
   });
 
   it("never sends the browser store's pending events into the file server's history", async () => {

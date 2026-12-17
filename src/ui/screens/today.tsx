@@ -1,10 +1,10 @@
 import { useState } from "preact/hooks";
 import type { PlanItem } from "../../plan.ts";
-import { hintUnlockMinutes } from "../../rules.ts";
+import { hintUnlockMinutes, problemMinutes } from "../../rules.ts";
 import type { State } from "../../state.ts";
 import { xpOf } from "../../xp.ts";
 import { openAttemptFor, startAttempt } from "../actions.ts";
-import { Button, Link, levelWord, pct, techName, TRACK_NAME } from "../common.tsx";
+import { Button, Link, levelWord, minutesText, pct, techName, TRACK_NAME, useNow } from "../common.tsx";
 import { act, makeEvent, model, newId } from "../model.ts";
 import { go } from "../router.ts";
 import { Placement, PlacementReport, placementSkipped } from "./placement.tsx";
@@ -39,26 +39,32 @@ export function opensText(state: State, item: PlanItem, problemId: string | null
   return undefined;
 }
 
-/** A triage-miss packet: started once, its problems opened one by one, finished when the time is spent. */
+/** A triage-miss packet: the problems and minutes recorded when it started stay fixed, however the plan changes after work begins. */
 function TimedPacket({ item, state, today }: { item: PlanItem; state: State; today: string }) {
   const id = `timed-${today}`;
   const rec = state.packets[id];
-  const ids = item.problemIds ?? [];
-  if (!rec) return <div class="row"><Button onClick={() => act([makeEvent("packet.started", { packetId: id, kind: "timed", problemIds: ids })])}>Start the packet</Button></div>;
+  const now = useNow(1000);
+  if (!rec) return <div class="row"><Button onClick={() => act([makeEvent("packet.started", { packetId: id, kind: "timed", problemIds: item.problemIds ?? [] })])}>Start the packet</Button></div>;
+  const startedMs = Date.parse(rec.startedAt);
+  const planned = rec.problemIds.reduce((n, pid) => n + problemMinutes(state.catalog[pid]?.level ?? 1), 0);
+  const elapsed = Math.max(0, (now - startedMs) / 60_000);
+  // Work begun before the packet cannot count toward it, so only attempts begun after it are continued.
+  const attemptIn = (pid: string) => (state.byProblem[pid] ?? []).map((a) => state.attempts[a]).find((a) => a && Date.parse(a.startedAt) >= startedMs);
   return (
     <div>
+      <p class="clock-line" aria-label="Packet time">{minutesText(elapsed)} of {planned} planned minutes{rec.finishedAt ? "" : elapsed > planned ? ". The planned time is spent; finish the packet when you are ready." : ""}</p>
       <ul class="list">
-        {ids.map((pid) => {
-          const done = (state.byProblem[pid] ?? []).some((a) => state.attempts[a]?.finishedAt && Date.parse(state.attempts[a]?.startedAt ?? "") >= Date.parse(rec.startedAt));
+        {rec.problemIds.map((pid) => {
+          const a = attemptIn(pid);
           return (
             <li key={pid} class="row between">
               <span>{state.catalog[pid]?.label ?? pid}</span>
-              {done ? <small class="muted">done</small> : <Button kind="ghost" onClick={() => startAttempt(state, pid, "learn", "today")}>{openAttemptFor(state, pid, "learn") ? "Continue" : "Start"}</Button>}
+              {a?.finishedAt ? <small class="muted">done</small> : rec.finishedAt ? null : <Button kind="ghost" onClick={async () => { const open = a && !a.finishedAt ? a.id : newId("a"); if (!a) await act([makeEvent("attempt.started", { problemId: pid, mode: "learn" }, open)]); go(`problem/${open}?from=today`); }}>{a ? "Continue" : "Start"}</Button>}
             </li>
           );
         })}
       </ul>
-      <Button onClick={() => act([makeEvent("packet.finished", { packetId: id })])}>Finish the packet</Button>
+      {rec.finishedAt ? <p class="muted">Packet finished.</p> : <Button onClick={() => act([makeEvent("packet.finished", { packetId: id })])}>Finish the packet</Button>}
     </div>
   );
 }
@@ -137,6 +143,11 @@ export function Today() {
   const week = xp.weeks.find((w) => w.week === m.plan.week)?.xp ?? 0;
   // An open placement stays reachable however many other tasks have been started since.
   const showPlacement = !state.placement.done && (!!state.placement.packetId || (!placementSkipped.value && state.attemptOrder.filter((id) => state.attempts[id]?.mode !== "placement").length === 0));
+  // A started packet stays listed until it is finished, even if the plan would no longer build it.
+  const open = state.packets[`timed-${m.today}`];
+  const items = open && !open.finishedAt && !m.plan.items.some((i) => i.kind === "timed-packet")
+    ? [...m.plan.items, { kind: "timed-packet" as const, problemIds: open.problemIds, minutes: open.problemIds.reduce((n, pid) => n + problemMinutes(state.catalog[pid]?.level ?? 1), 0), reason: { code: "miss-response" as const, expected: null, track: null, detail: "triage miss: a timed packet to practise choosing what to attempt" } }]
+    : m.plan.items;
   return (
     <div class="grid two">
       <div>
@@ -150,9 +161,9 @@ export function Today() {
         {showPlacement ? <Placement /> : null}
         {state.placement.done && state.placement.results.length > 0 && state.attemptOrder.length <= state.placement.results.length + 1 ? <PlacementReport /> : null}
         <ul class="tasks">
-          {m.plan.items.map((it, i) => <ItemCard today={m.today} key={`${it.kind}-${it.problemId ?? it.packetId ?? it.techniqueIds?.join(",") ?? i}`} item={it} index={i} state={state} />)}
+          {items.map((it, i) => <ItemCard today={m.today} key={`${it.kind}-${it.problemId ?? it.packetId ?? it.techniqueIds?.join(",") ?? i}`} item={it} index={i} state={state} />)}
         </ul>
-        {m.plan.items.length === 0 && !showPlacement ? <p class="muted">Nothing is planned today. Any past problem is open from the <Link to="map" kind="plain">Level map</Link>.</p> : null}
+        {items.length === 0 && !showPlacement ? <p class="muted">Nothing is planned today. Any past problem is open from the <Link to="map" kind="plain">Level map</Link>.</p> : null}
         {m.plan.notices.map((n) => <p key={n} class="notice">{n}</p>)}
         <p class="muted">Take the tasks in any order. A miss brings help, never a penalty, and goals are weekly, so a quiet day costs nothing.</p>
       </div>

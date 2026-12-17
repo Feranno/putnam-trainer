@@ -4,7 +4,7 @@ import { Button, Link } from "../common.tsx";
 import { Markdown } from "../markdown.tsx";
 import { mathRuns } from "../mathRuns.ts";
 import { braceNote, drillReady, drillsForProblem, normalizedMathml } from "../latex.ts";
-import { act, makeEvent, model } from "../model.ts";
+import { act, getStore, makeEvent, model, type RawEvent } from "../model.ts";
 
 /** Errors are shown at the command that causes them and never block saving. */
 export function mathProblems(text: string): { at: number; tex: string; message: string }[] {
@@ -20,7 +20,8 @@ export function mathProblems(text: string): { at: number; tex: string; message: 
   });
 }
 
-const draftKey = (attemptId: string): string => `putnam.draft.${attemptId}`;
+/** Per store, so a draft typed against one history is never saved into the other. */
+const draftKey = (attemptId: string): string => `putnam.draft.${getStore().kind}.${attemptId}`;
 const readDraft = (attemptId: string): string | undefined => localStorage.getItem(draftKey(attemptId)) ?? undefined;
 
 /** Text typed in an attempt's editor and not yet saved as a version; kept in the browser so leaving the screen cannot lose it. */
@@ -29,6 +30,14 @@ export function unsavedProof(attemptId: string): string | undefined {
   const text = readDraft(attemptId);
   const last = m?.extras.drafts[attemptId]?.at(-1);
   return text && text.trim() !== "" && text !== last?.markdown ? text : undefined;
+}
+
+/** The proof.saved event that keeps text typed and not yet saved; every way of finishing an attempt appends it first. */
+export function pendingProofEvent(attemptId: string): RawEvent | undefined {
+  const draft = unsavedProof(attemptId);
+  if (!draft) return undefined;
+  const version = (model.value?.extras.drafts[attemptId]?.at(-1)?.version ?? 0) + 1;
+  return makeEvent("proof.saved", { attemptId, version, markdown: draft });
 }
 
 /** The last saved proof of the latest earlier attempt on this problem, for a rewrite to compare against. */
@@ -61,7 +70,8 @@ export function ProofHistory({ attemptId }: { attemptId: string }) {
   );
 }
 
-export function ProofEditor({ attemptId, problem }: { attemptId: string; problem: Problem }) {
+/** In a quiz the editor offers no study aids: no notation drill and no earlier attempt's proof. */
+export function ProofEditor({ attemptId, problem, assessment = false }: { attemptId: string; problem: Problem; assessment?: boolean }) {
   const m = model.value;
   const drafts = m?.extras.drafts[attemptId] ?? [];
   const last = drafts[drafts.length - 1];
@@ -76,7 +86,7 @@ export function ProofEditor({ attemptId, problem }: { attemptId: string; problem
   };
   const todo = drillsForProblem(problem.tracks, m.drills);
   const first = todo.find((d) => drillReady(d, m.drills));
-  const offer = !dismissed && !last && first && first.snippets.length > 0 ? first : undefined;
+  const offer = !assessment && !dismissed && !last && first && first.snippets.length > 0 ? first : undefined;
   const problems = mathProblems(text);
   const insert = (tex: string): void => setText((t) => `${t}${t && !t.endsWith(" ") && !t.endsWith("\n") ? " " : ""}$${tex}$`);
   const save = async (): Promise<void> => {
@@ -85,7 +95,7 @@ export function ProofEditor({ attemptId, problem }: { attemptId: string; problem
     setSavedAt(version);
   };
   const earlier = last && text !== last.markdown ? last : drafts[drafts.length - 2];
-  const previous = previousProof(attemptId, problem.id);
+  const previous = assessment ? undefined : previousProof(attemptId, problem.id);
   return (
     <section class="proof" aria-label="Proof editor">
       {offer ? (

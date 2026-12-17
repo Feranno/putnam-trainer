@@ -5,6 +5,7 @@ import { Button, Link, levelWord, useNow } from "../common.tsx";
 import { clock } from "../clock.ts";
 import { act, makeEvent, model, newId, type RawEvent } from "../model.ts";
 import { go } from "../router.ts";
+import { pendingProofEvent } from "./proof.tsx";
 
 const PACKET_MINUTES = 45;
 
@@ -14,6 +15,12 @@ const total = (list: AttemptRecord[]): number => list.reduce((n, a) => n + grade
 
 const attemptsOf = (state: State, packetId: string, ids: string[]): AttemptRecord[] =>
   ids.flatMap((pid) => (state.byProblem[pid] ?? []).map((id) => state.attempts[id]).filter((a): a is AttemptRecord => !!a && a.mode === "session" && a.packetId === packetId));
+
+/** True once 45 minutes have passed since the packet's first problem was started. */
+export function sessionTimeUp(state: State, a: AttemptRecord, nowMs: number): boolean {
+  const start = Math.min(...Object.values(state.attempts).filter((o) => o.packetId === a.packetId && o.mode === "session" && !o.finishedAt).map((o) => Date.parse(o.startedAt)));
+  return nowMs - start >= PACKET_MINUTES * 60_000;
+}
 
 function phase(elapsedMin: number): string {
   if (elapsedMin < 5) return "Read all three problems (5 min)";
@@ -71,12 +78,22 @@ export function SessionScreen({ packetId }: { packetId: string }) {
   const finishHalf = async (): Promise<void> => {
     if (!graded) return;
     const nowMs = clock.now().getTime();
-    const minutesOf = (a: AttemptRecord): number => Math.round(workingMinutes(a, nowMs) * 100) / 100;
+    // The packet has 45 minutes in all: work past them is not counted, in whichever order the problems were worked.
+    let room = PACKET_MINUTES;
+    const counted = new Map<string, number>();
+    for (const a of open) {
+      const mins = Math.min(Math.max(room, 0), Math.round(workingMinutes(a, nowMs) * 100) / 100);
+      counted.set(a.id, mins);
+      room -= mins;
+    }
+    const minutesOf = (a: AttemptRecord): number => counted.get(a.id) ?? a.minutes ?? 0;
     // Each problem is finished with its own grade and its own working minutes.
-    const evs: RawEvent[] = open.map((a) => {
+    const evs: RawEvent[] = open.flatMap((a) => {
       const g = grades[a.id] as number;
       const p = state.catalog[a.problemId];
-      return makeEvent("attempt.finished", { attemptId: a.id, outcome: g >= 8 ? "solved" : "partial", minutes: minutesOf(a), ...(p?.kind === "proof" ? { selfGrade: g } : {}), ...(g < 8 ? { missType: "execution" } : {}) });
+      // Proof text left in the editor is saved with the finish, as on the problem screen.
+      const saved = p?.kind === "proof" ? pendingProofEvent(a.id) : undefined;
+      return [...(saved ? [saved] : []), makeEvent("attempt.finished", { attemptId: a.id, outcome: g >= 8 ? "solved" : "partial", minutes: minutesOf(a), ...(p?.kind === "proof" ? { selfGrade: g } : {}), ...(g < 8 ? { missType: "execution" } : {}) })];
     });
     // packet.finished carries the whole session's working time: this half's open attempts plus the first half's finished ones.
     const all = [...att[0], ...att[1]];
@@ -97,10 +114,17 @@ export function SessionScreen({ packetId }: { packetId: string }) {
       </section>
     );
   }
-  const elapsed = startedHalf ? (now - Math.min(...att[current].map((a) => Date.parse(a.startedAt)))) / 60_000 : 0;
+  const elapsed = startedHalf ? Math.min(PACKET_MINUTES, (now - Math.min(...att[current].map((a) => Date.parse(a.startedAt)))) / 60_000) : 0;
+  const timeUp = elapsed >= PACKET_MINUTES;
   return (
     <div>
       <p class="lead">Packet {current + 1} of 2 · {PACKET_MINUTES} minutes · no hints. Interrupted? This session stays on Today and resumes here.</p>
+      {current === 1 ? (
+        <section class="panel" aria-label="Packet 1 graded">
+          <p>Packet 1 scored <b>{total(att[0])} of 30</b>. Its hints and solutions are open.</p>
+          <ul class="tasks">{att[0].map((a) => <li key={a.id} class="task row between"><span>{state.catalog[a.problemId]?.label} <small class="muted">graded {gradeOf(a)} of 10</small></span><Link to={`problem/${a.id}`}>Hints and solution</Link></li>)}</ul>
+        </section>
+      ) : null}
       {allDone ? (
         <section class="panel"><p>Every problem is graded. Record the session as finished.</p><Button onClick={() => act([makeEvent("packet.finished", { packetId, minutes: Math.round([...att[0], ...att[1]].reduce((n, a) => n + (a.minutes ?? 0), 0) * 100) / 100 })])}>Finish session</Button></section>
       ) : !startedHalf ? (
@@ -111,12 +135,12 @@ export function SessionScreen({ packetId }: { packetId: string }) {
         </section>
       ) : (
         <section class="panel">
-          <p class="clock-line">{Math.floor(elapsed)} min · {phase(elapsed)}</p>
+          <p class="clock-line">{timeUp ? "45 min · Time is up: grade each problem now. Work after this is not counted." : `${Math.floor(elapsed)} min · ${phase(elapsed)}`}</p>
           <ul class="tasks">
             {att[current].map((a) => (
               <li key={a.id} class="task row between">
                 <span>{state.catalog[a.problemId]?.label} {a.finishedAt ? <small class="muted">graded {gradeOf(a)} of 10</small> : a.workStartedMs === null ? <small class="muted">paused</small> : <small class="ok">working</small>}</span>
-                {!a.finishedAt ? <span class="row"><Button kind="ghost" onClick={() => focus(a)} disabled={a.workStartedMs !== null}>Work on this</Button><Link to={`problem/${a.id}`}>Open</Link></span> : <Link to={`problem/${a.id}`}>Hints and solution</Link>}
+                {!a.finishedAt ? <span class="row"><Button kind="ghost" onClick={() => focus(a)} disabled={a.workStartedMs !== null || timeUp}>Work on this</Button><Link to={`problem/${a.id}`}>Open</Link></span> : <Link to={`problem/${a.id}`}>Hints and solution</Link>}
               </li>
             ))}
           </ul>
@@ -127,7 +151,6 @@ export function SessionScreen({ packetId }: { packetId: string }) {
               {Array.from({ length: 11 }, (_, i) => <button key={i} type="button" class={`chip ${grades[a.id] === i ? "on" : ""}`} aria-pressed={grades[a.id] === i} onClick={() => setGrades({ ...grades, [a.id]: i })}>{i}</button>)}
             </div>
           ))}
-          {current === 1 ? <p class="muted">Packet 1 scored {total(att[0])} of 30.</p> : null}
           <Button disabled={!graded} onClick={finishHalf}>{current === 0 ? "Finish packet 1" : "Finish packet 2 and the session"}</Button>
         </section>
       )}

@@ -24,6 +24,7 @@ describe("sameMath", () => {
   });
   it("keeps the source TeX out of the compared tree", () => {
     const r = normalizedMathml("\\frac{1}{2}");
+    expect(r.ok).toBe(true);
     expect(r.ok && r.mathml.includes("annotation")).toBe(false);
   });
 });

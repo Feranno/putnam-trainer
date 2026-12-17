@@ -89,41 +89,64 @@ const storedIds = (text: string): Set<string> => {
   return found;
 };
 
-/** Sends run one at a time so overlapping acknowledgements and failures cannot overwrite each other's outbox. */
+/** Reads, loads and sends run one at a time, so a stale read can never replace the screen after a send has cleared its queue. */
 let sending: Promise<void> = Promise.resolve();
+const exclusive = (fn: () => Promise<void>): Promise<void> => (sending = sending.then(fn, fn));
 
-/** Sends what waits in the outbox, then removes exactly the lines the server acknowledged. The server skips ids it holds, so a resend cannot double a line. */
-export function flushOutbox(): Promise<void> {
-  sending = sending.then(async () => {
-    const lines = readOutbox();
-    if (lines.length === 0) return;
-    try {
-      await store.append(lines.map((l) => `${l}\n`).join(""));
-      const sent = new Set(lines.map(idOf));
-      writeOutbox(readOutbox().filter((l) => !sent.has(idOf(l))));
-    } catch {
-      unsaved.value = readOutbox().length;
+/** Set when one event alone is larger than the server accepts, so it can never be stored; it stays queued and its text stays on screen. */
+export const sendIssue = signal<string | undefined>(undefined);
+/** The server rejects bodies over 1 MB (server/server.ts); batches stay below it. */
+const BATCH_BYTES = 900_000;
+
+async function flushNow(): Promise<void> {
+  sendIssue.value = undefined;
+  for (;;) {
+    const queued = readOutbox();
+    const batch: string[] = [];
+    let bytes = 0;
+    for (const l of queued) {
+      const size = new TextEncoder().encode(l).length + 1;
+      if (size > BATCH_BYTES) {
+        sendIssue.value = "One saved item is too large for the server to store. It is kept here and has not been saved; shorten the proof text it came from.";
+        continue;
+      }
+      if (bytes + size > BATCH_BYTES) break;
+      batch.push(l);
+      bytes += size;
     }
-  });
-  return sending;
+    if (batch.length === 0) break;
+    try {
+      await store.append(batch.map((l) => `${l}\n`).join(""));
+    } catch {
+      break;
+    }
+    const sent = new Set(batch.map(idOf));
+    writeOutbox(readOutbox().filter((l) => !sent.has(idOf(l))));
+  }
+  unsaved.value = readOutbox().length;
 }
 
-export async function load(): Promise<void> {
+/** Sends what waits in the outbox, then removes exactly the lines the server acknowledged. The server skips ids it holds, so a resend cannot double a line. */
+export const flushOutbox = (): Promise<void> => exclusive(flushNow);
+
+async function loadNow(): Promise<void> {
   try {
     const stored = await store.load();
     const have = storedIds(stored);
-    // Read and rewritten in one step with no await between, so a line added by an action meanwhile is not dropped.
+    // A line stays queued until a send is acknowledged: readable bytes can come back after a failed write, and a resend is skipped by id.
     const waiting = readOutbox().filter((l) => !have.has(idOf(l) ?? ""));
-    writeOutbox(waiting);
     // A crash can leave the stored text without its last newline; start pending lines on a fresh line.
     const lead = stored !== "" && !stored.endsWith("\n") ? "\n" : "";
     model.value = build(stored + lead + waiting.map((l) => `${l}\n`).join(""));
     loadError.value = undefined;
-    if (waiting.length > 0) await flushOutbox();
+    unsaved.value = readOutbox().length;
+    if (readOutbox().length > 0) await flushNow();
   } catch (e) {
     loadError.value = (e as Error).message;
   }
 }
+
+export const load = (): Promise<void> => exclusive(loadNow);
 
 /** Called on a timer and when the window returns: retries a failed load or unsent events, and replans when the local day has changed. */
 export async function retry(): Promise<void> {
@@ -161,4 +184,5 @@ export function resetModel(): void {
   content = undefined;
   store = new FileStore();
   sending = Promise.resolve();
+  sendIssue.value = undefined;
 }

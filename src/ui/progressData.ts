@@ -25,13 +25,13 @@ const median = (xs: number[]): number | null => {
 export const weekOf = (state: State, day: string): number => (state.startDay === undefined ? 1 : Math.floor(daysBetween(state.startDay, day) / 7) + 1);
 
 /** Transfer on problems you had not seen: only each problem's first attempt counts, and each week stands on its own. */
-export function transferByWeek(state: State): TransferWeek[] {
+export function transferByWeek(state: State, today?: string): TransferWeek[] {
   const firsts = Object.values(state.byProblem).flatMap((ids) => {
     const a = ids[0] ? state.attempts[ids[0]] : undefined;
     const p = a && state.catalog[a.problemId];
     return a?.finishedAt && p ? [{ a, p, week: weekOf(state, dayOf(a.finishedAt)) }] : [];
   });
-  const last = Math.max(0, ...firsts.map((f) => f.week));
+  const last = Math.max(0, ...firsts.map((f) => f.week), ...(today && firsts.length > 0 ? [weekOf(state, today)] : []));
   return Array.from({ length: last }, (_, i) => {
     const week = i + 1;
     const inWeek = firsts.filter((f) => f.week === week);
@@ -51,9 +51,9 @@ export function transferByWeek(state: State): TransferWeek[] {
 
 export const medianOf = median;
 
-/** Techniques mastered by the end of each week, from the first week to the latest. */
-export function masteredByWeek(state: State): { week: number; mastered: number }[] {
+/** Techniques mastered by the end of each week, from the first week through the current one, so a flat stretch shows as a plateau. */
+export function masteredByWeek(state: State, today?: string): { week: number; mastered: number }[] {
   const weeks = Object.values(state.skills).flatMap((s) => (s.masteredAt ? [weekOf(state, dayOf(s.masteredAt))] : []));
-  const last = Math.max(0, ...weeks);
+  const last = Math.max(0, ...weeks, ...(today && weeks.length > 0 ? [weekOf(state, today)] : []));
   return Array.from({ length: last }, (_, i) => ({ week: i + 1, mastered: weeks.filter((w) => w <= i + 1).length }));
 }

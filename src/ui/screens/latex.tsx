@@ -33,7 +33,7 @@ export function DrillPractice({ drillId, onDone }: { drillId: string; onDone?: (
       {mode === "template" ? <p class="template"><Tex tex={target.template.replace("\\square", "\\boxed{\\ ?\\ }")} /></p> : null}
       <label>
         {mode === "template" ? "What goes in the blank?" : "Your LaTeX"}
-        <input value={val} onInput={(e) => { setVal((e.target as HTMLInputElement).value); setResult(undefined); }} />
+        <input value={val} readOnly={result !== undefined} onInput={(e) => setVal((e.target as HTMLInputElement).value)} />
       </label>
       <div class="preview" aria-live="polite">{val.trim() ? <Tex tex={full(val)} display /> : <span class="muted">Your typing renders here.</span>}</div>
       {note ? <p class="errors" role="alert">{note}</p> : null}

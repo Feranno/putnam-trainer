@@ -34,8 +34,8 @@ export function ProgressScreen() {
   if (!m) return null;
   const state = m.loaded.state;
   const xp = xpOf(state);
-  const transfer = transferByWeek(state);
-  const mastered = masteredByWeek(state);
+  const transfer = transferByWeek(state, m.today);
+  const mastered = masteredByWeek(state, m.today);
   const comps = state.resolveComparisons;
   const maxXp = Math.max(xp.goal, ...xp.weeks.map((w) => w.xp), 1);
   const cards = Object.values(state.skills).map((s) => (s.cardId ? state.cards[s.cardId]?.fsrs.stability : undefined)).filter((x): x is number => x !== undefined);

@@ -15,6 +15,10 @@ export class MemoryStore implements EventStore {
   readonly kind = "file" as const;
   text: string;
   down = false;
+  /** Reads still answer while writes fail, as after a failed fsync. */
+  failAppend = false;
+  /** Body size the server accepts. */
+  maxBody = 1_000_000;
   posts = 0;
   /** When set, an append waits for it first: a request still in flight. */
   hold: Promise<void> | undefined;
@@ -27,7 +31,8 @@ export class MemoryStore implements EventStore {
   }
   async append(jsonl: string): Promise<void> {
     if (this.hold) await this.hold;
-    if (this.down) throw new Error("server is down");
+    if (this.down || this.failAppend) throw new Error("server is down");
+    if (jsonl.length > this.maxBody) throw new Error("body too large");
     this.posts++;
     const have = new Set(this.text.split("\n").flatMap((l) => (l.trim() ? [JSON.parse(l).id as string] : [])));
     for (const l of jsonl.split("\n")) {

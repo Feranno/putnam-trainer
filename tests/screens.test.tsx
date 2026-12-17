@@ -18,9 +18,14 @@ const ROUTES = ["today", "journal/none", "lesson/am-gm", "graph", "map", "tricks
 describe("no streak, leaderboard, speed or currency anywhere", () => {
   it("shows none of those words on any screen, for a log with the proof gate open", async () => {
     const log = new Log("2026-12-21", 18).openProofGate();
+    const real = log.add("attempt.started", { problemId: "own-alg-01", mode: "learn" });
+    const ids = [1, 2, 3, 4, 5, 6].map((n) => `own-sw-${n}`);
+    ids.forEach((id, i) => log.addProblem({ id, label: `Sweep ${i + 1}`, tracks: ["number-theory"], level: 4, rating: 1900, kind: "proof" }));
+    log.add("packet.started", { packetId: "session-sw", kind: "session", problemIds: ids });
     h = await mount({ text: log.text(), content: graphContent(), now: "2026-12-21T19:00:00-08:00" });
-    for (const r of ROUTES) {
+    for (const r of [...ROUTES, `problem/${real}`, "session/session-sw"]) {
       await h.go(`#/${r}`);
+      if (r === `problem/${real}` || r === "session/session-sw") expect(h.text(), `route ${r} rendered`).not.toMatch(/is not in your log|No weekly session is open/);
       expect(h.text(), `route ${r}`).not.toMatch(/streak|leaderboard|ranking|speed bonus|speed points|coins?\b|gems?\b|\bchakra points/i);
     }
   });

@@ -47,7 +47,7 @@ page cannot write), appends and fsyncs, skips events whose id is already stored,
 (so a first day with one save is covered), and keeps the newest 30.
 
 File mode never switches to another store. If the server is down the page shows an error and nothing is imported or exported;
-start the server and reload. Use `?store=browser` (or `VITE_PROGRESS_STORE=browser`) to choose the IndexedDB store on purpose.
+start the server; the page retries on its own. Use `?store=browser` (or `VITE_PROGRESS_STORE=browser`) to choose the IndexedDB store on purpose.
 
 ## Screens
 

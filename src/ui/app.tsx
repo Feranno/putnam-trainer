@@ -1,7 +1,7 @@
 import { useEffect } from "preact/hooks";
 import { currentStage } from "./stages.ts";
 import { go, route } from "./router.ts";
-import { loadError, model, unsaved, load } from "./model.ts";
+import { loadError, model, sendIssue, unsaved, load } from "./model.ts";
 import { prefs } from "./prefs.ts";
 import { Banner } from "./banner.tsx";
 import { Today } from "./screens/today.tsx";
@@ -148,6 +148,7 @@ export function App() {
             Not saved yet: {unsaved.value} event{unsaved.value === 1 ? "" : "s"} waiting for the server. They are sent when it answers.
           </div>
         ) : null}
+        {sendIssue.value ? <div class="bar warn" role="alert">{sendIssue.value}</div> : null}
         {m && (m.loaded.logIssues.length > 0 || m.loaded.state.issues.length > 0) ? (
           <details class="bar warn">
             <summary>
@@ -163,7 +164,7 @@ export function App() {
           <section class="panel">
             <h2>Cannot read progress</h2>
             <p>{loadError.value}</p>
-            <p>Nothing is shown, imported or exported until the server answers. Start it with <code>npm run server</code>, then reload.</p>
+            <p>Nothing is shown, imported or exported until the server answers. Start it with <code>npm run server</code>, and this page will pick it up within a few seconds.</p>
           </section>
         ) : !m ? (
           <p class="muted">Loading…</p>

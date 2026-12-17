@@ -44,7 +44,8 @@ export function ReviewScreen() {
   const resolves = state.resolveQueue.filter((r) => r.dueDay <= m.today);
   const parked = state.parked.filter((p) => p.returnOn <= m.today);
   // The day's drills are fixed from the state at the start of the day, so practising one never brings in another.
-  const drills = dueDrills(latexReplay(m.extras.drills.filter((d) => dayOf(d.at) < m.today)), m.today);
+  // A drill practised today leaves the list once its round is closed, and nothing takes its place.
+  const drills = dueDrills(latexReplay(m.extras.drills.filter((d) => dayOf(d.at) < m.today)), m.today).filter((d) => d.id === drill || !m.extras.drills.some((e) => e.drillId === d.id && !e.example && dayOf(e.at) === m.today));
   const nothing = skillItems.length + flash.length + resolves.length + parked.length + drills.length === 0;
   return (
     <div>

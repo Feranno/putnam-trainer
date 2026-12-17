@@ -8,8 +8,9 @@ import { clock } from "../clock.ts";
 import { act, makeEvent, model } from "../model.ts";
 import { prefs, setPref } from "../prefs.ts";
 import { go } from "../router.ts";
-import { ProofEditor, ProofHistory, unsavedProof } from "./proof.tsx";
+import { pendingProofEvent, ProofEditor, ProofHistory } from "./proof.tsx";
 import { quizLeftMs } from "./quiz.tsx";
+import { sessionTimeUp } from "./session.tsx";
 
 const norm = (s: string): string => s.trim().toLowerCase().replace(/\s+/g, "").replace(/\$/g, "");
 
@@ -48,10 +49,9 @@ function Finish({ a, p, grade, stuck, answerOk, onDone }: { a: AttemptRecord; p:
   const submit = async (): Promise<void> => {
     const stuckOn = stuck.trim();
     // Typed proof text not yet saved as a version is saved with the finish, so no draft is lost.
-    const draft = p.kind === "proof" ? unsavedProof(a.id) : undefined;
-    const version = (m.extras.drafts[a.id]?.at(-1)?.version ?? 0) + 1;
+    const pending = p.kind === "proof" ? pendingProofEvent(a.id) : undefined;
     await act([
-      ...(draft ? [makeEvent("proof.saved", { attemptId: a.id, version, markdown: draft })] : []),
+      ...(pending ? [pending] : []),
       makeEvent("attempt.finished", {
         attemptId: a.id,
         outcome,
@@ -133,7 +133,13 @@ export function ProblemScreen({ attemptId, from }: { attemptId: string; from: st
   };
   const toggle = async (): Promise<void> => {
     if (!a || a.finishedAt) return;
-    await act([makeEvent(paused ? "attempt.resumed" : "attempt.paused", { attemptId: a.id })]);
+    const evs = [];
+    if (paused && a.mode === "session") {
+      // A session packet has one clock: resuming here pauses the problem that was running, and nothing resumes after the 45 minutes.
+      if (sessionTimeUp(model.value!.loaded.state, a, clock.now().getTime())) return;
+      for (const o of Object.values(model.value!.loaded.state.attempts)) if (o.id !== a.id && o.packetId === a.packetId && o.mode === "session" && !o.finishedAt && o.workStartedMs !== null) evs.push(makeEvent("attempt.paused", { attemptId: o.id }));
+    }
+    await act([...evs, makeEvent(paused ? "attempt.resumed" : "attempt.paused", { attemptId: a.id })]);
   };
   useEffect(() => {
     const on = (e: KeyboardEvent): void => {
@@ -158,6 +164,8 @@ export function ProblemScreen({ attemptId, from }: { attemptId: string; from: st
   // Hints and the solution open once the attempt is graded; a quiz's wait for the whole quiz to be finished.
   const feedbackOpen = !!a.finishedAt && (a.activity !== "quiz" || !!packet?.finishedAt);
   const quizLeft = a.activity === "quiz" && packet && !packet.finishedAt ? quizLeftMs(m.loaded.state, a.packetId ?? "", now) : undefined;
+  // Past the limit, or once the quiz is finished, no new answer or proof work counts; the quiz's own Finish records unfinished work as missed.
+  const quizClosed = a.activity === "quiz" && !a.finishedAt && (!!packet?.finishedAt || quizLeft === 0);
   const solution = canOpenSolution(p.level, mins, stuck);
   const layout = prefs.value.problemLayout;
   const unlock = hintUnlockMinutes(p.level);
@@ -177,7 +185,7 @@ export function ProblemScreen({ attemptId, from }: { attemptId: string; from: st
         ) : null}
         <Button kind="ghost" onClick={() => setPref("clock", prefs.value.clock === "min" ? "hidden" : "min")}>{prefs.value.clock === "min" ? "Hide clock" : "Show clock"}</Button>
       </div>
-      {quizLeft !== undefined ? <div class="panel"><p class="clock-line" aria-label="Quiz time left">{quizLeft > 0 ? `Quiz time left: ${minutesText(quizLeft / 60_000)}` : "Quiz time is up. Finish this problem or go back and finish the quiz."}</p></div> : null}
+      {quizLeft !== undefined ? <div class="panel"><p class="clock-line" aria-label="Quiz time left">{quizLeft > 0 ? `Quiz time left: ${minutesText(quizLeft / 60_000)}` : "Quiz time is up. Nothing more can be added to this problem; go back and finish the quiz. Unfinished problems count as missed, with nothing taken away."}</p></div> : null}
       {!noHints || feedbackOpen ? (
         <div class="panel">
           <span class="eyebrow">Hints open after {unlock} working minutes</span>
@@ -222,16 +230,16 @@ export function ProblemScreen({ attemptId, from }: { attemptId: string; from: st
         <section class="panel statement" aria-label="Problem statement">
           {statement ? <Md text={statement} /> : <p>The statement is not stored for this problem. Open it from its source: <SafeLink url={p.where}>{p.label}</SafeLink>.</p>}
         </section>
-        {p.kind === "answer" && !finished ? (
+        {p.kind === "answer" && !finished && !quizClosed ? (
           <form class="row" onSubmit={(e) => { e.preventDefault(); setChecked(p.answer ? (norm(answer) === norm(p.answer) ? "ok" : "no") : undefined); }}>
             <label>Answer <input value={answer} onInput={(e) => { setAnswer((e.target as HTMLInputElement).value); setChecked(undefined); }} /></label>
             <Button type="submit" kind="ghost">Check</Button>
             {checked === "ok" ? <span class="ok" role="status">Correct.</span> : checked === "no" ? <span class="muted" role="status">Not yet. Nothing is recorded for a wrong answer.</span> : null}
           </form>
         ) : null}
-        {p.kind === "proof" && !finished ? (
+        {p.kind === "proof" && !finished && !quizClosed ? (
           <>
-            <ProofEditor attemptId={a.id} problem={p} />
+            <ProofEditor attemptId={a.id} problem={p} assessment={a.activity === "quiz"} />
             <section class="panel" aria-label="Self-grade">
               <span class="eyebrow">Self-grade on the Putnam scale</span>
               <div class="row">
@@ -244,6 +252,8 @@ export function ProblemScreen({ attemptId, from }: { attemptId: string; from: st
         {finished && p.kind === "proof" ? <ProofHistory attemptId={a.id} /> : null}
         {!finished && a.mode === "session" ? (
           <section class="panel"><p>This problem is graded with its packet, at the end of the 45 minutes.</p><Link to={`session/${a.packetId ?? ""}`} kind="primary">Back to the session</Link></section>
+        ) : quizClosed ? (
+          <section class="panel"><p>This quiz is closed for new work.</p><Link to={`quiz/${a.packetId ?? ""}`} kind="primary">Back to the quiz</Link></section>
         ) : !finished ? (
           <Finish a={a} p={p} grade={grade} stuck={stuck} answerOk={checked === "ok"} onDone={(o) => go(afterFinish(a, o, from))} />
         ) : (

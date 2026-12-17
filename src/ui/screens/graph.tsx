@@ -63,14 +63,17 @@ export function nextStep(state: State, id: string, plan: TodayPlan): { text: str
     const planned = plan?.items.find((i) => i.kind === "lesson" && i.techniqueIds?.some((q) => gaps.some(([g]) => g === q)));
     const plannedId = planned?.techniqueIds?.find((q) => gaps.some(([g]) => g === q));
     const ready = (plannedId ? state.content.techniques.find((x) => x.id === plannedId) : undefined) ?? gaps.map(([q]) => state.content.techniques.find((x) => x.id === q)).find((x): x is Technique => !!x && state.skills[x.id]?.status !== "locked");
-    if (ready && lessonable(ready)) return { text: `Missing ${gaps.map(([q]) => techName(state, q)).join(", ")}. Start with ${ready.name}.`, to: `lesson/${ready.id}`, label: `Learn ${ready.name}` };
+    if (ready && lessonable(ready)) return { text: `Missing ${gaps.map(([q]) => techName(state, q)).join(", ")}. Start with ${ready.name}.${plannedId === ready.id ? " It is on Today's list." : " Today's plan has not scheduled it, but its lesson is open."}`, to: `lesson/${ready.id}`, label: `Learn ${ready.name}` };
     const nearest = state.content.techniques.find((x) => state.skills[x.id]?.status === "ready" && lessonable(x));
     return { text: `Missing ${gaps.map(([q]) => techName(state, q)).join(", ") || "a prerequisite"}. The content has no practice for it yet.${nearest ? ` The nearest ready technique is ${nearest.name}.` : ""}`, ...(nearest ? { to: `lesson/${nearest.id}`, label: `Learn ${nearest.name}` } : {}) };
   }
   if (sk?.status === "mastered") {
     // Offer the review only when one is waiting, so the button never lands on an empty queue.
+    // The Review screen works from the planner's queue, so the button appears only for a technique that queue holds today.
     const due = !!sk.dueDay && sk.dueDay <= plan.date;
-    return { text: sk.dueDay ? (due ? `Review due since ${sk.dueDay}.` : `Next review ${sk.dueDay}.`) : "Mastered.", ...(due ? { to: "review", label: "Review it" } : {}) };
+    const queued = plan.items.some((i) => i.kind === "skill-review" && i.techniqueIds?.includes(id));
+    const text = sk.dueDay ? (due ? `Review due since ${sk.dueDay}${queued ? "." : "; today's reviews are for other techniques first."}` : `Next review ${sk.dueDay}.`) : "Mastered.";
+    return { text, ...(due && queued ? { to: "review", label: "Review it" } : {}) };
   }
   if (lessonable(t)) return { text: "A lesson is ready.", to: `lesson/${id}`, label: sk?.status === "learning" ? "Continue the lesson" : "Learn it" };
   return { text: "No practice problems are listed for this technique yet.", to: `lesson/${id}`, label: "Open its page" };
