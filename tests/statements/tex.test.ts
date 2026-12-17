@@ -1,0 +1,109 @@
+import { describe, expect, it } from "vitest";
+import { FIGURE_NOTE, parseYearTex } from "../../src/statements/tex.ts";
+import { texFile } from "./texFixtures.ts";
+
+// Task words: "Handle the 2026 A1-D3 numbering as well as A1-B6", "converts each statement to Markdown with
+// KaTeX math keyed by problem id".
+describe("problem ids and numbering", () => {
+  it("keys an A1-B6 year by id, labelled as the competition prints it", () => {
+    const got = parseYearTex(texFile({ year: 2019 }), 2019);
+    expect(got.map((s) => s.id)).toEqual(["a1", "a2", "a3", "a4", "a5", "a6", "b1", "b2", "b3", "b4", "b5", "b6"].map((l) => `putnam-2019-${l}`));
+    expect(got.map((s) => s.label)).toEqual(["A1", "A2", "A3", "A4", "A5", "A6", "B1", "B2", "B3", "B4", "B5", "B6"]);
+  });
+
+  it("reads the A--1 labels of the 1985-1993 files as A1", () => {
+    const got = parseYearTex(texFile({ year: 1985, dashed: true }), 1985);
+    expect(got.map((s) => s.id).slice(5, 8)).toEqual(["putnam-1985-a6", "putnam-1985-b1", "putnam-1985-b2"]);
+  });
+
+  it("reads 2026 as four sessions A1-D3", () => {
+    const got = parseYearTex(texFile({ year: 2026 }), 2026);
+    expect(got.map((s) => s.id)).toEqual(["a1", "a2", "a3", "b1", "b2", "b3", "c1", "c2", "c3", "d1", "d2", "d3"].map((l) => `putnam-2026-${l}`));
+  });
+
+  it("accepts the 2020 exam, held in February 2021, in the file dated 2021", () => {
+    expect(parseYearTex(texFile({ year: 2020, heldIn: 2021 }), 2020)).toHaveLength(12);
+  });
+
+  it.each([
+    ["a year with A1-B5 only", texFile({ year: 2019, labels: ["A1", "A2", "A3", "A4", "A5", "A6", "B1", "B2", "B3", "B4", "B5"] }), 2019, /expected A1-B6 or A1-D3/],
+    ["only six problems", texFile({ year: 2019, labels: ["A1", "A2", "A3", "B1", "B2", "B3"] }), 2019, /found problems \[A1, A2, A3, B1, B2, B3\]/],
+    ["labels out of order", texFile({ year: 2019, labels: ["B1", "B2", "B3", "B4", "B5", "B6", "A1", "A2", "A3", "A4", "A5", "A6"] }), 2019, /expected A1-B6/],
+    ["a file for another year", texFile({ year: 2018 }), 2019, /title names year 2018, expected 2019/],
+    ["a page that is not TeX", "<html><title>Internet Archive: Temporarily Offline</title></html>", 2019, /not TeX/],
+  ])("rejects %s", (_name, text, year, message) => {
+    expect(() => parseYearTex(text, year)).toThrow(message);
+  });
+
+  it("names the year and problem when it meets a command it does not know", () => {
+    const text = texFile({ year: 2019, bodies: { B2: "Let \\fancyword{x} be a number." } });
+    expect(() => parseYearTex(text, 2019)).toThrow("Putnam 2019 B2: unsupported command \\fancyword");
+  });
+});
+
+describe("converting a statement", () => {
+  const one = (body: string, preamble = ""): { markdown: string; figure: boolean } => {
+    const s = parseYearTex(texFile({ year: 2019, bodies: { A1: body }, preamble }), 2019)[0]!;
+    return { markdown: s.markdown, figure: s.figure };
+  };
+
+  it("keeps inline math, folds line breaks and marks emphasis", () => {
+    expect(one("Call $n$ \\emph{lucky} if\n$n^2+1$ is {\\bf prime} and \\textbf{odd}.").markdown).toBe("Call $n$ *lucky* if $n^2+1$ is **prime** and **odd**.");
+  });
+
+  it("turns display math into a $$ block between paragraphs", () => {
+    expect(one("Evaluate\n\\[\n\\sum_{k=1}^{n} k^2.\n\\]\nShow the result is an integer.").markdown).toBe(
+      "Evaluate\n\n$$\n\\sum_{k=1}^{n} k^2.\n$$\n\nShow the result is an integer.",
+    );
+  });
+
+  it("keeps a $ inside \\mbox{} within one math span and turns \\mbox into \\text for KaTeX", () => {
+    expect(one("Find $f(x)$ with $f(x) = 0 \\quad \\mbox{for all $x>1$}$.").markdown).toBe("Find $f(x)$ with $f(x) = 0 \\quad \\text{for all $x>1$}$.");
+  });
+
+  it("wraps align* in aligned and gather* in gathered", () => {
+    expect(one("\\begin{align*}\na &= 1, \\\\\nb &= 2.\n\\end{align*}").markdown).toBe("$$\n\\begin{aligned}\na &= 1, \\\\\nb &= 2.\n\\end{aligned}\n$$");
+    expect(one("\\begin{gather*}\na=1, b=2\n\\end{gather*}").markdown).toBe("$$\n\\begin{gathered}\na=1, b=2\n\\end{gathered}\n$$");
+  });
+
+  it("expands the file's own \\newcommand macros, including after \\begin{document} text", () => {
+    expect(one("Let $\\RR$ be the reals and $x \\in \\RR^2$.", "\\newcommand{\\RR}{\\mathbb{R}}").markdown).toBe("Let $\\mathbb{R}$ be the reals and $x \\in \\mathbb{R}^2$.");
+  });
+
+  it("converts labelled and plain lists, one level inside another", () => {
+    const md = one("Consider the claims:\n\\begin{enumerate}\n\\item[(i)] $a>0$, and\n\\item[(ii)] $b>0$.\n\\end{enumerate}\nThen:\n\\begin{itemize}\n\\item first\n\\item second\n\\end{itemize}").markdown;
+    expect(md).toBe("Consider the claims:\n\n- (i) $a>0$, and\n- (ii) $b>0$.\n\nThen:\n\n- first\n- second");
+  });
+
+  it("numbers an unlabelled enumerate", () => {
+    expect(one("\\begin{enumerate}\n\\item one\n\\item two\n\\end{enumerate}").markdown).toBe("1. one\n2. two");
+  });
+
+  it("drops comments but keeps an escaped percent sign", () => {
+    expect(one("At most 40\\% of $x$ % this note is for the typesetter\nremain.").markdown).toBe("At most 40% of $x$ remain.");
+  });
+
+  it("escapes Markdown characters that appear in plain text", () => {
+    expect(one("The words a*b and a_b and #1 appear.").markdown).toBe("The words a\\*b and a\\_b and \\#1 appear.");
+  });
+
+  it("puts a note where a picture belongs and flags the statement", () => {
+    const got = one("Tile the shape shown.\n\\begin{center}\n\\includegraphics[width=6cm]{shape.png}\n\\end{center}\nCount the tilings.");
+    expect(got.markdown).toBe(`Tile the shape shown.\n\n${FIGURE_NOTE}\n\nCount the tilings.`);
+    expect(got.figure).toBe(true);
+  });
+
+  it("replaces a picture drawn inside a display with the same note", () => {
+    const got = one("Use the tiles:\n\\[\n\\setlength{\\unitlength}{1sp}\n\\begin{picture}(10,10)\n\\put(0,0){\\line(1,0){5}}\n\\end{picture}\n\\]\nCover the board.");
+    expect(got.markdown).toBe(`Use the tiles:\n\n${FIGURE_NOTE}\n\nCover the board.`);
+  });
+
+  it("turns a table into a KaTeX array, spanning cells with \\multicolumn", () => {
+    const md = one("The weights:\n\\begin{center}\n\\begin{tabular}{|c|c|}\n\\hline\n\\multicolumn{2}{|c|}{$w$} \\\\\n$a$ & 1 \\\\\n\\hline\n\\end{tabular}\n\\end{center}").markdown;
+    expect(md).toBe("The weights:\n\n$$\n\\begin{array}{|c|c|}\n\\hline\nw & \\\\\na & 1 \\\\\n\\hline\n\\end{array}\n$$");
+  });
+
+  it("keeps an editor's footnote as a parenthetical note", () => {
+    expect(one("Let $f_N$\\footnote{Corrected from $F_N$.} be given.").markdown).toBe("Let $f_N$ (note: Corrected from $F_N$.) be given.");
+  });
+});

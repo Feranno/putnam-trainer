@@ -1,7 +1,9 @@
 import { bundledContent } from "./bundledContent.ts";
 import { formatDebug } from "./debug.ts";
 import { loadFromText } from "./engine.ts";
-import { plan } from "./plan.ts";
+import { plan, type TodayPlan } from "./plan.ts";
+import { loadStatementCache, statementViews } from "./statements/panel.ts";
+import "katex/dist/katex.min.css";
 import { FileStore } from "./storage/fileStore.ts";
 import { IdbStore, importJsonl } from "./storage/idbStore.ts";
 import type { EventStore } from "./storage/store.ts";
@@ -22,9 +24,11 @@ async function render(): Promise<void> {
   const { store, note } = chooseStore();
   const today = new URLSearchParams(location.search).get("today") ?? new Date().toLocaleDateString("en-CA");
   let text: string;
+  let todays: TodayPlan | undefined;
   try {
     const loaded = loadFromText(await store.load(), bundledContent());
-    text = formatDebug(loaded, plan(loaded.state, today), note);
+    todays = plan(loaded.state, today);
+    text = formatDebug(loaded, todays, note);
   } catch (e) {
     text = `${note}\n\nCannot read progress: ${(e as Error).message}\nNothing is shown, imported or exported until the ${store.kind} store answers.`;
   }
@@ -62,7 +66,49 @@ async function render(): Promise<void> {
         await render();
       }
     });
-  app.append(exp, imp, status, pre);
+  const layout = document.createElement("div");
+  layout.id = "layout";
+  layout.append(pre, await statementPanel(todays, store.kind === "file"));
+  app.append(exp, imp, status, layout);
 }
 
 void render();
+
+/**
+ * The private Putnam statements for today's problems, beside the plan. The kernel has no timer screen yet;
+ * this panel is what the attempt screen will show next to its timer.
+ */
+async function statementPanel(todays: TodayPlan | undefined, hasServer: boolean): Promise<HTMLElement> {
+  const panel = document.createElement("aside");
+  panel.id = "statements";
+  if (!todays || !hasServer) return panel;
+  try {
+    // ?problem=putnam-2019-a1,putnam-2026-d3 shows those statements too, whether or not today's plan holds them.
+    const extra = (new URLSearchParams(location.search).get("problem") ?? "").split(",").filter(Boolean);
+    const views = statementViews(todays, await loadStatementCache(), extra);
+    if (views.length === 0) panel.textContent = "No private statement for today's problems. Run npm run statements:import to build the cache.";
+    for (const v of views) {
+      const sec = document.createElement("section");
+      const h = document.createElement("h2");
+      h.textContent = v.label;
+      const body = document.createElement("div");
+      // renderMarkdown escapes all text and KaTeX runs with trust off, so this HTML carries nothing from the TeX but math.
+      body.innerHTML = v.html;
+      const links = document.createElement("p");
+      for (const [label, href] of [["problem PDF", v.pdfUrl], ["solutions (the authors ask for links, not copies)", v.solutionUrl]] as const) {
+        if (!href) continue;
+        const a = document.createElement("a");
+        a.href = href;
+        a.textContent = label;
+        a.target = "_blank";
+        a.rel = "noopener";
+        links.append(a, " ");
+      }
+      sec.append(h, body, links);
+      panel.append(sec);
+    }
+  } catch (e) {
+    panel.textContent = `Statements unavailable: ${(e as Error).message}`;
+  }
+  return panel;
+}

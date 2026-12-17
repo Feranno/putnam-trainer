@@ -6,7 +6,11 @@
     <link rel="icon" href="data:," />
     <style>
       body { font: 13px/1.4 ui-monospace, Menlo, monospace; margin: 12px; }
-      #debug { white-space: pre-wrap; }
+      #layout { display: flex; gap: 24px; align-items: flex-start; }
+      #debug { white-space: pre-wrap; flex: 1 1 60%; }
+      #statements { flex: 1 1 40%; font: 15px/1.5 Georgia, serif; max-width: 640px; }
+      #statements h2 { font-size: 16px; margin: 0 0 6px; }
+      #statements .display { overflow-x: auto; }
     </style>
   </head>
   <body>

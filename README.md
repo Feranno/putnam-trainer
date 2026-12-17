@@ -26,6 +26,8 @@ src/skills.ts      State.skills: status, memory (technique recall card), implici
 src/placement.ts   placementReport() and nextPlacementProblem(): placement over the graph
 src/quiz.ts        quizStatus() and buildQuiz(): a quiz after each 150 XP
 src/xp.ts          xpOf(): per-week XP, a pure function of the state
+src/statements/    private Putnam statement import: tex.ts (TeX to Markdown), markdown.ts (KaTeX rendering), source.ts, importer.ts, cache.ts, panel.ts
+scripts/           import-statements.ts: the importer's command line
 src/storage/       FileStore (local server client), IdbStore (IndexedDB) with JSONL import
 server/server.ts   ~150-line Node server (the spec said ~100; it also fsyncs, recovers a torn last line and backs up on start): GET/POST /api/events
 ```
@@ -47,6 +49,32 @@ page cannot write), appends and fsyncs, skips events whose id is already stored,
 File mode never switches to another store. If the server is down the page shows an error and nothing is imported or exported;
 start the server and reload. Use `?store=browser` (or `VITE_PROGRESS_STORE=browser`) to choose the IndexedDB store on purpose.
 
+## Putnam statements (private copy)
+
+Statements are MAA copyright, shown on Kedlaya's archive with permission and not redistributable. The importer keeps a
+copy for this machine only: it is never committed, bundled into a build or served beyond this computer's loopback
+address, and solutions are never fetched (the authors ask for links, not copies), only linked.
+
+```
+npm run statements:import                       # all of 1985-2026
+node scripts/import-statements.ts --years 2026  # one year, or 1990-2000, or 2019,2026
+node scripts/import-statements.ts --refresh     # fetch again even where a year is cached
+npm run statements:check                        # every year has 12 statements and every math span renders
+```
+
+It reads each year's `YYYY.tex` from `https://kskedlaya.org/putnam-archive/`. That site's certificate expired on December 12, 2026;
+while it fails verification the import reads the Web Archive copy of the same file instead. Certificate checks are never
+relaxed: the script refuses to run with `NODE_TLS_REJECT_UNAUTHORIZED=0`, and the Web Archive's rate limit is respected
+(waits as it asks, pauses between years). A year converts only if every problem parses and every math span renders in KaTeX;
+otherwise it is reported by year and problem and nothing wrong is stored.
+
+The cache lives in `content/private/statements/` (git-ignored): `statements.json`, keyed by problem id
+(`putnam-2019-a1`; 2026 uses `putnam-2026-a1` to `d3`), and `raw/YYYY.tex`. Each entry holds the Markdown with `$...$` and
+`$$...$$` KaTeX math, a link to the year's problem PDF (for the figures, which the TeX does not hold) and, from 1995, to its
+solutions. `npm run server` serves it at `GET /api/statements` (404 with no cache) and the debug page shows the statement of
+each planned problem beside the plan (add `?problem=putnam-2019-a1,putnam-2026-d3` to the page address to show others); the attempt screen will place it beside the timer. `withStatements(content, cache)`
+attaches the text to each Putnam problem's `statement`.
+
 ## Event types
 
 `attempt.started`, `attempt.paused`, `attempt.resumed`, `idea.marked`, `hint.revealed`, `attempt.finished`,
@@ -65,7 +93,7 @@ ignored, not reported.
 - Placement: the highest level at which a placement problem was completed as a solve (finished as solved, and for a proof graded 6 or more) scoring 0.6 or more becomes that track's start node. A partial result is recorded but sets no node.
 - The week-8 then-versus-now milestone needs six week-1 problems successfully re-solved from week 8 on with a first-idea time on both attempts.
 - Level windows for a problem's rating prior: L1 1075-1300, L2 1300-1600, L3 1600-1825, L4 1825-2000, L5 2000-2150, L6 2150-2300.
-- Statements are optional and never stored for Putnam problems; the private statement cache belongs to the import part.
+- Statements are optional and never stored in the content files; the private cache described above holds them.
 - A written proof without a self-grade earns no rating or solve credit and is reported, but its re-solve and miss follow-ups still happen.
 - Analysis and linear algebra have only level 3 practice (no contest source below it). When placement finishes, their rating rises to the middle of their start level's window (1712.5 at level 3) if it is lower, so the free level 3 problems are in the frontier band.
 - From week 8 the weekly session waits until the proof gate is open (four proofs graded 8 or more) and the plan says how many are missing; a session already started is resumed regardless.

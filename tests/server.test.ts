@@ -21,16 +21,16 @@ const scratch = (): string => {
   return d;
 };
 
-async function start(dir: string, today = new Date(2026, 11, 16, 10, 0, 0)): Promise<number> {
-  const s = createApp({ dir, now: () => today });
+async function start(dir: string, today = new Date(2026, 11, 16, 10, 0, 0), statementsFile?: string): Promise<number> {
+  const s = createApp({ dir, now: () => today, ...(statementsFile ? { statementsFile } : {}) });
   servers.push(s);
   await new Promise<void>((r) => s.listen(0, "127.0.0.1", r));
   return (s.address() as AddressInfo).port;
 }
 
-function call(port: number, method: string, body?: string, headers: Record<string, string> = {}): Promise<{ status: number; text: string }> {
+function call(port: number, method: string, body?: string, headers: Record<string, string> = {}, path = "/api/events"): Promise<{ status: number; text: string }> {
   return new Promise((resolve, reject) => {
-    const req = request({ host: "127.0.0.1", port, path: "/api/events", method, headers: { Host: `127.0.0.1:${port}`, ...headers } }, (res) => {
+    const req = request({ host: "127.0.0.1", port, path, method, headers: { Host: `127.0.0.1:${port}`, ...headers } }, (res) => {
       let text = "";
       res.on("data", (c: Buffer) => (text += c.toString()));
       res.on("end", () => resolve({ status: res.statusCode ?? 0, text }));
@@ -102,5 +102,31 @@ describe("file store server", () => {
     expect((await post(port, `${lines[0]}\n`, { "Content-Type": "application/x-ndjson", Host: "evil.example" })).status).toBe(403);
     expect((await call(port, "DELETE")).status).toBe(405);
     expect(existsSync(join(dir, "attempts.jsonl"))).toBe(false);
+  });
+});
+
+// Task words: "lets the trainer show it beside the timer" - the page reads the private cache through this route.
+describe("private statement route", () => {
+  const cache = '{"version":1,"years":{},"statements":{}}\n';
+
+  it("serves the cache file to this machine and says how to build it when there is none", async () => {
+    const dir = scratch();
+    const file = join(dir, "statements.json");
+    const missing = await start(dir, undefined, file);
+    const none = await call(missing, "GET", undefined, {}, "/api/statements");
+    expect(none.status).toBe(404);
+    expect(none.text).toContain("npm run statements:import");
+    writeFileSync(file, cache);
+    expect(await call(missing, "GET", undefined, {}, "/api/statements")).toEqual({ status: 200, text: cache });
+  });
+
+  it("is read-only and refuses a foreign Host, so a web page cannot read or change the text", async () => {
+    const dir = scratch();
+    const file = join(dir, "statements.json");
+    writeFileSync(file, cache);
+    const port = await start(dir, undefined, file);
+    expect((await call(port, "POST", "x", { "Content-Type": "application/x-ndjson" }, "/api/statements")).status).toBe(405);
+    expect((await call(port, "GET", undefined, { Host: "evil.example" }, "/api/statements")).status).toBe(403);
+    expect(readFileSync(file, "utf8")).toBe(cache);
   });
 });
