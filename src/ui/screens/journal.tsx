@@ -3,6 +3,7 @@ import { useState } from "preact/hooks";
 import { Button, Link } from "../common.tsx";
 import type { JournalFields } from "../extras.ts";
 import { act, makeEvent, model } from "../model.ts";
+import { ReviewPanel } from "../review.tsx";
 import { go } from "../router.ts";
 
 const FIELDS = [
@@ -50,6 +51,8 @@ export function JournalScreen({ attemptId }: { attemptId: string }) {
     if (saved) go("today");
   };
   return (
+    <>
+    <ReviewPanel attemptId={attemptId} />
     <form class="panel journal" onSubmit={(e) => { e.preventDefault(); void save(); }}>
       <span class="eyebrow">Journal for {p.label}</span>
       <h2>Debrief</h2>
@@ -63,5 +66,6 @@ export function JournalScreen({ attemptId }: { attemptId: string }) {
       <datalist id="tags">{tags.map((t) => <option key={t} value={t} />)}</datalist>
       <div class="row"><Button type="submit">Save journal</Button><Link to="today">Skip for now</Link></div>
     </form>
+    </>
   );
 }

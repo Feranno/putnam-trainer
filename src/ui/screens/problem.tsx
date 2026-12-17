@@ -10,6 +10,7 @@ import { clock, localIso } from "../clock.ts";
 import { act, makeEvent, model } from "../model.ts";
 import { prefs, setPref } from "../prefs.ts";
 import { go } from "../router.ts";
+import { ReviewPanel, reviewInBackground } from "../review.tsx";
 import { pendingProofEvent, ProofEditor, ProofHistory, ProofVersions, unsavedProof } from "./proof.tsx";
 import { SavedJournal } from "./journal.tsx";
 import { quizLeftMs } from "./quiz.tsx";
@@ -70,7 +71,10 @@ function Finish({ a, p, grade, stuck, answerOk, locked, onDone }: { a: AttemptRe
         ...(stuckOn ? { stuckOn } : {}),
       }),
     ]);
-    if (saved) onDone(outcome);
+    if (saved) {
+      if (p.kind === "proof" && needsGrade) reviewInBackground([a.id]);
+      onDone(outcome);
+    }
   };
   return (
     <section class="panel finish" aria-labelledby="fin-h">
@@ -327,6 +331,7 @@ export function ProblemScreen({ attemptId, from }: { attemptId: string; from: st
             </section>
           </>
         ) : null}
+        {finished && p.kind === "proof" ? <ReviewPanel attemptId={a.id} /> : null}
         {finished && p.kind === "proof" ? <ProofHistory attemptId={a.id} assessment={a.activity === "quiz"} /> : null}
         {!finished && a.mode === "session" ? (
           <section class="panel"><p>This problem is graded with its packet, at the end of the 90 minutes.</p><Link to={`session/${a.packetId ?? ""}`} kind="primary">Back to the session</Link></section>

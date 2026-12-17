@@ -52,6 +52,10 @@ export interface AttemptRecord {
   minutes?: number;
   reportedMinutes?: number;
   selfGrade?: number;
+  /** Claude's review of the proof, when one arrived (even after the attempt finished). */
+  review?: { grade: number; verdict: string; firstGap?: { quote: string; why: string }; missing: string[]; model: string; version: number; at: string };
+  /** The grade that counts: the self-grade, or the rule's choice between it and Claude's. */
+  grade?: number;
   missType?: MissType;
   stuckOn?: string;
   score?: number;

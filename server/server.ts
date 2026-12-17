@@ -1,11 +1,13 @@
 // Local progress store: GET /api/events returns attempts.jsonl, POST /api/events appends and fsyncs.
 // Run with `npm run server`; the data folder defaults to ~/Documents/Putnam Trainer.
-import { closeSync, copyFileSync, existsSync, fsyncSync, mkdirSync, openSync, readFileSync, readdirSync, statSync, unlinkSync, writeSync } from "node:fs";
+import { closeSync, copyFileSync, existsSync, fsyncSync, mkdirSync, openSync, readFileSync, readdirSync, statSync, unlinkSync, writeFileSync, writeSync } from "node:fs";
 import { createServer, type Server } from "node:http";
 import { homedir } from "node:os";
 import { extname, join, normalize, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { decodeLine } from "../src/log.ts";
+import { REVIEW_DAILY_LIMIT } from "../src/rules.ts";
+import { fetchProblemPdf, lookupKey, reviewProof, type ReviewRequest } from "./review.ts";
 
 const KEEP_BACKUPS = 30;
 const MAX_BODY = 1_000_000;
@@ -21,7 +23,7 @@ export const fromThisMachine = (address: string | undefined): boolean => address
  * dev server would otherwise pass any visitor's statement request on from this machine's own loopback address.
  */
 export const refuseStatementsFromElsewhere = (req: { url?: string; socket: { remoteAddress?: string } }): false | undefined =>
-  req.url?.startsWith("/api/statements") && !fromThisMachine(req.socket.remoteAddress) ? false : undefined;
+  (req.url?.startsWith("/api/statements") || req.url?.startsWith("/api/review")) && !fromThisMachine(req.socket.remoteAddress) ? false : undefined;
 
 export interface ServerOptions {
   dir: string;
@@ -32,6 +34,8 @@ export interface ServerOptions {
   flush?: (fd: number) => void;
   /** A built app folder (vite build) to serve beside the API, so one process is the whole trainer; absent, only the API answers. */
   staticDir?: string;
+  /** Replaced only by tests: the key lookup, the Anthropic endpoint and the PDF fetch, so no test reaches the real API. */
+  review?: { getKey?: () => Promise<string | undefined>; baseURL?: string; fetchPdf?: (urls: string[]) => Promise<Buffer> };
 }
 
 const TYPES: Record<string, string> = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".png": "image/png", ".webmanifest": "application/manifest+json", ".woff2": "font/woff2", ".woff": "font/woff", ".ttf": "font/ttf" };
@@ -50,7 +54,7 @@ function staticFile(dir: string, urlPath: string): string | undefined {
   return file;
 }
 
-export function createApp({ dir, statementsFile, now = () => new Date(), flush = fsyncSync, staticDir }: ServerOptions): Server {
+export function createApp({ dir, statementsFile, now = () => new Date(), flush = fsyncSync, staticDir, review = {} }: ServerOptions): Server {
   const file = join(dir, "attempts.jsonl");
   const backups = join(dir, "backups");
   mkdirSync(backups, { recursive: true });
@@ -98,6 +102,20 @@ export function createApp({ dir, statementsFile, now = () => new Date(), flush =
     }
   };
 
+  // Reviews used today, kept beside the log so a restart does not reset the cap.
+  const usageFile = join(dir, "review-usage.json");
+  const usedToday = (): number => {
+    try {
+      const u = JSON.parse(readFileSync(usageFile, "utf8")) as { day?: string; count?: number };
+      return u.day === localDay(now()) && typeof u.count === "number" ? u.count : 0;
+    } catch {
+      return 0;
+    }
+  };
+  const countReview = (): void => writeFileSync(usageFile, JSON.stringify({ day: localDay(now()), count: usedToday() + 1 }));
+  const getKey = review.getKey ?? lookupKey;
+  let reviewing = false;
+
   tryBackup();
   return createServer((req, res) => {
     const send = (status: number, body: string, type = "application/json"): void => {
@@ -119,6 +137,66 @@ export function createApp({ dir, statementsFile, now = () => new Date(), flush =
       } catch (e) {
         return fail(e);
       }
+    }
+    if (req.url === "/api/review") {
+      // Loopback only: a review spends the key's money and reads the proof the page sends.
+      if (!fromThisMachine(req.socket.remoteAddress)) return send(403, '{"error":"forbidden"}');
+      if (req.method === "GET") {
+        return void getKey().then((k) => send(200, JSON.stringify({ keyFound: k !== undefined, today: usedToday(), limit: REVIEW_DAILY_LIMIT })), fail);
+      }
+      if (req.method !== "POST") return send(405, '{"error":"method not allowed"}');
+      if (!(req.headers["content-type"] ?? "").startsWith("application/json")) return send(415, '{"error":"send application/json"}');
+      const chunks: Buffer[] = [];
+      let size = 0;
+      let tooBig = false;
+      req.on("data", (c: Buffer) => {
+        if (tooBig) return;
+        size += c.length;
+        if (size > MAX_BODY) {
+          tooBig = true;
+          chunks.length = 0;
+          res.setHeader("Connection", "close");
+          send(413, '{"error":"body too large"}');
+          return;
+        }
+        chunks.push(c);
+      });
+      req.on("error", fail);
+      req.on("end", () => {
+        if (tooBig) return;
+        void (async () => {
+          let body: Partial<ReviewRequest>;
+          try {
+            body = JSON.parse(Buffer.concat(chunks).toString("utf8")) as Partial<ReviewRequest>;
+          } catch {
+            return send(400, '{"error":"invalid json"}');
+          }
+          if (typeof body.proof !== "string" || body.proof.trim() === "" || typeof body.label !== "string" || !Array.isArray(body.urls) || !body.urls.every((u) => typeof u === "string") || body.urls.length === 0) {
+            return send(400, '{"error":"send label, urls and proof"}');
+          }
+          const key = await getKey();
+          if (!key) return send(503, JSON.stringify({ error: "no key", reason: "no-key" }));
+          if (usedToday() >= REVIEW_DAILY_LIMIT) return send(429, JSON.stringify({ error: `the ${REVIEW_DAILY_LIMIT} reviews for today are used`, reason: "cap" }));
+          if (reviewing) return send(429, JSON.stringify({ error: "a review is already running", reason: "busy" }));
+          reviewing = true;
+          try {
+            let pdf: Buffer;
+            try {
+              pdf = await (review.fetchPdf ?? fetchProblemPdf)(body.urls);
+            } catch (e) {
+              return send(502, JSON.stringify({ error: (e as Error).message, reason: "pdf" }));
+            }
+            countReview();
+            const result = await reviewProof({ problemId: String(body.problemId ?? ""), label: body.label, urls: body.urls, proof: body.proof }, { apiKey: key, pdf, ...(review.baseURL ? { baseURL: review.baseURL } : {}) });
+            return send(200, JSON.stringify(result));
+          } catch (e) {
+            return send(502, JSON.stringify({ error: (e as Error).message, reason: "api" }));
+          } finally {
+            reviewing = false;
+          }
+        })().catch(fail);
+      });
+      return;
     }
     if (staticDir && (req.method === "GET" || req.method === "HEAD") && !(req.url ?? "").startsWith("/api/")) {
       const file = staticFile(staticDir, (req.url ?? "/").split("?")[0] ?? "/");

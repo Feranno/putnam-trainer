@@ -224,3 +224,38 @@ describe("a written proof as a solve", () => {
     expect(ungraded.state().resolveQueue.map((r) => r.problemId)).toEqual(["own-proof-01"]);
   });
 });
+
+// Source: PUT-41's approved grade_rule answer (the lower of the self-grade and Claude's) and the brief's "a late review rescores on load".
+describe("Claude's review of a written proof", () => {
+  const review = (log: Log, attemptId: string, grade: number): void => {
+    log.add("proof.reviewed", { attemptId, version: 1, grade, verdict: "checked", model: "claude-opus-5-5" });
+  };
+  it.each([
+    [10, 2, 2, false],
+    [8, 10, 8, true],
+    [10, 9, 9, true],
+    [2, 10, 2, false],
+  ])("self %i and Claude %i count as %i (solve=%s), even when the review arrives after the attempt finished", (self, claude, counted, solved) => {
+    const log = new Log();
+    const id = log.attempt("own-proof-03", { selfGrade: self, outcome: self >= 8 ? "solved" : "partial", minutes: 20 });
+    const before = log.state();
+    expect(before.attempts[id]?.grade).toBe(self);
+    review(log, id, claude);
+    const s = log.state();
+    const a = s.attempts[id] as never as { grade: number; selfGrade: number; score: number; review: { grade: number } };
+    expect(a.selfGrade).toBe(self);
+    expect(a.review.grade).toBe(claude);
+    expect(a.grade).toBe(counted);
+    expect(a.score).toBeCloseTo(counted / 10);
+    expect(isSolve(s.attempts[id] as never, s.catalog["own-proof-03"] as never)).toBe(solved);
+  });
+
+  it("leaves the self-grade standing when no review exists, and ignores a review of a read solution", () => {
+    const log = new Log();
+    const id = log.attempt("own-proof-03", { selfGrade: 9, minutes: 20 });
+    expect(log.state().attempts[id]?.grade).toBe(9);
+    const read = log.attempt("own-proof-03", { outcome: "read-solution", minutes: 20 });
+    review(log, read, 10);
+    expect(log.state().attempts[read]?.grade).toBeUndefined();
+  });
+});

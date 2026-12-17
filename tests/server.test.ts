@@ -1,5 +1,5 @@
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { IncomingMessage, ServerResponse, request, type Server } from "node:http";
+import { IncomingMessage, ServerResponse, createServer, request, type Server } from "node:http";
 import { Socket, type AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -151,5 +151,77 @@ describe("private statement route", () => {
   it("treats only a connection from this machine as local, whatever Host it names", () => {
     expect(["127.0.0.1", "::1", "::ffff:127.0.0.1"].map(fromThisMachine)).toEqual([true, true, true]);
     expect([undefined, "192.168.1.20", "10.0.0.5", "::ffff:192.168.1.20"].map(fromThisMachine)).toEqual([false, false, false, false]);
+  });
+});
+
+// Source: the brief for POST /api/review: loopback only, Host and content checks as /api/events, claude-opus-5-5 with adaptive thinking, effort high and
+// structured output, the key never sent to the page, at most 10 reviews a day. A stand-in plays the Anthropic endpoint; the real API is never called.
+describe("POST /api/review", () => {
+  const seen: { headers: Record<string, string | string[] | undefined>; body: Record<string, any> }[] = [];
+  const reply = { grade: 8, verdict: "Complete but for one small gap.", firstGap: { quote: "so x is even", why: "parity is not shown" }, missing: ["parity of x"] };
+  async function standIn(content: unknown = [{ type: "text", text: JSON.stringify(reply) }], stop = "end_turn"): Promise<string> {
+    const s = createServer((req: IncomingMessage, res: ServerResponse) => {
+      let t = "";
+      req.on("data", (c: Buffer) => (t += c));
+      req.on("end", () => {
+        seen.push({ headers: req.headers, body: JSON.parse(t) });
+        res.writeHead(200, { "content-type": "application/json" });
+        res.end(JSON.stringify({ id: "msg_1", type: "message", role: "assistant", model: "claude-opus-5-5", content, stop_reason: stop, stop_sequence: null, usage: { input_tokens: 1200, output_tokens: 340 } }));
+      });
+    });
+    servers.push(s);
+    await new Promise<void>((r) => s.listen(0, "127.0.0.1", r));
+    return `http://127.0.0.1:${(s.address() as AddressInfo).port}`;
+  }
+  async function startReview(opts: { key?: string | undefined; baseURL: string; today?: Date }): Promise<number> {
+    const s = createApp({ dir: scratch(), now: () => opts.today ?? new Date(2026, 11, 17, 10), review: { getKey: async () => opts.key, baseURL: opts.baseURL, fetchPdf: async () => Buffer.from("%PDF-1.4 stand-in") } });
+    servers.push(s);
+    await new Promise<void>((r) => s.listen(0, "127.0.0.1", r));
+    return (s.address() as AddressInfo).port;
+  }
+  const body = JSON.stringify({ problemId: "putnam-2019-a1", label: "Putnam 2019 A1", urls: ["https://example.org/p.pdf"], proof: "Let x be even. So x is even." });
+  const json = { "Content-Type": "application/json" };
+  const review = (port: number, b = body, h: Record<string, string> = json) => call(port, "POST", b, h, "/api/review");
+
+  it("sends the strict request to claude-opus-5-5 and returns the structured review without the key", async () => {
+    seen.length = 0;
+    const port = await startReview({ key: "sk-ant-test-key", baseURL: await standIn() });
+    const r = await review(port);
+    expect(r.status).toBe(200);
+    expect(JSON.parse(r.text)).toEqual({ ...reply, model: "claude-opus-5-5", inputTokens: 1200, outputTokens: 340 });
+    expect(r.text).not.toContain("sk-ant-test-key");
+    const sent = seen[0]!;
+    expect(sent.headers.authorization).toBe("Bearer sk-ant-test-key");
+    expect(sent.body.model).toBe("claude-opus-5-5");
+    expect(sent.body.thinking).toEqual({ type: "adaptive" });
+    expect(sent.body.output_config.effort).toBe("high");
+    expect(sent.body.output_config.format.schema.properties.grade.enum).toEqual([0, 1, 2, 8, 9, 10]);
+    expect(sent.body.fallbacks).toBe("default");
+    const content = sent.body.messages[0].content;
+    expect(content[0]).toMatchObject({ type: "document", source: { media_type: "application/pdf" } });
+    expect(content[1].text).toContain("Let x be even.");
+    expect(JSON.stringify(sent.body)).not.toContain("statements");
+  });
+
+  it("answers 503 with no key, and refuses a wrong content type, a foreign Host and an unreadable review", async () => {
+    const base = await standIn();
+    const noKey = await startReview({ key: undefined, baseURL: base });
+    expect(JSON.parse((await review(noKey)).text).reason).toBe("no-key");
+    const port = await startReview({ key: "k", baseURL: base });
+    expect((await review(port, body, { "Content-Type": "text/plain" })).status).toBe(415);
+    expect((await review(port, body, { ...json, Host: "evil.example" })).status).toBe(403);
+    const bad = await startReview({ key: "k", baseURL: await standIn([{ type: "text", text: JSON.stringify({ ...reply, grade: 7 }) }]) });
+    expect((await review(bad)).status).toBe(502);
+    const refused = await startReview({ key: "k", baseURL: await standIn([], "refusal") });
+    expect(JSON.parse((await review(refused)).text).error).toContain("declined");
+  });
+
+  it("allows 10 reviews a day, then 429, and reports the count and whether a key was found", async () => {
+    const port = await startReview({ key: "k", baseURL: await standIn() });
+    for (let i = 0; i < 10; i++) expect((await review(port)).status).toBe(200);
+    const eleventh = await review(port);
+    expect(eleventh.status).toBe(429);
+    expect(JSON.parse(eleventh.text).reason).toBe("cap");
+    expect(JSON.parse((await call(port, "GET", undefined, {}, "/api/review")).text)).toEqual({ keyFound: true, today: 10, limit: 10 });
   });
 });

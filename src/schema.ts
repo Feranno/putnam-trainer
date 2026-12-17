@@ -246,6 +246,20 @@ export const eventSchema = z.discriminatedUnion("type", [
   z.object({ ...base, type: z.literal("packet.finished"), packetId: id, minutes: z.number().min(0).optional(), skipped: z.array(id).max(50).optional() }),
   // A log written before the trainer went link-only may hold problems with their statement text; the text is dropped and the rest replays.
   z.object({ ...base, type: z.literal("problem.added"), problem: z.preprocess((v) => (v && typeof v === "object" && "statement" in v ? Object.fromEntries(Object.entries(v).filter(([k]) => k !== "statement")) : v), problemSchema) }),
+  z.object({
+    ...base,
+    type: z.literal("proof.reviewed"),
+    attemptId,
+    /** The proof.saved version that was reviewed. */
+    version: z.number().int().min(1),
+    grade: z.union([z.literal(0), z.literal(1), z.literal(2), z.literal(8), z.literal(9), z.literal(10)]),
+    verdict: z.string(),
+    firstGap: z.object({ quote: z.string(), why: z.string() }).optional(),
+    missing: z.array(z.string()).optional(),
+    model: z.string(),
+    inputTokens: z.number().int().min(0).optional(),
+    outputTokens: z.number().int().min(0).optional(),
+  }),
   z.object({ ...base, type: z.literal("settings.changed"), settings: settingsSchema }),
 ]);
 export type AttemptEvent = z.output<typeof eventSchema>;

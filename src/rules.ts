@@ -94,6 +94,16 @@ export const PROOF_GATE_PROOFS = 4;
 export const PROOF_GATE_GRADE = 8;
 /** The grades a written proof is given, as Putnam graders give them; the log still accepts 0-10 so old logs replay. */
 export const PROOF_GRADES = [0, 1, 2, 8, 9, 10] as const;
+/** Which grade counts when a proof has both a self-grade and Claude's review (PUT-41 grade_rule; the captain chose the lower of the two). */
+export type GradeRule = "lower" | "claude" | "self";
+export const GRADE_RULE: GradeRule = "lower";
+/** The grade that counts for a proof: the self-grade alone with no review, otherwise as the rule says. */
+export function countedGrade(self: number | undefined, review: number | undefined, rule: GradeRule = GRADE_RULE): number | undefined {
+  if (self === undefined || review === undefined) return self;
+  return rule === "claude" ? review : rule === "self" ? self : Math.min(self, review);
+}
+/** The reviews a day the local server allows. */
+export const REVIEW_DAILY_LIMIT = 10;
 /** A written proof counts as a solve from this grade up; answer problems keep the UNLOCK_SCORE line. */
 export const PROOF_SOLVE_GRADE = 8;
 /** Levels at or above this need the proof gate. */

@@ -37,7 +37,7 @@ export function transferByWeek(state: State, today?: string): TransferWeek[] {
     const inWeek = firsts.filter((f) => f.week === week);
     // The kernel's own solve predicate, so a correct answer found with a hint counts as the planner counts it.
     const solves = inWeek.filter(({ a, p }) => isSolve(a, p));
-    const grades = inWeek.filter(({ a, p }) => p.kind === "proof" && a.selfGrade !== undefined).map(({ a }) => a.selfGrade as number);
+    const grades = inWeek.filter(({ a, p }) => p.kind === "proof" && a.grade !== undefined).map(({ a }) => a.grade as number);
     return {
       week,
       attempted: inWeek.length,

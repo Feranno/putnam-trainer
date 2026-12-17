@@ -7,12 +7,13 @@ import { Button, Link, levelWord, useNow } from "../common.tsx";
 import { clock, localIso } from "../clock.ts";
 import { act, makeEvent, model, newId, type RawEvent } from "../model.ts";
 import { go } from "../router.ts";
+import { reviewInBackground } from "../review.tsx";
 import { pendingProofEvent } from "./proof.tsx";
 
 const PACKET_MINUTES = PUTNAM_QUARTER_MINUTES;
 
 /** The 0-10 Putnam grade an attempt earned: the self-grade of a proof, otherwise 10 for a solve and 0 for the rest. */
-const gradeOf = (a: AttemptRecord): number => a.selfGrade ?? (a.outcome === "solved" ? 10 : 0);
+const gradeOf = (a: AttemptRecord): number => a.grade ?? (a.outcome === "solved" ? 10 : 0);
 const total = (list: AttemptRecord[]): number => list.reduce((n, a) => n + gradeOf(a), 0);
 
 const attemptsOf = (state: State, packetId: string, ids: string[]): AttemptRecord[] =>
@@ -98,7 +99,8 @@ export function SessionScreen({ packetId }: { packetId: string }) {
     // packet.finished carries the whole session's working time: this half's open attempts plus the first half's finished ones.
     const all = [...att[0], ...att[1]];
     if (current === 1) evs.push(makeEvent("packet.finished", { packetId, minutes: Math.round(all.reduce((n, a) => n + (a.finishedAt ? (a.minutes ?? 0) : minutesOf(a)), 0) * 100) / 100 }));
-    await act([...stops, ...evs]);
+    const ok = await act([...stops, ...evs]);
+    if (ok) reviewInBackground(open.filter((a) => state.catalog[a.problemId]?.kind === "proof").map((a) => a.id));
     setGrades({});
   };
 

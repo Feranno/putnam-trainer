@@ -81,6 +81,18 @@ Stages are derived from the replayed state only, with no currency, streak or ran
 The screens also read two event types the engine ignores: `proof.saved` (a typed proof version) and `latex.drilled`
 (one LaTeX drill attempt; two correct in a row is mastery).
 
+## Claude review of written proofs
+
+Finishing a written proof asks the local server for a review by Claude (`claude-opus-5-5`, adaptive thinking, effort high), which the page saves as a `proof.reviewed` event and shows on the attempt and journal screens. The counted grade is the lower of your grade and Claude's (`GRADE_RULE` in `src/rules.ts`), wherever a proof grade counts; a review that arrives later rescores on load. With no key, offline, in the browser store or past 10 reviews a day, your own grade stands and the attempt shows Not reviewed with a Review button. Settings shows whether a key was found and today's count.
+
+The server reads the key from the macOS Keychain item `putnam-trainer-anthropic`, or from `ANTHROPIC_API_KEY`, and never sends it to the page. Store it once in Terminal (it prompts for the key, so it stays out of your shell history):
+
+```
+security add-generic-password -U -a "$USER" -s putnam-trainer-anthropic -w
+```
+
+The server reads it with `/usr/bin/security find-generic-password -s putnam-trainer-anthropic -w`. A review sends only the problem's public PDF (its Web Archive copy when the original's certificate fails), your proof text and the grading rubric; the private statement cache is never read. `POST /api/review` answers a loopback connection only. Tests use a stand-in for the Anthropic endpoint, never the real API.
+
 ## Putnam statements (private copy)
 
 Statements are MAA copyright, shown on Kedlaya's archive with permission and not redistributable. The importer keeps a

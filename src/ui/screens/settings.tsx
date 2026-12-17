@@ -3,6 +3,7 @@ import { TRACKS, type Track } from "../../rules.ts";
 import { importJsonl } from "../../storage/idbStore.ts";
 import { Button, TRACK_NAME } from "../common.tsx";
 import { act, getStore, load, makeEvent, model } from "../model.ts";
+import { ReviewStatus } from "../review.tsx";
 import { prefs, setPref } from "../prefs.ts";
 
 const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
@@ -63,6 +64,7 @@ export function SettingsScreen() {
         <label>Clock <select value={p.clock} onChange={(e) => setPref("clock", (e.target as HTMLSelectElement).value as "min" | "hidden")}><option value="min">Minutes</option><option value="hidden">Hidden</option></select></label>
         <label>Problem layout <select value={p.problemLayout} onChange={(e) => setPref("problemLayout", (e.target as HTMLSelectElement).value as "side" | "focus")}><option value="side">Side panel</option><option value="focus">Focus</option></select></label>
         <label>Quiz time (minutes) <input type="number" min={5} max={120} value={p.quizMinutes} onInput={(e) => setPref("quizMinutes", Math.max(5, Math.min(120, Number((e.target as HTMLInputElement).value) || 25)))} /></label>
+        <ReviewStatus />
         <h2>Your log</h2>
         <div class="row">
           <Button kind="ghost" onClick={exportLog}>Export JSONL</Button>

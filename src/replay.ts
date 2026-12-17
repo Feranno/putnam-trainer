@@ -28,6 +28,7 @@ import {
   PASS_SOLVES,
   PROOF_GATE_GRADE,
   PROOF_SOLVE_GRADE,
+  countedGrade,
   PROOF_GATE_LEVEL,
   PROOF_GATE_PROOFS,
   READ_SOLUTION_SCORE,
@@ -89,7 +90,7 @@ export function isSolve(a: AttemptRecord, p: Problem): boolean {
 export function outcomeLabel(a: AttemptRecord, p: Problem | undefined): string {
   const outcome = a.outcome ?? "finished";
   if (p?.kind !== "proof" || a.outcome !== "solved" || isSolve(a, p)) return outcome;
-  return `${outcome}, ${a.selfGrade === undefined ? "no grade" : `graded ${a.selfGrade}`}: not counted as a solve`;
+  return `${outcome}, ${a.grade === undefined ? "no grade" : `graded ${a.grade}`}: not counted as a solve`;
 }
 
 /** Dictionaries keyed by ids from the log have no prototype, so an id like "constructor" is just a key. */
@@ -150,6 +151,10 @@ export function replay(events: readonly AttemptEvent[], content: Content): State
     .sort((a, b) => a.t - b.t || a.i - b.i)
     .map((x) => x.e);
   const seen = new Set<string>();
+  // A review can arrive after its attempt finished, so every review is read first and the counted grade is the same whenever it landed.
+  const reviews = new Map<string, EventOf<"proof.reviewed">>();
+  for (const e of ordered) if (e.type === "proof.reviewed") reviews.set(e.attemptId, e);
+  reviewsOf.set(s, reviews);
   for (const e of ordered) {
     if (seen.has(e.id)) {
       issue(s, "duplicate-id", `event id ${e.id} appears more than once; the later copy is ignored`, e.id);
@@ -163,6 +168,17 @@ export function replay(events: readonly AttemptEvent[], content: Content): State
   }
   if (s.milestones.length === 0) evaluate(s, "1970-01-01T00:00:00Z");
   return s;
+}
+
+const reviewsOf = new WeakMap<State, Map<string, EventOf<"proof.reviewed">>>();
+
+function reviewRecord(e: EventOf<"proof.reviewed">): NonNullable<AttemptRecord["review"]> {
+  return { grade: e.grade, verdict: e.verdict, ...(e.firstGap ? { firstGap: e.firstGap } : {}), missing: e.missing ?? [], model: e.model, version: e.version, at: e.at };
+}
+
+function onProofReviewed(s: State, e: EventOf<"proof.reviewed">): void {
+  const a = s.attempts[e.attemptId];
+  if (a) a.review = reviewRecord(e);
 }
 
 function issue(s: State, code: Issue["code"], message: string, eventId: string): void {
@@ -193,6 +209,8 @@ function apply(s: State, e: AttemptEvent): void {
       return onPacketFinish(s, e);
     case "problem.added":
       return onProblemAdded(s, e);
+    case "proof.reviewed":
+      return onProofReviewed(s, e);
     case "settings.changed":
       return onSettings(s, e);
   }
@@ -311,8 +329,14 @@ function onFinish(s: State, e: EventOf<"attempt.finished">): void {
   const problem = s.catalog[a.problemId];
   if (!problem) return;
   const finishMs = Date.parse(e.at);
+  const rev = problem.kind === "proof" ? reviewsOf.get(s)?.get(a.id) : undefined;
+  if (rev) a.review = reviewRecord(rev);
+  // The counted grade follows the grade rule; for a proof the grade sets the outcome, so a review that moves it moves the outcome too.
+  const grade = e.outcome === "read-solution" ? e.selfGrade : countedGrade(e.selfGrade, rev?.grade);
+  const outcome = grade !== undefined && grade !== e.selfGrade && (e.outcome === "solved" || e.outcome === "partial") ? (grade >= PROOF_SOLVE_GRADE ? "solved" : "partial") : e.outcome;
+  if (grade !== undefined) a.grade = grade;
   a.finishedAt = e.at;
-  a.outcome = e.outcome;
+  a.outcome = outcome;
   a.minutes = workingMinutes(a, finishMs);
   a.workedMs = a.minutes * 60_000;
   a.workStartedMs = null;
@@ -322,14 +346,14 @@ function onFinish(s: State, e: EventOf<"attempt.finished">): void {
   if (e.stuckOn) a.stuckOn = e.stuckOn;
   const day = dayOf(e.at);
 
-  if (a.mode === "exam") return finishExamAttempt(s, a, problem, e);
+  if (a.mode === "exam") return finishExamAttempt(s, a, problem, e, grade, outcome);
 
-  if (e.outcome === "parked") {
+  if (outcome === "parked") {
     if (offerable(problem)) s.parked.push({ problemId: a.problemId, since: day, returnOn: addDays(day, PARKED_DAYS) });
     return;
   }
 
-  if (e.outcome === "read-solution") {
+  if (outcome === "read-solution") {
     // The log is the record of what happened, so an early or unexplained look is reported, not erased.
     const open = canOpenSolution(problem.level, a.minutes, e.stuckOn);
     if (open.reasons.includes("time")) issue(s, "solution-too-early", `solution opened after ${a.minutes.toFixed(1)} working minutes; level ${problem.level} unlocks at ${solutionUnlockMinutes(problem.level)}`, e.id);
@@ -337,9 +361,9 @@ function onFinish(s: State, e: EventOf<"attempt.finished">): void {
   }
 
   // A written proof earns grading credit from its self-grade; without one only the credit is withheld, the follow-ups still happen.
-  const graded = !(problem.kind === "proof" && e.selfGrade === undefined && e.outcome !== "read-solution");
+  const graded = !(problem.kind === "proof" && grade === undefined && outcome !== "read-solution");
   if (!graded) issue(s, "proof-ungraded", `proof attempt ${a.id} has no self-grade, so it earns no rating or solve credit`, e.id);
-  const score = graded ? scoreOf(problem, e.outcome, a.hints, e.selfGrade) : undefined;
+  const score = graded ? scoreOf(problem, outcome, a.hints, grade) : undefined;
   if (score !== undefined) {
     a.score = score;
     applyRating(s, a, problem, score, e.at);
@@ -374,7 +398,7 @@ function onFinish(s: State, e: EventOf<"attempt.finished">): void {
     if (problem.source === "putnam" && !s.putnam.solved.includes(problem.id)) s.putnam.solved.push(problem.id);
     if (score !== undefined && score >= UNLOCK_SCORE) countSolve(s, problem, score);
   }
-  if (problem.kind === "proof" && e.selfGrade !== undefined && e.outcome !== "read-solution") updateGate(s, problem.id, e.selfGrade, e.outcome === "solved");
+  if (problem.kind === "proof" && grade !== undefined && outcome !== "read-solution") updateGate(s, problem.id, grade, outcome === "solved");
   if (a.mode === "resolve") recordComparison(s, a, problem);
 }
 
@@ -396,11 +420,11 @@ function applyRating(s: State, a: AttemptRecord, problem: Problem, score: number
  * An exam attempt moves the track ratings like any scored attempt and nothing else: no solve credit, technique credit,
  * follow-up or Putnam tally, because exam problems never enter practice.
  */
-function finishExamAttempt(s: State, a: AttemptRecord, problem: Problem, e: EventOf<"attempt.finished">): void {
+function finishExamAttempt(s: State, a: AttemptRecord, problem: Problem, e: EventOf<"attempt.finished">, grade: number | undefined, outcome: EventOf<"attempt.finished">["outcome"]): void {
   const packet = a.packetId ? s.packets[a.packetId] : undefined;
   const late = packet ? !examOnTime(s, packet, a, Date.parse(e.at)) : false;
   if (late) a.late = true;
-  const score = examProblemScore(problem, e.outcome, e.selfGrade, late);
+  const score = examProblemScore(problem, outcome, grade, late);
   a.score = score;
   applyRating(s, a, problem, score, e.at);
 }
