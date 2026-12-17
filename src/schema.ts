@@ -238,7 +238,7 @@ export const eventSchema = z.discriminatedUnion("type", [
     hat: hatSchema.optional(),
     paperId: id.optional(),
   }),
-  z.object({ ...base, type: z.literal("packet.finished"), packetId: id, minutes: z.number().min(0).optional() }),
+  z.object({ ...base, type: z.literal("packet.finished"), packetId: id, minutes: z.number().min(0).optional(), skipped: z.array(id).max(50).optional() }),
   // A log written before the trainer went link-only may hold problems with their statement text; the text is dropped and the rest replays.
   z.object({ ...base, type: z.literal("problem.added"), problem: z.preprocess((v) => (v && typeof v === "object" && "statement" in v ? Object.fromEntries(Object.entries(v).filter(([k]) => k !== "statement")) : v), problemSchema) }),
   z.object({ ...base, type: z.literal("settings.changed"), settings: settingsSchema }),

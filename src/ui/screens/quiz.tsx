@@ -24,6 +24,7 @@ export function QuizScreen({ packetId }: { packetId: string }) {
   if (!packet || !quiz) return <section class="panel"><p>This quiz is not in your log.</p><Link to="today">Back to Today</Link></section>;
   const attemptFor = (pid: string) => (state.byProblem[pid] ?? []).map((id) => state.attempts[id]).find((a) => a?.packetId === packetId);
   const startable = packet.problemIds.filter((pid) => attemptFor(pid)?.finishedAt || !unavailable(state, pid));
+  const skippedNow = packet.problemIds.filter((pid) => !startable.includes(pid));
   const done = startable.filter((pid) => attemptFor(pid)?.finishedAt).length;
   const left = quizLeftMs(state, packetId, now);
   const finished = !!packet.finishedAt;
@@ -45,12 +46,12 @@ export function QuizScreen({ packetId }: { packetId: string }) {
           );
         })}
       </ul>
-      {!finished ? <Button disabled={done < startable.length && left > 0} onClick={() => act([makeEvent("packet.finished", { packetId })])}>Finish quiz ({done} of {startable.length} done)</Button> : null}
+      {!finished ? <Button disabled={done < startable.length && left > 0} onClick={() => act([makeEvent("packet.finished", { packetId, ...(skippedNow.length > 0 ? { skipped: skippedNow } : {}) })])}>Finish quiz ({done} of {startable.length} done)</Button> : null}
       {finished ? (
         <section class="panel" aria-label="Quiz result">
           <h2>Result</h2>
           <ul class="list">{quiz.results.map((r) => <li key={r.techniqueId}>{techName(state, r.techniqueId)}: <b class={r.passed ? "ok" : ""}>{r.passed ? "passed" : "missed"}</b></li>)}</ul>
-          {missed.length > 0 ? <p>Missed techniques come back as reviews tomorrow. Nothing is taken away.</p> : <p>Every technique passed.</p>}
+          {missed.length > 0 ? <p>Missed techniques come back as reviews tomorrow. Nothing is taken away.</p> : quiz.results.length === 0 ? <p>No problem of this quiz could be taken, so nothing was marked.</p> : <p>Every technique passed.</p>}
           <div class="row">
             <Link to="today" kind="primary">Today</Link>
             {retakeIds.length > 0 ? <Button kind="ghost" disabled={waiting} title={waiting ? "A retake opens after you have reviewed the missed techniques" : undefined} onClick={async () => { const id = `quiz-${newId("r")}`; await act([makeEvent("packet.started", { packetId: id, kind: "timed", problemIds: retakeIds })]); go(`quiz/${id}`); }}>Retake (optional, after review)</Button> : <small class="muted">Every problem of this quiz has left practice, so it cannot be retaken.</small>}

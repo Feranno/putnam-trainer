@@ -382,14 +382,17 @@ function planDay(state: State, today: Day, settings: Settings): TodayPlan {
     }
   }
 
-  const knowledge = dueFollowups.find((f) => f.kind === "knowledge" && !(f.problemId && planned.has(f.problemId)) && (f.problemId ? fits(view.catalog[f.problemId]) : 10 <= dayMinutes - total));
+  // A follow-up names techniques that were open when the miss happened; only one whose lesson is open now may be sent to. A miss that
+  // leaves no open lesson and no ladder problem is answered by the prerequisite or ordinary practice planned above.
+  const lessonOpen = (id: string): boolean => !!view.skills[id] && view.skills[id].status !== "locked";
+  const knowledge = dueFollowups.find((f) => f.kind === "knowledge" && !(f.problemId && planned.has(f.problemId)) && (f.problemId ? fits(view.catalog[f.problemId]) : (f.techniqueIds.length === 0 || f.techniqueIds.some(lessonOpen)) && 10 <= dayMinutes - total));
   if (knowledge) {
     const p = knowledge.problemId ? view.catalog[knowledge.problemId] : undefined;
     take(
       {
         kind: "knowledge",
         problemId: p?.id ?? null,
-        techniqueIds: knowledge.techniqueIds,
+        techniqueIds: knowledge.techniqueIds.filter(lessonOpen),
         minutes: p ? problemMinutes(p) : 10,
         reason: { code: "miss-response", expected: p ? expectedOf(p) : null, track: p ? trackOf(p) : null, detail: "knowledge miss: read the technique card, then a level-1 ladder problem" },
       },

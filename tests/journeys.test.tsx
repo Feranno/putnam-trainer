@@ -519,14 +519,49 @@ describe("links and locks", () => {
       }
     });
 
-    it("does not count a retired quiz row as a miss when the quiz is finished", async () => {
+    // Source: PUT-30's review: a record-only attempt still shows the proof versions and journal the learner saved before the problem left practice.
+    it("shows the saved proof versions and journal of an old attempt on a problem that has left practice, with no way to edit them", async () => {
       const l = log();
-      l.add("packet.started", { packetId: "quiz-1", kind: "timed", problemIds: ["own-la-01"] });
-      l.add("packet.finished", { packetId: "quiz-1" });
-      h = await mount({ text: l.text(), hash: "#/quiz/quiz-1" });
+      const id = l.attempt("own-la-01", { outcome: "solved", minutes: 20 });
+      l.add("journal.saved", { attemptId: id, firstMove: "Row reduce first.", failedIdea: "", keyLemma: "", tool: "", memoryTag: "", explainIt: "" });
+      const open = l.add("attempt.started", { problemId: "own-la-02", mode: "learn" });
+      // The kernel's log parser ignores proof.saved, so Log cannot write it; the lines go in beside its text.
+      const saved = (n: number, attemptId: string, version: number, markdown: string): string => JSON.stringify({ v: 1, id: `e-proof-${n}`, at: "2026-12-21T18:10:00-08:00", type: "proof.saved", attemptId, version, markdown });
+      const text = `${l.text()}\n${saved(1, id, 1, "First draft of the argument.")}\n${saved(2, id, 2, "Second draft of the argument.")}\n${saved(3, open, 1, "Unfinished draft.")}\n`;
+      h = await mount({ text, hash: `#/problem/${id}` });
+      const before = h.store.events().length;
+      expect(h.text()).toContain("Version 2");
+      expect(h.text()).toContain("Second draft of the argument.");
+      expect(h.text()).toContain("Version 1");
+      expect(h.text()).toContain("Row reduce first.");
+      expect(h.root.querySelector("input, textarea")).toBeNull();
+      await h.go(`#/problem/${open}`);
+      expect(h.text()).toContain("Unfinished draft.");
+      expect(h.root.querySelector("input, textarea")).toBeNull();
+      await h.go(`#/journal/${id}`);
+      expect(h.text()).toContain("Row reduce first.");
+      expect(h.root.querySelector("input, textarea")).toBeNull();
+      expect(h.store.events().length).toBe(before);
+    });
+
+    // Source: PUT-30's review: Finish records the rows it skipped, so a quiz finished earlier keeps the result it had.
+    it("skips a retired quiz row only when Finish records it, and leaves a quiz finished earlier as it was", async () => {
+      const l = log();
+      l.add("packet.started", { packetId: "quiz-old", kind: "timed", problemIds: ["own-la-01"] });
+      l.add("packet.finished", { packetId: "quiz-old" });
+      l.add("packet.started", { packetId: "quiz-new", kind: "timed", problemIds: ["own-la-01"] });
+      h = await mount({ text: l.text(), hash: "#/quiz/quiz-new", now: "2026-12-21T18:05:00-08:00" });
+      const old = model.value!.loaded.state.quizzes.find((q) => q.packetId === "quiz-old")!;
+      const oldMissed = old.results.filter((r) => !r.passed).map((r) => r.techniqueId);
+      expect(oldMissed.length).toBeGreaterThan(0);
+      await h.click(/^Finish quiz/);
+      expect(h.store.events().filter((e) => e.type === "packet.finished").pop()).toMatchObject({ packetId: "quiz-new", skipped: ["own-la-01"] });
       const s = model.value!.loaded.state;
-      expect(s.quizzes[0]?.results).toEqual([]);
-      expect(s.followups.filter((f) => f.kind === "quiz-miss")).toEqual([]);
+      expect(s.quizzes.find((q) => q.packetId === "quiz-new")?.results).toEqual([]);
+      expect(s.followups.filter((f) => f.kind === "quiz-miss").map((f) => f.id)).toEqual(["quiz-miss:quiz-old"]);
+      expect(s.quizzes.find((q) => q.packetId === "quiz-old")?.results.filter((r) => !r.passed).map((r) => r.techniqueId)).toEqual(oldMissed);
+      expect(h.text()).not.toContain("Every technique passed");
+      expect(h.text()).toContain("No problem of this quiz could be taken");
     });
   });
 

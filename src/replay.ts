@@ -1,7 +1,7 @@
 import { type Grade } from "ts-fsrs";
 import { addCard, scheduler } from "./cards.ts";
 import { nextPlacementProblem } from "./placement.ts";
-import { creditAttempt, emptySkills, evaluateSkills, offerable, placeSolved, lockReason, problemReached, techniqueCardId, unavailable } from "./skills.ts";
+import { creditAttempt, emptySkills, evaluateSkills, offerable, placeSolved, lockReason, problemReached, techniqueCardId } from "./skills.ts";
 import { checkProblem, nodeKey, resolveProblem, ABSENT_NODES, type Content, type Problem } from "./content.ts";
 import { examOffer, examOnTime, examPerformance, examProblemScore, paperOf } from "./exams.ts";
 import { addDays, dayAtOffset, dayOf, daysBetween, offsetMinutes } from "./dates.ts";
@@ -598,7 +598,7 @@ function onPacketFinish(s: State, e: EventOf<"packet.finished">): void {
   if (p.kind === "exam") return finishExam(s, p, e.at);
   if (p.kind === "placement" && s.placement.packetId === p.id) s.placement.done = true;
   const quiz = s.quizzes.find((x) => x.packetId === p.id);
-  if (quiz) finishQuiz(s, quiz, e.at);
+  if (quiz) finishQuiz(s, quiz, e.at, new Set(e.skipped ?? []));
   else if (p.kind === "timed") s.followups = s.followups.filter((f) => f.kind !== "timed-packet");
 }
 
@@ -617,13 +617,16 @@ function finishExam(s: State, p: PacketRecord, at: string): void {
   if (passed && !s.ranks.some((r) => r.hat === p.hat)) s.ranks.push({ hat: p.hat, earnedAt: at, packetId: p.id, performance });
 }
 
-/** A technique of a quiz problem that was not passed (including a problem never finished) returns as a review the next day. */
-function finishQuiz(s: State, q: QuizRecord, at: string): void {
+/**
+ * A technique of a quiz problem that was not passed (including a problem never finished) returns as a review the next day.
+ * `skipped` names the rows the learner could no longer open when they pressed Finish; it is written into the event so a quiz finished
+ * earlier keeps the result it had, whatever has left practice since.
+ */
+function finishQuiz(s: State, q: QuizRecord, at: string, skipped: ReadonlySet<string>): void {
   q.finishedAt = at;
   for (const pid of q.problemIds) {
     const finished = (s.byProblem[pid] ?? []).some((id) => s.attempts[id]?.packetId === q.packetId && s.attempts[id]?.finishedAt !== undefined);
-    // A row the learner can no longer open is not a miss.
-    if (finished || unavailable(s, pid)) continue;
+    if (finished || skipped.has(pid)) continue;
     for (const tid of s.catalog[pid]?.techniques ?? []) {
       const r = q.results.find((x) => x.techniqueId === tid);
       if (r) r.passed = false;

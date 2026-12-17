@@ -10,7 +10,8 @@ import { clock, localIso } from "../clock.ts";
 import { act, makeEvent, model } from "../model.ts";
 import { prefs, setPref } from "../prefs.ts";
 import { go } from "../router.ts";
-import { pendingProofEvent, ProofEditor, ProofHistory } from "./proof.tsx";
+import { pendingProofEvent, ProofEditor, ProofHistory, ProofVersions } from "./proof.tsx";
+import { SavedJournal } from "./journal.tsx";
 import { quizLeftMs } from "./quiz.tsx";
 import { sessionCutoffMs, sessionTimeUp } from "./session.tsx";
 
@@ -188,15 +189,20 @@ export function ProblemScreen({ attemptId, from }: { attemptId: string; from: st
   // A problem that has left practice (a retired stub, or a question now held for an exam paper) keeps its saved attempt as a record only:
   // no source, checker, hint or solution link opens, and nothing new can be recorded.
   if (a.mode !== "exam" && unavailable(m.loaded.state, p.id)) {
+    const saved = m.extras.drafts[a.id] ?? [];
+    const journal = m.extras.journals[a.id];
     return (
-      <section class="panel">
-        <h2>{p.label}</h2>
-        <p>This problem has left practice, so it can no longer be worked. Your saved attempt stays in your log{a.finishedAt ? `: ${a.outcome ?? "finished"}${a.minutes !== undefined ? `, ${a.minutes.toFixed(0)} min` : ""}` : ""}.</p>
-        <div class="row">
-          {a.finishedAt ? <Link to={`journal/${a.id}`}>Your journal entry</Link> : null}
-          <Link to="today">Back to Today</Link>
-        </div>
-      </section>
+      <>
+        <section class="panel">
+          <h2>{p.label}</h2>
+          <p>This problem has left practice, so it can no longer be worked. Your saved attempt stays in your log{a.finishedAt ? `: ${a.outcome ?? "finished"}${a.minutes !== undefined ? `, ${a.minutes.toFixed(0)} min` : ""}` : ""}.</p>
+          <div class="row">
+            <Link to="today">Back to Today</Link>
+          </div>
+        </section>
+        <ProofVersions drafts={saved} />
+        {journal ? <SavedJournal fields={journal} /> : null}
+      </>
     );
   }
 

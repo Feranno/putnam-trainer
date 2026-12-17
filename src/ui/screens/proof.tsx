@@ -70,7 +70,7 @@ export function ProofHistory({ attemptId, assessment = false }: { attemptId: str
   );
 }
 
-function ProofVersions({ drafts }: { drafts: ProofSaved[] }) {
+export function ProofVersions({ drafts }: { drafts: ProofSaved[] }) {
   if (drafts.length === 0) return null;
   return (
     <section class="panel" aria-label="Saved proof">

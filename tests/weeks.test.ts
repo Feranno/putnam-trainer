@@ -183,15 +183,21 @@ describe("technique cards", () => {
     }
   });
 
-  // Source: PUT-30's review: a worked solution is read before the exercises, so it is never one of the two apply exercises that master the lesson.
-  it("does not use the problem of its worked example as one of its apply exercises", () => {
-    for (const t of shipped.techniques) {
-      for (const id of t.ladder.apply) {
-        const p = byId.get(id);
-        const num = /\b\d{1,2}\.\d{1,3}\b/.exec(p?.source === "lerma" ? p.label : "")?.[0];
-        if (num) expect(t.example.title, `${t.id} example vs apply ${id}`).not.toMatch(new RegExp(`(^|[ ,(])${num.replace(".", "\\.")}([ ,)]|$)`));
-      }
-    }
+  // Source: PUT-30's review: a worked solution is read before the exercises. A numbered Lerma exercise (a label with a number such as 8.2) is
+  // never the problem a lesson's worked example solves, so it is not one of the exercises that master the lesson.
+  const solvesExercise = (exampleTitle: string, exerciseId: string): boolean => {
+    const p = byId.get(exerciseId);
+    const num = /\b\d{1,2}\.\d{1,3}\b/.exec(p?.source === "lerma" ? p.label : "")?.[0];
+    return !!num && new RegExp(`(^|[ ,(])${num.replace(".", "\\.")}([ ,)]|$)`).test(exampleTitle);
+  };
+
+  it("does not use a numbered Lerma exercise as the problem of the same lesson's worked example", () => {
+    for (const t of shipped.techniques) for (const id of t.ladder.apply) expect(solvesExercise(t.example.title, id), `${t.id} example vs apply ${id}`).toBe(false);
+    // The lesson once taught 8.2 and then asked for it; its example now solves 8.3, which is not among its exercises.
+    const lesson = shipped.techniques.find((t) => t.id === "monotone-bounded-sequences")!;
+    expect(solvesExercise("Worked solution: Lerma Putnam Training Problems 2023, 8.2 (Putnam 1995, limit of a sequence)", "lerma-train-calc-8-2")).toBe(true);
+    expect(solvesExercise(lesson.example.title, "lerma-train-calc-8-2")).toBe(false);
+    expect(lesson.example.title).toMatch(/8\.3/);
   });
 
   it("each has a teaching link and a worked-example link, known prerequisites, and a ladder whose problems use the technique", () => {

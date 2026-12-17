@@ -744,6 +744,21 @@ describe("a log written before the content was linked", () => {
     expect(s.followups.filter((f) => f.techniqueIds.includes("modular-arithmetic"))).toEqual([]);
   });
 
+  // Source: PUT-30's review: a knowledge miss held back only by an unmastered prerequisite sends no one to the locked lesson.
+  it("sends a knowledge miss on a Modular arithmetic problem to no locked lesson while Divisibility is not mastered", () => {
+    const l = new Log("2026-12-21", 18);
+    l.attempt("amc10b-2009-1", { outcome: "partial", missType: "knowledge" });
+    const s = replay(l.events, shipped);
+    expect(s.skills["divisibility-and-primes"]?.status).not.toBe("mastered");
+    expect(s.skills["modular-arithmetic"]?.status).toBe("locked");
+    const wide = { ...s.settings, dailyXpGoal: 120 };
+    for (const day of ["2026-12-21", "2026-12-22"]) {
+      const items = plan(s, day, wide).items;
+      expect(items.filter((i) => i.kind === "knowledge" && i.techniqueIds?.includes("modular-arithmetic")), day).toEqual([]);
+      expect(items.filter((i) => i.kind !== "lesson" && i.kind !== "skill-review" && i.techniqueIds?.includes("modular-arithmetic")), day).toEqual([]);
+    }
+  });
+
   // Source: PUT-30's review: solving a locked lesson's early problems keeps the credit but does not master the lesson before its level opens.
   it("does not master Modular arithmetic from two solves of its level 1 problems while its level is closed", () => {
     const l = new Log("2026-12-21", 18);

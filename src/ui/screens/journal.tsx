@@ -1,5 +1,7 @@
+import { unavailable } from "../../skills.ts";
 import { useState } from "preact/hooks";
 import { Button, Link } from "../common.tsx";
+import type { JournalFields } from "../extras.ts";
 import { act, makeEvent, model } from "../model.ts";
 import { go } from "../router.ts";
 
@@ -12,6 +14,18 @@ const FIELDS = [
   ["explainIt", "Explain it", "Explain your first move and why it works, in two sentences."],
 ] as const;
 
+/** A saved journal entry as a record, with no field to change. */
+export function SavedJournal({ fields }: { fields: JournalFields }) {
+  return (
+    <section class="panel journal" aria-label="Saved journal">
+      <span class="eyebrow">Your journal entry</span>
+      {FIELDS.filter(([k]) => fields[k].trim() !== "").map(([k, label]) => (
+        <p key={k}><span class="eyebrow">{label}</span><br />{fields[k]}</p>
+      ))}
+    </section>
+  );
+}
+
 export function JournalScreen({ attemptId }: { attemptId: string }) {
   const m = model.value;
   const [v, setV] = useState<Record<string, string>>({});
@@ -20,6 +34,16 @@ export function JournalScreen({ attemptId }: { attemptId: string }) {
   const a = state.attempts[attemptId];
   const p = a && state.catalog[a.problemId];
   if (!a || !p) return <section class="panel"><p>This attempt is not in your log.</p><Link to="today">Back to Today</Link></section>;
+  // A problem that has left practice keeps its journal as a record; nothing new is added for it.
+  if (unavailable(state, p.id)) {
+    const saved = m.extras.journals[attemptId];
+    return (
+      <>
+        <section class="panel"><h2>{p.label}</h2><p>This problem has left practice, so its journal is a record only.</p><Link to="today">Back to Today</Link></section>
+        {saved ? <SavedJournal fields={saved} /> : null}
+      </>
+    );
+  }
   const tags = state.tricks.map((t) => t.tag);
   const save = async (): Promise<void> => {
     const saved = await act([makeEvent("journal.saved", { attemptId, ...Object.fromEntries(FIELDS.map(([k]) => [k, (v[k] ?? "").trim()])) })]);
