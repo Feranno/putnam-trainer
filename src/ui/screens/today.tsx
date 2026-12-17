@@ -50,13 +50,15 @@ function TimedPacket({ item, state, packetId }: { item: PlanItem; state: State; 
   const elapsed = Math.max(0, (now - startedMs) / 60_000);
   const timeUp = !rec.finishedAt && elapsed >= planned;
   // Only ordinary practice begun after the packet counts: quiz, session and placement work belongs to its own activity.
+  const endMs = startedMs + planned * 60_000;
+  const finishedInTime = (a: { finishedAt?: string | undefined } | undefined): boolean => !!a?.finishedAt && Date.parse(a.finishedAt) <= endMs;
   const own = (pid: string) => (state.byProblem[pid] ?? []).map((a) => state.attempts[a]).find((a) => a && a.mode === "learn" && a.activity !== "quiz" && a.packetId === undefined && Date.parse(a.startedAt) >= startedMs);
   // The deadline is read when the button is pressed, not from the last render.
   const begin = async (pid: string): Promise<void> => {
     const st = model.value?.loaded.state;
     const r = st?.packets[packetId];
     if (!st || !r || r.finishedAt || (clock.now().getTime() - Date.parse(r.startedAt)) / 60_000 >= planned) return;
-    await startAttempt(st, pid, "learn", "today", { since: Date.parse(r.startedAt) });
+    await startAttempt(st, pid, "learn", "today", { since: Date.parse(r.startedAt), timedPacket: packetId });
   };
   return (
     <div>
@@ -67,7 +69,7 @@ function TimedPacket({ item, state, packetId }: { item: PlanItem; state: State; 
           return (
             <li key={pid} class="row between">
               <span>{state.catalog[pid]?.label ?? pid}</span>
-              {a?.finishedAt ? <small class="muted">done</small> : rec.finishedAt ? null : <Button kind="ghost" disabled={timeUp} onClick={() => begin(pid)}>{a ? "Continue" : "Start"}</Button>}
+              {finishedInTime(a) ? <small class="muted">done</small> : a?.finishedAt ? <small class="muted">finished after the packet's time</small> : rec.finishedAt ? null : <Button kind="ghost" disabled={timeUp} onClick={() => begin(pid)}>{a ? "Continue" : "Start"}</Button>}
             </li>
           );
         })}

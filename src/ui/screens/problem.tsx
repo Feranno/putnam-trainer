@@ -1,8 +1,8 @@
 import { useEffect, useState } from "preact/hooks";
 import type { Problem } from "../../content.ts";
 import { workingMinutes } from "../../replay.ts";
-import { canOpenSolution, canRevealHint, hintUnlockMinutes, MISS_TYPES, solutionUnlockMinutes, type MissType } from "../../rules.ts";
-import type { AttemptRecord } from "../../state.ts";
+import { canOpenSolution, canRevealHint, hintUnlockMinutes, problemMinutes, MISS_TYPES, solutionUnlockMinutes, type MissType } from "../../rules.ts";
+import type { AttemptRecord, State } from "../../state.ts";
 import { Button, Link, levelWord, Md, minutesText, SafeLink, techName, TRACK_NAME, useNow } from "../common.tsx";
 import { clock, localIso } from "../clock.ts";
 import { act, makeEvent, model } from "../model.ts";
@@ -111,7 +111,15 @@ function Finish({ a, p, grade, stuck, answerOk, locked, onDone }: { a: AttemptRe
   );
 }
 
-export function ProblemScreen({ attemptId, from }: { attemptId: string; from: string | null }) {
+/** A triage packet's time on one of its problems: work finished after the planned minutes still counts as practice, not as the packet. */
+function TimedBanner({ state, packetId, now }: { state: State; packetId: string; now: number }) {
+  const rec = state.packets[packetId] as { startedAt: string; problemIds: string[] };
+  const planned = rec.problemIds.reduce((n, pid) => n + problemMinutes(state.catalog[pid]?.level ?? 1), 0);
+  const left = planned - (now - Date.parse(rec.startedAt)) / 60_000;
+  return <p class="notice" role="status">Triage packet: {left > 0 ? `${minutesText(left)} of ${planned} planned minutes left.` : "the planned time is spent. Finishing now counts as practice, not as part of the packet."}</p>;
+}
+
+export function ProblemScreen({ attemptId, from, packet: timedId }: { attemptId: string; from: string | null; packet?: string | null }) {
   const m = model.value;
   const now = useNow(1000);
   const [answer, setAnswer] = useState("");
@@ -172,7 +180,8 @@ export function ProblemScreen({ attemptId, from }: { attemptId: string; from: st
   if (!m) return null;
   if (!a || !p) return <section class="panel"><p>This attempt is not in your log.</p><Link to="today">Back to Today</Link></section>;
 
-  const mins = workingMinutes(a, now);
+  // A session problem's clock stops at the packet's cutoff, as replay credits it.
+  const mins = workingMinutes(a, a.mode === "session" && !a.finishedAt ? Math.min(now, sessionCutoffMs(m.loaded.state, a)) : now);
   const packet = a.packetId ? m.loaded.state.packets[a.packetId] : undefined;
   // Hints and the solution open once the attempt is graded; a quiz's wait for the whole quiz to be finished.
   const feedbackOpen = !!a.finishedAt && (a.activity !== "quiz" || !!packet?.finishedAt);
@@ -242,6 +251,7 @@ export function ProblemScreen({ attemptId, from }: { attemptId: string; from: st
           </div>
           <Button kind="ghost" onClick={() => setPref("problemLayout", layout === "side" ? "focus" : "side")}>{layout === "side" ? "Focus layout" : "Side layout"}</Button>
         </div>
+        {timedId && m.loaded.state.packets[timedId] && !m.loaded.state.packets[timedId]?.finishedAt ? <TimedBanner state={m.loaded.state} packetId={timedId} now={now} /> : null}
         <section class="panel statement" aria-label="Problem statement">
           {statement ? <Md text={statement} /> : <p>The statement is not stored for this problem. Open it from its source: <SafeLink url={p.where}>{p.label}</SafeLink>.</p>}
         </section>

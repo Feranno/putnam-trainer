@@ -52,23 +52,24 @@ const GX = 22;
 const GY = 38;
 
 /** The next step that closes a gap: a lesson, a review, or the content notice when nothing can supply one. */
-export function nextStep(state: State, id: string, plan: TodayPlan): { text: string; to?: string; label?: string } {
+export function nextStep(state: State, id: string, plan: TodayPlan): { text: string; to?: string; label?: string; startProblem?: string } {
   const sk = state.skills[id];
   const t = state.content.techniques.find((x) => x.id === id);
   if (!t) return { text: "Unknown technique." };
   const lessonable = (x: Technique): boolean => x.ladder.apply.some((p) => state.catalog[p] && !state.byProblem[p]?.length);
   if (sk?.status === "locked") {
     const gaps = [...ancestorDepths(state.content.techniques, id).entries()].filter(([q]) => state.skills[q]?.status !== "mastered").sort((a, b) => b[1] - a[1]);
-    // Today's planner already chose the step: its lesson, or its review of a prerequisite. The graph offers that same step first.
-    const gapIds = gaps.map(([g]) => g);
-    const planned = plan?.items.find((i) => (i.kind === "lesson" || i.kind === "skill-review" || i.kind === "knowledge") && i.techniqueIds?.some((q) => gapIds.includes(q)));
-    const plannedId = planned?.techniqueIds?.find((q) => gapIds.includes(q));
+    // Today's planner already chose the step, possibly on a prerequisite that is already mastered (a review after a miss).
+    // The graph opens exactly what Today opens for that item.
+    const related = new Set([...ancestorDepths(state.content.techniques, id).keys()]);
+    const planned = plan?.items.find((i) => (i.kind === "lesson" || i.kind === "skill-review" || i.kind === "knowledge") && i.techniqueIds?.some((q) => related.has(q)));
+    const first = planned?.techniqueIds?.find((q) => related.has(q));
     const missing = gaps.map(([q]) => techName(state, q)).join(", ");
-    if (planned && plannedId) {
-      const name = techName(state, plannedId);
-      return planned.kind === "skill-review"
-        ? { text: `Missing ${missing}. Today's plan reviews ${name} first.`, to: "review", label: `Review ${name}` }
-        : { text: `Missing ${missing}. Start with ${name}. It is on Today's list.`, to: `lesson/${plannedId}`, label: `Learn ${name}` };
+    if (planned && first) {
+      const name = techName(state, first);
+      if (planned.kind === "skill-review") return { text: `Missing ${missing}. Today's plan reviews ${name} first.`, to: "review", label: `Review ${name}` };
+      if (planned.kind === "knowledge" && planned.problemId) return { text: `Missing ${missing}. Today's plan has you practise ${state.catalog[planned.problemId]?.label ?? "a problem"} first.`, startProblem: planned.problemId, label: `Start ${state.catalog[planned.problemId]?.label ?? "the problem"}` };
+      return { text: `Missing ${missing}. Start with ${name}. It is on Today's list.`, to: `lesson/${first}`, label: `Learn ${name}` };
     }
     // Nothing is scheduled: any gap with unused practice is open anyway, and only when none has any is the content missing.
     const ready = gaps.map(([q]) => state.content.techniques.find((x) => x.id === q)).find((x): x is Technique => !!x && state.skills[x.id]?.status !== "locked" && lessonable(x));
@@ -77,12 +78,11 @@ export function nextStep(state: State, id: string, plan: TodayPlan): { text: str
     return { text: `Missing ${gaps.map(([q]) => techName(state, q)).join(", ") || "a prerequisite"}. The content has no practice for it yet.${nearest ? ` The nearest ready technique is ${nearest.name}.` : ""}`, ...(nearest ? { to: `lesson/${nearest.id}`, label: `Learn ${nearest.name}` } : {}) };
   }
   if (sk?.status === "mastered") {
-    // Offer the review only when one is waiting, so the button never lands on an empty queue.
-    // The Review screen works from the planner's queue, so the button appears only for a technique that queue holds today.
+    // The Review screen works from the planner's queue: the button appears for exactly the techniques that queue holds, due early or not.
     const due = !!sk.dueDay && sk.dueDay <= plan.date;
     const queued = plan.items.some((i) => i.kind === "skill-review" && i.techniqueIds?.includes(id));
-    const text = sk.dueDay ? (due ? `Review due since ${sk.dueDay}${queued ? "." : "; today's reviews are for other techniques first."}` : `Next review ${sk.dueDay}.`) : "Mastered.";
-    return { text, ...(due && queued ? { to: "review", label: "Review it" } : {}) };
+    const text = queued ? "Today's plan reviews it." : sk.dueDay ? (due ? `Review due since ${sk.dueDay}; today's reviews are for other techniques first.` : `Next review ${sk.dueDay}.`) : "Mastered.";
+    return { text, ...(queued ? { to: "review", label: "Review it" } : {}) };
   }
   if (lessonable(t)) return { text: "A lesson is ready.", to: `lesson/${id}`, label: sk?.status === "learning" ? "Continue the lesson" : "Learn it" };
   return { text: "No practice problems are listed for this technique yet.", to: `lesson/${id}`, label: "Open its page" };
@@ -149,7 +149,7 @@ function SkillGraph({ state, today, plan, selected }: { state: State; today: str
               <p class="eyebrow">Next review</p>
               <p>{sk?.dueDay ?? "Not yet mastered"}</p>
               <p class="why">{step.text}</p>
-              {step.to ? <Button onClick={() => go(step.to as string)}>{step.label}</Button> : null}
+              {step.startProblem ? <Button onClick={() => startAttempt(state, step.startProblem as string, "learn")}>{step.label}</Button> : step.to ? <Button onClick={() => go(step.to as string)}>{step.label}</Button> : null}
             </div>
           );
         })() : <div class="panel"><p class="muted">Select a technique to see what it needs, what it opens and its next step.</p></div>}

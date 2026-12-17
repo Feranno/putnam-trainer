@@ -95,37 +95,31 @@ const exclusive = (fn: () => Promise<void>): Promise<void> => (sending = sending
 
 /** Set when one event alone is larger than the server accepts: it can never be stored, so it is moved out of the queue. */
 export const sendIssue = signal<string | undefined>(undefined);
-/** The server rejects bodies over 1 MB (server/server.ts); batches stay below it. */
-const BATCH_BYTES = 900_000;
-
-/** Events too large to store are kept here, in this browser, so nothing is lost and the queue behind them is not blocked. */
-const heldKey = (): string => `putnam.held.${store.kind}`;
-const hold = (line: string): void => {
-  try {
-    localStorage.setItem(heldKey(), JSON.stringify([...(JSON.parse(localStorage.getItem(heldKey()) ?? "[]") as string[]), line]));
-  } catch {
-    // Storage full: the proof editor still holds the typed text in its own draft.
-  }
-};
+/** The file server rejects bodies over 1 MB (server/server.ts); batches to it stay below that. The browser store has no such limit. */
+const batchLimit = (): number => (store.kind === "file" ? 900_000 : Number.POSITIVE_INFINITY);
 
 /** Ids of events written here and not yet acknowledged by the server. */
 export const pendingIds = (): Set<string> => new Set(readOutbox().map((l) => idOf(l) ?? ""));
 
 async function flushNow(): Promise<void> {
+  sendIssue.value = undefined;
   for (;;) {
     const queued = readOutbox();
     const batch: string[] = [];
     let bytes = 0;
     for (const l of queued) {
       const size = new TextEncoder().encode(l).length + 1;
-      if (size > BATCH_BYTES) {
-        hold(l);
+      if (size > batchLimit()) {
+        // Only a proof version can be this large, and its text lives on in the editor's draft on this device. The version leaves the
+        // queue and the replayed screen, so it is never shown as saved or as part of the stored history.
         const id = idOf(l);
         writeOutbox(readOutbox().filter((x) => idOf(x) !== id));
-        sendIssue.value = "A saved proof was too large for the server to store, so it is not saved. Its text is still in the proof editor on this device: shorten it and save again.";
+        const m = model.value;
+        if (m) model.value = build(m.text.split("\n").filter((x) => x === "" || idOf(x) !== id).join("\n"));
+        sendIssue.value = "A proof was too large for the server to store, so it is not saved. Its text is still on this device, in the proof editor: shorten it and save again.";
         continue;
       }
-      if (bytes + size > BATCH_BYTES) break;
+      if (bytes + size > batchLimit()) break;
       batch.push(l);
       bytes += size;
     }

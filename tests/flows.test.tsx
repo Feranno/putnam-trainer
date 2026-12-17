@@ -5,7 +5,7 @@ import { graphContent } from "./graphContent.ts";
 import { Log } from "./helpers.ts";
 import { safeHref } from "../src/ui/common.tsx";
 import { readExtras } from "../src/ui/extras.ts";
-import { layout } from "../src/ui/screens/graph.tsx";
+import { layout, nextStep } from "../src/ui/screens/graph.tsx";
 import type { Technique } from "../src/schema.ts";
 
 // Intent (PUT-5 accepted plan, as the PUT-21 review applied it): an attempt resumes only in its own activity and packet;
@@ -499,12 +499,17 @@ describe("deadlines are enforced when the action runs", () => {
     await h.click("Finish attempt");
     expect(events().length).toBe(before);
     expect((h.root.querySelector("textarea") as HTMLTextAreaElement).value).not.toContain("after the limit");
-    // The quiz screen's own stale Start is refused as well.
-    await h.go("#/quiz/quiz-1");
-    advance(0);
-    const startOther = [...h.root.querySelectorAll("button")].find((b) => b.textContent === "Start") as HTMLButtonElement | undefined;
-    if (startOther) await h.click("Start");
-    expect(events().filter((e) => e.type === "attempt.started" && e.problemId === "own-qp-2")).toEqual([]);
+  });
+
+  it("refuses a Start pressed on a quiz list that was drawn with the clock still running", async () => {
+    h = await mount({ text: quizLog().text, content: graphContent(), hash: "#/quiz/quiz-1", now: "2026-12-21T18:20:00-08:00" });
+    const start = (): HTMLButtonElement => [...h!.root.querySelectorAll("button")].find((b) => b.textContent === "Start") as HTMLButtonElement;
+    expect(start().disabled).toBe(false);
+    advance(30);
+    expect(start().disabled).toBe(false);
+    const before = events().length;
+    await h.click("Start");
+    expect(events().length).toBe(before);
   });
 
   it("offers no notation snippets in a quiz proof", async () => {
@@ -616,5 +621,142 @@ describe("one next step for a missing prerequisite", () => {
     expect(h.text()).toContain("It is on Today's list");
     await h.click(/^Learn /);
     expect(location.hash).toBe("#/lesson/am-gm");
+  });
+});
+
+// Intent (PUT-21 review of be4a8fd).
+
+describe("an oversized proof", () => {
+  const big = "x".repeat(950_000);
+  it("is never shown as saved or kept in the replayed history, stays editable after Finish and a reopen, and a shorter save then lands", async () => {
+    const l = log();
+    const id = l.add("attempt.started", { problemId: "own-proof-01", mode: "learn" });
+    h = await mount({ text: l.text(), hash: `#/problem/${id}` });
+    await h.type("Your proof", big);
+    await h.click(/^Save version/);
+    expect(h.text()).not.toMatch(/Version 1 (is kept|saved)/);
+    expect(h.text()).toContain("too large");
+    expect(h.store.text).not.toContain("xxxxxxxx");
+    expect(model.value!.extras.drafts[id]).toBeUndefined();
+    await h.click("8");
+    await h.click("Finish attempt");
+    expect(events().some((e) => e.type === "attempt.finished")).toBe(true);
+    await h.go("#/today");
+    await h.go(`#/problem/${id}`);
+    const area = h.root.querySelector(".proof textarea") as HTMLTextAreaElement;
+    expect(area.value.length).toBe(big.length);
+    await h.type("Your proof", "A shorter proof.");
+    await h.click(/^Save version/);
+    expect(events().filter((e) => e.type === "proof.saved")).toMatchObject([{ attemptId: id, markdown: "A shorter proof." }]);
+    expect(h.text()).toContain("Your saved proof");
+    expect(h.text()).not.toContain("too large");
+  });
+
+  it("is not limited in the browser store, which has no body limit", async () => {
+    const l = log();
+    const id = l.add("attempt.started", { problemId: "own-proof-01", mode: "learn" });
+    h = await mount({ text: l.text(), hash: `#/problem/${id}` });
+    (h.store as unknown as { kind: string }).kind = "browser";
+    await h.type("Your proof", big);
+    await h.click(/^Save version/);
+    expect(events().filter((e) => e.type === "proof.saved")).toHaveLength(1);
+  });
+});
+
+describe("a stale session control", () => {
+  const six = (): string => {
+    const l = log();
+    const ids = [1, 2, 3, 4, 5, 6].map((n) => `own-s-${n}`);
+    ids.forEach((id, i) => l.addProblem({ id, label: `Session ${i + 1}`, tracks: ["number-theory"], level: 4, rating: 1900, kind: "proof", techniques: [] }));
+    l.add("packet.started", { packetId: "session-1", kind: "session", problemIds: ids });
+    return l.text();
+  };
+
+  it("records no switch after minute 45 when Work on this is pressed before the screen's next tick", async () => {
+    h = await mount({ text: six(), hash: "#/session/session-1" });
+    await h.click("Start packet 1");
+    advance(50);
+    const work = [...h.root.querySelectorAll("button")].filter((b) => b.textContent === "Work on this" && !(b as HTMLButtonElement).disabled);
+    expect(work.length).toBeGreaterThan(0);
+    const before = events().length;
+    await (await import("preact/test-utils")).act(async () => { (work[0] as HTMLElement).dispatchEvent(new MouseEvent("click", { bubbles: true })); });
+    await flush();
+    expect(events().length).toBe(before);
+  });
+
+  it("grades after the cutoff with the true finish time, 45 credited minutes, and nothing flagged as not applied", async () => {
+    h = await mount({ text: six(), hash: "#/session/session-1" });
+    await h.click("Start packet 1");
+    advance(80);
+    await h.go("#/today");
+    await h.go("#/session/session-1");
+    for (const n of [1, 2, 3]) await h.click("8", h.root.querySelector(`[aria-label="Grade for Session ${n}"]`) as HTMLElement);
+    await h.click("Finish packet 1");
+    const st = model.value!.loaded.state;
+    expect(st.issues).toEqual([]);
+    const finished = events().filter((e) => e.type === "attempt.finished");
+    expect(finished.every((e) => e.at === "2026-12-21T20:20:00-08:00")).toBe(true);
+    expect(Object.values(st.attempts).reduce((n, a) => n + (a.minutes ?? 0), 0)).toBeCloseTo(45, 1);
+  });
+
+  it("stops the problem screen's clock at the cutoff", async () => {
+    h = await mount({ text: six(), hash: "#/session/session-1" });
+    await h.click("Start packet 1");
+    const [a1] = Object.values(model.value!.loaded.state.attempts);
+    advance(70);
+    await h.go(`#/problem/${a1!.id}`);
+    expect(h.root.querySelector('[aria-label="Working time"]')?.textContent).toBe("45:00");
+  });
+});
+
+describe("a triage problem begun in time and finished late", () => {
+  it("carries the packet to the problem screen and is not marked done on Today once the planned time has passed", async () => {
+    const l = new Log("2026-12-07", 19);
+    l.attempt("own-alg-02", { missType: "triage", outcome: "partial" });
+    l.day("2026-12-08", 9);
+    l.add("packet.started", { packetId: "timed-2026-12-08", kind: "timed", problemIds: ["own-alg-01", "own-nt-01"] });
+    h = await mount({ text: l.text(), now: "2026-12-08T09:20:00-08:00", hash: "#/today" });
+    const card = (): Element => [...h!.root.querySelectorAll("li.task")].find((li) => li.textContent?.includes("Timed packet"))!;
+    await h.click("Start", card());
+    expect(location.hash).toContain("packet=timed-2026-12-08");
+    expect(h.text()).toContain("Triage packet:");
+    advance(300);
+    await h.click("I solved it");
+    await h.type("Answer", "x");
+    const id = Object.keys(model.value!.loaded.state.attempts).at(-1)!;
+    const evs = await import("../src/ui/model.ts");
+    await evs.act([evs.makeEvent("attempt.finished", { attemptId: id, outcome: "partial", minutes: 1, missType: "execution" })]);
+    await h.go("#/today");
+    expect(card().textContent).toContain("finished after the packet's time");
+    expect(card().textContent).not.toMatch(/\bdone\b/);
+  });
+});
+
+describe("the graph opens what Today's planned item opens", () => {
+  const item = (kind: string, extra: Record<string, unknown>) => ({ kind, minutes: 15, reason: { code: "miss-response", expected: null, track: null, detail: "" }, ...extra });
+  const base = async (): Promise<{ state: import("../src/state.ts").State; plan: import("../src/plan.ts").TodayPlan }> => {
+    h = await mount({ text: log().text(), content: graphContent(), hash: "#/graph?node=smoothing" });
+    return { state: model.value!.loaded.state, plan: model.value!.plan };
+  };
+
+  it("starts the problem of a planned knowledge exercise, as Today does", async () => {
+    const { state, plan } = await base();
+    const step = nextStep(state, "smoothing", { ...plan, items: [item("knowledge", { techniqueIds: ["am-gm"], problemId: "own-fx-1" })] as never });
+    expect(step).toMatchObject({ startProblem: "own-fx-1" });
+    expect(step.to).toBeUndefined();
+  });
+
+  it("names a planned review of a prerequisite that is already mastered", async () => {
+    const { state, plan } = await base();
+    const mastered = { ...state, skills: { ...state.skills, "am-gm": { ...state.skills["am-gm"]!, status: "mastered" as const } } };
+    const step = nextStep(mastered, "smoothing", { ...plan, items: [item("skill-review", { techniqueIds: ["am-gm"] })] as never });
+    expect(step).toMatchObject({ to: "review" });
+  });
+
+  it("offers Review for a mastered technique the plan reviews early, before its due day", async () => {
+    const { state, plan } = await base();
+    const mastered = { ...state, skills: { ...state.skills, "am-gm": { ...state.skills["am-gm"]!, status: "mastered" as const, dueDay: "2099-01-01" } } };
+    expect(nextStep(mastered, "am-gm", { ...plan, items: [item("skill-review", { techniqueIds: ["am-gm"] })] as never })).toMatchObject({ to: "review" });
+    expect(nextStep(mastered, "am-gm", { ...plan, items: [] }).to).toBeUndefined();
   });
 });

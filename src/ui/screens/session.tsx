@@ -68,6 +68,9 @@ export function SessionScreen({ packetId }: { packetId: string }) {
     await act(evs);
   };
   const focus = async (target: AttemptRecord): Promise<void> => {
+    // Read when pressed: a click before the screen's next tick must not switch problems after the 45 minutes.
+    const fresh = model.value?.loaded.state.attempts[target.id];
+    if (!fresh || sessionTimeUp(model.value!.loaded.state, fresh, clock.now().getTime())) return;
     const evs: RawEvent[] = [];
     for (const a of open) {
       if (a.id === target.id && a.workStartedMs === null) evs.push(makeEvent("attempt.resumed", { attemptId: a.id }));
@@ -79,22 +82,22 @@ export function SessionScreen({ packetId }: { packetId: string }) {
   const finishHalf = async (): Promise<void> => {
     if (!graded) return;
     const nowMs = clock.now().getTime();
-    // Replay credits time between the logged timestamps, so late finishes are stamped at the cutoff and later work is never credited.
+    // Replay credits the time between logged timestamps, so a problem still running at the cutoff is paused there, and the grade keeps its true time.
     const cutoff = open[0] ? sessionCutoffMs(state, open[0]) : nowMs;
-    const finishAt = Math.min(nowMs, cutoff);
-    const minutesOf = (a: AttemptRecord): number => Math.round(workingMinutes(a, finishAt) * 100) / 100;
+    const minutesOf = (a: AttemptRecord): number => Math.round(workingMinutes(a, Math.min(nowMs, cutoff)) * 100) / 100;
+    const stops: RawEvent[] = nowMs > cutoff ? open.filter((a) => a.workStartedMs !== null).map((a) => makeEvent("attempt.paused", { at: localIso(new Date(cutoff)), attemptId: a.id })) : [];
     // Each problem is finished with its own grade and its own working minutes.
     const evs: RawEvent[] = open.flatMap((a) => {
       const g = grades[a.id] as number;
       const p = state.catalog[a.problemId];
       // Proof text left in the editor is saved with the finish, as on the problem screen.
       const saved = p?.kind === "proof" ? pendingProofEvent(a.id) : undefined;
-      return [...(saved ? [saved] : []), makeEvent("attempt.finished", { at: localIso(new Date(finishAt)), attemptId: a.id, outcome: g >= 8 ? "solved" : "partial", minutes: minutesOf(a), ...(p?.kind === "proof" ? { selfGrade: g } : {}), ...(g < 8 ? { missType: "execution" } : {}) })];
+      return [...(saved ? [saved] : []), makeEvent("attempt.finished", { attemptId: a.id, outcome: g >= 8 ? "solved" : "partial", minutes: minutesOf(a), ...(p?.kind === "proof" ? { selfGrade: g } : {}), ...(g < 8 ? { missType: "execution" } : {}) })];
     });
     // packet.finished carries the whole session's working time: this half's open attempts plus the first half's finished ones.
     const all = [...att[0], ...att[1]];
     if (current === 1) evs.push(makeEvent("packet.finished", { packetId, minutes: Math.round(all.reduce((n, a) => n + (a.finishedAt ? (a.minutes ?? 0) : minutesOf(a)), 0) * 100) / 100 }));
-    await act(evs);
+    await act([...stops, ...evs]);
     setGrades({});
   };
 

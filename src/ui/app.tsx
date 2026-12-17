@@ -61,7 +61,7 @@ function Screen() {
     case "today":
       return <Today />;
     case "problem":
-      return <ProblemScreen key={r.id} attemptId={r.id ?? ""} from={r.query.get("from")} />;
+      return <ProblemScreen key={r.id} attemptId={r.id ?? ""} from={r.query.get("from")} packet={r.query.get("packet")} />;
     case "journal":
       return <JournalScreen key={r.id} attemptId={r.id ?? ""} />;
     case "lesson":

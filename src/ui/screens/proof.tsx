@@ -4,6 +4,7 @@ import { Button, Link } from "../common.tsx";
 import { Markdown } from "../markdown.tsx";
 import { mathRuns } from "../mathRuns.ts";
 import { braceNote, drillReady, drillsForProblem, normalizedMathml } from "../latex.ts";
+import type { ProofSaved } from "../extras.ts";
 import { act, getStore, makeEvent, model, pendingIds, unsaved, type RawEvent } from "../model.ts";
 
 /** Errors are shown at the command that causes them and never block saving. */
@@ -55,7 +56,21 @@ function previousProof(attemptId: string, problemId: string) {
 
 /** Every saved version of an attempt's proof, newest first; shown on a finished attempt. */
 export function ProofHistory({ attemptId }: { attemptId: string }) {
-  const drafts = model.value?.extras.drafts[attemptId] ?? [];
+  const m = model.value;
+  const drafts = m?.extras.drafts[attemptId] ?? [];
+  // Text that never reached the log (for example one too large to store) stays editable here, after the attempt is finished too.
+  const problem = m ? m.loaded.state.catalog[m.loaded.state.attempts[attemptId]?.problemId ?? ""] : undefined;
+  const unsavedText = unsavedProof(attemptId);
+  if (drafts.length === 0 && !unsavedText) return null;
+  return (
+    <>
+      {unsavedText && problem ? <ProofEditor attemptId={attemptId} problem={problem} /> : null}
+      <ProofVersions drafts={drafts} />
+    </>
+  );
+}
+
+function ProofVersions({ drafts }: { drafts: ProofSaved[] }) {
   if (drafts.length === 0) return null;
   return (
     <section class="panel" aria-label="Saved proof">

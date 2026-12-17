@@ -328,7 +328,7 @@ describe("the outage", () => {
     expect(idea(h.store)).toBe(1);
   });
 
-  it("sends a queue larger than the server's body limit in ordered batches and holds aside, rather than discarding, a single event that can never fit", async () => {
+  it("sends a queue larger than the server's body limit in ordered batches and takes a single event that can never fit out of the queue, with a notice and without blocking the rest, for that can never fit", async () => {
     const { text, attemptId } = withOpenAttempt();
     h = await mount({ text, hash: `#/problem/${attemptId}` });
     const mk = (id: string, pad: number): string => JSON.stringify({ v: 1, id, at: "2026-12-21T18:30:00-08:00", type: "idea.marked", attemptId, pad: "x".repeat(pad) });
@@ -338,7 +338,7 @@ describe("the outage", () => {
     await retry();
     expect(h.store.events().map((e) => e.id).filter((i) => i.startsWith("e-"))).toEqual(["e-a", "e-b", "e-c", "e-d"]);
     expect(localStorage.getItem(outboxKey())).toBeNull();
-    expect(JSON.parse(localStorage.getItem("putnam.held.file")!).map((l: string) => JSON.parse(l).id)).toEqual(["e-huge"]);
+    expect(h.store.text).not.toContain("e-huge");
     expect(sendIssue.value).toContain("too large");
   });
 

@@ -8,6 +8,8 @@ export interface Context {
   packetId?: string;
   /** Only an attempt begun at or after this time (ms) is resumed. */
   since?: number;
+  /** A triage packet the attempt is practised for; the problem screen shows its time. */
+  timedPacket?: string;
 }
 
 export const openAttemptFor = (state: State, problemId: string, mode?: AttemptRecord["mode"], ctx: Context = {}): AttemptRecord | undefined =>
@@ -26,6 +28,7 @@ export async function startAttempt(state: State, problemId: string, mode: Attemp
   const open = openAttemptFor(state, problemId, mode, ctx);
   const id = open?.id ?? newId("a");
   if (!open) await act([makeEvent("attempt.started", { problemId, mode }, id)]);
-  go(`problem/${id}${from ? `?from=${encodeURIComponent(from)}` : ""}`);
+  const query = [from ? `from=${encodeURIComponent(from)}` : "", ctx.timedPacket ? `packet=${encodeURIComponent(ctx.timedPacket)}` : ""].filter(Boolean).join("&");
+  go(`problem/${id}${query ? `?${query}` : ""}`);
   return id;
 }
