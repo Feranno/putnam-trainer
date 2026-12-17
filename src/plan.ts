@@ -418,7 +418,7 @@ function planDay(state: State, today: Day, settings: Settings): TodayPlan {
   if (stretchDay) {
     const weak = weakProof(view, planned, fits);
     if (weak) {
-      take({ kind: "rewrite", problemId: weak.problem.id, minutes: problemMinutes(weak.problem), reason: { code: "proof-rewrite", expected: expectedOf(weak.problem), track: trackOf(weak.problem), detail: weak.completed ? `proof self-graded ${weak.grade} of 10: rewrite it toward 8 or more` : `unfinished proof self-graded ${weak.grade} of 10: finish the write-up` } }, weak.problem.id);
+      take({ kind: "rewrite", problemId: weak.problem.id, minutes: problemMinutes(weak.problem), reason: { code: "proof-rewrite", expected: expectedOf(weak.problem), track: trackOf(weak.problem), detail: weak.completed ? `proof self-graded ${weak.grade} of 10: rewrite it toward 8 or more` : `proof self-graded ${weak.grade} of 10: revise the write-up toward 8 or more` } }, weak.problem.id);
     } else {
       const exclude = new Set([...avoid, ...frontierTech]);
       const others = order.filter((t) => t !== frontierTrack);

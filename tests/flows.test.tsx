@@ -906,24 +906,47 @@ describe("grading a written proof on the problem screen", () => {
     return id;
   };
   const chips = (): string[] => [...(h!.root.querySelector('[aria-label="Self-grade"]')!.querySelectorAll("button.chip"))].map((b) => b.textContent ?? "");
+  const choose = async (value: string): Promise<void> => {
+    const sel = h!.root.querySelector("select") as HTMLSelectElement;
+    sel.value = value;
+    await act(async () => void sel.dispatchEvent(new Event("change", { bubbles: true })));
+  };
+  const finished = (): Record<string, unknown> | undefined => events().findLast((e) => e.type === "attempt.finished") as Record<string, unknown> | undefined;
 
-  it("offers only 0, 1, 2, 8, 9 and 10, and records a grade of 2 as partial", async () => {
+  it("offers only 0, 1, 2, 8, 9 and 10 and no separate outcome choice, and asks what went wrong only after a low grade", async () => {
     await open();
     expect(chips()).toEqual(["0", "1", "2", "8", "9", "10"]);
+    const labels = [...h!.root.querySelectorAll("label.choice")].map((l) => l.textContent?.trim());
+    expect(labels).toEqual(["I wrote the proof and graded it", "I read the solution", "Park it for a week"]);
+    expect(h!.root.querySelector("select")).toBeNull();
     await h!.click("2");
-    const sel = h!.root.querySelector("select") as HTMLSelectElement;
-    sel.value = "execution";
-    await act(async () => void sel.dispatchEvent(new Event("change", { bubbles: true })));
+    expect(h!.root.querySelector("select")).not.toBeNull();
+    await choose("execution");
     await h!.click("Finish attempt");
-    const fin = events().find((e) => e.type === "attempt.finished");
-    expect([fin?.outcome, fin?.selfGrade]).toEqual(["partial", 2]);
+    expect([finished()?.outcome, finished()?.selfGrade]).toEqual(["partial", 2]);
   });
 
-  it("records a grade of 9 as solved without asking the outcome separately", async () => {
+  it("records a grade of 9 as solved without asking what went wrong", async () => {
     await open();
     await h!.click("9");
+    expect(h!.root.querySelector("select")).toBeNull();
     await h!.click("Finish attempt");
-    const fin = events().find((e) => e.type === "attempt.finished");
-    expect([fin?.outcome, fin?.selfGrade]).toEqual(["solved", 9]);
+    expect([finished()?.outcome, finished()?.selfGrade]).toEqual(["solved", 9]);
+  });
+
+  it("scores a low-grade exam proof by its grade alone, with no miss diagnosis asked", async () => {
+    const l = log().placeAt(8, ["algebra", "number-theory", "combinatorics", "geometry", "analysis", "linear-algebra"]);
+    const c = graphContent();
+    const paper = c.exams.find((x) => x.hat === "kage")!;
+    const pid = paper.problemIds[0]!;
+    expect(c.problems.find((x) => x.id === pid)?.kind).toBe("proof");
+    l.add("packet.started", { packetId: "exam-1", kind: "exam", hat: "kage", paperId: paper.id, problemIds: paper.problemIds });
+    const id = l.add("attempt.started", { problemId: pid, mode: "exam" });
+    h = await mount({ text: l.text(), content: c, hash: `#/problem/${id}`, now: "2026-12-21T19:40:00-08:00" });
+    await h.click("2");
+    expect(h.root.querySelector("select")).toBeNull();
+    await h.click("Finish attempt");
+    expect([finished()?.outcome, finished()?.selfGrade]).toEqual(["partial", 2]);
+    expect(model.value!.loaded.state.attempts[id]!.score).toBeCloseTo(0.2);
   });
 });

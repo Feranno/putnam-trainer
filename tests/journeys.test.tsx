@@ -168,6 +168,8 @@ describe("the weekly session", () => {
     expect(types(h.store).slice(-5)).toEqual(["attempt.started", "attempt.started", "attempt.started", "attempt.paused", "attempt.paused"]);
     advance(30);
     await flush();
+    const group = h.root.querySelector('[aria-label="Grade for Session 1"]') as HTMLElement;
+    expect([...group.querySelectorAll("button.chip")].map((b) => b.textContent)).toEqual(["0", "1", "2", "8", "9", "10"]);
     for (const [label, g] of [["Session 1", "9"], ["Session 2", "2"], ["Session 3", "8"]] as const) await grade(label, g);
     await h.click("Finish packet 1");
     await h.click("Start packet 2");

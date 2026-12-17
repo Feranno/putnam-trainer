@@ -162,7 +162,7 @@ No problem statement is stored; each problem links to where it lives for free.
 ## Calls the spec left open
 
 - `settings.experience`: `none` starts the four core tracks at 1000 with level 1 open and no placement; `some` (or unset) starts at 1300 and offers placement over levels 1-6. `settings.changed` with `startRatings` overrides either for a track that has no attempts yet.
-- Outcomes: `solved`, `partial` (half the score of a solve at the same hint depth; for a written proof the score is the grade divided by 10, whatever the outcome, and the grade sets the outcome: 8-10 is `solved`, 0-2 is `partial`), `read-solution` (always 0.1), `parked`
+- Outcomes: `solved`, `partial` (half the score of a solve at the same hint depth; for a graded written proof (`solved` or `partial`) the score is the grade divided by 10, whatever the outcome, and the grade sets the outcome: 8-10 is `solved`, 0-2 is `partial`), `read-solution` (always 0.1), `parked`
   (no rating change; returns after 7 days).
 - A re-solve is due 14 days after any finish that was not a clean solve; any later attempt on the problem answers it.
 - Placement: the highest level at which a placement problem was completed as a solve (finished as solved, and for a proof graded 8 or more) scoring 0.6 or more becomes that track's start node. A partial result is recorded but sets no node.

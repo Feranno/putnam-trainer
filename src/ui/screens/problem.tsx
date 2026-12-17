@@ -1,7 +1,7 @@
 import { unavailable } from "../../skills.ts";
 import { useEffect, useState } from "preact/hooks";
 import type { Problem } from "../../content.ts";
-import { workingMinutes } from "../../replay.ts";
+import { outcomeLabel, workingMinutes } from "../../replay.ts";
 import { canOpenSolution, canRevealHint, hintUnlockMinutes, problemMinutes, MISS_TYPES, PROOF_GRADES, PROOF_SOLVE_GRADE, solutionUnlockMinutes, type MissType } from "../../rules.ts";
 import type { AttemptRecord, State } from "../../state.ts";
 import { Button, Link, levelWord, Md, minutesText, SafeLink, techName, TRACK_NAME, useNow } from "../common.tsx";
@@ -46,11 +46,14 @@ function Finish({ a, p, grade, stuck, answerOk, locked, onDone }: { a: AttemptRe
   const mins = workingMinutes(a, clock.now().getTime());
   const canRead = canOpenSolution(p.level, mins, stuck).allowed;
   const needsGrade = p.kind === "proof" && (outcome === "solved" || outcome === "partial");
+  // A graded proof's grade sets its outcome, so what went wrong is asked only once a grade under the solve line is chosen, and never on an exam paper, which scores the grade alone.
+  const gradedProof = p.kind === "proof" && (picked === "solved" || picked === "partial");
+  const needsMiss = outcome !== "solved" && outcome !== "parked" && !(gradedProof && (grade === null || a.mode === "exam"));
   const blocked =
     (needsGrade && grade === null) ||
     (outcome === "solved" && p.kind === "answer" && !!p.answer && !answerOk) ||
     (outcome === "read-solution" && !canRead) ||
-    (outcome !== "solved" && miss === "" && outcome !== "parked");
+    (needsMiss && miss === "");
   const submit = async (): Promise<void> => {
     if (locked()) return;
     const stuckOn = stuck.trim();
@@ -100,7 +103,7 @@ function Finish({ a, p, grade, stuck, answerOk, locked, onDone }: { a: AttemptRe
           </ul>
         </div>
       ) : null}
-      {outcome !== "solved" && outcome !== "parked" ? (
+      {needsMiss ? (
         <label>
           What kind of miss was it?
           <select value={miss} onChange={(e) => setMiss((e.target as HTMLSelectElement).value as MissType | "")}>
@@ -210,7 +213,7 @@ export function ProblemScreen({ attemptId, from }: { attemptId: string; from: st
       <>
         <section class="panel">
           <h2>{p.label}</h2>
-          <p>This problem has left practice, so it can no longer be worked. Your saved attempt stays in your log{a.finishedAt ? `: ${a.outcome ?? "finished"}${a.minutes !== undefined ? `, ${a.minutes.toFixed(0)} min` : ""}` : ""}.</p>
+          <p>This problem has left practice, so it can no longer be worked. Your saved attempt stays in your log{a.finishedAt ? `: ${outcomeLabel(a, p)}${a.minutes !== undefined ? `, ${a.minutes.toFixed(0)} min` : ""}` : ""}.</p>
           <div class="row">
             <Link to="today">Back to Today</Link>
           </div>
@@ -333,7 +336,7 @@ export function ProblemScreen({ attemptId, from }: { attemptId: string; from: st
           <Finish a={a} p={p} grade={grade} stuck={stuck} answerOk={checked === "ok"} locked={lockedNow} onDone={(o) => go(afterFinish(a, o, from))} />
         ) : (
           <section class="panel">
-            <h3>Finished: {a.outcome}</h3>
+            <h3>Finished: {outcomeLabel(a, p)}</h3>
             <p>{a.minutes?.toFixed(1)} working minutes{a.score !== undefined ? ` · score ${a.score.toFixed(2)}` : ""}.</p>
             {a.activity === "quiz" && !feedbackOpen ? <p class="muted">Hints and the solution open when the quiz is finished.</p> : null}
             <div class="row"><Link to={`journal/${a.id}`} kind="primary">Journal</Link><Link to="today">Today</Link></div>

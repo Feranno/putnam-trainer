@@ -3,7 +3,7 @@ import { bundledContent } from "../src/bundledContent.ts";
 import { addDays } from "../src/dates.ts";
 import { plan, type PlanItem } from "../src/plan.ts";
 import { openQuiz, replay } from "../src/replay.ts";
-import { expectedScore, hintUnlockMinutes } from "../src/rules.ts";
+import { expectedScore, hintUnlockMinutes, PROOF_SOLVE_GRADE } from "../src/rules.ts";
 import { Log } from "./helpers.ts";
 
 // Source: SCR-105's plan, "6-8 hours a week from an AIME-level start": placement in week 1, first graded proof in week 3,
@@ -27,7 +27,7 @@ function eightWeeks(): { log: Log; seen: Seen[]; notes: string[]; end: ReturnTyp
   const state = () => replay(log.events, shipped);
   // The placement proofs are written under time pressure and graded below the gate grade, so the gate still opens through the planner's proofs.
   log.add("packet.started", { packetId: "pl", kind: "placement", problemIds: shipped.roadmap.placement });
-  for (const id of shipped.roadmap.placement) log.attempt(id, { mode: "placement", minutes: 12, idea: 3, ...(byId.get(id)?.kind === "proof" ? { selfGrade: 2 } : {}) });
+  for (const id of shipped.roadmap.placement) log.attempt(id, { mode: "placement", minutes: 12, idea: 3, ...(byId.get(id)?.kind === "proof" ? { selfGrade: 2, outcome: "partial", missType: "execution" } : {}) });
   log.add("packet.finished", { packetId: "pl", minutes: 150 });
   const seen: Seen[] = [];
   const solve = (id: string, mode: string): void => {
@@ -37,7 +37,7 @@ function eightWeeks(): { log: Log; seen: Seen[]; notes: string[]; end: ReturnTyp
     if (p.kind === "proof") {
       // The easy gate proofs (level 4 and below) are written to the rubric; a harder proof, Putnam or analysis bridge, is graded by the chance.
       const grade = p.source !== "putnam" && p.level <= 4 ? 8 : chance >= 0.55 ? 8 : chance >= 0.35 ? 2 : 1;
-      log.attempt(id, { mode, minutes: p.source === "putnam" ? hintUnlockMinutes(p.level) + 10 : 20, idea: 3, selfGrade: grade, ...(p.source === "putnam" ? { hints: [[1, hintUnlockMinutes(p.level)]] as [number, number][] } : {}) });
+      log.attempt(id, { mode, minutes: p.source === "putnam" ? hintUnlockMinutes(p.level) + 10 : 20, idea: 3, selfGrade: grade, ...(grade < PROOF_SOLVE_GRADE ? { outcome: "partial", missType: "execution" } : {}), ...(p.source === "putnam" ? { hints: [[1, hintUnlockMinutes(p.level)]] as [number, number][] } : {}) });
     } else if (mode === "resolve") log.attempt(id, { mode, minutes: 10, idea: 2 });
     else if (chance >= 0.55) log.attempt(id, { mode, minutes: 12, idea: 3 });
     else if (chance >= 0.35) log.attempt(id, { mode, minutes: hintUnlockMinutes(p.level) + 8, idea: 3, hints: [[2, hintUnlockMinutes(p.level)]] });

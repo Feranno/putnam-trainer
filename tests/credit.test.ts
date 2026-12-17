@@ -173,13 +173,13 @@ describe("proof credit edge cases", () => {
     expect(plan(log.state(), "2026-12-08").items.filter((i) => i.kind === "rewrite")).toEqual([]);
   });
 
-  it("calls a partial proof unfinished and a completed low-grade proof a rewrite", () => {
+  it("offers a partial proof and a completed low-grade proof a revision", () => {
     const log = new Log();
     log.attempt("own-proof-01", { outcome: "partial", selfGrade: 5 });
-    log.attempt("own-proof-04", { selfGrade: 2 });
+    log.attempt("own-proof-04", { selfGrade: 6 });
     log.day("2026-12-08");
     const rewrites = plan(log.state(), "2026-12-08", { ...log.state().settings, dailyXpGoal: 120 }).items.filter((i) => i.kind === "rewrite");
-    expect(rewrites.map((r) => r.reason.detail)).toEqual([expect.stringContaining("finish the write-up")]);
+    expect(rewrites.map((r) => r.reason.detail)).toEqual([expect.stringContaining("revise the write-up")]);
   });
 });
 
@@ -296,8 +296,8 @@ describe("rewrite evidence", () => {
   it("cites the completed grade, not an earlier higher partial grade", () => {
     const log = new Log();
     log.attempt("own-proof-01", { outcome: "partial", selfGrade: 9 });
-    log.attempt("own-proof-01", { selfGrade: 2 });
-    expect(rewrite(log)?.reason.detail).toBe("proof self-graded 2 of 10: rewrite it toward 8 or more");
+    log.attempt("own-proof-01", { selfGrade: 6 });
+    expect(rewrite(log)?.reason.detail).toBe("proof self-graded 6 of 10: rewrite it toward 8 or more");
   });
   it("treats a completed zero as completed, and an unfinished proof as unfinished", () => {
     const done = new Log();
@@ -305,7 +305,7 @@ describe("rewrite evidence", () => {
     expect(rewrite(done)?.reason.detail).toBe("proof self-graded 0 of 10: rewrite it toward 8 or more");
     const draft = new Log();
     draft.attempt("own-proof-01", { outcome: "partial", selfGrade: 4 });
-    expect(rewrite(draft)?.reason.detail).toBe("unfinished proof self-graded 4 of 10: finish the write-up");
+    expect(rewrite(draft)?.reason.detail).toBe("proof self-graded 4 of 10: revise the write-up toward 8 or more");
   });
 });
 

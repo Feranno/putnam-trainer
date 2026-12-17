@@ -170,20 +170,44 @@ describe("loaded fixture", () => {
 
 // Source: the captain's strict-grading ruling (PUT-39, PUT-41): a written proof is a solve only at grade 8 or more, as Putnam graders score it.
 describe("a written proof as a solve", () => {
-  it("is not a solve when graded 7 and is one when graded 8, though both keep their grade/10 score", () => {
-    const seven = new Log();
-    const a7 = seven.attempt("putnam-2019-a1", { selfGrade: 7, minutes: 60 });
-    const s7 = seven.state();
-    expect(s7.attempts[a7]?.score).toBeCloseTo(0.7);
-    expect(isSolve(s7.attempts[a7] as never, s7.catalog["putnam-2019-a1"] as never)).toBe(false);
-    expect(s7.putnam.solved).toEqual([]);
-    expect(s7.solved["putnam-2019-a1"]).toBeUndefined();
+  const nodeSolves = (s: ReturnType<Log["state"]>): number => s.nodes.find((n) => n.track === "number-theory" && n.level === s.catalog["own-proof-03"]!.level)?.solves ?? -1;
 
-    const eight = new Log();
-    const a8 = eight.attempt("putnam-2019-a1", { selfGrade: 8, minutes: 60 });
-    const s8 = eight.state();
-    expect(s8.attempts[a8]?.score).toBeCloseTo(0.8);
-    expect(isSolve(s8.attempts[a8] as never, s8.catalog["putnam-2019-a1"] as never)).toBe(true);
-    expect(s8.putnam.solved).toEqual(["putnam-2019-a1"]);
+  it.each([
+    [7, false],
+    [8, true],
+  ])("grade %i: solve=%s in node solves, the Putnam tally, the placement start node and the rating", (grade, solved) => {
+    const log = new Log();
+    log.add("packet.started", { packetId: "pl", kind: "placement", problemIds: ["own-proof-03"] });
+    const id = log.attempt("own-proof-03", { mode: "placement", selfGrade: grade, minutes: 20 });
+    const put = new Log();
+    const pid = put.attempt("putnam-2019-a1", { selfGrade: grade, minutes: 60 });
+    const s = log.state();
+    const p = put.state();
+    expect(s.attempts[id]?.score).toBeCloseTo(grade / 10);
+    expect(isSolve(s.attempts[id] as never, s.catalog["own-proof-03"] as never)).toBe(solved);
+    expect(nodeSolves(s)).toBe(solved ? 1 : 0);
+    expect(s.placement.startNodes["number-theory"]).toBe(solved ? s.catalog["own-proof-03"]!.level : 1);
+    expect(p.putnam.solved).toEqual(solved ? ["putnam-2019-a1"] : []);
+    expect(p.attempts[pid]?.updates[0]?.score).toBeCloseTo(grade / 10);
+  });
+
+  it.each([
+    [7, 0],
+    [8, 1],
+  ])("grade %i as the week-8 re-solve gives %i comparison(s)", (grade, comparisons) => {
+    const log = new Log("2026-12-07");
+    log.attempt("own-proof-01", { selfGrade: 8, idea: 5, minutes: 8 });
+    log.day("2027-01-30");
+    log.attempt("own-proof-01", { mode: "resolve", selfGrade: grade, idea: 2, minutes: 4 });
+    expect(log.state().resolveComparisons).toHaveLength(comparisons);
+  });
+
+  it("keeps a proof graded 7 and recorded as solved due for its 14-day re-solve", () => {
+    const log = new Log();
+    log.attempt("own-proof-01", { selfGrade: 7 });
+    expect(log.state().resolveQueue.map((r) => r.problemId)).toEqual(["own-proof-01"]);
+    const clean = new Log();
+    clean.attempt("own-proof-01", { selfGrade: 8 });
+    expect(clean.state().resolveQueue).toEqual([]);
   });
 });

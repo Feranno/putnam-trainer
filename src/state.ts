@@ -165,7 +165,7 @@ export interface QuizRecord {
   startedAt: string;
   finishedAt?: string;
   problemIds: string[];
-  /** Per technique of the quiz problems, from finished attempts: passed with a score of 0.6 or more, no hint. */
+  /** Per technique of the quiz problems, from finished attempts: passed as a solve (a proof needs grade 8 or more, an answer a score of 0.6 or more), no hint. */
   results: { techniqueId: string; passed: boolean }[];
 }
 

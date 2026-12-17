@@ -1,3 +1,4 @@
+import { outcomeLabel } from "../../replay.ts";
 import { QUIZ_MAX_PROBLEMS } from "../../rules.ts";
 import type { State } from "../../state.ts";
 import { offerable, unavailable } from "../../skills.ts";
@@ -40,7 +41,7 @@ export function QuizScreen({ packetId }: { packetId: string }) {
           const a = attemptFor(pid);
           return (
             <li key={pid} class="task row between">
-              <span>{i + 1}. {state.catalog[pid]?.label ?? pid} {a?.finishedAt ? <small class="muted">{a.outcome}</small> : null}</span>
+              <span>{i + 1}. {state.catalog[pid]?.label ?? pid} {a?.finishedAt ? <small class="muted">{outcomeLabel(a, state.catalog[pid])}</small> : null}</span>
               {!finished && !a?.finishedAt && unavailable(state, pid) ? <small class="muted">no longer offered</small> : !finished && !a?.finishedAt ? <Button disabled={left === 0} onClick={() => { const st = model.value?.loaded.state; if (!st || st.packets[packetId]?.finishedAt || quizLeftMs(st, packetId, clock.now().getTime()) === 0) return; void startAttempt(st, pid, "learn", `quiz/${packetId}`, { activity: "quiz", packetId }); }}>{a ? "Continue" : "Start"}</Button> : null}
             </li>
           );

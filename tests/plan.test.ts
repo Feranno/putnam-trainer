@@ -215,7 +215,7 @@ describe("reasons", () => {
 
   it("offers a proof rewrite on stretch days when a proof graded under 8 is waiting", () => {
     const log = new Log();
-    log.attempt("own-proof-04", { selfGrade: 2 });
+    log.attempt("own-proof-04", { selfGrade: 6 });
     log.day("2026-12-08");
     const items = plan(log.state(), "2026-12-08").items;
     expect(items.find((i) => i.kind === "rewrite")?.reason).toMatchObject({ code: "proof-rewrite", track: "algebra" });

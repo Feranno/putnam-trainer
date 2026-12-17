@@ -85,6 +85,12 @@ export function isSolve(a: AttemptRecord, p: Problem): boolean {
   return a.outcome === "solved" && a.score !== undefined && (p.kind === "answer" || a.score >= PROOF_SOLVE_GRADE / 10);
 }
 
+/** The recorded outcome, with a note when a proof was recorded as solved but its grade is under the solve line, so history does not show it as a solve. */
+export function outcomeLabel(a: AttemptRecord, p: Problem | undefined): string {
+  const outcome = a.outcome ?? "finished";
+  return p?.kind === "proof" && a.outcome === "solved" && a.score !== undefined && !isSolve(a, p) ? `${outcome}, graded ${a.selfGrade ?? a.score * 10}: not counted as a solve` : outcome;
+}
+
 /** Dictionaries keyed by ids from the log have no prototype, so an id like "constructor" is just a key. */
 const dict = <T>(): Record<string, T> => Object.create(null) as Record<string, T>;
 
@@ -338,7 +344,9 @@ function onFinish(s: State, e: EventOf<"attempt.finished">): void {
     applyRating(s, a, problem, score, e.at);
   }
 
-  if (e.outcome === "solved" && a.hints === 0) {
+  // A proof graded below the solve line is not a clean solve, so its re-solve stays due even when it was recorded as solved.
+  const cleanSolve = e.outcome === "solved" && a.hints === 0 && !(problem.kind === "proof" && score !== undefined && !isSolve(a, problem));
+  if (cleanSolve) {
     s.resolveQueue = s.resolveQueue.filter((r) => r.problemId !== a.problemId);
   } else if (offerable(problem)) {
     s.resolveQueue.push({ problemId: a.problemId, dueDay: addDays(day, RESOLVE_DAYS), fromAttempt: a.id });
@@ -525,7 +533,7 @@ function clearQuizMisses(s: State, techniqueIds: readonly string[]): void {
 function recordQuizAttempt(s: State, a: AttemptRecord, p: Problem, score: number): void {
   const q = s.quizzes.find((x) => x.packetId === a.packetId);
   if (!q) return;
-  const passed = a.outcome === "solved" && score >= (p.kind === "proof" ? PROOF_SOLVE_GRADE / 10 : UNLOCK_SCORE) && a.hints === 0;
+  const passed = isSolve(a, p) && score >= UNLOCK_SCORE && a.hints === 0;
   for (const tid of p.techniques) {
     const r = q.results.find((x) => x.techniqueId === tid);
     if (r) r.passed = r.passed && passed;
