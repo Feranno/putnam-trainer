@@ -166,10 +166,9 @@ problems:
   rating: 1750
   techniques: [convergence-tests]
   hints:
-  - For the first series, bound each term from below using only the first summand.
-  - That comparison with the harmonic series settles the first question; the second series is the subtle one.
-  - For the geometric-mean series use weighted AM-GM with weights c_i proportional to i, so that the product of the weights
-    grows like (k+1)^k / k!, and compare with a convergent series.
+  - "For the first series, bound each term from below using only the first summand."
+  - "That comparison with the harmonic series settles the first question; the second series is the subtle one. Write a_1...a_k = (1 a_1)(2 a_2)...(k a_k) / k!."
+  - "Apply AM-GM to the numbers i a_i and use (k!)^(1/k) >= k/e to get (a_1...a_k)^(1/k) <= e (sum of i a_i for i <= k) / k^2. Sum over k and swap the order: each a_i is weighted by i times the tail sum of 1/k^2 from k = i, which is at most 2/i, so the total is at most 2e times the sum of the a_i."
 - id: loh26-linear-01
   source: loh26
   label: Loh CMU Putnam Seminar 2026, 9. Linear Algebra, problem 1, p. 1
@@ -199,7 +198,7 @@ problems:
 - id: loh26-linear-06
   source: loh26
   label: Loh CMU Putnam Seminar 2026, 9. Linear Algebra, problem 6, p. 2
-  where: https://www.math.cmu.edu/~ploh/docs/math/2026-295/09-linear.pdf
+  where: https://www.math.cmu.edu/~ploh/docs/math/2026-295/09-linear.pdf#page=2
   kind: proof
   tracks: [linear-algebra]
   level: 5
@@ -401,9 +400,6 @@ problems:
   rating: 1735
   techniques: [convergence-tests]
   hints:
-  - Because a_k has the same sign as a_{k+8}, the sequence is periodic with period 8, and the signs in one period are fixed
-    by a_1,...,a_8.
-  - With exactly four plus signs in a period, the eight signs sum to zero. Group the series into blocks of eight consecutive
-    terms.
-  - The block starting at 8m is a sum of a_j/(8m+j) with the a_j summing to 0, hence is O(1/m^2). The blocks form a convergent
-    series, and partial sums between block ends differ from block ends by at most 8/(8m).
+  - "Because a_k has the same sign as a_{k+8}, the sign pattern repeats with period 8. Let S be the sum of a_1,...,a_8; S = 0 exactly when four of them are positive."
+  - "Group the series into blocks of eight terms. The block of terms 8m+1,...,8m+8 equals S/(8m) plus an error of size O(1/m^2), since 1/(8m+j) - 1/(8m) = -j/(8m(8m+j))."
+  - "If S = 0 the blocks form a convergent series, and partial sums between block ends differ from block ends by at most 8/(8m), so the series converges. If S is not 0 the blocks behave like S/(8m) and diverge like the harmonic series, which gives the converse."

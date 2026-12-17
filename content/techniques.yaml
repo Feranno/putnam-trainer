@@ -860,7 +860,7 @@ techniques:
   level: 5
   trigger: Work in F_p or another finite field, where Fermat and the Frobenius map apply, polynomials have few roots, squares come in pairs and parity becomes linear algebra over F_2.
   tracks: [linear-algebra, algebra, number-theory]
-  prerequisites: [residues-and-orders]
+  prerequisites: [groups-orders-cosets, roots-of-unity]
   teach:
     title: 'Judson, Abstract Algebra: Theory and Applications, 22.1 Structure of a finite field'
     url: https://judsonbooks.org/aata-files/aata-20260811.pdf#page=303
@@ -937,8 +937,8 @@ techniques:
     title: 'Axler, Linear Algebra Done Right (4th ed.), 8D Trace: a connection between matrices and operators'
     url: https://linear.axler.net/LADR4e.pdf#page=341
   example:
-    title: 'Po-Shen Loh, Linear Algebra (CMU Putnam seminar 2012), eigenvalues, trace, determinant and rank'
-    url: https://www.math.cmu.edu/~ploh/docs/math/2012-295/09-linear.pdf
+    title: 'Hartman, Fundamentals of Matrix Algebra (Lethbridge edition), 7.2 Properties of eigenvalues and eigenvectors: trace and determinant worked on two matrices'
+    url: https://opentext.uleth.ca/Math1410/sec-eigen_prop.html
   ladder:
     apply: [axler-8d-07, axler-8d-01, loh26-linear-06]
     choose: [zhao-a34-linalg-16, loh12-linear-05, loh12-linear-07, loh12-linear-06]

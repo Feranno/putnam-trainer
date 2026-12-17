@@ -45,7 +45,7 @@ problems:
 - id: loh12-convergence-04
   source: loh12
   label: Loh CMU Putnam Seminar 2012, 7. Convergence, Putnam 1949 A3, p. 2
-  where: https://www.math.cmu.edu/~ploh/docs/math/2012-295/07-convergence.pdf
+  where: https://www.math.cmu.edu/~ploh/docs/math/2012-295/07-convergence.pdf#page=2
   kind: proof
   tracks: [analysis]
   level: 6
@@ -58,7 +58,7 @@ problems:
 - id: loh12-convergence-05
   source: loh12
   label: Loh CMU Putnam Seminar 2012, 7. Convergence, VTRMC 1998 problem 5, p. 2
-  where: https://www.math.cmu.edu/~ploh/docs/math/2012-295/07-convergence.pdf
+  where: https://www.math.cmu.edu/~ploh/docs/math/2012-295/07-convergence.pdf#page=2
   kind: proof
   tracks: [analysis]
   level: 6
@@ -84,7 +84,7 @@ problems:
 - id: loh12-linear-04
   source: loh12
   label: Loh CMU Putnam Seminar 2012, 9. Linear Algebra, VTRMC 2000 problem 2, p. 2
-  where: https://www.math.cmu.edu/~ploh/docs/math/2012-295/09-linear.pdf
+  where: https://www.math.cmu.edu/~ploh/docs/math/2012-295/09-linear.pdf#page=2
   kind: proof
   tracks: [linear-algebra]
   level: 5
@@ -97,7 +97,7 @@ problems:
 - id: loh12-linear-05
   source: loh12
   label: Loh CMU Putnam Seminar 2012, 9. Linear Algebra, Trace (regular graph), p. 2
-  where: https://www.math.cmu.edu/~ploh/docs/math/2012-295/09-linear.pdf
+  where: https://www.math.cmu.edu/~ploh/docs/math/2012-295/09-linear.pdf#page=2
   kind: proof
   tracks: [linear-algebra]
   level: 5
@@ -110,7 +110,7 @@ problems:
 - id: loh12-linear-06
   source: loh12
   label: Loh CMU Putnam Seminar 2012, 9. Linear Algebra, Putnam 1951 A1, p. 2
-  where: https://www.math.cmu.edu/~ploh/docs/math/2012-295/09-linear.pdf
+  where: https://www.math.cmu.edu/~ploh/docs/math/2012-295/09-linear.pdf#page=2
   kind: proof
   tracks: [linear-algebra]
   level: 6
@@ -123,20 +123,20 @@ problems:
 - id: loh12-linear-07
   source: loh12
   label: Loh CMU Putnam Seminar 2012, 9. Linear Algebra, VTRMC 1999 problem 3, p. 2
-  where: https://www.math.cmu.edu/~ploh/docs/math/2012-295/09-linear.pdf
+  where: https://www.math.cmu.edu/~ploh/docs/math/2012-295/09-linear.pdf#page=2
   kind: proof
   tracks: [linear-algebra]
   level: 5
   rating: 1675
   techniques: [eigenvalues-and-trace]
   hints:
+  - "Every eigenvalue satisfies |lambda| <= M: take an eigenvector and a coordinate of largest absolute value, and bound that row's sum."
   - "The characteristic polynomial has integer coefficients, so the product of the nonzero eigenvalues is, up to sign, its lowest nonzero coefficient, a nonzero integer of absolute value at least 1."
-  - "Suppose every nonzero eigenvalue had absolute value below 1."
-  - "Then their product would have absolute value below 1, contradicting the first step; so d = 1 works, because some nonzero eigenvalue has absolute value at least 1."
+  - "Suppose k >= c n of the nonzero eigenvalues had absolute value below d, with d < 1. Their product with the rest is at most d^k max(1,M)^n in absolute value, which is below 1 once d^c max(1,M) < 1; choose such a d to contradict the second step."
 - id: loh12-linear-08
   source: loh12
   label: Loh CMU Putnam Seminar 2012, 9. Linear Algebra, Putnam 1940 B6, p. 2
-  where: https://www.math.cmu.edu/~ploh/docs/math/2012-295/09-linear.pdf
+  where: https://www.math.cmu.edu/~ploh/docs/math/2012-295/09-linear.pdf#page=2
   kind: proof
   tracks: [linear-algebra]
   level: 6

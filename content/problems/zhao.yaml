@@ -45,7 +45,7 @@ problems:
 - id: zhao-a34-linalg-16
   source: zhao
   label: Zhao MIT 18.A34, Problems on Linear Algebra, problem 16, p. 2
-  where: https://yufeizhao.com/a34/linalg.pdf
+  where: https://yufeizhao.com/a34/linalg.pdf#page=2
   kind: proof
   tracks: [linear-algebra]
   level: 5
@@ -152,7 +152,7 @@ problems:
 - id: zhao-a34-linalg-14
   source: zhao
   label: Zhao MIT 18.A34, Problems on Linear Algebra, problem 14, p. 2
-  where: https://yufeizhao.com/a34/linalg.pdf
+  where: https://yufeizhao.com/a34/linalg.pdf#page=2
   kind: proof
   tracks: [linear-algebra]
   level: 6
@@ -193,7 +193,7 @@ problems:
 - id: zhao-a34-linalg-30
   source: zhao
   label: Zhao MIT 18.A34, Problems on Linear Algebra, problem 30, p. 4
-  where: https://yufeizhao.com/a34/linalg.pdf
+  where: https://yufeizhao.com/a34/linalg.pdf#page=4
   kind: proof
   tracks: [linear-algebra]
   level: 6
@@ -204,19 +204,6 @@ problems:
   - Conjugating [[A, I],[I, A]] by [[I, I],[I, -I]] makes it block diagonal.
   - So the spectrum of A_{n+1} is the spectrum of A_n shifted by +1 together with the spectrum of A_n shifted by -1; induct
     to count multiplicities.
-- id: zhao-a34-linalg-08
-  source: zhao
-  label: Zhao MIT 18.A34, Problems on Linear Algebra, problem 8, p. 1
-  where: https://yufeizhao.com/a34/linalg.pdf
-  kind: proof
-  tracks: [linear-algebra]
-  level: 6
-  rating: 1825
-  techniques: []
-  hints:
-  - 'Work in F_p[x,y,z]: the map u -> u^p is additive and fixes F_p.'
-  - Hence the determinant vanishes whenever a x + b y + c z = 0 for a, b, c in F_p, so each such linear form divides it.
-  - 'Compare degrees: the determinant has degree 1 + p + p^2, which equals the number of distinct linear forms up to scalar.'
 - id: zhao-pop-01
   source: zhao
   label: Yufei Zhao, Power of a Point (Trinity Training 2011), practice problem 1, PDF p. 3
@@ -526,7 +513,7 @@ problems:
 - id: zhao-a34-alg-33a
   source: zhao
   label: Zhao MIT 18.A34, Problems on Abstract Algebra, problem 33(a), p. 4
-  where: https://yufeizhao.com/a34/algebra.pdf
+  where: https://yufeizhao.com/a34/algebra.pdf#page=4
   kind: proof
   tracks: [linear-algebra, algebra]
   level: 5
@@ -539,7 +526,7 @@ problems:
 - id: zhao-a34-alg-31
   source: zhao
   label: Zhao MIT 18.A34, Problems on Abstract Algebra, problem 31, p. 4
-  where: https://yufeizhao.com/a34/algebra.pdf
+  where: https://yufeizhao.com/a34/algebra.pdf#page=4
   kind: proof
   tracks: [linear-algebra, algebra]
   level: 5
@@ -547,12 +534,12 @@ problems:
   techniques: [groups-orders-cosets]
   hints:
   - "Split G into its Sylow subgroups, one for each prime dividing n; a product of cyclic groups of coprime orders is cyclic, so it is enough to treat one p-group P with a unique subgroup of order p."
-  - "On P the map x -> x^p is a homomorphism whose kernel is the p-torsion subgroup, which has order exactly p here; so the image has order |P|/p."
-  - "The image also has a unique subgroup of order p, so by induction on |P| it is cyclic; any x with x^p a generator of the image has order |P|, so P is cyclic."
+  - "If |P| = p, then P is already cyclic. Otherwise the map x -> x^p on P is a homomorphism whose kernel is the p-torsion subgroup, which has order exactly p here, so the image has order |P|/p, greater than 1."
+  - "The image is a nontrivial p-group inside P, so it has a unique subgroup of order p, and by induction on |P| it is cyclic; any x with x^p a generator of the image has order |P|, so P is cyclic."
 - id: zhao-a34-alg-40
   source: zhao
   label: Zhao MIT 18.A34, Problems on Abstract Algebra, problem 40, p. 5
-  where: https://yufeizhao.com/a34/algebra.pdf
+  where: https://yufeizhao.com/a34/algebra.pdf#page=5
   kind: proof
   tracks: [linear-algebra, algebra]
   level: 6
@@ -578,7 +565,7 @@ problems:
 - id: zhao-a34-alg-34
   source: zhao
   label: Zhao MIT 18.A34, Problems on Abstract Algebra, problem 34, p. 5
-  where: https://yufeizhao.com/a34/algebra.pdf
+  where: https://yufeizhao.com/a34/algebra.pdf#page=5
   kind: proof
   tracks: [linear-algebra, algebra]
   level: 6
@@ -591,7 +578,7 @@ problems:
 - id: zhao-a34-linalg-19
   source: zhao
   label: Zhao MIT 18.A34, Problems on Linear Algebra, problem 19, p. 2
-  where: https://yufeizhao.com/a34/linalg.pdf
+  where: https://yufeizhao.com/a34/linalg.pdf#page=2
   kind: proof
   tracks: [linear-algebra, algebra]
   level: 5
@@ -617,7 +604,7 @@ problems:
 - id: zhao-a34-alg-10
   source: zhao
   label: Zhao MIT 18.A34, Problems on Abstract Algebra, problem 10, p. 2
-  where: https://yufeizhao.com/a34/algebra.pdf
+  where: https://yufeizhao.com/a34/algebra.pdf#page=2
   kind: proof
   tracks: [linear-algebra, algebra]
   level: 5
@@ -630,7 +617,7 @@ problems:
 - id: zhao-a34-linalg-22
   source: zhao
   label: Zhao MIT 18.A34, Problems on Linear Algebra, problem 22, p. 3
-  where: https://yufeizhao.com/a34/linalg.pdf
+  where: https://yufeizhao.com/a34/linalg.pdf#page=3
   kind: proof
   tracks: [linear-algebra, number-theory]
   level: 6
@@ -643,7 +630,7 @@ problems:
 - id: zhao-a34-linalg-21
   source: zhao
   label: Zhao MIT 18.A34, Problems on Linear Algebra, problem 21, p. 3
-  where: https://yufeizhao.com/a34/linalg.pdf
+  where: https://yufeizhao.com/a34/linalg.pdf#page=3
   kind: proof
   tracks: [linear-algebra, algebra]
   level: 6
@@ -656,7 +643,7 @@ problems:
 - id: zhao-a34-alg-38
   source: zhao
   label: Zhao MIT 18.A34, Problems on Abstract Algebra, problem 38, p. 5
-  where: https://yufeizhao.com/a34/algebra.pdf
+  where: https://yufeizhao.com/a34/algebra.pdf#page=5
   kind: proof
   tracks: [linear-algebra, algebra]
   level: 6
