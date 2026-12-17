@@ -15,12 +15,12 @@ export interface CourseSummary {
   level: Level;
   /** Estimated XP of the whole course: every node plus the four exams. */
   totalXp: number;
-  /** Estimated XP already covered, from solves toward each node and earned hats. */
+  /** Estimated XP already covered: solves toward each node, earned hats, and the levels below a placed start. */
   doneXp: number;
   /** doneXp over totalXp, 0 to 1. */
   progress: number;
   passedNodes: number;
-  /** XP earned per estimated XP over the passed nodes; null until three nodes are passed. */
+  /** All XP earned over the estimated XP the learner's own work covers (doneXp less the levels a placement skipped); null until three nodes are passed. */
   pace: number | null;
   remainingXp: number;
   /** At the daily goal, and at each of 30, 45, 60 and 75 XP a day. */

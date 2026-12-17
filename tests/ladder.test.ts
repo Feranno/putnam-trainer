@@ -5,7 +5,6 @@ import { courseOf, focusOf } from "../src/course.ts";
 import { examPerformance, examProblemScore } from "../src/exams.ts";
 import type { Problem } from "../src/content.ts";
 import { buildQuiz } from "../src/quiz.ts";
-import { xpOf } from "../src/xp.ts";
 import { plan, sessionOpen } from "../src/plan.ts";
 import { replay } from "../src/replay.ts";
 import {
@@ -615,11 +614,12 @@ describe("daily XP, course and focus levels", () => {
     }
     const after = courseOf(log.state(), "2026-12-08");
     expect(after.passedNodes).toBe(3);
-    // The four skipped L1 nodes (1000 XP) are done but earned nothing: counting them in the divisor would give a smaller pace.
-    const xp = xpOf(log.state(), "2026-12-08").total;
-    expect(after.pace).toBeCloseTo(xp / (after.doneXp - 1000), 9);
-    expect(after.pace as number).toBeGreaterThan(xp / after.doneXp);
-  });
+    // Done: the four skipped L1 nodes 1000, three passed L2 nodes 750, the geometry placement solve 1 of 5 on 250 XP = 50.
+    // Earned: 15 practice attempts at 10 XP and 4 placement attempts at 5 XP.
+    expect(after.doneXp).toBeCloseTo(1800, 6);
+    expect(after.pace).toBeCloseTo(170 / 800, 9); // the 1000 skipped XP earned nothing, so it stays out of the divisor
+    expect(after.pace as number).toBeGreaterThan(170 / 1800);
+    });
 
 });
 
