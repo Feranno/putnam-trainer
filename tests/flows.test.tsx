@@ -943,6 +943,7 @@ describe("grading a written proof on the problem screen", () => {
     l.add("packet.started", { packetId: "exam-1", kind: "exam", hat: "kage", paperId: paper.id, problemIds: paper.problemIds });
     const id = l.add("attempt.started", { problemId: pid, mode: "exam" });
     h = await mount({ text: l.text(), content: c, hash: `#/problem/${id}`, now: "2026-12-21T19:40:00-08:00" });
+    expect([...h.root.querySelector('[aria-label="Self-grade"]')!.querySelectorAll("button.chip")].map((b) => b.textContent)).toEqual(["0", "1", "2", "8", "9", "10"]);
     await h.click("2");
     expect(h.root.querySelector("select")).toBeNull();
     await h.click("Finish attempt");
