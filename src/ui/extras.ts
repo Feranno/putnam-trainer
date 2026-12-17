@@ -1,0 +1,46 @@
+import { z } from "zod";
+
+// The kernel's log parser ignores event types it does not know, so replayed State cannot hold a proof draft or a LaTeX
+// drill. These two types are read here, from the same log text, and the kernel never sees them.
+
+const id = z.string().regex(/^[a-z0-9][a-z0-9-]*$/);
+const at = z.iso.datetime({ offset: true });
+
+export const proofSavedSchema = z.object({ v: z.literal(1), id, at, type: z.literal("proof.saved"), attemptId: id, version: z.number().int().min(1), markdown: z.string() });
+export const latexDrilledSchema = z.object({ v: z.literal(1), id, at, type: z.literal("latex.drilled"), drillId: id, correct: z.boolean() });
+export type ProofSaved = z.output<typeof proofSavedSchema>;
+export type LatexDrilled = z.output<typeof latexDrilledSchema>;
+
+export interface Extras {
+  /** Saved drafts by attempt, oldest version first. */
+  drafts: Record<string, ProofSaved[]>;
+  drills: LatexDrilled[];
+}
+
+export function readExtras(text: string): Extras {
+  const out: Extras = { drafts: {}, drills: [] };
+  const seen = new Set<string>();
+  for (const raw of text.split("\n")) {
+    if (raw.trim() === "") continue;
+    let json: unknown;
+    try {
+      json = JSON.parse(raw);
+    } catch {
+      continue;
+    }
+    const type = (json as { type?: unknown } | null)?.type;
+    if (type === "proof.saved") {
+      const r = proofSavedSchema.safeParse(json);
+      if (!r.success || seen.has(r.data.id)) continue;
+      seen.add(r.data.id);
+      (out.drafts[r.data.attemptId] ??= []).push(r.data);
+    } else if (type === "latex.drilled") {
+      const r = latexDrilledSchema.safeParse(json);
+      if (!r.success || seen.has(r.data.id)) continue;
+      seen.add(r.data.id);
+      out.drills.push(r.data);
+    }
+  }
+  for (const list of Object.values(out.drafts)) list.sort((a, b) => a.version - b.version);
+  return out;
+}

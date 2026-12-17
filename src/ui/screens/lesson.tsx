@@ -1,0 +1,63 @@
+import { LESSON_MAX_PROBLEMS, MASTERY_STREAK } from "../../rules.ts";
+import { startAttempt } from "../actions.ts";
+import { Button, Link, Md, techName } from "../common.tsx";
+import { model } from "../model.ts";
+
+export function LessonScreen({ techniqueId }: { techniqueId: string }) {
+  const m = model.value;
+  if (!m) return null;
+  const state = m.loaded.state;
+  const t = state.content.techniques.find((x) => x.id === techniqueId);
+  if (!t) return <section class="panel"><p>No technique called {techniqueId}.</p><Link to="graph">Skill graph</Link></section>;
+  const sk = state.skills[t.id];
+  const missing = t.prerequisites.filter((q) => state.skills[q]?.status !== "mastered");
+  const problems = t.ladder.apply.filter((id) => state.catalog[id]).slice(0, LESSON_MAX_PROBLEMS);
+  const tried = problems.filter((id) => state.byProblem[id]?.length);
+  const next = problems.find((id) => !state.byProblem[id]?.length);
+  const lastAttempt = [...state.attemptOrder].reverse().map((id) => state.attempts[id]).find((a) => a && state.catalog[a.problemId]?.techniques.includes(t.id));
+  const missed = lastAttempt?.finishedAt && (lastAttempt.score ?? 0) < 0.6;
+  return (
+    <div class="grid two">
+      <div>
+        <span class="eyebrow">Lesson · {sk?.status ?? "ready"}</span>
+        <h2>{t.name}</h2>
+        <section class="panel">
+          <span class="eyebrow">1 · The trigger</span>
+          <p><Md text={t.trigger} /></p>
+        </section>
+        <section class="panel">
+          <span class="eyebrow">2 · A worked example</span>
+          {t.example ? (
+            <>
+              <p><Md text={t.example.problem} /></p>
+              <p><Md text={t.example.solution} /></p>
+            </>
+          ) : <p class="muted">This technique has no worked example in the content yet. Read its sources below, then go on to the problems.</p>}
+          {t.sources.length > 0 ? <ul>{t.sources.map((s) => <li key={s.title}>{s.url ? <a href={s.url} target="_blank" rel="noreferrer">{s.title}</a> : s.title}</li>)}</ul> : null}
+        </section>
+        <section class="panel">
+          <span class="eyebrow">3 · Practice</span>
+          <p>{MASTERY_STREAK} correct in a row masters the technique, with at most {LESSON_MAX_PROBLEMS} problems. You have {sk?.streak ?? 0} in a row after {tried.length} of {problems.length} problems.</p>
+          {missing.length > 0 ? <p class="notice">First master {missing.map((q) => techName(state, q)).join(", ")}: this technique builds on {missing.length === 1 ? "it" : "them"}. <Link to={`lesson/${missing[0]}`}>Open that lesson</Link></p> : null}
+          {missed && missing.length === 0 && t.prerequisites[0] ? <p class="notice">That one did not go through. A prerequisite may be shaky: <Link to={`lesson/${t.prerequisites[0]}`}>{techName(state, t.prerequisites[0])}</Link>.</p> : null}
+          {sk?.status === "mastered" ? <p class="ok">Mastered. It will come back for review on {sk.dueDay ?? "a later day"}.</p> : null}
+          {problems.length === 0 ? <p class="muted">No practice problems are listed for this technique yet.</p> : null}
+          <ol>
+            {problems.map((id) => (
+              <li key={id}>{state.catalog[id]?.label} {state.byProblem[id]?.length ? <small class="muted">tried</small> : null}</li>
+            ))}
+          </ol>
+          {next && missing.length === 0 && sk?.status !== "mastered" ? <Button onClick={() => startAttempt(state, next, "learn", `lesson/${t.id}`)}>Start practice problem {tried.length + 1}</Button> : null}
+        </section>
+      </div>
+      <aside class="side">
+        <div class="panel">
+          <span class="eyebrow">What it needs</span>
+          <ul class="list">{t.prerequisites.length ? t.prerequisites.map((q) => <li key={q}>{techName(state, q)} <small class="muted">{state.skills[q]?.status}</small></li>) : <li class="muted">Nothing</li>}</ul>
+          <span class="eyebrow">What it opens</span>
+          <ul class="list">{state.content.techniques.filter((x) => x.prerequisites.includes(t.id)).map((x) => <li key={x.id}>{x.name}</li>)}</ul>
+        </div>
+      </aside>
+    </div>
+  );
+}

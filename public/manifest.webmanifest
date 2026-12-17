@@ -1,0 +1,9 @@
+{
+  "name": "Putnam trainer: Konoha Field Manual",
+  "short_name": "Putnam trainer",
+  "start_url": "/#/today",
+  "display": "standalone",
+  "background_color": "#f6f4ee",
+  "theme_color": "#17302a",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

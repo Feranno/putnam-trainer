@@ -1,0 +1,135 @@
+import { useState } from "preact/hooks";
+import { signal } from "@preact/signals";
+import type { Problem } from "../../content.ts";
+import { nextPlacementProblem, placementReport } from "../../placement.ts";
+import type { State } from "../../state.ts";
+import { startAttempt, openAttemptFor } from "../actions.ts";
+import { Button, levelWord, Tex, techName, TRACK_NAME } from "../common.tsx";
+import { DRILLS, nextTarget, sameMath, type DrillState } from "../latex.ts";
+import { act, makeEvent, model } from "../model.ts";
+
+export const placementSkipped = signal(typeof localStorage !== "undefined" && localStorage.getItem("putnam.placementSkipped") === "1");
+export const skipPlacement = (): void => {
+  localStorage.setItem("putnam.placementSkipped", "1");
+  placementSkipped.value = true;
+};
+
+/** Two problems per track: the lowest level and the highest level up to 3, so the result can place you at L1, L2 or L3. */
+export function pickPlacement(state: State): string[] {
+  const out: string[] = [];
+  for (const track of Object.keys(state.ratings)) {
+    const pool = Object.values(state.catalog)
+      .filter((p) => p.tracks[0] === track && !state.byProblem[p.id]?.length && p.level <= 3)
+      .sort((a, b) => (a.kind === b.kind ? 0 : a.kind === "answer" ? -1 : 1) || a.level - b.level || a.rating - b.rating);
+    const lo = pool[0];
+    const hi = [...pool].reverse().find((p) => p.level > (lo?.level ?? 0) && p.kind === "answer") ?? [...pool].reverse().find((p) => p !== lo);
+    for (const p of [lo, hi]) if (p && !out.includes(p.id)) out.push(p.id);
+  }
+  return out;
+}
+
+/** The first four drills' first targets: a notation check that tells the editor which snippets to hide. */
+function NotationCheck({ drills, onDone }: { drills: Record<string, DrillState>; onDone: () => void }) {
+  const items = DRILLS.slice(0, 4).map((d) => ({ d, t: nextTarget(d, drills[d.id] as DrillState) }));
+  const [i, setI] = useState(0);
+  const [val, setVal] = useState("");
+  const cur = items[i];
+  if (!cur) return null;
+  const submit = async (): Promise<void> => {
+    await act([makeEvent("latex.drilled", { drillId: cur.d.id, correct: sameMath(cur.t.tex, val) })]);
+    setVal("");
+    if (i + 1 >= items.length) onDone();
+    else setI(i + 1);
+  };
+  return (
+    <div class="panel">
+      <span class="eyebrow">Notation check {i + 1} of {items.length}</span>
+      <p>Type the LaTeX for this expression. Notation you know is skipped later in the proof editor.</p>
+      <div class="target"><Tex tex={cur.t.tex} display /></div>
+      <input aria-label="LaTeX for the expression" value={val} onInput={(e) => setVal((e.target as HTMLInputElement).value)} />
+      <div class="preview"><Tex tex={val} /></div>
+      <div class="row">
+        <Button onClick={submit}>{i + 1 >= items.length ? "Finish the check" : "Next"}</Button>
+        <Button kind="ghost" onClick={async () => { await act([makeEvent("latex.drilled", { drillId: cur.d.id, correct: false })]); setVal(""); if (i + 1 >= items.length) onDone(); else setI(i + 1); }}>I don't know this</Button>
+      </div>
+    </div>
+  );
+}
+
+export function Placement() {
+  const m = model.value;
+  const [checked, setChecked] = useState(false);
+  if (!m) return null;
+  const state = m.loaded.state;
+  const pl = state.placement;
+  if (!pl.packetId) {
+    const ids = pickPlacement(state);
+    return (
+      <section class="panel placement" aria-labelledby="pl-h">
+        <span class="eyebrow">First run</span>
+        <h2 id="pl-h">Placement: where do you start?</h2>
+        <p>{ids.length} problems across the tracks set your starting level on each. A solve marks its techniques as known; a miss probes the technique underneath. Nothing is taken away from you for a miss.</p>
+        <div class="row">
+          <Button disabled={ids.length === 0} onClick={() => act([makeEvent("packet.started", { packetId: "placement-1", kind: "placement", problemIds: ids })])}>Start placement</Button>
+          <Button kind="ghost" onClick={skipPlacement}>Skip for now</Button>
+        </div>
+        {ids.length === 0 ? <p class="muted">The content has no problems at levels 1 to 3 to place you with.</p> : null}
+      </section>
+    );
+  }
+  const probe = nextPlacementProblem(state);
+  const entries: { p: Problem; probe: boolean }[] = [...pl.problemIds, ...pl.probeIds].flatMap((id, i) => (state.catalog[id] ? [{ p: state.catalog[id] as Problem, probe: i >= pl.problemIds.length }] : []));
+  if (probe && !entries.some((e) => e.p.id === probe.id)) entries.push({ p: probe, probe: true });
+  const resultOf = (id: string) => pl.results.find((r) => r.problemId === id);
+  const pending = entries.filter((e) => !resultOf(e.p.id));
+  const report = placementReport(state);
+  const finish = (): Promise<void> => act([makeEvent("packet.finished", { packetId: pl.packetId })]);
+  return (
+    <section class="panel placement" aria-labelledby="pl-h">
+      <span class="eyebrow">Placement in progress</span>
+      <h2 id="pl-h">Placement: {entries.length - pending.length} of {entries.length} done</h2>
+      <ul class="list">
+        {entries.map(({ p, probe: isProbe }) => {
+          const r = resultOf(p.id);
+          return (
+            <li key={p.id} class="row between">
+              <span>
+                {p.label} <small class="muted">{levelWord(p.level)} · {TRACK_NAME[p.tracks[0] ?? ""]}{isProbe ? " · probes a prerequisite" : ""}</small>
+              </span>
+              {r ? <span class={(r.score ?? 0) >= 0.6 ? "ok" : "muted"}>{(r.score ?? 0) >= 0.6 ? "Solved" : "Missed"}</span> : <Button onClick={() => startAttempt(state, p.id, "placement")}>{openAttemptFor(state, p.id) ? "Continue" : "Start"}</Button>}
+            </li>
+          );
+        })}
+      </ul>
+      {pending.length === 0 && !checked ? <NotationCheck drills={m.drills} onDone={() => setChecked(true)} /> : null}
+      {(pending.length === 0 && checked) || (pending.length > 0 && pl.results.length > 0) ? (
+        <div class="row">
+          <Button onClick={finish}>{pending.length === 0 ? "Finish placement" : "Finish placement now"}</Button>
+          {pending.length > 0 ? <small class="muted">Problems you leave out do not count either way.</small> : null}
+        </div>
+      ) : null}
+      {report.mastered.length + report.gaps.length + report.ready.length > 0 ? (
+        <p class="muted">So far: {report.mastered.length} techniques mastered, {report.ready.length} ready, {report.gaps.length} gaps ({report.gaps.slice(0, 3).map((g) => techName(state, g)).join(", ")}).</p>
+      ) : null}
+    </section>
+  );
+}
+
+export function PlacementReport() {
+  const m = model.value;
+  if (!m) return null;
+  const state = m.loaded.state;
+  const r = placementReport(state);
+  const names = (ids: string[]) => (ids.length ? ids.map((i) => techName(state, i)).join(", ") : "none");
+  return (
+    <section class="panel" aria-labelledby="plr-h">
+      <h2 id="plr-h">Placement result</h2>
+      <p>Starting nodes: {Object.entries(state.placement.startNodes).map(([t, l]) => `${TRACK_NAME[t]} L${l}`).join(" · ")}.</p>
+      <dl class="facts">
+        <dt>Mastered</dt><dd>{names(r.mastered)}</dd>
+        <dt>Ready</dt><dd>{names(r.ready)}</dd>
+        <dt>Gaps</dt><dd>{names(r.gaps)}</dd>
+      </dl>
+    </section>
+  );
+}

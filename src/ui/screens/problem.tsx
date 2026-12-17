@@ -1,0 +1,247 @@
+import { useEffect, useState } from "preact/hooks";
+import type { Problem } from "../../content.ts";
+import { workingMinutes } from "../../replay.ts";
+import { canOpenSolution, canRevealHint, hintUnlockMinutes, MISS_TYPES, solutionUnlockMinutes, type MissType } from "../../rules.ts";
+import type { AttemptRecord } from "../../state.ts";
+import { Button, Link, levelWord, Md, minutesText, techName, TRACK_NAME, useNow } from "../common.tsx";
+import { clock } from "../clock.ts";
+import { act, makeEvent, model } from "../model.ts";
+import { prefs, setPref } from "../prefs.ts";
+import { go } from "../router.ts";
+import { ProofEditor } from "./proof.tsx";
+
+const norm = (s: string): string => s.trim().toLowerCase().replace(/\s+/g, "").replace(/\$/g, "");
+
+const RUBRIC = ["10: complete and correct", "8-9: correct with a minor gap", "5-7: right idea, a real gap", "1-4: partial progress", "0: nothing of value"];
+const CHECKLIST = ["Every case or step is justified", "The claim I proved is the claim asked", "A stranger could follow it"];
+
+const MISS_LABEL: Record<MissType, string> = {
+  knowledge: "I did not know the idea",
+  recognition: "I knew it but did not see it applied",
+  execution: "I had the idea but slipped in the work",
+  triage: "I spent the time on the wrong part",
+};
+
+/** Where an attempt returns to: its lesson, quiz or session, the journal after a solve, otherwise Today. */
+function afterFinish(a: AttemptRecord, outcome: string, from: string | null): string {
+  if (from) return from;
+  if (a.activity === "quiz" && a.packetId) return `quiz/${a.packetId}`;
+  if (a.mode === "session" && a.packetId) return `session/${a.packetId}`;
+  if (a.mode === "placement") return "today";
+  return outcome === "solved" || outcome === "partial" ? `journal/${a.id}` : "today";
+}
+
+function Finish({ a, p, grade, stuck, answerOk, onDone }: { a: AttemptRecord; p: Problem; grade: number | null; stuck: string; answerOk: boolean; onDone: (outcome: string) => void }) {
+  const m = model.value!;
+  const [outcome, setOutcome] = useState<"solved" | "partial" | "read-solution" | "parked">("solved");
+  const [miss, setMiss] = useState<MissType | "">("");
+  const [checks, setChecks] = useState([false, false, false]);
+  const mins = workingMinutes(a, clock.now().getTime());
+  const canRead = canOpenSolution(p.level, mins, stuck).allowed;
+  const needsGrade = p.kind === "proof" && (outcome === "solved" || outcome === "partial");
+  const blocked =
+    (needsGrade && grade === null) ||
+    (outcome === "solved" && p.kind === "answer" && !!p.answer && !answerOk && a.activity !== "quiz") ||
+    (outcome === "read-solution" && !canRead) ||
+    (outcome !== "solved" && miss === "" && outcome !== "parked");
+  const submit = async (): Promise<void> => {
+    const stuckOn = stuck.trim();
+    await act([
+      makeEvent("attempt.finished", {
+        attemptId: a.id,
+        outcome,
+        minutes: Math.round(workingMinutes(a, clock.now().getTime()) * 100) / 100,
+        ...(needsGrade && grade !== null ? { selfGrade: grade } : {}),
+        ...(miss !== "" && outcome !== "solved" ? { missType: miss } : {}),
+        ...(stuckOn ? { stuckOn } : {}),
+      }),
+    ]);
+    onDone(outcome);
+  };
+  return (
+    <section class="panel finish" aria-labelledby="fin-h">
+      <h3 id="fin-h">Finish</h3>
+      <p class="muted">Techniques this problem uses: {p.techniques.length ? p.techniques.map((t) => techName(m.loaded.state, t)).join(", ") : "none tagged"}.</p>
+      <fieldset>
+        <legend>How did it go?</legend>
+        {(
+          [
+            ["solved", "I solved it"],
+            ["partial", "I made partial progress"],
+            ["read-solution", "I read the solution"],
+            ["parked", "Park it for a week"],
+          ] as const
+        ).map(([v, label]) => (
+          <label key={v} class="choice">
+            <input type="radio" name="outcome" checked={outcome === v} onChange={() => setOutcome(v)} /> {label}
+          </label>
+        ))}
+      </fieldset>
+      {outcome === "read-solution" && !canRead ? <p class="notice">The solution opens after {solutionUnlockMinutes(p.level)} working minutes and one line naming where you are stuck.</p> : null}
+      {needsGrade ? (
+        <div>
+          <p class="eyebrow">Self-grade {grade === null ? "(choose 0 to 10 above)" : `${grade} of 10`}</p>
+          <ul class="checklist">
+            {CHECKLIST.map((c, i) => (
+              <li key={c}>
+                <label><input type="checkbox" checked={checks[i]} onChange={() => setChecks(checks.map((x, j) => (j === i ? !x : x)))} /> {c}</label>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+      {outcome !== "solved" && outcome !== "parked" ? (
+        <label>
+          What kind of miss was it?
+          <select value={miss} onChange={(e) => setMiss((e.target as HTMLSelectElement).value as MissType | "")}>
+            <option value="">Choose</option>
+            {MISS_TYPES.map((t) => <option key={t} value={t}>{MISS_LABEL[t]}</option>)}
+          </select>
+        </label>
+      ) : null}
+      <Button onClick={submit} disabled={blocked}>Finish attempt</Button>
+      {blocked && outcome === "solved" && p.kind === "answer" && p.answer ? <p class="muted">Check your answer first, or choose partial progress.</p> : null}
+    </section>
+  );
+}
+
+export function ProblemScreen({ attemptId, from }: { attemptId: string; from: string | null }) {
+  const m = model.value;
+  const now = useNow(1000);
+  const [answer, setAnswer] = useState("");
+  const [checked, setChecked] = useState<"ok" | "no" | undefined>();
+  const [stuck, setStuck] = useState("");
+  const [grade, setGrade] = useState<number | null>(null);
+  const a = m?.loaded.state.attempts[attemptId];
+  const p = a && m?.loaded.state.catalog[a.problemId];
+  const paused = !!a && a.workStartedMs === null && !a.finishedAt;
+
+  const hint = async (level: 1 | 2 | 3): Promise<void> => {
+    if (!a || a.finishedAt || a.hints !== level - 1 || !p) return;
+    if (!canRevealHint(p.level, workingMinutes(a, clock.now().getTime()))) return;
+    await act([makeEvent("hint.revealed", { attemptId: a.id, level })]);
+  };
+  const idea = async (): Promise<void> => {
+    if (a && !a.finishedAt && a.firstIdeaMinutes === undefined) await act([makeEvent("idea.marked", { attemptId: a.id })]);
+  };
+  const toggle = async (): Promise<void> => {
+    if (!a || a.finishedAt) return;
+    await act([makeEvent(paused ? "attempt.resumed" : "attempt.paused", { attemptId: a.id })]);
+  };
+  useEffect(() => {
+    const on = (e: KeyboardEvent): void => {
+      const t = e.target as HTMLElement | null;
+      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT")) return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === "i") void idea();
+      else if (e.key === "h" && a) void hint(Math.min(3, a.hints + 1) as 1 | 2 | 3);
+      else if (e.key === " ") {
+        e.preventDefault();
+        void toggle();
+      }
+    };
+    addEventListener("keydown", on);
+    return () => removeEventListener("keydown", on);
+  });
+  if (!m) return null;
+  if (!a || !p) return <section class="panel"><p>This attempt is not in your log.</p><Link to="today">Back to Today</Link></section>;
+
+  const mins = workingMinutes(a, now);
+  const noHints = a.activity === "quiz" || a.mode === "session";
+  const solution = canOpenSolution(p.level, mins, stuck);
+  const layout = prefs.value.problemLayout;
+  const unlock = hintUnlockMinutes(p.level);
+  const statement = p.statement;
+  const finished = !!a.finishedAt;
+
+  const side = (
+    <aside class="side">
+      <div class="panel clock">
+        {prefs.value.clock === "min" ? <div class="big" aria-label="Working time">{minutesText(mins)}</div> : <div class="big muted">Clock hidden</div>}
+        <p class="muted">{paused ? "Paused" : finished ? "Finished" : "Working time; the clock keeps running when hidden."}</p>
+        {!finished ? (
+          <div class="row">
+            <Button kind="ghost" onClick={toggle}>{paused ? "Resume" : "Pause"} <kbd>space</kbd></Button>
+            <Button kind="ghost" onClick={idea} disabled={a.firstIdeaMinutes !== undefined}>{a.firstIdeaMinutes !== undefined ? `First idea at ${a.firstIdeaMinutes.toFixed(0)} min` : "Mark first idea"} <kbd>i</kbd></Button>
+          </div>
+        ) : null}
+        <Button kind="ghost" onClick={() => setPref("clock", prefs.value.clock === "min" ? "hidden" : "min")}>{prefs.value.clock === "min" ? "Hide clock" : "Show clock"}</Button>
+      </div>
+      {!noHints ? (
+        <div class="panel">
+          <span class="eyebrow">Hints open after {unlock} working minutes</span>
+          {p.hints ? (
+            <ol class="hints">
+              {([1, 2, 3] as const).map((l) => {
+                const open = a.hints >= l;
+                const ready = !finished && a.hints === l - 1 && canRevealHint(p.level, mins);
+                return (
+                  <li key={l}>
+                    {open ? <><b>H{l}</b> <Md text={p.hints?.[l - 1] ?? ""} /></> : <Button kind="ghost" disabled={!ready} onClick={() => hint(l)}>{`H${l}`}{ready ? "" : a.hints === l - 1 ? ` in ${Math.max(0, Math.ceil(unlock - mins))} min` : ""}</Button>}
+                  </li>
+                );
+              })}
+            </ol>
+          ) : <p class="muted">No hints are written for this problem yet.</p>}
+          {!finished && p.solutionUrl ? (
+            <div>
+              <label>
+                Where are you stuck? One line.
+                <input value={stuck} onInput={(e) => setStuck((e.target as HTMLInputElement).value)} />
+              </label>
+              {solution.allowed ? <a href={p.solutionUrl} target="_blank" rel="noreferrer">Open the solution</a> : <p class="muted">The solution opens after {solutionUnlockMinutes(p.level)} working minutes and a line saying where you are stuck.</p>}
+            </div>
+          ) : null}
+        </div>
+      ) : <div class="panel"><p class="muted">No hints in a {a.activity === "quiz" ? "quiz" : "session"}.</p></div>}
+    </aside>
+  );
+
+  return (
+    <div class={`grid ${layout === "side" ? "two" : "one"} problem-${layout}`}>
+      <div>
+        <div class="row between">
+          <div>
+            <span class="eyebrow">{levelWord(p.level)} · {p.tracks.map((t) => TRACK_NAME[t]).join(", ")}</span>
+            <h2>{p.label}</h2>
+          </div>
+          <Button kind="ghost" onClick={() => setPref("problemLayout", layout === "side" ? "focus" : "side")}>{layout === "side" ? "Focus layout" : "Side layout"}</Button>
+        </div>
+        <section class="panel statement" aria-label="Problem statement">
+          {statement ? <Md text={statement} /> : <p>The statement is not stored for this problem. Open it from its source: <a href={p.where} target="_blank" rel="noreferrer">{p.label}</a>.</p>}
+        </section>
+        {p.kind === "answer" && !finished ? (
+          <form class="row" onSubmit={(e) => { e.preventDefault(); setChecked(p.answer ? (norm(answer) === norm(p.answer) ? "ok" : "no") : undefined); }}>
+            <label>Answer <input value={answer} onInput={(e) => { setAnswer((e.target as HTMLInputElement).value); setChecked(undefined); }} /></label>
+            <Button type="submit" kind="ghost">Check</Button>
+            {checked === "ok" ? <span class="ok" role="status">Correct.</span> : checked === "no" ? <span class="muted" role="status">Not yet. Nothing is recorded for a wrong answer.</span> : null}
+          </form>
+        ) : null}
+        {p.kind === "proof" && !finished ? (
+          <>
+            <ProofEditor attemptId={a.id} problem={p} />
+            <section class="panel" aria-label="Self-grade">
+              <span class="eyebrow">Self-grade on the Putnam scale</span>
+              <div class="row">
+                {Array.from({ length: 11 }, (_, i) => <button key={i} type="button" class={`chip ${grade === i ? "on" : ""}`} aria-pressed={grade === i} onClick={() => setGrade(i)}>{i}</button>)}
+              </div>
+              <ul class="muted">{RUBRIC.map((r) => <li key={r}>{r}</li>)}</ul>
+            </section>
+          </>
+        ) : null}
+        {!finished && a.mode === "session" ? (
+          <section class="panel"><p>This problem is graded with its packet, at the end of the 45 minutes.</p><Link to={`session/${a.packetId ?? ""}`} kind="primary">Back to the session</Link></section>
+        ) : !finished ? (
+          <Finish a={a} p={p} grade={grade} stuck={stuck} answerOk={checked === "ok"} onDone={(o) => go(afterFinish(a, o, from))} />
+        ) : (
+          <section class="panel">
+            <h3>Finished: {a.outcome}</h3>
+            <p>{a.minutes?.toFixed(1)} working minutes{a.score !== undefined ? ` · score ${a.score.toFixed(2)}` : ""}.</p>
+            <div class="row"><Link to={`journal/${a.id}`} kind="primary">Journal</Link><Link to="today">Today</Link></div>
+          </section>
+        )}
+      </div>
+      {side}
+    </div>
+  );
+}

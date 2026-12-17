@@ -1,7 +1,7 @@
 # Putnam trainer: the kernel
 
-A local training engine for working up from AMC and AIME to Putnam problems. This repository holds the engine and a
-bare debug page; screens come from a separate design plan.
+A local training engine for working up from AMC and AIME to Putnam problems, and the screens that sit on it: a Preact
+app themed as the Konoha Field Manual, where four scenes are unlocked by milestones the engine already computes.
 
 ## How it works
 
@@ -26,6 +26,8 @@ src/skills.ts      State.skills: status, memory (technique recall card), implici
 src/placement.ts   placementReport() and nextPlacementProblem(): placement over the graph
 src/quiz.ts        quizStatus() and buildQuiz(): a quiz after each 150 XP
 src/xp.ts          xpOf(): per-week XP, a pure function of the state
+src/ui/            the screens (Preact + signals): model.ts is the data loop, stages.ts the four scenes, screens/ one file per screen
+src/main.tsx       entry point
 src/storage/       FileStore (local server client), IdbStore (IndexedDB) with JSONL import
 server/server.ts   ~150-line Node server (the spec said ~100; it also fsyncs, recovers a torn last line and backs up on start): GET/POST /api/events
 ```
@@ -35,7 +37,7 @@ server/server.ts   ~150-line Node server (the spec said ~100; it also fsyncs, re
 ```
 npm install
 npm run server      # appends to ~/Documents/Putnam Trainer/attempts.jsonl (PUTNAM_DATA_DIR; PORT, default 5179)
-npm run dev         # debug page; proxies /api to the server. To use another port, start both with the same PORT=... value
+npm run dev         # the app; proxies /api to the server. To use another port, start both with the same PORT=... value
 npm run check       # typecheck and all tests
 ```
 
@@ -47,11 +49,32 @@ page cannot write), appends and fsyncs, skips events whose id is already stored,
 File mode never switches to another store. If the server is down the page shows an error and nothing is imported or exported;
 start the server and reload. Use `?store=browser` (or `VITE_PROGRESS_STORE=browser`) to choose the IndexedDB store on purpose.
 
+## Screens
+
+Hash routes: `#/today`, `#/problem/:attemptId`, `#/journal/:attemptId`, `#/lesson/:techniqueId`, `#/graph`, `#/map`,
+`#/tricks`, `#/review`, `#/quiz/:packetId`, `#/session/:packetId`, `#/latex`, `#/progress`, `#/stages`, `#/settings`.
+Press `g` then a letter to jump between them. Every action builds an event, replays it at once and sends it to the
+server; if the server is down the event waits in a browser outbox (a "Not saved yet" bar shows) and is sent once when
+it returns. Screen preferences (theme, clock, problem layout, scene, quiz minutes) stay in `localStorage`. The app has
+a web manifest; installing it as a login item is a separate step that needs the owner's consent and is not done here.
+
+Stages are derived from the replayed state only, with no currency, streak or ranking:
+
+| Scene | Opens when |
+| --- | --- |
+| Team 7 bell test | always (level 1, Genin) |
+| Chūnin Exams | the four-proof gate is open |
+| Valley of the End | a level-4 node is unlocked or passed |
+| Hokage Rock | a level-6 node is passed |
+
+The screens also read two event types the engine ignores: `proof.saved` (a typed proof version) and `latex.drilled`
+(one LaTeX drill attempt; two correct in a row is mastery).
+
 ## Event types
 
 `attempt.started`, `attempt.paused`, `attempt.resumed`, `idea.marked`, `hint.revealed`, `attempt.finished`,
 `journal.saved`, `review.graded` (a recall-card grade, 1-4), `packet.started` (kinds: placement, session, timed,
-practice), `packet.finished`, `problem.added`, `settings.changed`. Every event is `{id, at, v: 1, type, ...}` with `at`
+practice), `packet.finished`, `problem.added`, `settings.changed`, plus the screens' `proof.saved` and `latex.drilled`. Every event is `{id, at, v: 1, type, ...}` with `at`
 an ISO time carrying its UTC offset; its date part is the writer's local day. Well-formed events of other types are
 ignored, not reported.
 
