@@ -33,8 +33,9 @@ export function buildQuiz(state: State): { problemIds: string[]; techniqueIds: s
       return sk?.status === "mastered" && sk.masteredAt !== undefined && Date.parse(sk.masteredAt) > since;
     })
     .sort((a, b) => Date.parse(state.skills[b.id]?.masteredAt ?? "") - Date.parse(state.skills[a.id]?.masteredAt ?? "") || (a.id < b.id ? -1 : 1));
-  // Putnam problems stay out of a quiz until the proof gate is open, as they stay out of the daily plan.
-  const allowed = (p: Problem): boolean => !p.exam && (state.proofGate.open || p.source !== "putnam");
+  // A quiz keeps to what the plan could serve: the problem's level node is open on one of its tracks, and Putnam waits for the proof gate.
+  const nodeOpen = (p: Problem): boolean => p.tracks.some((t) => state.nodes.some((n) => n.track === t && n.level === p.level && (n.status === "unlocked" || n.status === "passed")));
+  const allowed = (p: Problem): boolean => !p.exam && nodeOpen(p) && (state.proofGate.open || p.source !== "putnam");
   const queues = techniques.map((t) => {
     const choose = t.ladder.choose.flatMap((id) => (state.catalog[id] && allowed(state.catalog[id] as Problem) ? [state.catalog[id] as Problem] : []));
     const rest = Object.values(state.catalog)

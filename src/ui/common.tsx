@@ -4,8 +4,12 @@ import type { ComponentChildren } from "preact";
 import type { State } from "../state.ts";
 import { clock } from "./clock.ts";
 import { go } from "./router.ts";
+import { HATS, HAT_NAME, hatOpensLevel } from "../rules.ts";
 
-export const BAND: Record<number, string> = { 1: "Genin", 2: "Genin", 3: "Chūnin", 4: "Chūnin", 5: "Jōnin", 6: "Jōnin", 7: "Kage", 8: "Kage", 9: "Kage" };
+/** The rank worn at a level: the highest hat whose exam opens at or below it; nothing is worn before Genin. */
+export const BAND: Record<number, string> = Object.fromEntries(
+  [1, 2, 3, 4, 5, 6, 7, 8, 9].map((l) => [l, HATS.filter((h) => hatOpensLevel(h) <= l).map((h) => HAT_NAME[h]).pop() ?? ""]),
+);
 export const levelWord = (l: number): string => `L${l} ${BAND[l] ?? ""}`.trim();
 
 export const TRACK_NAME: Record<string, string> = {

@@ -210,6 +210,10 @@ function onStart(s: State, e: EventOf<"attempt.started">): void {
   const exam = Object.values(s.packets).find((p) => p.kind === "exam" && p.finishedAt === undefined);
   if (problem.exam && e.mode !== "exam") return issue(s, "exam-attempt-outside-exam", `${e.problemId} is an exam problem and can only be attempted in an exam`, e.id);
   if (e.mode === "exam" && !(exam && exam.problemIds.includes(e.problemId))) return issue(s, "exam-attempt-outside-exam", `no open exam holds ${e.problemId}`, e.id);
+  // An exam problem takes one answer: a second attempt after a finished one would let a revealed key be guessed until right.
+  if (e.mode === "exam" && exam && (s.byProblem[e.problemId] ?? []).some((id) => s.attempts[id]?.packetId === exam.id && s.attempts[id]?.finishedAt !== undefined)) {
+    return issue(s, "exam-invalid", `${e.problemId} was already answered in exam ${exam.id}`, e.id);
+  }
   const rec: AttemptRecord = {
     id: e.id,
     problemId: e.problemId,
@@ -557,6 +561,7 @@ function onPacketStart(s: State, e: EventOf<"packet.started">): void {
     if (paper.hat !== e.hat) return issue(s, "exam-invalid", `paper ${paper.id} is for the ${paper.hat} hat, not ${e.hat}`, e.id);
     if (e.problemIds.join() !== paper.problemIds.join()) return issue(s, "exam-invalid", `exam ${e.packetId} does not list the problems of paper ${paper.id} in order`, e.id);
     const offer = examOffer(s, e.hat, e.at);
+    if (!offer.blocked && offer.paper?.id !== paper.id) return issue(s, "exam-invalid", `the ${e.hat} exam uses paper ${offer.paper?.id}, not ${paper.id}`, e.id);
     if (offer.blocked) return issue(s, "exam-invalid", `the ${e.hat} exam cannot start: ${offer.blocked}${offer.availableOn ? ` until ${offer.availableOn}` : ""}`, e.id);
     s.packets[e.packetId] = { id: e.packetId, kind: "exam", problemIds: e.problemIds, startedAt: e.at, hat: e.hat, paperId: paper.id };
     return;

@@ -1,5 +1,5 @@
 import { ancestorDepths, hasGraph } from "../../graph.ts";
-import { PASS_SOLVES, TRACKS, UNLOCK_SOLVES, type Track } from "../../rules.ts";
+import { HAT_NAME, LEVELS, PASS_SOLVES, PROOF_GATE_LEVEL, TRACKS, UNLOCK_SOLVES, hatForLevel, type Track } from "../../rules.ts";
 import type { State } from "../../state.ts";
 import type { Technique } from "../../schema.ts";
 import type { TodayPlan } from "../../plan.ts";
@@ -168,6 +168,14 @@ function unlockItem(state: State, plan: TodayPlan, t: Track, level: number, bloc
   });
 }
 
+/** Why a locked node is shut, in a few words; the solves rule applies only when the node to the left is what blocks it. */
+function blockText(blockedBy: string | undefined, level: number): string {
+  if (blockedBy === "proof-gate") return "waits for the proof gate";
+  if (blockedBy === "hat") return `needs the ${HAT_NAME[hatForLevel(level)!]} exam`;
+  if (blockedBy === "core-level-5") return "opens with any core level 5 node";
+  return `needs ${UNLOCK_SOLVES} solves in L${level - 1}`;
+}
+
 function LevelMap({ state, plan, cell }: { state: State; plan: TodayPlan; cell: string | null }) {
   const gate = state.proofGate;
   const [selT, selL] = (cell ?? "").split(":");
@@ -180,32 +188,32 @@ function LevelMap({ state, plan, cell }: { state: State; plan: TodayPlan; cell: 
       <div class="map" role="table" aria-label="Level map">
         <div role="row" class="map-row head">
           <span role="columnheader" />
-          {[1, 2, 3, 4, 5, 6].map((l) => <span role="columnheader" key={l} class={l === 4 ? "gate-col" : ""}>{levelWord(l)}</span>)}
+          {LEVELS.map((l) => <span role="columnheader" key={l} class={l === PROOF_GATE_LEVEL ? "gate-col" : ""}>{levelWord(l)}</span>)}
         </div>
         {TRACKS.map((t) => (
           <div role="row" class="map-row" key={t}>
             <span role="rowheader">{TRACK_NAME[t]}</span>
-            {[1, 2, 3, 4, 5, 6].map((l) => {
+            {LEVELS.map((l) => {
               const n = state.nodes.find((x) => x.track === t && x.level === l);
-              if (!n || n.status === "absent") return <span role="cell" key={l} class={`cell absent ${l === 4 ? "gate-col" : ""}`}>no contest practice</span>;
+              if (!n || n.status === "absent") return <span role="cell" key={l} class={`cell absent ${l === PROOF_GATE_LEVEL ? "gate-col" : ""}`}>no contest practice</span>;
               return (
-                <span role="cell" key={l} class="cellwrap"><button type="button" class={`cell ${n.status} ${l === 4 ? "gate-col" : ""} ${sel === n ? "sel" : ""}`} aria-label={`${TRACK_NAME[t]} ${levelWord(l)}: ${n.status}`} onClick={() => go(`map?cell=${t}:${l}`)}>
+                <span role="cell" key={l} class="cellwrap"><button type="button" class={`cell ${n.status} ${l === PROOF_GATE_LEVEL ? "gate-col" : ""} ${sel === n ? "sel" : ""}`} aria-label={`${TRACK_NAME[t]} ${levelWord(l)}: ${n.status}`} onClick={() => go(`map?cell=${t}:${l}`)}>
                   <b>{n.status}</b>
                   <small>{n.solves} of {PASS_SOLVES} solves</small>
-                  {n.status === "locked" ? <small>{n.blockedBy === "proof-gate" ? "waits for the proof gate" : `needs ${UNLOCK_SOLVES} solves in L${l - 1}`}</small> : null}
+                  {n.status === "locked" ? <small>{blockText(n.blockedBy, l)}</small> : null}
                 </button></span>
               );
             })}
           </div>
         ))}
       </div>
-      <p class="muted">The dashed line before L4 is the proof gate: {gate.have} of {gate.need} written proofs graded 8 or more. {gate.open ? "It is open." : "Level 4 opens with it, plus three solves in the L3 node to its left."}</p>
+      <p class="muted">The dashed line before L{PROOF_GATE_LEVEL} is the proof gate: {gate.have} of {gate.need} written proofs graded 8 or more. {gate.open ? "It is open." : `Level ${PROOF_GATE_LEVEL} opens with it, plus three solves in the L${PROOF_GATE_LEVEL - 1} node to its left.`}</p>
       {sel ? (
         <section class="panel" aria-label="Node detail">
           <span class="eyebrow">{TRACK_NAME[sel.track]} · {levelWord(sel.level)} · {sel.status}</span>
           {sel.status === "locked" ? (
             <>
-              <p>{sel.blockedBy === "proof-gate" ? `It waits for the proof gate: ${gate.have} of ${gate.need} written proofs graded 8 or more.` : `It needs ${UNLOCK_SOLVES} solves in ${levelWord(sel.level - 1)}: ${left?.solves ?? 0} so far.`}</p>
+              <p>{sel.blockedBy === "proof-gate" ? `It waits for the proof gate: ${gate.have} of ${gate.need} written proofs graded 8 or more.` : sel.blockedBy === "left-node" ? `It needs ${UNLOCK_SOLVES} solves in ${levelWord(sel.level - 1)}: ${left?.solves ?? 0} so far.` : `It ${blockText(sel.blockedBy, sel.level)}.`}</p>
               {step?.problemId ? <Button onClick={() => startAttempt(state, step.problemId as string, step.kind === "resolve" ? "resolve" : "learn")}>Start {state.catalog[step.problemId]?.label} (on Today's list)</Button> : <p class="muted">Today's plan has no problem for this step yet. <Link to="today" kind="plain">Open Today</Link>.</p>}
             </>
           ) : (

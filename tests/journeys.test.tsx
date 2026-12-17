@@ -88,7 +88,7 @@ describe("start, hint, finish and journal", () => {
 
 describe("a lesson", () => {
   it("masters a technique after two correct in a row, with the exact events", async () => {
-    h = await mount({ text: "", content: graphContent(), hash: "#/lesson/am-gm" });
+    h = await mount({ text: log().placeAt(2).text(), content: graphContent(), hash: "#/lesson/am-gm" });
     expect(h.text()).toContain("Show that");
     for (const [n, answer] of [["1", "2"], ["2", "4"]] as const) {
       await h.click(`Start practice problem ${n}`);
@@ -97,8 +97,9 @@ describe("a lesson", () => {
       await h.click("Finish attempt");
       expect(location.hash).toBe("#/lesson/am-gm");
     }
-    expect(types(h.store)).toEqual(["attempt.started", "attempt.finished", "attempt.started", "attempt.finished"]);
-    expect(h.store.events().filter((e) => e.type === "attempt.started").map((e) => [e.problemId, e.mode])).toEqual([["own-fx-1", "learn"], ["own-fx-2", "learn"]]);
+    const lesson = h.store.events().filter((e) => e.type === "attempt.started" && e.mode === "learn" && e.problemId !== undefined && String(e.problemId).startsWith("own-fx-"));
+    expect(lesson.map((e) => e.problemId)).toEqual(["own-fx-1", "own-fx-2"]);
+    expect(types(h.store).slice(-4)).toEqual(["attempt.started", "attempt.finished", "attempt.started", "attempt.finished"]);
     expect(model.value!.loaded.state.skills["am-gm"]).toMatchObject({ status: "mastered", streak: 2 });
     expect(h.text()).toContain("Mastered.");
   });

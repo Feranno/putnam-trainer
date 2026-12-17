@@ -41,12 +41,12 @@ describe("resuming an attempt", () => {
   });
 
   it("continues an unfinished lesson exercise before offering the next one", async () => {
-    h = await mount({ text: "", content: graphContent(), hash: "#/lesson/am-gm" });
+    h = await mount({ text: log().placeAt(2).text(), content: graphContent(), hash: "#/lesson/am-gm" });
     await h.click("Start practice problem 1");
     await h.go("#/lesson/am-gm");
     expect(h.text()).toContain("Continue practice problem 1");
     await h.click("Continue practice problem 1");
-    expect(events().filter((e) => e.type === "attempt.started")).toHaveLength(1);
+    expect(events().filter((e) => e.type === "attempt.started" && e.mode === "learn" && e.problemId === "own-fx-1")).toHaveLength(1);
   });
 });
 

@@ -50,7 +50,8 @@ export function LessonScreen({ techniqueId }: { techniqueId: string }) {
               <li key={id}>{state.catalog[id]?.label} {tried.includes(id) ? <small class="muted">tried</small> : null}</li>
             ))}
           </ol>
-          {next && missing.length === 0 && sk?.status !== "mastered" ? <Button onClick={() => startAttempt(state, next, "learn", `lesson/${t.id}`, { activity: "lesson" })}>{openId ? "Continue" : "Start"} practice problem {tried.length + 1}</Button> : null}
+          {sk?.status === "locked" && missing.length === 0 ? <p class="notice">This technique is locked: its level opens on the Level map.</p> : null}
+          {next && missing.length === 0 && sk?.status !== "mastered" && sk?.status !== "locked" ? <Button onClick={() => startAttempt(state, next, "learn", `lesson/${t.id}`, { activity: "lesson" })}>{openId ? "Continue" : "Start"} practice problem {tried.length + 1}</Button> : null}
         </section>
       </div>
       <aside class="side">

@@ -254,7 +254,7 @@ describe("Putnam problems before the proof gate", () => {
     const quizIds = (open: boolean): string[] => {
       const log = new Log();
       for (const p of shipped.problems) if (p.source !== "putnam" && p.techniques.includes(id)) log.attempt(p.id, { minutes: 10, idea: 2 });
-      if (open) log.openProofGate();
+      if (open) log.placeAt(9).openProofGate();
       const s = replay(log.events, shipped);
       expect(s.skills[id]?.status).toBe("mastered");
       expect(s.proofGate.open).toBe(open);

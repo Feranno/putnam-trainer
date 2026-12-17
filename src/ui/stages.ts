@@ -30,7 +30,7 @@ export function stagesOf(state: State): Stage[] {
     {
       id: "bell",
       name: "Team 7 bell test",
-      milestone: "From the start: L1 Genin",
+      milestone: "From the start: L1",
       unlocked: true,
       have: 1,
       need: 1,

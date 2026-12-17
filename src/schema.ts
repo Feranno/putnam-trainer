@@ -115,10 +115,6 @@ export const roadmapSchema = z.object({
 });
 export type Roadmap = z.output<typeof roadmapSchema>;
 
-/**
- * Study references that no daily plan, ladder or placement uses: Prof. Omar's course by section and exercise number,
- * and the chapter-to-track map of AoPS Volume 2, which the starter route does not use. Links only, no copied text.
- */
 /** One exam paper: a past contest whose problems are kept out of practice and used for a hat's exam. */
 export const examPaperSchema = z
   .object({
@@ -133,6 +129,10 @@ export const examPaperSchema = z
 export type ExamPaper = z.output<typeof examPaperSchema>;
 export const examFileSchema = z.object({ papers: z.array(examPaperSchema) });
 
+/**
+ * Study references that no daily plan, ladder or placement uses: Prof. Omar's course by section and exercise number,
+ * and the chapter-to-track map of AoPS Volume 2, which the starter route does not use. Links only, no copied text.
+ */
 export const referencesSchema = z.object({
   omar: z.object({
     title: z.string().min(1),

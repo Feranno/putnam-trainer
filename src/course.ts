@@ -1,5 +1,5 @@
 import { addDays, type Day } from "./dates.ts";
-import { CORE_TRACKS, GOAL_CHOICES, HATS, HAT_EXAM_XP, PACE_DAYS, PASS_SOLVES, focusThreshold, nodeXp, type Level } from "./rules.ts";
+import { CORE_TRACKS, GOAL_CHOICES, HATS, HAT_EXAM_XP, PACE_DAYS, PASS_SOLVES, focusThreshold, nodeXp, type Level, type Track } from "./rules.ts";
 import type { State } from "./state.ts";
 import { xpEntries, xpOf } from "./xp.ts";
 
@@ -47,7 +47,9 @@ export function courseOf(state: State, today: Day): CourseSummary {
   let passedXp = 0;
   let passedNodes = 0;
   for (const n of present) {
-    const share = n.status === "passed" ? 1 : Math.min(1, n.solves / PASS_SOLVES);
+    // Levels a placement skipped count as done: the learner starts above them.
+    const skipped = state.placement.done && n.level < (state.placement.startNodes[n.track as Track] ?? 1);
+    const share = n.status === "passed" || skipped ? 1 : Math.min(1, n.solves / PASS_SOLVES);
     doneXp += nodeXp(n.level) * share;
     if (n.status === "passed") {
       passedXp += nodeXp(n.level);

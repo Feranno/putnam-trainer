@@ -85,11 +85,8 @@ describe("eight weeks on the shipped content", () => {
     expect(opened?.week).toBeLessThanOrEqual(5);
   });
 
-  // Quiz packets are excluded: they draw from technique ladders and, in this run, include unhinted Putnam problems at levels the
-  // learner has not opened (see the report's engine note); the planner's own picks (frontier, stretch, intro) are what the spec bounds.
-  it("offers only hinted Putnam problems from the daily plan in the first eight weeks", () => {
-    expect(putnamItems.length).toBeGreaterThan(0);
-    for (const x of putnamItems.filter((i) => i.item.kind !== "quiz")) {
+  it("offers only hinted Putnam problems in the first eight weeks, quizzes included", () => {
+    for (const x of putnamItems) {
       for (const id of [x.item.problemId, ...(x.item.problemIds ?? [])]) {
         if (id && byId.get(id)?.source === "putnam" && x.item.kind !== "session") expect(byId.get(id)?.hints, `${x.day} ${id}`).toBeDefined();
       }

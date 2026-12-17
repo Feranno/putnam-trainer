@@ -18,7 +18,7 @@ export function formatDebug(loaded: Loaded, plan: TodayPlan, store: string): str
   for (const n of plan.notices) out.push(`  note: ${n}`);
   out.push("", "RATINGS");
   for (const [t, v] of Object.entries(state.ratings)) out.push(`  ${t.padEnd(15)} ${r(v.rating).padStart(7)}  (${v.attempts} attempts)`);
-  out.push("", "NODES (L1..L6)");
+  out.push("", "NODES (L1..L9)");
   for (const t of Object.keys(state.ratings)) {
     const row = state.nodes.filter((n) => n.track === t).map((n) => (n.status === "absent" ? "  -  " : `${n.status[0]?.toUpperCase()}${n.solves}${n.blockedBy === "proof-gate" ? "g" : " "}  `));
     out.push(`  ${t.padEnd(15)} ${row.join(" ")}`);

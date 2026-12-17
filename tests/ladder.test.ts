@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 import { stringify } from "yaml";
 import { loadContent } from "../src/content.ts";
 import { courseOf, focusOf } from "../src/course.ts";
-import { examPerformance } from "../src/exams.ts";
+import { examPerformance, examProblemScore } from "../src/exams.ts";
+import type { Problem } from "../src/content.ts";
+import { buildQuiz } from "../src/quiz.ts";
 import { plan, sessionOpen } from "../src/plan.ts";
 import { replay } from "../src/replay.ts";
 import {
@@ -274,6 +276,12 @@ describe("exams", () => {
     const id = log.exam("kage", 12);
     const r = log.state().packets[id]?.result;
     expect(r).toMatchObject({ score: 12, max: 12, passed: true });
+    const proof = content().exams.find((p) => p.id === "exam-putnam-a")?.problemIds[0] as string;
+    const problem = log.state().catalog[proof] as Problem;
+    expect(problem.kind).toBe("proof");
+    expect(examProblemScore(problem, "partial", 7, false)).toBeCloseTo(0.7, 9);
+    expect(examProblemScore(problem, "solved", undefined, false)).toBe(0);
+    expect(examProblemScore(problem, "solved", 7, true)).toBe(0);
   });
 
   it("makes a retake wait 7 days from the last exam start and uses the unused paper first, then the oldest", () => {
@@ -313,7 +321,25 @@ describe("exams", () => {
     expect(s.attempts[late]).toMatchObject({ late: true, score: 0 });
   });
 
-  it("keeps exam problems out of practice: no attempt outside an exam, no plan pick, no placement or quiz", () => {
+  it("refuses a second answer to an exam problem and a paper other than the one the retake rule picks", () => {
+    const log = new Log().placeAt(2);
+    const paper = content().exams.find((p) => p.id === "exam-amc8-a");
+    log.add("packet.started", { packetId: "exam-once", kind: "exam", hat: "genin", paperId: "exam-amc8-a", problemIds: paper?.problemIds });
+    const first = log.add("attempt.started", { problemId: paper?.problemIds[0], mode: "exam" });
+    log.tick(1);
+    log.add("attempt.finished", { attemptId: first, outcome: "partial" });
+    const again = log.add("attempt.started", { problemId: paper?.problemIds[0], mode: "exam" });
+    const s = log.state();
+    expect(s.attempts[again]).toBeUndefined();
+    expect(s.issues.filter((i) => i.code === "exam-invalid")).toHaveLength(1);
+    const other = new Log().placeAt(2);
+    const b = content().exams.find((p) => p.id === "exam-amc8-b");
+    other.add("packet.started", { packetId: "exam-b", kind: "exam", hat: "genin", paperId: "exam-amc8-b", problemIds: b?.problemIds });
+    expect(other.state().packets["exam-b"]).toBeUndefined();
+    expect(other.state().issues.map((i) => i.code)).toContain("exam-invalid");
+  });
+
+  it("keeps exam problems out of practice: no attempt outside an exam and no plan pick", () => {
     const paper = content().exams[0];
     const log = new Log().settings({ experience: "none" });
     log.attempt(paper?.problemIds[0] ?? "", { minutes: 5 });
@@ -348,11 +374,34 @@ describe("exams", () => {
     const c = solve(3, 40); // the half's second quarter, taken a day later as its own 90-minute sitting
     const d = solve(4, 40);
     log.day("2026-12-10");
-    const e = solve(6, 190); // the second half is one 180-minute sitting: 190 minutes is late
+    const e = solve(6, 100); // the second half is one 180-minute sitting here, 100 of its minutes
+    const e2 = solve(7, 70);
+    const e3 = solve(8, 5); // began 170 minutes in and ends at 175: inside the 180
+    const g = solve(9, 40); // began 175 minutes in, so the half is one sitting and 215 minutes is late, though a quarter's 90 would have held
     const f = solve(2, 10); // first quarter again a day after its sitting ended: late
     const s = log.state();
-    expect([a, b, c, d].map((id) => s.attempts[id]?.late)).toEqual([undefined, undefined, undefined, undefined]);
-    expect([e, f].map((id) => [s.attempts[id]?.late, s.attempts[id]?.score])).toEqual([[true, 0], [true, 0]]);
+    expect([a, b, c, d, e, e2, e3].map((id) => s.attempts[id]?.late)).toEqual([undefined, undefined, undefined, undefined, undefined, undefined, undefined]);
+    expect([g, f].map((id) => [s.attempts[id]?.late, s.attempts[id]?.score])).toEqual([[true, 0], [true, 0]]);
+  });
+});
+
+// Source: the captain's words, "the skills tree needs to be locked if not there yet".
+describe("quizzes keep to open levels", () => {
+  it("draws a quiz only from problems whose level node is open on one of their tracks", () => {
+    const log = new Log().settings({ experience: "none" });
+    for (let i = 1; i <= 3; i++) {
+      log.addProblem({ id: `own-quiz-seed-${i}`, label: "seed", tracks: ["combinatorics"], level: 1, rating: 1000, techniques: ["parity"] });
+      log.attempt(`own-quiz-seed-${i}`, { minutes: 10, idea: 2 });
+    }
+    for (let i = 1; i <= 4; i++) {
+      log.addProblem({ id: `own-quiz-low-${i}`, label: "low", tracks: ["combinatorics"], level: 1, rating: 1000 + i, techniques: ["parity"] });
+      log.addProblem({ id: `own-quiz-high-${i}`, label: "high", tracks: ["combinatorics"], level: 9, rating: 2200 + i, techniques: ["parity"] });
+    }
+    const s = log.state();
+    expect(s.skills.parity?.status).toBe("mastered");
+    const quiz = buildQuiz(s);
+    expect(quiz?.problemIds.length).toBeGreaterThanOrEqual(4);
+    for (const id of quiz?.problemIds ?? []) expect(s.catalog[id]?.level, id).toBe(1);
   });
 });
 
@@ -367,7 +416,10 @@ describe("technique locking by level", () => {
   });
 
   it("keeps a learning technique learning when its node is open, and a technique above the placement locked", () => {
-    const s = new Log().settings({ experience: "some" }).placeAt(2).state();
+    const log = new Log().settings({ experience: "some" }).placeAt(2);
+    log.attempt("own-alg-01", { minutes: 10 });
+    const s = log.state();
+    expect(s.skills.vieta?.status).toBe("learning");
     expect(s.skills["p-adic-valuation"]?.status).toBe("locked");
   });
 });
@@ -470,12 +522,35 @@ describe("daily XP, course and focus levels", () => {
     expect(c.atRecent).toBeNull();
   });
 
-  it("counts solves toward a node, a passed node whole and an earned hat's exam, and scales the rest by the learner's pace", () => {
+  it("counts solves toward a node, a passed node whole and an earned hat's exam", () => {
     const c0 = courseOf(xpLog(1).state(), "2026-12-07");
     expect(c0.doneXp).toBeCloseTo(50, 9); // one of five solves on a 250 XP node
     expect(c0.progress).toBeCloseTo(50 / 19735, 9);
-    const earned = new Log().earnHat("genin").state();
-    expect(courseOf(earned, "2026-12-08").doneXp).toBeGreaterThan(40);
+    const placed = new Log().placeAt(2);
+    const before = courseOf(placed.state(), "2026-12-08").doneXp;
+    placed.exam("genin");
+    expect(courseOf(placed.state(), "2026-12-09").doneXp - before).toBeCloseTo(40, 9);
+  });
+
+  it("credits the levels a placement skipped, so a learner placed at L4 is not shown as at the start", () => {
+    const c = courseOf(new Log().placeAt(4).state(), "2026-12-08");
+    // Four core tracks skip L1-L3 at 250 XP a node: 4 x 3 x 250 = 3000, before the one placement solve at L4.
+    expect(c.doneXp).toBeGreaterThanOrEqual(3000);
+    expect(c.level).toBe(4);
+  });
+
+  it("scales the remaining XP by pace once three nodes are passed, not by work still in progress", () => {
+    const log = new Log().settings({ experience: "some" });
+    for (const t of ["algebra", "number-theory", "combinatorics"]) for (let i = 1; i <= 5; i++) {
+      const id = `own-pace-${t}-${i}`;
+      log.addProblem({ id, label: id, tracks: [t], level: 1, rating: 1000 });
+      log.attempt(id, { minutes: 20 });
+    }
+    const c = courseOf(log.state(), "2026-12-08");
+    expect(c.passedNodes).toBe(3);
+    expect(c.pace).not.toBeNull();
+    expect(c.remainingXp).toBeCloseTo((c.totalXp - c.doneXp) * (c.pace as number), 6);
+    expect(c.pace).toBe(0.2);
   });
 });
 

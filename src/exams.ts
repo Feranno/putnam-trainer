@@ -61,21 +61,18 @@ export function examOnTime(state: State, packet: PacketRecord, attempt: AttemptR
   const startedMs = Date.parse(attempt.startedAt);
   if (startedMs > packetMs + PUTNAM_SITTING_DAYS * 86_400_000) return false;
   const index = packet.problemIds.indexOf(attempt.problemId);
-  const firstStart = (from: number, to: number): number => {
-    let first = Infinity;
-    for (const pid of packet.problemIds.slice(from, to)) {
-      for (const id of state.byProblem[pid] ?? []) {
-        const a = state.attempts[id];
-        if (a?.packetId === packet.id) first = Math.min(first, Date.parse(a.startedAt));
-      }
-    }
-    return first;
-  };
+  const starts = (from: number, to: number): number[] =>
+    packet.problemIds.slice(from, to).flatMap((pid) => (state.byProblem[pid] ?? []).map((id) => state.attempts[id]).filter((a) => a?.packetId === packet.id).map((a) => Date.parse((a as AttemptRecord).startedAt)));
+  const firstStart = (from: number, to: number): number => Math.min(Infinity, ...starts(from, to));
+  const lastStart = (from: number, to: number): number => Math.max(-Infinity, ...starts(from, to));
   const half = Math.floor(index / 6) * 6;
   const quarter = Math.floor(index / 3) * 3;
-  const byHalf = firstStart(half, half + 6) + CONTEST_MINUTES.putnam * 60_000;
-  const byQuarter = firstStart(quarter, quarter + 3) + PUTNAM_QUARTER_MINUTES * 60_000;
-  return finishMs <= Math.max(byHalf, byQuarter) + 1;
+  const halfStart = firstStart(half, half + 6);
+  const halfMs = CONTEST_MINUTES.putnam * 60_000;
+  // A half is judged by one format: four 90-minute sittings once any of its problems began after its 180 minutes, else one 180-minute sitting.
+  const quarters = Math.max(startedMs, lastStart(half, half + 6)) > halfStart + halfMs;
+  const deadline = quarters ? firstStart(quarter, quarter + 3) + PUTNAM_QUARTER_MINUTES * 60_000 : halfStart + halfMs;
+  return finishMs <= deadline + 1;
 }
 
 export interface HatProgress {
