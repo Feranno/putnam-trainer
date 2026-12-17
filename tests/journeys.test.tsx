@@ -409,6 +409,67 @@ describe("links and locks", () => {
     expect(h.root.querySelector('a[href="https://web.evanchen.cc/handouts/Ineq/en.pdf"]')).toBeNull();
   });
 
+  // Source: PUT-30's proof read: each Putnam PDF's Web Archive copy is a link beside the original, and an exam paper's solutions stay shut until the whole paper is finished.
+  describe("Putnam second links and exam papers", () => {
+    const hrefs = (): string[] => [...h!.root.querySelectorAll("a")].map((a) => a.getAttribute("href") ?? "");
+    const kageExam = (finish: boolean): { text: string; first: string } => {
+      const l = log();
+      l.placeAt(8);
+      const paper = { id: "putnam-2012", problemIds: ["a1", "a2", "a3", "a4", "a5", "a6", "b1", "b2", "b3", "b4", "b5", "b6"].map((q) => `putnam-2012-${q}`) };
+      const packetId = "exam-kage";
+      l.add("packet.started", { packetId, kind: "exam", hat: "kage", paperId: paper.id, problemIds: paper.problemIds });
+      const first = l.add("attempt.started", { problemId: paper.problemIds[0], mode: "exam" });
+      l.tick(1);
+      l.add("attempt.finished", { attemptId: first, outcome: "partial", selfGrade: 0 });
+      if (finish) {
+        for (const pid of paper.problemIds.slice(1)) {
+          const id = l.add("attempt.started", { problemId: pid, mode: "exam" });
+          l.tick(1);
+          l.add("attempt.finished", { attemptId: id, outcome: "partial", selfGrade: 0 });
+        }
+        l.add("packet.finished", { packetId });
+      }
+      return { text: l.text(), first };
+    };
+
+    it("keeps the solution and its Web Archive copy off a finished exam problem while the paper is still open", async () => {
+      const { text, first } = kageExam(false);
+      h = await mount({ text, hash: `#/problem/${first}` });
+      const p = model.value!.loaded.state.catalog["putnam-2012-a1"]!;
+      expect(p.solutionUrl).toBeDefined();
+      expect(h.text()).toContain("Finished");
+      expect(hrefs()).not.toContain(p.solutionUrl);
+      expect(hrefs()).not.toContain(p.solutionArchiveUrl);
+      expect(h.text()).not.toContain("Open the solution");
+    });
+
+    it("opens the solution and its Web Archive copy once the whole paper is finished", async () => {
+      const { text, first } = kageExam(true);
+      h = await mount({ text, hash: `#/problem/${first}` });
+      const p = model.value!.loaded.state.catalog["putnam-2012-a1"]!;
+      expect(hrefs()).toContain(p.solutionUrl);
+      expect(hrefs()).toContain(p.solutionArchiveUrl);
+    });
+
+    it("keeps an exam solution off a practice-mode record of an exam problem", async () => {
+      const l = log();
+      const id = l.attempt("putnam-2012-a2", { minutes: 5 });
+      h = await mount({ text: l.text(), hash: `#/problem/${id}` });
+      const p = model.value!.loaded.state.catalog["putnam-2012-a2"]!;
+      expect(hrefs()).not.toContain(p.solutionUrl);
+      expect(hrefs()).not.toContain(p.solutionArchiveUrl);
+    });
+
+    it("shows the archive's own link, the MAA's second copy and the Web Archive copy of a Putnam statement, and its solution links once graded", async () => {
+      const l = log();
+      const id = l.attempt("putnam-2019-a1", { minutes: 5 });
+      h = await mount({ text: l.text(), hash: `#/problem/${id}` });
+      const p = model.value!.loaded.state.catalog["putnam-2019-a1"]!;
+      expect([p.where, p.officialUrl, p.archiveUrl, p.solutionUrl, p.solutionArchiveUrl].every((u) => !!u)).toBe(true);
+      for (const u of [p.where, p.officialUrl, p.archiveUrl, p.solutionUrl, p.solutionArchiveUrl]) expect(hrefs()).toContain(u);
+    });
+  });
+
   // Source: PUT-30's review: a locked skill shows its name and what it needs, so its trigger appears on no screen, including after a recognition miss.
   it("keeps the trigger of a locked technique off its lesson page, the Level Map and Review, and offers it no step", async () => {
     const l = log();
@@ -474,6 +535,15 @@ describe("links and locks", () => {
       expect(h.text()).toContain("0 of 1 done");
       expect(h.text()).not.toContain(model.value!.loaded.state.catalog["own-la-01"]!.label);
       expect(h.root.querySelectorAll(".placement .list li").length).toBe(1);
+    });
+
+    // Source: the captain's choice "Leave 2026 out for now, merge the rest": saved work on a withheld problem stays, as a record with no source to open.
+    it("keeps an old attempt on a withheld Putnam 2026 problem as a record with no source or solution link", async () => {
+      const l = log();
+      const id = l.attempt("putnam-2026-a1", { minutes: 5 });
+      h = await mount({ text: l.text(), hash: `#/problem/${id}` });
+      expect(h.text()).toContain("left practice");
+      expect([...h.root.querySelectorAll("a")].map((a) => a.getAttribute("href") ?? "").filter((u) => u.includes("kskedlaya"))).toEqual([]);
     });
 
     it("starts nothing on a half of a session whose Putnam problems are now exam papers", async () => {

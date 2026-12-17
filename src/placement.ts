@@ -52,7 +52,7 @@ export function nextPlacementProblem(state: State): Problem | undefined {
     for (const [q] of order) {
       const pick = Object.values(state.catalog)
         // Placement samples the contest problems of levels 1-6: no Putnam problem and no ladder-only practice.
-        .filter((p) => p.source !== "putnam" && !p.exam && !p.ladderOnly && p.techniques.includes(q) && !asked.has(p.id) && !state.byProblem[p.id]?.length)
+        .filter((p) => p.source !== "putnam" && !p.exam && !p.withheld && !p.ladderOnly && p.techniques.includes(q) && !asked.has(p.id) && !state.byProblem[p.id]?.length)
         .sort((a, b) => a.rating - b.rating || (a.id < b.id ? -1 : 1))[0];
       if (pick) return pick;
     }

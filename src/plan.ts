@@ -151,7 +151,7 @@ function pickInBand(
   const rating = state.ratings[track].rating;
   let best: { problem: Problem; expected: number; dist: number } | undefined;
   for (const p of Object.values(state.catalog)) {
-    if (p.exam || !p.tracks.includes(track) || state.byProblem[p.id]?.length || exclude.has(p.id)) continue;
+    if (p.exam || p.withheld || !p.tracks.includes(track) || state.byProblem[p.id]?.length || exclude.has(p.id)) continue;
     // Ladder-only practice serves its technique's lessons and reviews, never the daily frontier or stretch.
     if (p.ladderOnly) continue;
     if (!nodeOpen(state, track, p.level) || problemMinutes(p) > maxMinutes) continue;
@@ -177,7 +177,7 @@ function pickInBand(
 function easyStart(state: State, exclude: ReadonlySet<string>): { problem: Problem; expected: number; track: Track } | undefined {
   let best: { problem: Problem; track: Track } | undefined;
   for (const p of Object.values(state.catalog)) {
-    if (p.source !== "amc8" || p.exam || p.ladderOnly || state.byProblem[p.id]?.length || exclude.has(p.id)) continue;
+    if (p.source !== "amc8" || p.exam || p.withheld || p.ladderOnly || state.byProblem[p.id]?.length || exclude.has(p.id)) continue;
     const track = p.tracks.find((t) => nodeOpen(state, t, p.level));
     if (!track || p.techniques.some((t) => state.skills[t]?.status === "locked")) continue;
     if (!best || p.rating < best.problem.rating || (p.rating === best.problem.rating && p.id < best.problem.id)) best = { problem: p, track };
@@ -502,7 +502,7 @@ function planDay(state: State, today: Day, settings: Settings): TodayPlan {
  */
 function putnamIntro(state: State, planned: ReadonlySet<string>): PlanItem | undefined {
   if (state.putnam.tried.length > 0) return undefined;
-  const open = Object.values(state.catalog).filter((p) => p.source === "putnam" && !p.exam && !state.byProblem[p.id]?.length && p.tracks.some((t) => nodeOpen(state, t, p.level)));
+  const open = Object.values(state.catalog).filter((p) => p.source === "putnam" && !p.exam && !p.withheld && !state.byProblem[p.id]?.length && p.tracks.some((t) => nodeOpen(state, t, p.level)));
   if (open.some((p) => planned.has(p.id))) return undefined;
   // One entry per unlocked track, so the chance and the track named on the item always belong together.
   const options = open.flatMap((p) => p.tracks.filter((t) => nodeOpen(state, t, p.level)).map((track) => ({ p, track, chance: expectedScore(state.ratings[track].rating, p.rating) })));
@@ -573,7 +573,7 @@ function sessionPackets(state: State): [string[], string[]] | undefined {
   const halves = new Map<string, Map<number, Problem>>();
   for (const p of Object.values(state.catalog)) {
     const m = /^putnam-(\d{4})-([ab])([1-6])$/.exec(p.id);
-    if (p.source !== "putnam" || p.exam || !m || state.byProblem[p.id]?.length) continue;
+    if (p.source !== "putnam" || p.exam || p.withheld || !m || state.byProblem[p.id]?.length) continue;
     const key = `${m[1]}-${m[2]}`;
     const slots = halves.get(key) ?? new Map<number, Problem>();
     slots.set(Number(m[3]), p);

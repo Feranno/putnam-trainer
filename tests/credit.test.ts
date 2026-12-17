@@ -371,6 +371,20 @@ describe("first Putnam introduction", () => {
     expect(intro(log)).toMatchObject([{ problemId: "putnam-2014-a2", optional: true, reason: { code: "putnam-intro", track: "algebra", detail: expect.stringContaining("harder than your usual range") } }]);
   });
 
+  // Source: the captain's choice "Leave 2026 out for now, merge the rest": a withheld problem is never the introduction, even when it is the only hinted one.
+  it("never offers a withheld Putnam problem as the introduction", () => {
+    const offered = (withheld: boolean): string[] => {
+      const log = new Log().openProofGate();
+      for (const n of [1, 2, 3]) log.addProblem({ id: `own-l6-${n}`, label: `L6 ${n}`, tracks: ["algebra"], level: 6, rating: 1700 });
+      for (const id of ["own-l6-1", "own-l6-2", "own-l6-3"]) log.attempt(id, { minutes: 15 });
+      log.addProblem({ id: "putnam-2026-a2", source: "putnam", label: "Putnam 2026 A2", kind: "proof", tracks: ["algebra"], level: 7, rating: 1950, hints: ["h1", "h2", "h3"], ...(withheld ? { withheld: true } : {}) });
+      log.day("2026-12-30");
+      return intro(log).flatMap((i) => (i.problemId ? [i.problemId] : []));
+    };
+    expect(offered(false)).toEqual(["putnam-2026-a2"]);
+    expect(offered(true)).toEqual([]);
+  });
+
   it("offers nothing when no unlocked Putnam problem has hints", () => {
     const log = new Log().openProofGate();
     for (const n of [1, 2, 3]) log.addProblem({ id: `own-l6-${n}`, label: `L6 ${n}`, tracks: ["algebra"], level: 6, rating: 1700 });

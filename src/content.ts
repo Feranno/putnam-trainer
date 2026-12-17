@@ -182,6 +182,7 @@ export function loadContent(files: Record<string, string>): Content {
       for (const pid of ids) {
         if (!problemIds.has(pid)) errors.push(`techniques.yaml: ${t.id} ladder.${rung} names unknown problem ${pid}`);
         else if (problems.find((p) => p.id === pid)?.exam) errors.push(`techniques.yaml: ${t.id} ladder.${rung} names exam problem ${pid}`);
+        else if (problems.find((p) => p.id === pid)?.withheld) errors.push(`techniques.yaml: ${t.id} ladder.${rung} names withheld problem ${pid}`);
       }
     }
   }
@@ -190,6 +191,7 @@ export function loadContent(files: Record<string, string>): Content {
     for (const id of roadmap.placement) {
       if (!problemIds.has(id)) errors.push(`roadmap.yaml: placement names unknown problem ${id}`);
       else if (problems.find((p) => p.id === id)?.exam) errors.push(`roadmap.yaml: placement names exam problem ${id}`);
+      else if (problems.find((p) => p.id === id)?.withheld) errors.push(`roadmap.yaml: placement names withheld problem ${id}`);
     }
     if (new Set(roadmap.placement).size !== roadmap.placement.length) errors.push("roadmap.yaml: placement repeats a problem");
     const weeks = roadmap.weeks.map((w) => w.week);

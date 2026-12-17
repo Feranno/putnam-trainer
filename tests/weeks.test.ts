@@ -119,7 +119,7 @@ describe("Putnam catalog", () => {
   });
 
   // Source: PUT-30's proof read: every Kedlaya address fails certificate checks, so each statement and solution PDF carries a Web Archive copy of itself.
-  // Only the 2026 papers have no snapshot; the 2012 and 2014 statements already have a second copy (officialUrl); Kedlaya has no 2017 solutions PDF, so that copy is the MAA's.
+  // Only the 2026 papers have no snapshot; the 2012 and 2014 statements already have a second copy (officialUrl); the Web Archive holds no snapshot of Kedlaya's 2017 solutions PDF, so that copy is the snapshot of the MAA's own 2017 PDF.
   it("gives every Kedlaya PDF a Web Archive copy of that same PDF, except the 2026 papers", () => {
     const copyOf = (copy: string | undefined, original: string): boolean => {
       const m = /^https:\/\/web\.archive\.org\/web\/\d{14}\/(.+)$/.exec(copy ?? "");
@@ -134,6 +134,21 @@ describe("Putnam catalog", () => {
       else if (year === 2017) expect(p.solutionArchiveUrl, p.id).toMatch(/^https:\/\/web\.archive\.org\/web\/\d{14}\/https:\/\/maa\.org\/.+2017PutnamProblemsSolutions\.pdf$/);
       else expect(copyOf(p.solutionArchiveUrl, p.solutionUrl ?? ""), p.id).toBe(true);
     }
+  });
+
+  // Source: the captain's choice "Leave 2026 out for now, merge the rest": the twelve Putnam 2026 problems keep their IDs but are offered nowhere new
+  // until a trusted link to the paper exists, because Kedlaya's 2026 PDF fails certificate checks and has no Web Archive copy.
+  it("withholds exactly the twelve Putnam 2026 problems and leaves them out of every ladder, placement list and exam paper", () => {
+    const ids = shipped.problems.filter((p) => p.id.startsWith("putnam-2026-")).map((p) => p.id);
+    expect(ids).toHaveLength(12);
+    for (const id of ids) expect(byId.get(id)?.withheld, id).toBe(true);
+    expect(shipped.problems.filter((p) => p.withheld).map((p) => p.id).sort()).toEqual([...ids].sort());
+    const named = new Set([
+      ...shipped.techniques.flatMap((t) => Object.values(t.ladder).flat()),
+      ...shipped.roadmap.placement,
+      ...shipped.exams.flatMap((e) => e.problemIds),
+    ]);
+    for (const id of ids) expect(named.has(id), id).toBe(false);
   });
 
   // Source: the plan's Putnam priors: AoPS 7, 8, 9 for slots 1-2, 3-4, 5-6, moved -0.5 when half or more of the top scorers scored 10 and +0.5 at 2% or less.

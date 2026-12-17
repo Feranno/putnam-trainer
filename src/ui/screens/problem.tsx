@@ -122,6 +122,15 @@ function TimedBanner({ state, packetId, now }: { state: State; packetId: string;
   return <p class="notice" role="status">Triage packet: {left > 0 ? `${minutesText(left)} of ${planned} planned minutes left.` : "the planned time is spent. Finishing now counts as practice, not as part of the packet."}</p>;
 }
 
+/** An exam problem's solution opens only after the exam packet holding it is finished; any other problem is not held. */
+export function examPaperFinished(state: State, p: Problem): boolean {
+  return !p.exam || Object.values(state.packets).some((k) => k.kind === "exam" && k.finishedAt !== undefined && k.problemIds.includes(p.id));
+}
+
+function SolutionLinks({ p }: { p: Problem }) {
+  return <><SafeLink url={p.solutionUrl ?? ""}>Open the solution</SafeLink>{p.solutionArchiveUrl ? <> (<SafeLink url={p.solutionArchiveUrl}>Web Archive copy</SafeLink>)</> : null}</>;
+}
+
 export function ProblemScreen({ attemptId, from }: { attemptId: string; from: string | null }) {
   const m = model.value;
   const now = useNow(1000);
@@ -217,6 +226,8 @@ export function ProblemScreen({ attemptId, from }: { attemptId: string; from: st
   const sessionClosed = a.mode === "session" && !a.finishedAt && sessionTimeUp(m.loaded.state, a, now);
   const closedView = quizClosed || sessionClosed;
   const solution = canOpenSolution(p.level, mins, stuck);
+  // A paper's solutions give away its other problems, so they stay shut on every route until the whole paper is finished.
+  const solutionUrl = examPaperFinished(m.loaded.state, p) ? p.solutionUrl : undefined;
   const layout = prefs.value.problemLayout;
   const unlock = hintUnlockMinutes(p.level);
   const finished = !!a.finishedAt;
@@ -251,14 +262,14 @@ export function ProblemScreen({ attemptId, from }: { attemptId: string; from: st
               })}
             </ol>
           ) : <p class="muted">No hints are written for this problem yet.</p>}
-          {feedbackOpen && p.solutionUrl ? <p><SafeLink url={p.solutionUrl}>Open the solution</SafeLink>{p.solutionArchiveUrl ? <> (<SafeLink url={p.solutionArchiveUrl}>Web Archive copy</SafeLink>)</> : null}</p> : null}
-          {!finished && p.solutionUrl ? (
+          {feedbackOpen && solutionUrl ? <p><SolutionLinks p={p} /></p> : null}
+          {!finished && solutionUrl ? (
             <div>
               <label>
                 Where are you stuck? One line.
                 <input value={stuck} onInput={(e) => setStuck((e.target as HTMLInputElement).value)} />
               </label>
-              {solution.allowed ? <><SafeLink url={p.solutionUrl}>Open the solution</SafeLink>{p.solutionArchiveUrl ? <> (<SafeLink url={p.solutionArchiveUrl}>Web Archive copy</SafeLink>)</> : null}</> : <p class="muted">The solution opens after {solutionUnlockMinutes(p.level)} working minutes and a line saying where you are stuck.</p>}
+              {solution.allowed ? <SolutionLinks p={p} /> : <p class="muted">The solution opens after {solutionUnlockMinutes(p.level)} working minutes and a line saying where you are stuck.</p>}
             </div>
           ) : null}
         </div>

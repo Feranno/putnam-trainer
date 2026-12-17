@@ -12,7 +12,7 @@ import { go } from "../router.ts";
 type NodeView = "locked" | "ready" | "learning" | "mastered" | "due";
 
 /** Exam problems stay hidden until their exam, and retired ones only exist so an old log replays; neither is listed as practice. */
-const listable = (p: { exam?: boolean | undefined; source: string }): boolean => !p.exam && p.source !== "retired";
+const listable = (p: { exam?: boolean | undefined; withheld?: boolean | undefined; source: string }): boolean => !p.exam && !p.withheld && p.source !== "retired";
 
 export const viewOf = (state: State, id: string, today: string): NodeView => {
   const sk = state.skills[id];

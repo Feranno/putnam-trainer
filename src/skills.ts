@@ -98,7 +98,7 @@ export function exercisesReached(s: State, t: Technique): boolean {
 
 /** New work may only be a live practice problem: exam papers and retired stubs stay readable in history but are never queued or offered again. */
 export function offerable(p: Problem | undefined): p is Problem {
-  return p !== undefined && !p.exam && p.source !== "retired";
+  return p !== undefined && !p.exam && !p.withheld && p.source !== "retired";
 }
 
 /** A saved packet row naming a problem that has since left practice: its recorded work stays readable, but nothing new may begin on it. */

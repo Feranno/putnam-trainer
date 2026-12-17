@@ -47,6 +47,8 @@ export const problemSchema = z
     loh: z.object({ rating: z.number(), read: z.iso.date() }).optional(),
     /** On an exam paper: never offered as practice, placement, a lesson or a quiz problem. */
     exam: z.boolean().optional(),
+    /** Kept in the catalog for its saved work and ID but offered nowhere new, until a trusted link to its paper exists. */
+    withheld: z.boolean().optional(),
     /** Practice that belongs to its technique's lessons and reviews and is never picked as the daily frontier or stretch. */
     ladderOnly: z.boolean().optional(),
   })

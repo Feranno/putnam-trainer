@@ -1,5 +1,5 @@
 # Every Putnam problem in Kedlaya's archive (1985-2026) label and link only; the 2012 and 2014 papers are marked exam: true and are never practice.
-# where is the archive's problem PDF and solutionUrl its solution PDF (published from 1995); officialUrl is the MAA's own PDF for 2018-2025. A Web Archive copy of each Kedlaya PDF is archiveUrl and solutionArchiveUrl.
+# where is the archive's problem PDF and solutionUrl its solution PDF (published from 1995); officialUrl is the MAA's own PDF for 2018-2025. A Web Archive copy of each Kedlaya PDF is archiveUrl and solutionArchiveUrl. The 2026 problems are withheld: true until a trusted link to that paper exists.
 # The prior is AoPS difficulty 7, 8 or 9 for slots 1-2, 3-4 and 5-6 (2026's sittings: slots 1, 2, 3 at 7, 8, 9), moved down half a point when
 # at least half of the published top contestants scored 10 on it and up half a point at 2% or less, from the archive's statistics page for the year
 # (the top 200 of each year to 2016, the top 500 or so after; no page for 1989-1993, 2020, 2025 and 2026). Hints are original and exist for the 2016-2025 A1, A2, B1 and B2 problems.
@@ -5898,6 +5898,7 @@ problems:
   solutionArchiveUrl: https://web.archive.org/web/20260923002031/https://kskedlaya.org/putnam-archive/2025s.pdf
   officialUrl: https://maa.org/wp-content/uploads/2026/02/2025-Putnam-Problems-for-Sessions-A-and-B.pdf
 - id: putnam-2026-a1
+  withheld: true
   source: putnam
   label: Putnam 2026 A1
   where: https://kskedlaya.org/putnam-archive/2026.pdf
@@ -5908,6 +5909,7 @@ problems:
   techniques: [residues-and-orders]
   solutionUrl: https://kskedlaya.org/putnam-archive/2026s.pdf
 - id: putnam-2026-a2
+  withheld: true
   source: putnam
   label: Putnam 2026 A2
   where: https://kskedlaya.org/putnam-archive/2026.pdf
@@ -5917,6 +5919,7 @@ problems:
   difficulty: 8
   solutionUrl: https://kskedlaya.org/putnam-archive/2026s.pdf
 - id: putnam-2026-a3
+  withheld: true
   source: putnam
   label: Putnam 2026 A3
   where: https://kskedlaya.org/putnam-archive/2026.pdf
@@ -5926,6 +5929,7 @@ problems:
   difficulty: 9
   solutionUrl: https://kskedlaya.org/putnam-archive/2026s.pdf
 - id: putnam-2026-b1
+  withheld: true
   source: putnam
   label: Putnam 2026 B1
   where: https://kskedlaya.org/putnam-archive/2026.pdf
@@ -5936,6 +5940,7 @@ problems:
   techniques: [roots-of-unity]
   solutionUrl: https://kskedlaya.org/putnam-archive/2026s.pdf
 - id: putnam-2026-b2
+  withheld: true
   source: putnam
   label: Putnam 2026 B2
   where: https://kskedlaya.org/putnam-archive/2026.pdf
@@ -5946,6 +5951,7 @@ problems:
   techniques: [residues-and-orders]
   solutionUrl: https://kskedlaya.org/putnam-archive/2026s.pdf
 - id: putnam-2026-b3
+  withheld: true
   source: putnam
   label: Putnam 2026 B3
   where: https://kskedlaya.org/putnam-archive/2026.pdf
@@ -5956,6 +5962,7 @@ problems:
   techniques: [double-counting]
   solutionUrl: https://kskedlaya.org/putnam-archive/2026s.pdf
 - id: putnam-2026-c1
+  withheld: true
   source: putnam
   label: Putnam 2026 C1
   where: https://kskedlaya.org/putnam-archive/2026.pdf
@@ -5966,6 +5973,7 @@ problems:
   techniques: [p-adic-valuation]
   solutionUrl: https://kskedlaya.org/putnam-archive/2026s.pdf
 - id: putnam-2026-c2
+  withheld: true
   source: putnam
   label: Putnam 2026 C2
   where: https://kskedlaya.org/putnam-archive/2026.pdf
@@ -5975,6 +5983,7 @@ problems:
   difficulty: 8
   solutionUrl: https://kskedlaya.org/putnam-archive/2026s.pdf
 - id: putnam-2026-c3
+  withheld: true
   source: putnam
   label: Putnam 2026 C3
   where: https://kskedlaya.org/putnam-archive/2026.pdf
@@ -5985,6 +5994,7 @@ problems:
   techniques: [invariants-and-colouring]
   solutionUrl: https://kskedlaya.org/putnam-archive/2026s.pdf
 - id: putnam-2026-d1
+  withheld: true
   source: putnam
   label: Putnam 2026 D1
   where: https://kskedlaya.org/putnam-archive/2026.pdf
@@ -5995,6 +6005,7 @@ problems:
   techniques: [coordinates-and-vectors, telescoping]
   solutionUrl: https://kskedlaya.org/putnam-archive/2026s.pdf
 - id: putnam-2026-d2
+  withheld: true
   source: putnam
   label: Putnam 2026 D2
   where: https://kskedlaya.org/putnam-archive/2026.pdf
@@ -6005,6 +6016,7 @@ problems:
   techniques: [symmetry-and-transformations]
   solutionUrl: https://kskedlaya.org/putnam-archive/2026s.pdf
 - id: putnam-2026-d3
+  withheld: true
   source: putnam
   label: Putnam 2026 D3
   where: https://kskedlaya.org/putnam-archive/2026.pdf
