@@ -1,5 +1,6 @@
 import { useState } from "preact/hooks";
 import { workingMinutes } from "../../replay.ts";
+import { PUTNAM_QUARTER_MINUTES } from "../../rules.ts";
 import { unavailable } from "../../skills.ts";
 import type { AttemptRecord, State } from "../../state.ts";
 import { Button, Link, levelWord, useNow } from "../common.tsx";
@@ -8,7 +9,7 @@ import { act, makeEvent, model, newId, type RawEvent } from "../model.ts";
 import { go } from "../router.ts";
 import { pendingProofEvent } from "./proof.tsx";
 
-const PACKET_MINUTES = 45;
+const PACKET_MINUTES = PUTNAM_QUARTER_MINUTES;
 
 /** The 0-10 Putnam grade an attempt earned: the self-grade of a proof, otherwise 10 for a solve and 0 for the rest. */
 const gradeOf = (a: AttemptRecord): number => a.selfGrade ?? (a.outcome === "solved" ? 10 : 0);
@@ -17,7 +18,7 @@ const total = (list: AttemptRecord[]): number => list.reduce((n, a) => n + grade
 const attemptsOf = (state: State, packetId: string, ids: string[]): AttemptRecord[] =>
   ids.flatMap((pid) => (state.byProblem[pid] ?? []).map((id) => state.attempts[id]).filter((a): a is AttemptRecord => !!a && a.mode === "session" && a.packetId === packetId));
 
-/** The instant a packet's 45 minutes end: counted from its first problem still open. Work is credited only up to it. */
+/** The instant a packet's 90 minutes end: counted from its first problem still open. Work is credited only up to it. */
 export function sessionCutoffMs(state: State, a: AttemptRecord): number {
   const start = Math.min(...Object.values(state.attempts).filter((o) => o.packetId === a.packetId && o.mode === "session" && !o.finishedAt).map((o) => Date.parse(o.startedAt)));
   return start + PACKET_MINUTES * 60_000;
@@ -25,9 +26,9 @@ export function sessionCutoffMs(state: State, a: AttemptRecord): number {
 export const sessionTimeUp = (state: State, a: AttemptRecord, nowMs: number): boolean => nowMs >= sessionCutoffMs(state, a);
 
 function phase(elapsedMin: number): string {
-  if (elapsedMin < 5) return "Read all three problems (5 min)";
-  if (elapsedMin < 40) return "Work (35 min)";
-  return "Check your work (5 min)";
+  if (elapsedMin < 10) return "Read all three problems (10 min)";
+  if (elapsedMin < 80) return "Work (70 min)";
+  return "Check your work (10 min)";
 }
 
 export function SessionScreen({ packetId }: { packetId: string }) {
@@ -45,8 +46,8 @@ export function SessionScreen({ packetId }: { packetId: string }) {
     return (
       <section class="panel">
         <span class="eyebrow">Weekly session</span>
-        <h2>One 90-minute sitting from one old Putnam half</h2>
-        <p>Two packets of three problems, 45 minutes each: read 5, work 35, check 5. No hints until a packet is graded.</p>
+        <h2>The weekly sitting: one old Putnam half in two packets</h2>
+        <p>Two packets of three problems, 90 minutes each: read 10, work 70, check 10. Each packet is its own sitting; the second may wait for a later day. No hints until a packet is graded.</p>
         <ol>{ids.map((id) => <li key={id}>{state.catalog[id]?.label ?? id}</li>)}</ol>
         <Button onClick={async () => { const id = `session-${m.today}-${newId("s").slice(2, 6)}`; await act([makeEvent("packet.started", { packetId: id, kind: "session", problemIds: ids })]); go(`session/${id}`); }}>Start the session</Button>
       </section>
@@ -63,12 +64,12 @@ export function SessionScreen({ packetId }: { packetId: string }) {
     const evs: RawEvent[] = [];
     const ids = halves[current].map(() => newId("a"));
     halves[current].forEach((pid, i) => evs.push(makeEvent("attempt.started", { problemId: pid, mode: "session" }, ids[i])));
-    // One problem runs at a time; the others wait paused so a packet's 45 minutes are counted once.
+    // One problem runs at a time; the others wait paused so a packet's 90 minutes are counted once.
     ids.slice(1).forEach((id) => evs.push(makeEvent("attempt.paused", { attemptId: id })));
     await act(evs);
   };
   const focus = async (target: AttemptRecord): Promise<void> => {
-    // Read when pressed: a click before the screen's next tick must not switch problems after the 45 minutes.
+    // Read when pressed: a click before the screen's next tick must not switch problems after the 90 minutes.
     const fresh = model.value?.loaded.state.attempts[target.id];
     if (!fresh || sessionTimeUp(model.value!.loaded.state, fresh, clock.now().getTime())) return;
     const evs: RawEvent[] = [];
@@ -146,7 +147,7 @@ export function SessionScreen({ packetId }: { packetId: string }) {
         </section>
       ) : (
         <section class="panel">
-          <p class="clock-line">{timeUp ? "45 min · Time is up: grade each problem now. Work after this is not counted." : `${Math.floor(elapsed)} min · ${phase(elapsed)}`}</p>
+          <p class="clock-line">{timeUp ? `${PACKET_MINUTES} min · Time is up: grade each problem now. Work after this is not counted.` : `${Math.floor(elapsed)} min · ${phase(elapsed)}`}</p>
           <ul class="tasks">
             {att[current].map((a) => (
               <li key={a.id} class="task row between">

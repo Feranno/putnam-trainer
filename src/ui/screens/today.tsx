@@ -92,7 +92,7 @@ function ItemCard({ item, index, state, timedId }: { item: PlanItem; index: numb
   if (p) title = p.label;
   else if (item.kind === "lesson" || item.kind === "skill-review") title = (item.techniqueIds ?? []).map((t) => techName(state, t)).join(", ");
   else if (item.kind === "recall") title = `${item.cardIds?.length ?? 0} recall card${item.cardIds?.length === 1 ? "" : "s"} due`;
-  else if (item.kind === "session") title = "90-minute sitting, two packets of three";
+  else if (item.kind === "session") title = item.packetId && item.packets ? `Weekly sitting: packet ${item.packets[0].length > 0 ? 1 : 2} of 2 waits, 90 minutes` : "Weekly sitting: two packets of three, 90 minutes each";
   else if (item.kind === "quiz") title = `Quiz of ${item.problemIds?.length ?? 0} problems, no hints`;
   const opens = opensText(state, item, problemId);
 

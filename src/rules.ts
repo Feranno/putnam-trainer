@@ -107,7 +107,7 @@ export const FRONTIER_BAND = { min: 0.55, max: 0.75, target: 0.65 } as const;
 export const STRETCH_BAND = { min: 0.35, max: 0.5, target: 0.425 } as const;
 
 export const MAX_RECALL_CARDS_PER_DAY = 10;
-export const SESSION_MINUTES = 90;
+export const SESSION_MINUTES = 180;
 export const SESSION_START_WEEK = 8;
 /** Resolved week-1 problems that complete the week-8 then-versus-now milestone. */
 export const WEEK8_RESOLVE_NEED = 6;

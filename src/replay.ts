@@ -762,7 +762,7 @@ function evaluateMilestones(s: State, at: string): void {
     ["first-putnam-attempt", "First Putnam attempt", s.putnam.tried.length, 1],
     ["first-putnam-solve", "First Putnam solve", putnamSolved, 1],
     ["putnam-solves-10", "10 Putnam solves", putnamSolved, 10],
-    ["first-session", "First 90-minute session", sessions, 1],
+    ["first-session", "First weekly sitting", sessions, 1],
     ["week8-resolve", "Re-solve of week-1 problems, then versus now", s.resolveComparisons.length, WEEK8_RESOLVE_NEED],
   ];
   const prior = new Map(s.milestones.map((m) => [m.id, m]));

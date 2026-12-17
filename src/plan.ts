@@ -75,7 +75,7 @@ export interface PlanItem {
   /** An exam item: the hat it is for and the paper it would use. */
   hat?: Hat;
   paperId?: string;
-  /** Two packets of three problems for a 90-minute session. */
+  /** Two packets of three problems, 90 minutes each. */
   packets?: [string[], string[]];
 }
 
@@ -262,7 +262,7 @@ function planDay(state: State, today: Day, settings: Settings): TodayPlan {
         minutes: Math.round((SESSION_MINUTES * left) / 6),
         packets: resumed.packets,
         problemIds: [...resumed.packets[0], ...resumed.packets[1]],
-        reason: { code: "session", expected: null, track: null, detail: left === 0 ? "every problem of the weekly session is finished: record the session as finished" : "weekly 90-minute session in progress: the problems still to finish" },
+        reason: { code: "session", expected: null, track: null, detail: left === 0 ? "every problem of the weekly session is finished: record the session as finished" : "weekly sitting in progress: 30 minutes for each problem left: the problems still to finish" },
       },
       true,
     );
@@ -278,7 +278,7 @@ function planDay(state: State, today: Day, settings: Settings): TodayPlan {
           minutes: SESSION_MINUTES,
           packets,
           problemIds: [...packets[0], ...packets[1]],
-          reason: { code: "session", expected: null, track: null, detail: "weekly 90-minute session: two packets of three" },
+          reason: { code: "session", expected: null, track: null, detail: "weekly sitting, 180 minutes: two packets of three" },
         },
         true,
       );

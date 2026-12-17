@@ -325,7 +325,7 @@ export function ProblemScreen({ attemptId, from }: { attemptId: string; from: st
         ) : null}
         {finished && p.kind === "proof" ? <ProofHistory attemptId={a.id} assessment={a.activity === "quiz"} /> : null}
         {!finished && a.mode === "session" ? (
-          <section class="panel"><p>This problem is graded with its packet, at the end of the 45 minutes.</p><Link to={`session/${a.packetId ?? ""}`} kind="primary">Back to the session</Link></section>
+          <section class="panel"><p>This problem is graded with its packet, at the end of the 90 minutes.</p><Link to={`session/${a.packetId ?? ""}`} kind="primary">Back to the session</Link></section>
         ) : quizClosed ? (
           <section class="panel"><p>This quiz is closed for new work.</p><Link to={`quiz/${a.packetId ?? ""}`} kind="primary">Back to the quiz</Link></section>
         ) : !finished ? (

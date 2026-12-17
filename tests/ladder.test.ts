@@ -512,7 +512,7 @@ describe("timing and the session gate", () => {
     const s = open.state();
     expect(sessionOpen(s)).toBe(true);
     expect(plan(s, "2027-01-23").items.some((i) => i.kind === "session")).toBe(false); // week 7
-    expect(plan(s, "2027-01-30").items.find((i) => i.kind === "session")).toMatchObject({ minutes: 90, packets: [["putnam-2020-a1", "putnam-2020-a2", "putnam-2020-a3"], ["putnam-2020-a4", "putnam-2020-a5", "putnam-2020-a6"]] });
+    expect(plan(s, "2027-01-30").items.find((i) => i.kind === "session")).toMatchObject({ minutes: 180, packets: [["putnam-2020-a1", "putnam-2020-a2", "putnam-2020-a3"], ["putnam-2020-a4", "putnam-2020-a5", "putnam-2020-a6"]] });
   });
 });
 

@@ -226,7 +226,7 @@ describe("weekly session resume", () => {
     expect(session(log, "2027-01-30")?.problemIds).toEqual(ids(2020)); // newest year first
     log.add("packet.started", { packetId: "s1", kind: "session", problemIds: ids(2020) });
     for (const id of ids(2020).slice(0, 3)) log.attempt(id, { mode: "session", minutes: 15, outcome: "partial", selfGrade: 2 });
-    expect(session(log, "2027-01-30")).toMatchObject({ packets: [[], ids(2020).slice(3)], minutes: 45 });
+    expect(session(log, "2027-01-30")).toMatchObject({ packets: [[], ids(2020).slice(3)], minutes: 90 });
   });
 
   it("keeps the recorded session on the plan on another day and week, with an unfinished attempt still listed", () => {

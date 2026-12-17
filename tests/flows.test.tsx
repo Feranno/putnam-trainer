@@ -309,17 +309,17 @@ describe("a weekly session", () => {
     await h!.click(value, h!.root.querySelector(`[aria-label="Grade for ${label}"]`) as HTMLElement);
   };
 
-  it("counts the packet's 45 minutes once, shows time up, and stores no more than 45 minutes however long the learner kept working", async () => {
+  it("counts the packet's 90 minutes once, shows time up, and stores no more than 90 minutes however long the learner kept working", async () => {
     h = await mount({ text: six(), hash: "#/session/session-1" });
     await h.click("Start packet 1");
-    advance(80);
+    advance(130);
     await h.go("#/today");
     await h.go("#/session/session-1");
     expect(h.text()).toContain("Time is up");
     for (const n of [1, 2, 3]) await grade(`Session ${n}`, "8");
     await h.click("Finish packet 1");
     const mins = events().filter((e) => e.type === "attempt.finished").map((e) => e.minutes as number);
-    expect(mins.reduce((a, b) => a + b, 0)).toBeLessThanOrEqual(45);
+    expect(mins.reduce((a, b) => a + b, 0)).toBeLessThanOrEqual(90);
     expect(mins.reduce((a, b) => a + b, 0)).toBeGreaterThan(0);
   });
 
@@ -345,11 +345,11 @@ describe("a weekly session", () => {
     expect(now.filter((a) => a.workStartedMs !== null).map((a) => a.id)).toEqual([a2!.id]);
   });
 
-  it("does not let a problem be resumed from its own screen after the 45 minutes", async () => {
+  it("does not let a problem be resumed from its own screen after the 90 minutes", async () => {
     h = await mount({ text: six(), hash: "#/session/session-1" });
     await h.click("Start packet 1");
     const [, a2] = Object.values(model.value!.loaded.state.attempts);
-    advance(50);
+    advance(100);
     await h.go(`#/problem/${a2!.id}`);
     await h.click(/^Resume/);
     expect(model.value!.loaded.state.attempts[a2!.id]!.workStartedMs).toBeNull();
@@ -531,7 +531,7 @@ describe("deadlines are enforced when the action runs", () => {
   });
 });
 
-describe("a session's 45 minutes in replay", () => {
+describe("a session's 90 minutes in replay", () => {
   const six = (): string => {
     const l = log();
     const ids = [1, 2, 3, 4, 5, 6].map((n) => `own-s-${n}`);
@@ -543,13 +543,13 @@ describe("a session's 45 minutes in replay", () => {
   it("credits a problem left running for 80 minutes with 45 working minutes, in the replayed state, not only in a field", async () => {
     h = await mount({ text: six(), hash: "#/session/session-1" });
     await h.click("Start packet 1");
-    advance(80);
+    advance(130);
     await h.go("#/today");
     await h.go("#/session/session-1");
     for (const n of [1, 2, 3]) await h.click("8", h.root.querySelector(`[aria-label="Grade for Session ${n}"]`) as HTMLElement);
     await h.click("Finish packet 1");
     const credited = Object.values(model.value!.loaded.state.attempts).map((a) => a.minutes ?? 0);
-    expect(credited.reduce((a, b) => a + b, 0)).toBeCloseTo(45, 1);
+    expect(credited.reduce((a, b) => a + b, 0)).toBeCloseTo(90, 1);
   });
 
   it("stamps a pause taken after the cutoff at the cutoff and accepts no proof text after it", async () => {
@@ -557,9 +557,9 @@ describe("a session's 45 minutes in replay", () => {
     await h.click("Start packet 1");
     const [a1] = Object.values(model.value!.loaded.state.attempts);
     await h.go(`#/problem/${a1!.id}`);
-    advance(70);
+    advance(120);
     await h.click(/^Pause/);
-    expect(model.value!.loaded.state.attempts[a1!.id]!.workedMs / 60_000).toBeCloseTo(45, 1);
+    expect(model.value!.loaded.state.attempts[a1!.id]!.workedMs / 60_000).toBeCloseTo(90, 1);
     await h.go("#/today");
     await h.go(`#/problem/${a1!.id}`);
     expect(h.root.querySelector("textarea")).toBeNull();
@@ -683,7 +683,7 @@ describe("a stale session control", () => {
   it("records no switch after minute 45 when Work on this is pressed before the screen's next tick", async () => {
     h = await mount({ text: six(), hash: "#/session/session-1" });
     await h.click("Start packet 1");
-    advance(50);
+    advance(100);
     const work = [...h.root.querySelectorAll("button")].filter((b) => b.textContent === "Work on this" && !(b as HTMLButtonElement).disabled);
     expect(work.length).toBeGreaterThan(0);
     const before = events().length;
@@ -692,10 +692,10 @@ describe("a stale session control", () => {
     expect(events().length).toBe(before);
   });
 
-  it("grades after the cutoff with the true finish time, 45 credited minutes, and nothing flagged as not applied", async () => {
+  it("grades after the cutoff with the true finish time, 90 credited minutes, and nothing flagged as not applied", async () => {
     h = await mount({ text: six(), hash: "#/session/session-1" });
     await h.click("Start packet 1");
-    advance(80);
+    advance(130);
     await h.go("#/today");
     await h.go("#/session/session-1");
     for (const n of [1, 2, 3]) await h.click("8", h.root.querySelector(`[aria-label="Grade for Session ${n}"]`) as HTMLElement);
@@ -703,17 +703,17 @@ describe("a stale session control", () => {
     const st = model.value!.loaded.state;
     expect(st.issues).toEqual([]);
     const finished = events().filter((e) => e.type === "attempt.finished");
-    expect(finished.every((e) => e.at === "2026-12-21T20:20:00-08:00")).toBe(true);
-    expect(Object.values(st.attempts).reduce((n, a) => n + (a.minutes ?? 0), 0)).toBeCloseTo(45, 1);
+    expect(finished.every((e) => e.at === "2026-12-21T21:10:00-08:00")).toBe(true);
+    expect(Object.values(st.attempts).reduce((n, a) => n + (a.minutes ?? 0), 0)).toBeCloseTo(90, 1);
   });
 
   it("stops the problem screen's clock at the cutoff", async () => {
     h = await mount({ text: six(), hash: "#/session/session-1" });
     await h.click("Start packet 1");
     const [a1] = Object.values(model.value!.loaded.state.attempts);
-    advance(70);
+    advance(120);
     await h.go(`#/problem/${a1!.id}`);
-    expect(h.root.querySelector('[aria-label="Working time"]')?.textContent).toBe("45:00");
+    expect(h.root.querySelector('[aria-label="Working time"]')?.textContent).toBe("90:00");
   });
 });
 

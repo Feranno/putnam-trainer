@@ -223,7 +223,7 @@ describe("reasons", () => {
 });
 
 // Spec: "From week 8, one 90-minute session a week: an old Putnam half split into two packets of three."
-describe("weekly 90-minute session", () => {
+describe("weekly sitting", () => {
   const withPutnamHalf = (): Log => {
     const log = atLevelSix(new Log("2026-12-07")).openProofGate();
     for (let slot = 1; slot <= 6; slot++) {
@@ -243,7 +243,7 @@ describe("weekly 90-minute session", () => {
     expect(plan(s, "2027-01-29").items.some((i) => i.kind === "session")).toBe(false); // Friday, before session day
     const items = plan(s, "2027-01-30").items; // Saturday of week 8
     expect(items.find((i) => i.kind === "session")).toMatchObject({
-      minutes: 90,
+      minutes: 180,
       packets: [
         ["putnam-2020-a1", "putnam-2020-a2", "putnam-2020-a3"],
         ["putnam-2020-a4", "putnam-2020-a5", "putnam-2020-a6"],
