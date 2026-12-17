@@ -92,8 +92,8 @@ describe("content validation rejects, naming the problem", () => {
   });
 
   it("an unknown technique on a problem and an unknown problem on a ladder", () => {
-    expect(errorsOf(mutated("own.yaml", "techniques: [am-gm]\n    statement: Positive", "techniques: [am-gmm]\n    statement: Positive"))).toMatch(/unknown technique "am-gmm"/);
-    expect(errorsOf(mutated("techniques.yaml", "apply: [own-alg-01]", "apply: [own-alg-99]"))).toMatch(/ladder.apply names unknown problem own-alg-99/);
+    expect(errorsOf(mutated("own.yaml", /(id: own-am-gm-01[\s\S]*?techniques: \[)am-gm/, "$1am-gmm"))).toMatch(/unknown technique "am-gmm"/);
+    expect(errorsOf(mutated("techniques.yaml", "apply: [own-am-gm-01,", "apply: [own-am-gm-99,"))).toMatch(/ladder.apply names unknown problem own-am-gm-99/);
   });
 
   it("an id that does not match its source, and a file whose source differs from its problems", () => {
@@ -102,8 +102,8 @@ describe("content validation rejects, naming the problem", () => {
   });
 
   it("a roadmap with the wrong nodes absent or a node missing", () => {
-    expect(errorsOf(mutated("roadmap.yaml", "{ track: analysis, level: 1, absent: true }", "{ track: analysis, level: 1 }"))).toMatch(/analysis:1 must be marked absent/);
-    expect(errorsOf(mutated("roadmap.yaml", "  - { track: algebra, level: 6 }\n", ""))).toMatch(/missing node algebra:6/);
+    expect(errorsOf(mutated("roadmap.yaml", /(- track: analysis\n    level: 1\n)    absent: true\n/, "$1"))).toMatch(/analysis:1 must be marked absent/);
+    expect(errorsOf(mutated("roadmap.yaml", /  - track: algebra\n    level: 6\n[\s\S]*?(?=  - track:)/, ""))).toMatch(/missing node algebra:6/);
   });
 
   it("a problem with neither a rating nor a difficulty", () => {
@@ -112,7 +112,20 @@ describe("content validation rejects, naming the problem", () => {
 
   it("reports every problem together", () => {
     const f = mutated("own.yaml", "rating: 1350", "rating: 1700");
-    f[key("techniques.yaml")] = (f[key("techniques.yaml")] ?? "").replace("apply: [own-alg-01]", "apply: [own-alg-99]");
+    f[key("techniques.yaml")] = (f[key("techniques.yaml")] ?? "").replace("apply: [own-am-gm-01,", "apply: [own-am-gm-99,");
     expect(errorsOf(f).split("\n")).toHaveLength(2);
+  });
+
+  // Plan: technique cards carry prerequisite edges, which must name real techniques and form no cycle.
+  it("a technique prerequisite that is unknown, is the technique itself, or closes a cycle", () => {
+    expect(errorsOf(mutated("techniques.yaml", /(- id: smoothing[\s\S]*?prerequisites: )\[am-gm\]/, "$1[am-gmm]"))).toMatch(/smoothing.*unknown prerequisite am-gmm/);
+    expect(errorsOf(mutated("techniques.yaml", /(- id: smoothing[\s\S]*?prerequisites: )\[am-gm\]/, "$1[smoothing]"))).toMatch(/smoothing lists itself/);
+    expect(errorsOf(mutated("techniques.yaml", /(- id: am-gm\n[\s\S]*?prerequisites: )\[\]/, "$1[smoothing]"))).toMatch(/cycle.*am-gm.*smoothing/);
+  });
+
+  it("a placement set with an unknown or repeated problem, and a week listed twice", () => {
+    expect(errorsOf(mutated("roadmap.yaml", /(placement:\n\s+- )(\S+)/, "$1own-nope-99"))).toMatch(/placement.*own-nope-99/);
+    expect(errorsOf(mutated("roadmap.yaml", /(placement:\n\s+- )(\S+)(\n\s+- )(\S+)/, "$1$2$3$2"))).toMatch(/placement repeats a problem/);
+    expect(errorsOf(mutated("roadmap.yaml", /- week: 2\b/, "- week: 1"))).toMatch(/a week is described twice/);
   });
 });

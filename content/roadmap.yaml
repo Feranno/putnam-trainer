@@ -2,53 +2,253 @@
 # in the node to its left and passes at its level's rating threshold plus five solves.
 # Level 4 also needs the proof gate. Analysis and linear algebra start at L3 because AMC and AIME have no calculus.
 tracks:
-  - { id: algebra, name: Algebra }
-  - { id: number-theory, name: Number theory }
-  - { id: combinatorics, name: Combinatorics }
-  - { id: geometry, name: Geometry }
-  - { id: analysis, name: Analysis }
-  - { id: linear-algebra, name: Linear algebra }
+  - id: algebra
+    name: Algebra
+  - id: number-theory
+    name: Number theory
+  - id: combinatorics
+    name: Combinatorics
+  - id: geometry
+    name: Geometry
+  - id: analysis
+    name: Analysis
+  - id: linear-algebra
+    name: Linear algebra
 levels:
-  - { level: 1, label: L1, contest: "AMC 12 #11-20", difficulty: [2, 3], threshold: 1150 }
-  - { level: 2, label: L2, contest: "AMC 12 #21-25 and AIME 6-10", difficulty: [3, 4.5], threshold: 1300 }
-  - { level: 3, label: L3, contest: "AIME 11-15", difficulty: [5, 6.5], threshold: 1600 }
-  - { level: 4, label: L4, contest: "Putnam slots 1-2", difficulty: [7, 7], threshold: 1900 }
-  - { level: 5, label: L5, contest: "Putnam slots 3-4", difficulty: [8, 8], threshold: 2050 }
-  - { level: 6, label: L6, contest: "Putnam slots 5-6", difficulty: [9, 9], threshold: 2200 }
+  - level: 1
+    label: L1
+    contest: 'AMC 12 #11-20'
+    difficulty:
+      - 2
+      - 3
+    threshold: 1150
+  - level: 2
+    label: L2
+    contest: 'AMC 12 #21-25 and AIME 6-10'
+    difficulty:
+      - 3
+      - 4.5
+    threshold: 1300
+  - level: 3
+    label: L3
+    contest: AIME 11-15
+    difficulty:
+      - 5
+      - 6.5
+    threshold: 1600
+  - level: 4
+    label: L4
+    contest: Putnam slots 1-2
+    difficulty:
+      - 7
+      - 7
+    threshold: 1900
+  - level: 5
+    label: L5
+    contest: Putnam slots 3-4
+    difficulty:
+      - 8
+      - 8
+    threshold: 2050
+  - level: 6
+    label: L6
+    contest: Putnam slots 5-6
+    difficulty:
+      - 9
+      - 9
+    threshold: 2200
 nodes:
-  - { track: algebra, level: 1 }
-  - { track: algebra, level: 2 }
-  - { track: algebra, level: 3 }
-  - { track: algebra, level: 4 }
-  - { track: algebra, level: 5 }
-  - { track: algebra, level: 6 }
-  - { track: number-theory, level: 1 }
-  - { track: number-theory, level: 2 }
-  - { track: number-theory, level: 3 }
-  - { track: number-theory, level: 4 }
-  - { track: number-theory, level: 5 }
-  - { track: number-theory, level: 6 }
-  - { track: combinatorics, level: 1 }
-  - { track: combinatorics, level: 2 }
-  - { track: combinatorics, level: 3 }
-  - { track: combinatorics, level: 4 }
-  - { track: combinatorics, level: 5 }
-  - { track: combinatorics, level: 6 }
-  - { track: geometry, level: 1 }
-  - { track: geometry, level: 2 }
-  - { track: geometry, level: 3 }
-  - { track: geometry, level: 4 }
-  - { track: geometry, level: 5 }
-  - { track: geometry, level: 6 }
-  - { track: analysis, level: 1, absent: true }
-  - { track: analysis, level: 2, absent: true }
-  - { track: analysis, level: 3 }
-  - { track: analysis, level: 4 }
-  - { track: analysis, level: 5 }
-  - { track: analysis, level: 6 }
-  - { track: linear-algebra, level: 1, absent: true }
-  - { track: linear-algebra, level: 2, absent: true }
-  - { track: linear-algebra, level: 3 }
-  - { track: linear-algebra, level: 4 }
-  - { track: linear-algebra, level: 5 }
-  - { track: linear-algebra, level: 6 }
+  - track: algebra
+    level: 1
+    title: Algebra drills
+    focus: Manipulate sums, products and absolute values fluently; first uses of induction and AM-GM.
+  - track: algebra
+    level: 2
+    title: Algebra toolkit
+    focus: Vieta, polynomial remainders, telescoping and sequences at AIME 6-10 level.
+  - track: algebra
+    level: 3
+    title: Algebra at AIME 11-15
+    focus: Combine inequalities, polynomials and recurrences; choose the tool before the problem names it.
+  - track: algebra
+    level: 4
+    title: Putnam algebra
+    focus: 'Putnam slot 1-2 algebra: functional equations, polynomials with integer coefficients, clean inequalities.'
+  - track: algebra
+    level: 5
+    title: Putnam algebra, middle slots
+    focus: 'Slot 3-4 algebra: smoothing, interpolation and generating functions in layered arguments.'
+  - track: algebra
+    level: 6
+    title: Putnam algebra, final slots
+    focus: 'Slot 5-6 algebra: several techniques in one proof and constructions that must be found.'
+  - track: number-theory
+    level: 1
+    title: Number theory drills
+    focus: Divisibility, remainders and digit problems; first use of parity and residues.
+  - track: number-theory
+    level: 2
+    title: Number theory toolkit
+    focus: Orders, prime valuations, Chinese remainder reasoning at AIME 6-10 level.
+  - track: number-theory
+    level: 3
+    title: Number theory at AIME 11-15
+    focus: Orders and valuations together; casework on residues and descent.
+  - track: number-theory
+    level: 4
+    title: Putnam number theory
+    focus: 'Slot 1-2: write a clean proof about divisibility, residues and integer solutions.'
+  - track: number-theory
+    level: 5
+    title: Putnam number theory, middle slots
+    focus: 'Slot 3-4: p-adic arguments, descent and combinatorial number theory.'
+  - track: number-theory
+    level: 6
+    title: Putnam number theory, final slots
+    focus: 'Slot 5-6: deep structure of integers and polynomials over finite fields.'
+  - track: combinatorics
+    level: 1
+    title: Counting drills
+    focus: Careful casework, complementary counting and small cases.
+  - track: combinatorics
+    level: 2
+    title: Counting toolkit
+    focus: Recurrences, bijections, inclusion-exclusion and expectation at AIME 6-10 level.
+  - track: combinatorics
+    level: 3
+    title: Combinatorics at AIME 11-15
+    focus: Combine counting methods; double counting and invariants in competition form.
+  - track: combinatorics
+    level: 4
+    title: Putnam combinatorics
+    focus: 'Slot 1-2: games, grids and extremal arguments written as proofs.'
+  - track: combinatorics
+    level: 5
+    title: Putnam combinatorics, middle slots
+    focus: 'Slot 3-4: generating functions, graph encodings and probabilistic arguments.'
+  - track: combinatorics
+    level: 6
+    title: Putnam combinatorics, final slots
+    focus: 'Slot 5-6: constructions and sharp bounds.'
+  - track: geometry
+    level: 1
+    title: Geometry drills
+    focus: Areas, similar triangles, circles and the Pythagorean theorem.
+  - track: geometry
+    level: 2
+    title: Geometry toolkit
+    focus: Coordinates, trigonometry and mass points at AIME 6-10 level.
+  - track: geometry
+    level: 3
+    title: Geometry at AIME 11-15
+    focus: Complex numbers, vectors and transformations when synthetic angle chasing stalls.
+  - track: geometry
+    level: 4
+    title: Putnam geometry
+    focus: 'Slot 1-2: coordinate and vector proofs, loci, inequalities in the plane.'
+  - track: geometry
+    level: 5
+    title: Putnam geometry, middle slots
+    focus: 'Slot 3-4: transformations, convexity and three-dimensional arguments.'
+  - track: geometry
+    level: 6
+    title: Putnam geometry, final slots
+    focus: 'Slot 5-6: geometry that is really analysis or algebra in disguise.'
+  - track: analysis
+    level: 1
+    absent: true
+  - track: analysis
+    level: 2
+    absent: true
+  - track: analysis
+    level: 3
+    title: Analysis starts here
+    focus: 'Limits, series, integrals and sequences by free practice written for this trainer: AMC and AIME have
+      no calculus.'
+  - track: analysis
+    level: 4
+    title: Putnam analysis
+    focus: 'Slot 1-2: sequences, inequalities with integrals, and the mean value theorem.'
+  - track: analysis
+    level: 5
+    title: Putnam analysis, middle slots
+    focus: 'Slot 3-4: series, functional equations and estimates.'
+  - track: analysis
+    level: 6
+    title: Putnam analysis, final slots
+    focus: 'Slot 5-6: sharp estimates and constructions with functions.'
+  - track: linear-algebra
+    level: 1
+    absent: true
+  - track: linear-algebra
+    level: 2
+    absent: true
+  - track: linear-algebra
+    level: 3
+    title: Linear algebra starts here
+    focus: Determinants, rank, eigenvalues and small matrix computations from free practice written for this trainer.
+  - track: linear-algebra
+    level: 4
+    title: Putnam linear algebra
+    focus: 'Slot 1-2: determinant tricks and rank arguments written as proofs.'
+  - track: linear-algebra
+    level: 5
+    title: Putnam linear algebra, middle slots
+    focus: 'Slot 3-4: eigenvalue arguments, trace and polynomials of matrices.'
+  - track: linear-algebra
+    level: 6
+    title: Putnam linear algebra, final slots
+    focus: 'Slot 5-6: structure theory and constructions of matrices.'
+placement:
+  - aime-2013-ii-7
+  - aime-2013-ii-9
+  - aime-2016-i-10
+  - aime-2022-i-8
+  - own-la-01
+  - own-ana-01
+  - own-la-02
+  - own-ana-02
+  - aime-2017-i-14
+  - aime-2022-i-13
+  - aime-2022-i-12
+  - aime-2017-i-15
+weeks:
+  - week: 1
+    theme: Placement and first tricks
+    focus: [algebra, number-theory, combinatorics, geometry, analysis, linear-algebra]
+    goal: Sit the 12-problem placement packet, see your starting node in each track, and learn parity, induction
+      and AM-GM.
+    milestone: Placement map complete
+  - week: 2
+    theme: Ten tricks in the book
+    focus: [algebra, number-theory]
+    goal: Work algebra and number theory at levels 1-2 and log ten tricks in the book of tricks.
+    milestone: 10 tricks in your book
+  - week: 3
+    theme: Proofs by hand
+    focus: [combinatorics, number-theory]
+    goal: Write your first full proofs with the Putnam rubric; pigeonhole, double counting and descent are the tools.
+    milestone: First proof graded 8 or more
+  - week: 4
+    theme: Putnam slots 1-2 open
+    focus: [algebra, combinatorics, geometry]
+    goal: Finish the proof gate and the level 3 nodes you need; try one optional Putnam problem with hints.
+    milestone: 25 tricks in your book
+  - week: 5
+    theme: Bridge tracks
+    focus: [analysis, linear-algebra]
+    goal: Practise the analysis and linear algebra bridge problems at level 3 so those tracks reach level 4.
+  - week: 6
+    theme: First Putnam solve
+    focus: [algebra, number-theory, combinatorics]
+    goal: Solve a slot 1-2 Putnam problem untimed, with hints allowed.
+    milestone: First Putnam solve
+  - week: 7
+    theme: Combining techniques
+    focus: [geometry, combinatorics, analysis]
+    goal: Take problems that use two techniques at once and practise choosing the first move from the trigger.
+  - week: 8
+    theme: The 90-minute session
+    focus: [algebra, number-theory, combinatorics, geometry]
+    goal: Sit your first 90-minute session on an old Putnam half, then re-solve week-1 problems to see the change.
+    milestone: First 90-minute session

@@ -1,4 +1,4 @@
-# Problems written for this trainer. Statements and hints are original; answers are checked by hand.
+# Problems written for this trainer. Statements and hints are original; answers are checked by hand and by code.
 source: own
 problems:
   - id: own-alg-01
@@ -6,7 +6,7 @@ problems:
     label: Square of a reciprocal pair
     where: content/problems/own.yaml
     kind: answer
-    answer: "7"
+    answer: '7'
     tracks: [algebra]
     level: 1
     difficulty: 2.2
@@ -17,7 +17,7 @@ problems:
     label: Two absolute values
     where: content/problems/own.yaml
     kind: answer
-    answer: "2"
+    answer: '2'
     tracks: [algebra]
     level: 2
     rating: 1350
@@ -27,7 +27,7 @@ problems:
     label: Product of pair sums
     where: content/problems/own.yaml
     kind: answer
-    answer: "8"
+    answer: '8'
     tracks: [algebra]
     level: 3
     difficulty: 5.5
@@ -62,7 +62,7 @@ problems:
     label: A power modulo 5
     where: content/problems/own.yaml
     kind: answer
-    answer: "1"
+    answer: '1'
     tracks: [number-theory]
     level: 1
     rating: 1150
@@ -73,7 +73,7 @@ problems:
     label: Divisors of 360
     where: content/problems/own.yaml
     kind: answer
-    answer: "24"
+    answer: '24'
     tracks: [number-theory]
     level: 2
     rating: 1325
@@ -83,7 +83,7 @@ problems:
     label: Trailing zeros in base 12
     where: content/problems/own.yaml
     kind: answer
-    answer: "1009"
+    answer: '1009'
     tracks: [number-theory]
     level: 2
     rating: 1550
@@ -118,7 +118,7 @@ problems:
     label: Two friends side by side
     where: content/problems/own.yaml
     kind: answer
-    answer: "48"
+    answer: '48'
     tracks: [combinatorics]
     level: 1
     rating: 1175
@@ -128,7 +128,7 @@ problems:
     label: Binary strings without adjacent ones
     where: content/problems/own.yaml
     kind: answer
-    answer: "8"
+    answer: '8'
     tracks: [combinatorics]
     level: 2
     rating: 1350
@@ -139,7 +139,7 @@ problems:
     label: Subsets with no neighbours
     where: content/problems/own.yaml
     kind: answer
-    answer: "35"
+    answer: '35'
     tracks: [combinatorics]
     level: 3
     rating: 1625
@@ -154,7 +154,7 @@ problems:
     label: Area of the 13-14-15 triangle
     where: content/problems/own.yaml
     kind: answer
-    answer: "84"
+    answer: '84'
     tracks: [geometry]
     level: 1
     rating: 1200
@@ -164,7 +164,7 @@ problems:
     label: Inradius of the 13-14-15 triangle
     where: content/problems/own.yaml
     kind: answer
-    answer: "4"
+    answer: '4'
     tracks: [geometry]
     level: 2
     rating: 1375
@@ -174,7 +174,7 @@ problems:
     label: Circumradius of the 13-14-15 triangle
     where: content/problems/own.yaml
     kind: answer
-    answer: "73"
+    answer: '73'
     tracks: [geometry]
     level: 3
     rating: 1650
@@ -194,7 +194,7 @@ problems:
     label: Integral of x e^x
     where: content/problems/own.yaml
     kind: answer
-    answer: "1"
+    answer: '1'
     tracks: [analysis]
     level: 3
     rating: 1650
@@ -204,7 +204,7 @@ problems:
     label: A 3 by 3 determinant
     where: content/problems/own.yaml
     kind: answer
-    answer: "1"
+    answer: '1'
     tracks: [linear-algebra]
     level: 3
     rating: 1625
@@ -215,9 +215,2209 @@ problems:
     label: Rank of a dependent matrix
     where: content/problems/own.yaml
     kind: answer
-    answer: "2"
+    answer: '2'
     tracks: [linear-algebra]
     level: 3
     rating: 1650
     techniques: [rank-and-determinant]
     statement: Find the rank of the matrix with rows (1, 2, 3), (2, 4, 6) and (1, 0, 1).
+  - id: own-ana-03
+    source: own
+    label: Sine minus a cosine
+    where: content/problems/own.yaml
+    kind: answer
+    answer: 1/3
+    tracks: [analysis]
+    level: 3
+    rating: 1630
+    techniques: []
+    statement: Find the limit of (sin x - x cos x) / x^3 as x tends to 0.
+    hints:
+      - Both numerator and denominator vanish at 0, so compare their leading terms.
+      - Replace sin x and cos x by their Taylor polynomials around 0, keeping terms up to x^3.
+      - The x terms cancel, leaving x^3/6 from the sine and x^3/2 from the cosine term, so the numerator is about
+        x^3 (1/2 - 1/6).
+  - id: own-ana-04
+    source: own
+    label: Integral of x squared times e to the x
+    where: content/problems/own.yaml
+    kind: answer
+    answer: e-2
+    tracks: [analysis]
+    level: 3
+    rating: 1640
+    techniques: []
+    statement: Evaluate the integral of x^2 e^x from 0 to 1.
+    hints:
+      - Integration by parts lowers the power of x each time.
+      - Apply it twice; the antiderivative has the form e^x times a quadratic in x.
+      - Check the guess e^x (x^2 - 2x + 2) by differentiating, then evaluate at 1 and at 0.
+  - id: own-ana-05
+    source: own
+    label: Reciprocal of three consecutive integers
+    where: content/problems/own.yaml
+    kind: answer
+    answer: 1/4
+    tracks: [analysis]
+    level: 3
+    rating: 1650
+    techniques: [telescoping]
+    statement: Find the sum over n = 1, 2, 3, ... of 1 / (n (n+1) (n+2)).
+    hints:
+      - Try to write one term as a difference of two similar fractions.
+      - Use partial fractions with the denominators n(n+1) and (n+1)(n+2).
+      - 1/(n(n+1)(n+2)) = (1/2)(1/(n(n+1)) - 1/((n+1)(n+2))), so the sum collapses to half of the first term.
+  - id: own-ana-06
+    source: own
+    label: A square root recursion
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '3'
+    tracks: [analysis]
+    level: 3
+    rating: 1660
+    techniques: [monotone-bounded-sequences]
+    statement: Let a_1 = 1 and a_{n+1} = sqrt(6 + a_n). Find the limit of a_n.
+    hints:
+      - Compute the first few terms and guess whether the sequence rises or falls.
+      - Show by induction that the terms increase and stay below 3, so the limit exists.
+      - 'Pass to the limit in the recursion: L = sqrt(6 + L), so L^2 - L - 6 = 0 and L is the positive root.'
+  - id: own-ana-07
+    source: own
+    label: Roots of a cubic
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '3'
+    tracks: [analysis]
+    level: 3
+    rating: 1670
+    techniques: [mean-value-theorem]
+    statement: How many real roots does x^3 - 3x + 1 have?
+    hints:
+      - Evaluate the polynomial at a few integers and look for sign changes.
+      - The derivative 3x^2 - 3 vanishes at -1 and 1, so the cubic has at most two turning points.
+      - The values at -2, -1, 1 and 2 are -1, 3, -1 and 3, so there is a root in each of three intervals; a cubic
+        has no more.
+  - id: own-ana-08
+    source: own
+    label: Cube of the sine
+    where: content/problems/own.yaml
+    kind: answer
+    answer: 2/3
+    tracks: [analysis]
+    level: 3
+    rating: 1635
+    techniques: []
+    statement: Evaluate the integral of sin^3 x from 0 to pi/2.
+    hints:
+      - Write sin^3 x as sin x times something simpler.
+      - Use sin^2 x = 1 - cos^2 x, then substitute u = cos x.
+      - The integral becomes the integral of (1 - u^2) from u = 0 to u = 1.
+  - id: own-ana-09
+    source: own
+    label: Solutions of e to the x equals x squared
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '1'
+    tracks: [analysis]
+    level: 3
+    rating: 1680
+    techniques: [mean-value-theorem]
+    statement: How many real numbers x satisfy e^x = x^2?
+    hints:
+      - Study f(x) = e^x - x^2 and ask where it can change sign.
+      - Compute f'(x) = e^x - 2x and find its smallest value to see whether f is monotone.
+      - f' has its minimum 2 - 2 ln 2 > 0 at x = ln 2, so f is increasing; f(-1) < 0 < f(0), giving exactly one
+        root.
+  - id: own-ana-10
+    source: own
+    label: A weighted geometric series
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '2'
+    tracks: [analysis]
+    level: 3
+    rating: 1645
+    techniques: []
+    statement: Find the sum over n = 0, 1, 2, ... of n / 2^n.
+    hints:
+      - Think of the sum as the derivative of a geometric series.
+      - Start from the sum of t^n = 1/(1 - t) and differentiate with respect to t.
+      - The derivative gives the sum of n t^(n-1) = 1/(1 - t)^2; multiply by t and put t = 1/2.
+  - id: own-ana-11
+    source: own
+    label: A sum that is a Riemann sum
+    where: content/problems/own.yaml
+    kind: answer
+    answer: (ln 2)/2
+    tracks: [analysis]
+    level: 3
+    rating: 1700
+    techniques: []
+    statement: Find the limit as n tends to infinity of the sum over k = 1 to n of k / (n^2 + k^2). Give the answer
+      as a multiple of ln 2.
+    hints:
+      - Factor n^2 out of the denominator and look for a sum of the form (1/n) times f(k/n).
+      - Here the term is (1/n) times (k/n) / (1 + (k/n)^2), a Riemann sum for the integral of x / (1 + x^2) over
+        [0, 1].
+      - An antiderivative of x/(1+x^2) is (1/2) ln(1 + x^2); evaluate it from 0 to 1.
+  - id: own-ana-12
+    source: own
+    label: Square root minus n
+    where: content/problems/own.yaml
+    kind: answer
+    answer: 1/2
+    tracks: [analysis]
+    level: 3
+    rating: 1628
+    techniques: []
+    statement: Find the limit of sqrt(n^2 + n) - n as n tends to infinity.
+    hints:
+      - The expression is an infinity minus an infinity; multiply by the conjugate to remove the square root.
+      - Multiplying and dividing by sqrt(n^2 + n) + n gives n / (sqrt(n^2 + n) + n).
+      - 'Divide top and bottom by n: the limit is 1 / (sqrt(1 + 1/n) + 1), which tends to 1/2.'
+  - id: own-ana-13
+    source: own
+    label: Gamma of three
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '2'
+    tracks: [analysis]
+    level: 3
+    rating: 1690
+    techniques: []
+    statement: Evaluate the integral of x^2 e^(-x) from 0 to infinity.
+    hints:
+      - Integrate by parts, differentiating the power of x.
+      - Each integration by parts turns x^m e^(-x) into m times x^(m-1) e^(-x), with the boundary terms vanishing
+        at both ends.
+      - So the value is 2 times the integral of x e^(-x), which is 2 times 1 times the integral of e^(-x).
+  - id: own-ana-14
+    source: own
+    label: A telescoping logarithm
+    where: content/problems/own.yaml
+    kind: answer
+    answer: -ln 2
+    tracks: [analysis]
+    level: 3
+    rating: 1720
+    techniques: [telescoping]
+    statement: Find the limit as n tends to infinity of the sum over k = 2 to n of ln(1 - 1/k^2). Give the answer
+      in terms of ln 2.
+    hints:
+      - Factor 1 - 1/k^2 into two fractions with k - 1, k and k + 1.
+      - 1 - 1/k^2 = ((k - 1)/k) ((k + 1)/k). Take the product of these terms over k and then the logarithm of the
+        product.
+      - The product of (k-1)/k over k = 2..n is 1/n, and of (k+1)/k is (n+1)/2; so the product is (n+1)/(2n), which
+        tends to 1/2.
+  - id: own-la-03
+    source: own
+    label: A tridiagonal determinant
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '4'
+    tracks: [linear-algebra]
+    level: 3
+    rating: 1630
+    techniques: [rank-and-determinant]
+    statement: Find the determinant of the matrix with rows (2, 1, 0), (1, 2, 1) and (0, 1, 2).
+    hints:
+      - Expand along the first row.
+      - The first row has entries 2 and 1 with minors made from the lower rows.
+      - 2 (2*2 - 1*1) - 1 (1*2 - 1*0) = 6 - 2.
+  - id: own-la-04
+    source: own
+    label: Trace of a square
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '29'
+    tracks: [linear-algebra]
+    level: 3
+    rating: 1640
+    techniques: []
+    statement: Let A be the matrix with rows (1, 2) and (3, 4). Find the trace of A squared.
+    hints:
+      - You can compute the square directly, but the trace of A squared also equals the sum of squares of the eigenvalues.
+      - 'Compute the diagonal entries of A times A: row 1 times column 1, and row 2 times column 2.'
+      - They are 1*1 + 2*3 = 7 and 3*2 + 4*4 = 22, which add to 29.
+  - id: own-la-05
+    source: own
+    label: Identity plus all ones
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '5'
+    tracks: [linear-algebra]
+    level: 3
+    rating: 1675
+    techniques: [rank-and-determinant]
+    statement: Let J be the 4 by 4 matrix with every entry 1, and let I be the 4 by 4 identity. Find det(I + J).
+    hints:
+      - 'Find the eigenvectors of J: one is the all-ones vector.'
+      - J has rank 1, so all other eigenvalues of J are 0 and the all-ones vector has eigenvalue 4.
+      - I + J has eigenvalues 1 + 4, 1, 1, 1, and the determinant is their product.
+  - id: own-la-06
+    source: own
+    label: Invertible matrices over two elements
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '6'
+    tracks: [linear-algebra]
+    level: 3
+    rating: 1685
+    techniques: []
+    statement: How many invertible 2 by 2 matrices have all entries in {0, 1}, with arithmetic modulo 2?
+    hints:
+      - A matrix is invertible exactly when its determinant is nonzero modulo 2, that is when its rows are independent.
+      - Count the choices for the first row (it must not be zero) and then for the second row (it must not be a
+        multiple of the first).
+      - There are 3 choices for the first row; the second row cannot be 0 or the first row, which leaves 2 of 4
+        choices; 3 * 2.
+  - id: own-la-07
+    source: own
+    label: Traceless symmetric matrices
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '5'
+    tracks: [linear-algebra]
+    level: 3
+    rating: 1650
+    techniques: []
+    statement: What is the dimension of the space of real symmetric 3 by 3 matrices with trace 0?
+    hints:
+      - First count the free entries of a symmetric 3 by 3 matrix.
+      - A symmetric matrix is determined by its diagonal and the entries above it.
+      - That is 6 free numbers; the condition trace 0 is one independent linear equation, so subtract 1.
+  - id: own-la-08
+    source: own
+    label: A power of a shear
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '50'
+    tracks: [linear-algebra]
+    level: 3
+    rating: 1640
+    techniques: []
+    statement: Let A be the matrix with rows (1, 1) and (0, 1). Find the top right entry of A^50.
+    hints:
+      - Compute A^2 and A^3 and look at the top right entries.
+      - Guess that A^m has rows (1, m) and (0, 1) and prove it by induction.
+      - Multiplying (1, m; 0, 1) by A adds 1 to the top right entry.
+  - id: own-la-09
+    source: own
+    label: The minimum matrix
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '1'
+    tracks: [linear-algebra]
+    level: 3
+    rating: 1705
+    techniques: [rank-and-determinant]
+    statement: Let B be the 5 by 5 matrix whose entry in row i and column j is the smaller of i and j. Find det
+      B.
+    hints:
+      - Write out the 3 by 3 case and subtract rows from each other.
+      - Subtract each row from the one below it, working from the bottom row up.
+      - The result is upper triangular with ones on the diagonal, so the determinant is 1.
+  - id: own-la-10
+    source: own
+    label: Rank of a projection
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '2'
+    tracks: [linear-algebra]
+    level: 3
+    rating: 1660
+    techniques: [rank-and-determinant]
+    statement: A 3 by 3 real matrix P satisfies P^2 = P and has trace 2. What is its rank?
+    hints:
+      - Use P^2 = P to find the possible eigenvalues of P.
+      - The only eigenvalues of such a matrix are 0 and 1, and P can be diagonalised.
+      - The trace is the number of eigenvalues equal to 1, and that number is the rank.
+  - id: own-la-11
+    source: own
+    label: A Vandermonde determinant
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '12'
+    tracks: [linear-algebra]
+    level: 3
+    rating: 1695
+    techniques: [rank-and-determinant]
+    statement: Find the determinant of the 4 by 4 matrix whose entry in row i and column j is i^(j-1), for i, j
+      = 1, 2, 3, 4.
+    hints:
+      - The rows are the powers of 1, 2, 3 and 4. Recognise the pattern.
+      - This is a Vandermonde matrix, whose determinant is the product of the differences of the nodes.
+      - The product of (b - a) over the pairs a < b from {1, 2, 3, 4} is 1 * 2 * 3 * 1 * 2 * 1.
+  - id: own-la-12
+    source: own
+    label: When a tridiagonal matrix is singular
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '2'
+    tracks: [linear-algebra]
+    level: 3
+    rating: 1690
+    techniques: [rank-and-determinant]
+    statement: For how many real numbers t is the matrix with rows (1, t, 0), (t, 1, t) and (0, t, 1) singular?
+    hints:
+      - A matrix is singular exactly when its determinant is zero, so compute the determinant as a function of t.
+      - 'Expand along the first row: 1 (1 - t^2) - t (t - 0).'
+      - The determinant is 1 - 2 t^2, which has two real roots.
+  - id: own-la-13
+    source: own
+    label: The larger eigenvalue
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '3'
+    tracks: [linear-algebra]
+    level: 3
+    rating: 1628
+    techniques: []
+    statement: Find the larger eigenvalue of the matrix with rows (2, 1) and (1, 2).
+    hints:
+      - The eigenvalues are the roots of the characteristic polynomial.
+      - Here that is (2 - m)^2 - 1 = 0.
+      - So 2 - m = 1 or -1, giving m = 1 or m = 3.
+  - id: own-la-14
+    source: own
+    label: Kernel of the all-ones matrix
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '3'
+    tracks: [linear-algebra]
+    level: 3
+    rating: 1655
+    techniques: [rank-and-determinant]
+    statement: What is the dimension of the kernel of the 4 by 4 matrix with every entry 1?
+    hints:
+      - Describe which vectors v satisfy the equation Jv = 0.
+      - Every row of J gives the same equation, so there is only one condition on v.
+      - The condition v1 + v2 + v3 + v4 = 0 defines a subspace of dimension 4 - 1.
+  - id: own-invariants-and-colouring-01
+    source: own
+    label: Dominoes on a clipped board
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '21'
+    tracks: [combinatorics]
+    level: 1
+    rating: 1130
+    techniques: [invariants-and-colouring]
+    statement: The four corner squares are removed from a 7 by 7 chessboard. What is the largest number of non-overlapping
+      1 by 2 dominoes that can be placed on the remaining squares, each covering two adjacent squares?
+    hints:
+      - Colour the squares in the usual alternating pattern and count how many squares of each colour remain.
+      - Every domino covers exactly one square of each colour, so the scarcer colour limits the number of dominoes.
+      - The corners all have the majority colour, leaving 21 squares of one colour and 24 of the other. At most
+        21 dominoes fit, and a row-by-row arrangement can reach that bound.
+  - id: own-invariants-and-colouring-02
+    source: own
+    label: Merging numbers on a board
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '5039'
+    tracks: [algebra]
+    level: 1
+    rating: 1200
+    techniques: [invariants-and-colouring]
+    statement: The numbers 1, 2, 3, 4, 5, 6 are written on a board. A move erases two numbers a and b and writes
+      the single number ab + a + b in their place. After five moves one number remains. What is it?
+    hints:
+      - Try a small case such as the numbers 1, 2, 3 and see whether the final number depends on the order of merging.
+      - Look for a quantity built from all the numbers on the board that a move leaves unchanged.
+      - Since ab + a + b + 1 = (a+1)(b+1), the product of (x+1) over all numbers on the board never changes. Compare
+        its value at the start with its value when one number remains.
+  - id: own-invariants-and-colouring-03
+    source: own
+    label: Flipping adjacent coins
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '512'
+    tracks: [combinatorics]
+    level: 1
+    rating: 1260
+    techniques: [invariants-and-colouring]
+    statement: Ten coins lie in a row, all showing heads. A move chooses two neighbouring coins and turns both over.
+      Counting the starting position, how many different head/tail patterns of the ten coins can be reached by some
+      sequence of moves?
+    hints:
+      - Watch the number of tails after one move, then after two.
+      - Each move changes the number of tails by -2, 0 or +2, so the parity of the number of tails is an invariant.
+      - Only patterns with an even number of tails are possible, and there are 2^9 of those. Show every such pattern
+        is reachable by pairing up the tails and moving each pair together along the row.
+  - id: own-invariants-and-colouring-04
+    source: own
+    label: Straight bars on a square board
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '8'
+    tracks: [combinatorics]
+    level: 2
+    rating: 1390
+    techniques: [invariants-and-colouring]
+    statement: What is the largest number of non-overlapping 1 by 4 bars that can be placed on a 6 by 6 board, each
+      bar covering four squares in a row or in a column? Bars lie on the grid squares and may not overhang.
+    hints:
+      - The area bound gives 9 bars, so look for a labelling of the squares that every bar must hit evenly.
+      - Give the square in row r, column c the colour (r + c) mod 4. A horizontal or vertical bar then covers one
+        square of each of the four colours.
+      - The four colours appear 9, 10, 9 and 8 times, so at most 8 bars fit. Then exhibit a placement of 8 bars,
+        for example a pinwheel around the centre plus bars along the sides.
+  - id: own-invariants-and-colouring-05
+    source: own
+    label: Pairs grown from one-one
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '255'
+    tracks: [number-theory]
+    level: 2
+    rating: 1470
+    techniques: [invariants-and-colouring]
+    statement: Start with the ordered pair (1, 1). A move replaces the pair (a, b) by (a+b, b) or by (a, a+b). How
+      many different ordered pairs (a, b), with both entries at most 20, can appear at some point, counting (1,
+      1) itself?
+    hints:
+      - Compute the gcd of the two entries after a few moves and compare it with the starting gcd.
+      - A move never changes gcd(a, b), so every reachable pair has gcd equal to 1.
+      - Conversely, any pair with gcd 1 can be undone step by step by subtracting the smaller entry from the larger
+        until (1, 1) is reached. So count ordered pairs with entries from 1 to 20 and gcd 1, using the totient function
+        phi.
+  - id: own-invariants-and-colouring-06
+    source: own
+    label: Final cell of a full walk
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '15'
+    tracks: [combinatorics]
+    level: 2
+    rating: 1550
+    techniques: [invariants-and-colouring]
+    statement: A bug stands on a corner cell of a 5 by 6 grid of cells. Each step takes it to a cell sharing a side
+      with its current cell, and it must visit every cell exactly once. How many different cells can be the last
+      cell of such a walk?
+    hints:
+      - Colour the grid like a chessboard and follow the colours of the cells the bug visits in order.
+      - The colours alternate at every step and the grid has 15 cells of each colour, so the colour of the last
+        cell is forced.
+      - The last cell must have the colour opposite to the starting corner, which gives at most 15 cells. Then argue,
+        by sweeping the grid in suitable snake-like paths, that each of those 15 cells can actually be the end.
+  - id: own-pigeonhole-partial-sums-01
+    source: own
+    label: Blocks divisible by fifteen
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '15'
+    tracks: [number-theory]
+    level: 1
+    rating: 1120
+    techniques: [pigeonhole-partial-sums]
+    statement: What is the smallest positive integer N such that every list of N integers a_1, a_2, ..., a_N contains
+      a nonempty block of consecutive terms whose sum is divisible by 15?
+    hints:
+      - Look at the running totals a_1, a_1 + a_2, a_1 + a_2 + a_3, and so on, together with the empty total 0.
+      - Use the pigeonhole principle on the remainders of these totals when divided by 15.
+      - With N = 15 there are 16 totals but only 15 remainders, so two share a remainder and the block between them
+        has sum divisible by 15. For N = 14, the list 1, 1, ..., 1 fails, so check why.
+  - id: own-pigeonhole-partial-sums-02
+    source: own
+    label: Even steps and a ten
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '4'
+    tracks: [number-theory]
+    level: 1
+    rating: 1190
+    techniques: [pigeonhole-partial-sums]
+    statement: Each term a_i of a list a_1, ..., a_n is one of the numbers 2, 4, 6, 8. What is the largest n for
+      which such a list can exist with no nonempty block of consecutive terms having a sum divisible by 10?
+    hints:
+      - Consider the running totals starting from 0 and look at their remainders mod 10.
+      - All running totals are even, so their remainders mod 10 lie in the five-element set {0, 2, 4, 6, 8}.
+      - A block has sum divisible by 10 exactly when two running totals share a remainder. Five remainders can hold
+        at most 5 distinct totals including the empty one, so n is at most 4; the list 2, 2, 2, 2 attains it.
+  - id: own-pigeonhole-partial-sums-03
+    source: own
+    label: Multiples of three, blocks of twelve
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '4'
+    tracks: [number-theory]
+    level: 1
+    rating: 1260
+    techniques: [pigeonhole-partial-sums]
+    statement: Each of the N integers in a list is a multiple of 3. What is the smallest N for which every such
+      list must contain a nonempty block of consecutive terms whose sum is a multiple of 12?
+    hints:
+      - Rewrite each term as 3 times an integer and ask what the block condition becomes.
+      - A block sum is a multiple of 12 exactly when the sum of the corresponding integers is a multiple of 4, so
+        apply pigeonhole to partial sums mod 4.
+      - With N = 4 there are five partial sums (counting 0) and only four remainders mod 4, so a block exists. For
+        N = 3 the list 3, 3, 3 has block sums 3, 6, 9 only, so N = 3 does not suffice.
+  - id: own-pigeonhole-partial-sums-04
+    source: own
+    label: Two sums at once
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '8'
+    tracks: [number-theory]
+    level: 2
+    rating: 1400
+    techniques: [pigeonhole-partial-sums]
+    statement: A list has N pairs of integers (a_1, b_1), ..., (a_N, b_N) in which a_i and b_i always have the same
+      parity. What is the smallest N guaranteeing a nonempty block of consecutive pairs such that both the sum of
+      the a-values and the sum of the b-values are multiples of 4?
+    hints:
+      - Form the running totals of the pairs and record each total as a pair of remainders mod 4.
+      - Because a_i and b_i have the same parity, the two remainders of every running total also have the same parity,
+        so only certain pairs of remainders can occur.
+      - Starting from (0, 0), the running totals can only take 8 values (both even or both odd). So 9 totals force
+        a repeat, which gives N = 8. Check that a list of 7 pairs can visit all 8 values.
+  - id: own-pigeonhole-partial-sums-05
+    source: own
+    label: Block products that are squares
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '8'
+    tracks: [number-theory]
+    level: 2
+    rating: 1480
+    techniques: [pigeonhole-partial-sums, parity]
+    statement: Each of N positive integers in a list has no prime factor other than 2, 3 and 5 (the number 1 is
+      allowed). What is the smallest N such that every such list has a nonempty block of consecutive terms whose
+      product is a perfect square?
+    hints:
+      - Think about the running products of the list and what makes the quotient of two running products a perfect
+        square.
+      - A product is a square exactly when the exponents of 2, 3 and 5 in it are all even, so each running product
+        has a type given by the parities of these three exponents.
+      - There are 8 possible types. With N = 8 there are 9 running products (counting the empty one), so two share
+        a type and the block between them has square product. Check that for N = 7 the types can all be different.
+  - id: own-pigeonhole-partial-sums-06
+    source: own
+    label: Even-length blocks mod six
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '12'
+    tracks: [number-theory]
+    level: 2
+    rating: 1560
+    techniques: [pigeonhole-partial-sums]
+    statement: What is the smallest N such that every list of N integers contains a nonempty block of consecutive
+      terms that has an even number of terms and a sum divisible by 6?
+    hints:
+      - Look at the running totals S_0 = 0, S_1, ..., S_N and record both S_i mod 6 and whether i is even or odd.
+      - A block from position i+1 to j has an even number of terms and sum divisible by 6 exactly when S_i and S_j
+        have the same remainder mod 6 and i and j have the same parity.
+      - Each running total belongs to one of 6 times 2 = 12 types. With N = 12 there are 13 totals so two share
+        a type; for N = 11 the 12 totals can be arranged to have different types, so 12 is the smallest value.
+  - id: own-parity-01
+    source: own
+    label: Four-element subsets with even sum
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '255'
+    tracks: [combinatorics]
+    level: 1
+    rating: 1130
+    techniques: [parity]
+    statement: How many 4-element subsets of {1, 2, ..., 12} have an even sum of elements?
+    hints:
+      - Sort the chosen numbers into odd ones and even ones and see what controls the parity of the total.
+      - The sum is even exactly when the number of odd elements chosen is even, so split into the cases 0, 2 and
+        4 odd elements.
+      - There are 6 odd and 6 even numbers in the set. Add C(6,0)*C(6,4) + C(6,2)*C(6,2) + C(6,4)*C(6,0).
+  - id: own-parity-02
+    source: own
+    label: Values of a signed sum
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '56'
+    tracks: [number-theory]
+    level: 1
+    rating: 1170
+    techniques: [parity]
+    statement: Each of the signs in the expression +-1 +-2 +-3 +-4 +-5 +-6 +-7 +-8 +-9 +-10 is chosen independently
+      as plus or minus. How many different integer values can the expression take?
+    hints:
+      - Compare any signed total with the total 1+2+...+10 when you change one sign.
+      - Changing the sign of k changes the total by 2k, so every total has the same parity as 1+2+...+10 = 55, and
+        the totals lie between -55 and 55.
+      - So only odd values from -55 to 55 are possible, which is 56 numbers. Show that each of them occurs, by flipping
+        signs of a subset of {1,...,10} with the right sum, since every number from 0 to 55 is a subset sum.
+  - id: own-parity-03
+    source: own
+    label: Lighting sixteen lamps by threes
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '6'
+    tracks: [combinatorics]
+    level: 1
+    rating: 1240
+    techniques: [parity]
+    statement: Sixteen lamps are all off. A move chooses exactly three different lamps and switches each of them
+      (on becomes off, off becomes on). What is the smallest number of moves after which all sixteen lamps are on?
+    hints:
+      - Count how many times each lamp must be switched, and how many switches happen in total.
+      - Every lamp must be switched an odd number of times, so the total number of switches has the parity of 16,
+        that is even; but the total is 3 times the number of moves.
+      - 'The number of moves must be even, and 3m switches must reach at least 16, so m is at least 6. Construct
+        six moves: one lamp used in three moves along with 6 partners, and the other nine lamps spread over the
+        remaining three moves.'
+  - id: own-parity-04
+    source: own
+    label: Grids with even rows and columns
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '65536'
+    tracks: [combinatorics]
+    level: 2
+    rating: 1390
+    techniques: [parity]
+    statement: In how many ways can each cell of a 5 by 5 grid be filled with 0 or 1 so that every row has an even
+      sum and every column has an even sum?
+    hints:
+      - Try a smaller grid, such as 2 by 2 or 3 by 3, and see how many cells are free.
+      - Fill the top-left 4 by 4 square freely. The parity conditions then determine the last entry of each of the
+        first four rows, and of each of the first four columns.
+      - That leaves the corner cell, which is forced by the last row and last column, and both of those conditions
+        agree because the total sum of the grid is even. So the count is 2^16.
+  - id: own-parity-05
+    source: own
+    label: Sliding tiles in a tray
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '20160'
+    tracks: [combinatorics]
+    level: 2
+    rating: 1470
+    techniques: [parity]
+    statement: A 2 by 4 tray holds seven tiles numbered 1 to 7 and one empty cell. A move slides a tile into the
+      empty cell from a neighbouring cell. Starting from the arrangement 1 2 3 4 on the top row and 5 6 7 and the
+      empty cell on the bottom row, how many different arrangements (counting the start) can be reached?
+    hints:
+      - There are 8! ways to place seven tiles and the empty cell, so ask whether some feature of an arrangement
+        is preserved by every move.
+      - Number the cells 1 to 8 and call the empty cell tile 8. Every move swaps the empty cell with one other entry,
+        so it flips the parity of the permutation, and it also moves the empty cell to a cell of the opposite chessboard
+        colour.
+      - Hence the parity of the permutation and the colour of the empty cell change together at every move, and
+        the quantity (permutation parity) + (colour of empty cell) never changes. This allows at most half of the
+        8! arrangements; the count of 8!/2 is attained because the moves can produce every arrangement with the
+        right invariant.
+  - id: own-extremal-choice-01
+    source: own
+    label: Numbers on a circle
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '5'
+    tracks: [algebra]
+    level: 1
+    rating: 1160
+    techniques: [extremal-choice]
+    statement: Twelve real numbers are placed around a circle so that each number is at most the average of its
+      two neighbours. The twelve numbers add up to 60. What is the value of any one of them?
+    hints:
+      - Look at the largest number on the circle.
+      - If the largest number is at most the average of its neighbours, and neighbours are no larger than it, what
+        does that force about the neighbours?
+      - Both neighbours of the largest number equal it. Repeating the argument around the circle shows all twelve
+        numbers are equal, so each is 60 divided by 12.
+  - id: own-extremal-choice-02
+    source: own
+    label: A set closed under differences
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '180'
+    tracks: [number-theory]
+    level: 1
+    rating: 1250
+    techniques: [extremal-choice]
+    statement: A set S of positive integers contains 36 and 60, and whenever a and b are different elements of S,
+      the positive difference of a and b is also in S. What is the smallest possible sum of all the elements of
+      S?
+    hints:
+      - Consider the smallest element d of S and compare every other element of S with multiples of d.
+      - If some element x were not a multiple of d, subtracting d repeatedly from x would produce an element of
+        S smaller than d, a contradiction. So S consists of multiples of d, and d divides both 36 and 60.
+      - 'Repeated differences (Euclid''s algorithm) produce 12 from 36 and 60, so d = 12 and all multiples of 12
+        up to 60 must be present: 12, 24, 36, 48, 60. This set is closed under differences, so add them up.'
+  - id: own-extremal-choice-03
+    source: own
+    label: Triangle-free graph on seven vertices
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '12'
+    tracks: [combinatorics]
+    level: 2
+    rating: 1430
+    techniques: [extremal-choice]
+    statement: Seven people are at a party, and some pairs of them are friends. No three of them are all friends
+      with one another. What is the largest possible number of friendships?
+    hints:
+      - Single out one particular person, chosen by how many friends they have.
+      - Take the person with the most friends, say k friends. Those k friends are not friends with each other, so
+        each of them has at most 7 - k friends.
+      - The k friends of that person are mutually unfriendly, so every friendship has an endpoint among the other
+        7 - k people, and each of those has at most k friends. So the number of friendships is at most k(7-k), which
+        is at most 12; a split into groups of 3 and 4 with everyone across the groups friends reaches 12.
+  - id: own-induction-minimal-counterexample-01
+    source: own
+    label: Cubes from a growing recurrence
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '8000'
+    tracks: [algebra]
+    level: 1
+    rating: 1120
+    techniques: [induction-minimal-counterexample]
+    statement: A sequence satisfies a_1 = 1 and a_(n+1) = a_n + 3n^2 + 3n + 1 for every n >= 1. Find a_20.
+    hints:
+      - Compute the first five or six terms and look at the numbers you get.
+      - Guess a closed form for a_n from the pattern, then prove it by induction on n.
+      - The closed form is a_n = n^3, because (n+1)^3 = n^3 + 3n^2 + 3n + 1 gives the inductive step. Evaluate it
+        at n = 20.
+  - id: own-induction-minimal-counterexample-02
+    source: own
+    label: Remainder of a factorial-weighted sum
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '799'
+    tracks: [number-theory]
+    level: 1
+    rating: 1190
+    techniques: [induction-minimal-counterexample]
+    statement: Let S = 1*1! + 2*2! + 3*3! + ... + 12*12!. Find the remainder when S is divided by 1000.
+    hints:
+      - Evaluate the partial sums for n = 1, 2, 3, 4 and compare each with a nearby factorial.
+      - Conjecture a closed form for the sum of k*k! up to n and prove it by induction on n.
+      - The sum up to n equals (n+1)! - 1, since (n+1)*(n+1)! = (n+2)! - (n+1)!. So S = 13! - 1; reduce that modulo
+        1000.
+  - id: own-induction-minimal-counterexample-03
+    source: own
+    label: A telescoping product of squares
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '301'
+    tracks: [algebra]
+    level: 1
+    rating: 1260
+    techniques: [induction-minimal-counterexample]
+    statement: Let P = (1 - 1/2^2)(1 - 1/3^2)(1 - 1/4^2) ... (1 - 1/100^2). Write P = m/n in lowest terms with m
+      and n positive integers. Find m + n.
+    hints:
+      - Multiply out the first few partial products and write each as a single reduced fraction.
+      - Spot the pattern in those fractions and prove it by induction on the number of factors.
+      - The product of the factors for k = 2 to n equals (n+1)/(2n); the inductive step multiplies by 1 - 1/(n+1)^2
+        = n(n+2)/(n+1)^2. Take n = 100 to get 101/200.
+  - id: own-induction-minimal-counterexample-04
+    source: own
+    label: A squaring recurrence and its last digits
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '297'
+    tracks: [number-theory]
+    level: 2
+    rating: 1390
+    techniques: [induction-minimal-counterexample]
+    statement: A sequence has x_1 = 3 and x_(n+1) = x_n^2 - 2*x_n + 2 for n >= 1. Find the last three digits of
+      x_6.
+    hints:
+      - Compute x_2, x_3, x_4 and subtract 1 from each; look at the results.
+      - Conjecture that x_n - 1 is a power of 2 with a doubling exponent, and prove it by induction.
+      - Since x_(n+1) - 1 = (x_n - 1)^2, we get x_n = 1 + 2^(2^(n-1)). So x_6 = 1 + 2^32 = 4294967297; read off
+        the last three digits.
+  - id: own-induction-minimal-counterexample-05
+    source: own
+    label: Fewest Fibonacci numbers for a sum
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '7'
+    tracks: [combinatorics]
+    level: 2
+    rating: 1520
+    techniques: [induction-minimal-counterexample]
+    statement: Every positive integer can be written as a sum of distinct terms of 1, 2, 3, 5, 8, 13, ... (each
+      Fibonacci number used at most once). For each n from 1 to 1000 let f(n) be the fewest terms needed. Find the
+      largest value of f(n) over 1 <= n <= 1000.
+    hints:
+      - Try writing small numbers greedily with the largest Fibonacci number that fits, and see how many terms you
+        use.
+      - Prove by strong induction (or a smallest counterexample) that you can always take the largest Fibonacci
+        number F <= n and never need two consecutive Fibonacci numbers.
+      - That gives a representation with no two consecutive Fibonacci numbers. Eight such terms sum to at least
+        1+3+8+21+55+144+377+987 = 1596 > 1000, while seven are possible, for example 1+3+8+21+55+144+377 = 609.
+  - id: own-descent-01
+    source: own
+    label: Pairs with a sum of squares divisible by 343
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '400'
+    tracks: [number-theory]
+    level: 1
+    rating: 1130
+    techniques: [descent]
+    statement: How many ordered pairs (x, y) of integers with 1 <= x, y <= 1000 have x^2 + y^2 divisible by 7^3
+      = 343?
+    hints:
+      - Look at what x^2 + y^2 divisible by 7 forces on x and y.
+      - Show both x and y must be multiples of 7, divide them out, and repeat the argument on the smaller pair (infinite
+        descent in the power of 7).
+      - Divisibility by 343 forces 7 | x and 7 | y, then x = 7a, y = 7b with 7 | a^2 + b^2, so 7 | a and 7 | b.
+        Hence x and y are multiples of 49; count such pairs.
+  - id: own-descent-02
+    source: own
+    label: Pairs with a sum of squares divisible by 81
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '12321'
+    tracks: [number-theory]
+    level: 1
+    rating: 1240
+    techniques: [descent]
+    statement: How many ordered pairs (x, y) of integers with 1 <= x, y <= 1000 have x^2 + y^2 divisible by 81?
+    hints:
+      - Check which residues x^2 + y^2 can take modulo 3 when it is a multiple of 3.
+      - If 3 divides x^2 + y^2 then 3 divides both x and y; write x = 3a, y = 3b and descend to a smaller pair.
+      - From 81 | 9(a^2 + b^2) we get 9 | a^2 + b^2, so 3 | a and 3 | b. Thus x and y are exactly the multiples
+        of 9 in range; there are 111 of them.
+  - id: own-descent-03
+    source: own
+    label: Which n make x^2 + y^2 = n z^2 solvable
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '27'
+    tracks: [number-theory]
+    level: 2
+    rating: 1350
+    techniques: [descent]
+    statement: For how many integers n with 1 <= n <= 60 does the equation x^2 + y^2 = n*z^2 have a solution in
+      integers x, y, z that are not all zero?
+    hints:
+      - Try z = 1 first, then think about which primes make a solution impossible.
+      - If a prime p = 3 (mod 4) divides x^2 + y^2 then p divides x and y; use descent on a minimal solution to
+        see what this says about the power of p in n.
+      - A solution exists exactly when every prime p = 3 (mod 4) divides n to an even power, which is the same as
+        n being a sum of two squares. Count those n up to 60.
+  - id: own-descent-04
+    source: own
+    label: Pairs where ab+1 divides a^2+b^2
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '21'
+    tracks: [number-theory]
+    level: 2
+    rating: 1450
+    techniques: [descent]
+    statement: Find the number of ordered pairs (a, b) of positive integers with a, b <= 500 such that ab + 1 divides
+      a^2 + b^2.
+    hints:
+      - Set (a^2 + b^2)/(ab + 1) = k and think of the equation as a quadratic in a with b fixed.
+      - 'Use Vieta jumping: from a solution (a, b) with a <= b, the other root is b'' = k*a - b (also (a^2 - k)/b),
+        which gives a smaller solution, and descent ends with a zero coordinate.'
+      - The descent forces k = m^2 and every solution to arise from (0, m) by repeating (a, b) -> (b, m^2*b - a).
+        Generate these chains for each m and count the pairs with both entries between 1 and 500.
+  - id: own-descent-05
+    source: own
+    label: Counting small Markov triples
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '13'
+    tracks: [number-theory]
+    level: 2
+    rating: 1560
+    techniques: [descent]
+    statement: Find the number of triples (a, b, c) of positive integers with a <= b <= c <= 1000 and a^2 + b^2
+      + c^2 = 3abc.
+    hints:
+      - Check a few small solutions such as (1, 1, 1) and (1, 1, 2), and see how one solution can produce another.
+      - Treat the equation as a quadratic in the largest variable c; its other root is 3ab - c. Descent from any
+        solution shrinks it until (1, 1, 1).
+      - So every solution comes from (1, 1, 1) by replacing one entry x by 3yz - x and sorting. Generate all such
+        triples with largest entry at most 1000 and count them.
+  - id: own-working-backward-01
+    source: own
+    label: Undoing five doubling steps
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '60'
+    tracks: [algebra]
+    level: 1
+    rating: 1110
+    techniques: [working-backward]
+    statement: A machine takes a number x and replaces it by 2x + 3. Starting from some positive integer, it is
+      run five times in a row and the final output is 2013. What was the starting number?
+    hints:
+      - You know the end of the process, so consider what the number was just before the last run.
+      - 'Work backward: each step is undone by subtracting 3 and then halving.'
+      - 'Undo five times starting from 2013: 1005, 501, 249, 123, 60. The start is the last value.'
+  - id: own-working-backward-02
+    source: own
+    label: A frog that adds two or doubles
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '99'
+    tracks: [combinatorics]
+    level: 1
+    rating: 1200
+    techniques: [working-backward]
+    statement: A frog sits at 1 on the number line. Each jump takes it from n either to n + 2 or to 2n. How many
+      different sequences of jumps take the frog from 1 to exactly 40?
+    hints:
+      - Think about which positions the frog could have been at just before reaching a given number.
+      - 'Let w(m) be the number of ways to reach m, and work backward: w(m) = w(m-2) plus w(m/2) when m is even.'
+      - Build the table w(1) = 1, w(2) = 1, w(3) = 1, w(4) = 2, ... up to w(40) using that recurrence, adding w(m/2)
+        only for even m.
+  - id: own-working-backward-03
+    source: own
+    label: Three friends and the money-doubling rounds
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '65'
+    tracks: [algebra]
+    level: 1
+    rating: 1260
+    techniques: [working-backward]
+    statement: Ann, Ben and Cal have 120 dollars in total. First Ann gives Ben and Cal each as much money as that
+      person currently has. Then Ben does the same for Ann and Cal, and then Cal does the same for Ann and Ben.
+      After these three rounds each of them has 40 dollars. How many dollars did Ann have at the start?
+    hints:
+      - You know the final amounts, so think about the situation just before the last round.
+      - 'Work backward one round at a time: the people who received money had exactly half as much before, and the
+        giver had that much more.'
+      - 'Undo Cal''s round: (20, 20, 80). Undo Ben''s: (10, 70, 40). Undo Ann''s round to get the starting amounts
+        and read Ann''s.'
+  - id: own-working-backward-04
+    source: own
+    label: Stone game with take 1, 4 or 6
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '40'
+    tracks: [combinatorics]
+    level: 2
+    rating: 1380
+    techniques: [working-backward]
+    statement: Two players alternately remove 1, 4 or 6 stones from a pile, and whoever takes the last stone wins.
+      For how many pile sizes n with 1 <= n <= 100 does the second player win with best play?
+    hints:
+      - Decide first what pile sizes are immediately lost for the player to move.
+      - 'Work backward from the end: a size is losing exactly when every move leads to a winning size for the opponent,
+        and winning when some move reaches a losing size.'
+      - Classify n = 0, 1, 2, ... in order. Losing sizes are 0, 2, 5, 7, 10, 12, ... and the pattern repeats with
+        period 5. Count the losing sizes from 1 to 100.
+  - id: own-working-backward-05
+    source: own
+    label: Numbers a machine can reach from 1
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '66'
+    tracks: [number-theory]
+    level: 2
+    rating: 1510
+    techniques: [working-backward]
+    statement: A machine starts with 1 and may repeatedly replace x by 2x + 1 or by 3x. How many integers from 1
+      to 500 can be obtained at some point (counting the starting 1)?
+    hints:
+      - Ask how a given number could have been produced in the last step.
+      - 'Work backward: n is reachable exactly when n = 1, or n is odd and (n-1)/2 is reachable, or 3 divides n
+        and n/3 is reachable.'
+      - Decide reachability for n = 1, 2, 3, ... in increasing order using that rule and count those up to 500;
+        since an answer is reachable only through smaller values, one table does it.
+  - id: own-graph-encoding-01
+    source: own
+    label: A tree with high degree vertices
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '18'
+    tracks: [combinatorics]
+    level: 1
+    rating: 1180
+    techniques: [graph-encoding]
+    statement: A tree has 5 vertices of degree 3, 2 vertices of degree 4, and all its other vertices have degree
+      1. How many vertices does the tree have?
+    hints:
+      - Count the sum of all degrees in two ways.
+      - 'Model it as a graph: a tree with V vertices has V - 1 edges, and the degrees add to twice the edge count.'
+      - 'With L leaves: 5*3 + 2*4 + L = 2(7 + L - 1). Solve for L, then add the 7 other vertices.'
+  - id: own-graph-encoding-02
+    source: own
+    label: Most groups with at least six friends each
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '14'
+    tracks: [combinatorics]
+    level: 1
+    rating: 1230
+    techniques: [graph-encoding]
+    statement: In a town of 100 people, friendship is mutual and every person has at least 6 friends. Say two people
+      are in the same circle if a chain of friends links them. What is the largest possible number of circles?
+    hints:
+      - Think of people as points and friendships as lines, and ask how small one circle can be.
+      - In the graph, a connected piece containing a vertex of degree at least 6 needs at least 7 vertices.
+      - So at most floor(100/7) pieces fit; show that this many is achievable by making 13 groups of 7 and one group
+        of 9 where everyone is friends with everyone in the group.
+  - id: own-graph-encoding-03
+    source: own
+    label: A polyhedron with triangles and squares
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '8'
+    tracks: [geometry]
+    level: 1
+    rating: 1280
+    techniques: [graph-encoding]
+    statement: A convex polyhedron has 14 faces, each a triangle or a square, and exactly 4 faces meet at every
+      vertex. How many of its faces are triangles?
+    hints:
+      - Count edges by adding up the sides of the faces, and also by adding up the edges at the vertices.
+      - Treat the polyhedron as a planar graph with V vertices and E edges and use V - E + F = 2 together with 4V
+        = 2E.
+      - With F = 14 and E = 2V, Euler gives V = 12 and E = 24. If t triangles and s squares, then t + s = 14 and
+        3t + 4s = 48; solve for t.
+  - id: own-graph-encoding-04
+    source: own
+    label: Edges that force a connected network
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '56'
+    tracks: [combinatorics]
+    level: 2
+    rating: 1340
+    techniques: [graph-encoding]
+    statement: A network has 12 computers, and some pairs of computers are joined by a direct cable (at most one
+      cable per pair). What is the smallest number m such that every possible network with at least m cables must
+      be connected, meaning any two computers are linked by a chain of cables?
+    hints:
+      - Find the largest number of cables a disconnected network can have.
+      - In graph terms, a disconnected graph splits into two parts with k and 12 - k vertices, with every possible
+        edge inside each part.
+      - The maximum of C(k,2) + C(12-k,2) occurs at k = 1 and equals C(11,2) = 55, so one more cable forces connectivity;
+        give that number.
+  - id: own-graph-encoding-05
+    source: own
+    label: Drawing a complete two-colour network in few strokes
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '6'
+    tracks: [combinatorics]
+    level: 2
+    rating: 1450
+    techniques: [graph-encoding]
+    statement: There are 5 red points and 7 blue points, and every red point is joined to every blue point by a
+      straight segment (35 segments in all, no others). A pen draws all the segments without ever drawing a segment
+      twice, and without lifting the pen during a stroke. What is the fewest number of strokes needed?
+    hints:
+      - Count how many segments meet at each point.
+      - 'Model as a graph: a trail through a point uses its segments in pairs, so a point with an odd number of
+        segments must be the start or end of some stroke.'
+      - 'All 12 points have odd degree (7 or 5), so each stroke accounts for at most 2 of them: at least 6 strokes.
+        Adding 6 imaginary segments pairing the points gives an Euler circuit that splits into 6 strokes.'
+  - id: own-graph-encoding-06
+    source: own
+    label: Acquaintances without a mutual trio
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '20'
+    tracks: [combinatorics]
+    level: 2
+    rating: 1560
+    techniques: [graph-encoding]
+    statement: At a gathering of 9 people, no three of them are all acquainted with one another. What is the largest
+      possible number of acquainted pairs?
+    hints:
+      - Look at a person with the most acquaintances and at who their acquaintances know.
+      - 'Encode people as vertices: if v has maximum degree d, its d neighbours are pairwise non-adjacent, so every
+        edge touches the other 9 - d vertices.'
+      - Summing degrees over the 9 - d vertices outside the neighbourhood gives at most d(9 - d) edges. This is
+        largest at d = 4 or 5, giving at most 20, and K_{4,5} achieves it.
+  - id: own-am-gm-01
+    source: own
+    label: Minimum of a linear form on a hyperbola
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '72'
+    tracks: [algebra]
+    level: 1
+    rating: 1150
+    techniques: [am-gm]
+    statement: Positive reals x and y satisfy xy = 36. Find the minimum value of 4x + 9y.
+    hints:
+      - The product of x and y is fixed, and you are bounding a sum of two positive terms. Look at the product of
+        the two terms 4x and 9y.
+      - Use AM-GM on the two positive numbers 4x and 9y, so that their product is a constant.
+      - AM-GM gives 4x + 9y >= 2 sqrt(36xy). Substitute xy = 36 and check that equality 4x = 9y is reachable.
+  - id: own-am-gm-02
+    source: own
+    label: Splitting a term to balance degrees
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '12'
+    tracks: [algebra]
+    level: 1
+    rating: 1240
+    techniques: [am-gm]
+    statement: For x > 0, find the minimum value of x^2 + 16/x.
+    hints:
+      - The two terms have different powers of x, so a direct two-term bound leaves a leftover x. Ask how to cut
+        the second term so the powers cancel.
+      - Split 16/x into 8/x + 8/x and apply three-term AM-GM to x^2, 8/x, 8/x.
+      - The product x^2 * (8/x) * (8/x) = 64 is constant, so the sum is at least 3 times the cube root of 64. Check
+        that equality x^2 = 8/x occurs at a positive x.
+  - id: own-am-gm-03
+    source: own
+    label: Weighted maximum with a fixed sum
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '3456'
+    tracks: [algebra]
+    level: 2
+    rating: 1400
+    techniques: [am-gm]
+    statement: Positive reals x and y satisfy x + y = 10. Find the maximum value of x^2 * y^3.
+    hints:
+      - The sum is fixed and you want to maximise a product, but the exponents are unequal. Think of how to write
+        x and y as sums of equal pieces.
+      - Write x = x/2 + x/2 and y = y/3 + y/3 + y/3, then use AM-GM on these five positive pieces.
+      - The five pieces sum to 10, so their product (x/2)^2 (y/3)^3 is at most 2^5 = 32. Multiply back by 4 * 27,
+        and check that equality needs x/2 = y/3.
+  - id: own-am-gm-04
+    source: own
+    label: Product of three mixed sums
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '27'
+    tracks: [algebra]
+    level: 2
+    rating: 1520
+    techniques: [am-gm]
+    statement: Positive reals a, b, c satisfy abc = 1. Find the minimum value of (a + 2b)(b + 2c)(c + 2a).
+    hints:
+      - Each factor is a sum of positive terms, and the constraint is on a product. Look for a way to make each
+        factor produce a monomial.
+      - Write a + 2b = a + b + b and apply three-term AM-GM to each factor separately.
+      - The factors are at least 3 times the cube roots of a b^2, b c^2 and c a^2. Multiply the three bounds and
+        use abc = 1; then check equality a = b = c = 1.
+  - id: own-cauchy-schwarz-engel-01
+    source: own
+    label: Two fractions with a fixed denominator sum
+    where: content/problems/own.yaml
+    kind: answer
+    answer: 3/2
+    tracks: [algebra]
+    level: 1
+    rating: 1130
+    techniques: [cauchy-schwarz-engel]
+    statement: Positive reals x and y satisfy x + y = 6. Find the minimum value of 1/x + 4/y, written as a fraction.
+    hints:
+      - Rewrite each term as a square divided by a positive quantity, so the numerators become perfect squares.
+      - Write 1/x + 4/y as 1^2/x + 2^2/y and apply the Engel form of Cauchy-Schwarz.
+      - The bound is (1 + 2)^2 / (x + y). Substitute x + y = 6 and check that equality x:y = 1:2 is reachable.
+  - id: own-cauchy-schwarz-engel-02
+    source: own
+    label: Cyclic sum of squares over the next variable
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '12'
+    tracks: [algebra]
+    level: 1
+    rating: 1260
+    techniques: [cauchy-schwarz-engel]
+    statement: Positive reals a, b, c satisfy a + b + c = 12. Find the minimum value of a^2/b + b^2/c + c^2/a.
+    hints:
+      - Each term is already a square over a positive quantity. Compare the sum of the numerators' roots with the
+        sum of the denominators.
+      - Apply the Engel form of Cauchy-Schwarz to the three fractions a^2/b, b^2/c, c^2/a.
+      - The sum is at least (a + b + c)^2 / (b + c + a). Evaluate it, and check that a = b = c gives equality.
+  - id: own-cauchy-schwarz-engel-03
+    source: own
+    label: Weighted reciprocals under a linear constraint
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '2'
+    tracks: [algebra]
+    level: 2
+    rating: 1380
+    techniques: [cauchy-schwarz-engel]
+    statement: Positive reals x, y, z satisfy x + 2y + 3z = 18. Find the minimum value of 1/x + 2/y + 3/z.
+    hints:
+      - The weights 1, 2, 3 appear in both expressions. Try to write the second expression as fractions with square
+        numerators.
+      - Write 1/x + 2/y + 3/z as 1^2/x + 2^2/(2y) + 3^2/(3z) and apply the Engel form of Cauchy-Schwarz.
+      - That gives a lower bound (1 + 2 + 3)^2 / (x + 2y + 3z). Use the constraint, then find where equality holds
+        to confirm it is attained.
+  - id: own-cauchy-schwarz-engel-04
+    source: own
+    label: A homogeneous cyclic fraction sum
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '1'
+    tracks: [algebra]
+    level: 2
+    rating: 1560
+    techniques: [cauchy-schwarz-engel]
+    statement: Positive reals a, b, c are arbitrary. Find the minimum value of a/(b + 2c) + b/(c + 2a) + c/(a +
+      2b).
+    hints:
+      - Multiply the numerator and denominator of each term by the numerator's variable so that every numerator
+        becomes a square.
+      - After that the sum is a^2/(ab + 2ac) + b^2/(bc + 2ba) + c^2/(ca + 2cb); use the Engel form of Cauchy-Schwarz.
+      - The total denominator is 3(ab + bc + ca). Use (a + b + c)^2 >= 3(ab + bc + ca) to finish, and check a =
+        b = c.
+  - id: own-smoothing-01
+    source: own
+    label: Largest product of integers with a given sum
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '486'
+    tracks: [algebra]
+    level: 1
+    rating: 1110
+    techniques: [smoothing]
+    statement: Positive integers (any number of them) sum to 17. What is the largest possible value of their product?
+    hints:
+      - Suppose some part is large, say at least 5. Ask whether replacing it with two smaller parts of the same
+        total can increase the product.
+      - 'Smoothing: a part 4 or more can be split without lowering the product, and a part 1 can be merged into
+        another part, so all parts end up as 2s and 3s, with at most two 2s.'
+      - Three 2s can be replaced by two 3s, so use as many 3s as possible. Write 17 using 3s and a few 2s and multiply.
+  - id: own-smoothing-02
+    source: own
+    label: Four integers with the smallest sum of squares
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '133'
+    tracks: [algebra]
+    level: 1
+    rating: 1180
+    techniques: [smoothing]
+    statement: Four positive integers sum to 23. Find the smallest possible value of the sum of their squares.
+    hints:
+      - Consider two of the numbers whose difference is at least 2, and see what happens to the sum of their squares
+        if you move them toward each other by 1.
+      - 'Smoothing: replacing a and b (a >= b + 2) by a - 1 and b + 1 lowers a^2 + b^2 by 2(a - b - 1), so in the
+        minimum the numbers differ by at most 1.'
+      - Split 23 into four numbers differing by at most 1, then add their squares.
+  - id: own-smoothing-03
+    source: own
+    label: Smallest sum of fourth powers with a fixed sum
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '324'
+    tracks: [algebra]
+    level: 1
+    rating: 1270
+    techniques: [smoothing]
+    statement: Nonnegative reals a, b, c, d satisfy a + b + c + d = 12. Find the minimum value of a^4 + b^4 + c^4
+      + d^4.
+    hints:
+      - Compare a^4 + b^4 with the value after replacing both a and b by their average.
+      - 'Smoothing: for fixed a + b = s, the sum a^4 + b^4 is smallest when a = b, so any unequal pair can be moved
+        toward the middle.'
+      - So the minimum occurs when all four variables are equal. Substitute a = b = c = d = 3.
+  - id: own-smoothing-04
+    source: own
+    label: Best integer product, then the last three digits
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '764'
+    tracks: [algebra]
+    level: 2
+    rating: 1350
+    techniques: [smoothing]
+    statement: Positive integers (any number of them) sum to 40. Let M be the largest possible value of their product.
+      Find the remainder when M is divided by 1000.
+    hints:
+      - Study which sizes of parts can appear in a maximal product, by testing whether a part can be split or two
+        parts merged without lowering the product.
+      - Smoothing shows that every part is 2, 3 or 4 and, up to equal products, you can take all parts to be 3 except
+        possibly a 4 or a pair of 2s.
+      - Since 40 = 3 * 12 + 4, take twelve 3s and one 4 (or two 2s). Compute 3^12 * 4 and reduce modulo 1000.
+  - id: own-smoothing-05
+    source: own
+    label: Cyclic cubic with a product term
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '32'
+    tracks: [algebra]
+    level: 2
+    rating: 1500
+    techniques: [smoothing]
+    statement: Nonnegative reals a, b, c satisfy a + b + c = 6. Find the maximum value of a^2 b + b^2 c + c^2 a
+      + abc.
+    hints:
+      - The expression is cyclic, not symmetric, so look at the variable that lies between the other two in size
+        and see what happens if you push the smallest one to zero.
+      - Assume b is the middle value. Replacing (a, b, c) by (a + c, b, 0) does not decrease the expression, so
+        the maximum has a variable equal to 0.
+      - With c = 0 you need to maximise a^2 b subject to a + b = 6; do that with calculus or AM-GM.
+  - id: own-smoothing-06
+    source: own
+    label: Five distinct integers with the smallest sum of squares
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '190'
+    tracks: [algebra]
+    level: 2
+    rating: 1430
+    techniques: [smoothing]
+    statement: Five distinct positive integers sum to 30. Find the smallest possible value of the sum of their squares.
+    hints:
+      - Order the numbers and ask which gaps between neighbours can be shrunk while keeping the numbers distinct
+        and the total the same.
+      - 'Smoothing: if two neighbours differ by 2 or more, moving them toward each other lowers the sum of squares
+        and keeps them distinct, so in the minimum consecutive numbers differ by exactly 1.'
+      - Five consecutive integers with sum 30 are fixed; find them and add their squares.
+  - id: own-interpolation-01
+    source: own
+    label: Monic cubic through three values
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '99'
+    tracks: [algebra]
+    level: 1
+    rating: 1200
+    techniques: [interpolation]
+    statement: A monic cubic polynomial P satisfies P(1) = 4, P(2) = 7 and P(3) = 12. Find P(6).
+    hints:
+      - The values 4, 7, 12 look like values of a simple polynomial plus 3. Compare P with a simple quadratic at
+        x = 1, 2, 3.
+      - The values match x^2 + 3 at 1, 2, 3, so P(x) - (x^2 + 3) has roots 1, 2, 3.
+      - Since P is monic cubic, P(x) = x^2 + 3 + (x - 1)(x - 2)(x - 3). Evaluate at 6.
+  - id: own-interpolation-02
+    source: own
+    label: Reciprocal values of a quadratic
+    where: content/problems/own.yaml
+    kind: answer
+    answer: 11/6
+    tracks: [algebra]
+    level: 2
+    rating: 1450
+    techniques: [interpolation]
+    statement: A polynomial P of degree at most 2 satisfies P(k) = 1/k for k = 1, 2, 3. Find P(6), written as a
+      fraction.
+    hints:
+      - Multiply P(x) by x so that all three given values become the same number.
+      - Let Q(x) = x P(x) - 1. It is a cubic with roots 1, 2, 3, so Q(x) = c(x - 1)(x - 2)(x - 3). Use x = 0 to
+        find c.
+      - Q(0) = -1 gives c = 1/6. Then 6 P(6) - 1 = Q(6) = c * 5 * 4 * 3; solve for P(6).
+  - id: own-interpolation-03
+    source: own
+    label: Extending powers of two by a polynomial
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '31'
+    tracks: [algebra]
+    level: 1
+    rating: 1140
+    techniques: [interpolation]
+    statement: A polynomial P of degree at most 4 satisfies P(n) = 2^n for n = 0, 1, 2, 3, 4. Find P(5).
+    hints:
+      - A degree-4 polynomial is determined by five values, so P(5) is forced. Look at the differences between consecutive
+        values.
+      - 'Use finite differences: the fifth difference of a degree-4 polynomial is zero, i.e. sum of (-1)^k C(5,k)
+        P(5 - k) = 0.'
+      - That gives P(5) = 5 P(4) - 10 P(3) + 10 P(2) - 5 P(1) + P(0). Substitute the powers of 2.
+  - id: own-interpolation-04
+    source: own
+    label: A rational pattern on five points
+    where: content/problems/own.yaml
+    kind: answer
+    answer: 2/3
+    tracks: [algebra]
+    level: 2
+    rating: 1560
+    techniques: [interpolation]
+    statement: A polynomial P of degree at most 4 satisfies P(k) = k/(k + 2) for k = 0, 1, 2, 3, 4. Find P(5), written
+      as a fraction.
+    hints:
+      - 'Clear the denominator: look at the expression (x + 2) P(x) - x at the five given points.'
+      - Q(x) = (x + 2) P(x) - x has degree at most 5 and roots 0, 1, 2, 3, 4, so Q(x) = c x(x - 1)(x - 2)(x - 3)(x
+        - 4). Find c from x = -2.
+      - Q(-2) = 2 gives c = -1/360. Then 7 P(5) - 5 = Q(5) = 120 c; solve for P(5).
+  - id: own-polynomial-remainder-01
+    source: own
+    label: Coefficients forced by divisibility
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '6'
+    tracks: [algebra]
+    level: 1
+    rating: 1120
+    techniques: [polynomial-remainder]
+    statement: The polynomial x^3 + a x^2 + b x + 6 is divisible by x^2 - 1, where a and b are real numbers. Find
+      a * b.
+    hints:
+      - Divisibility by x^2 - 1 forces the polynomial to vanish at the roots of x^2 - 1.
+      - x^2 - 1 = (x - 1)(x + 1), so the remainder theorem gives P(1) = 0 and P(-1) = 0.
+      - 'These give two linear equations in a and b: 1 + a + b + 6 = 0 and -1 + a - b + 6 = 0. Solve and multiply.'
+  - id: own-polynomial-remainder-02
+    source: own
+    label: High powers modulo x^2 - 1
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '101'
+    tracks: [algebra]
+    level: 1
+    rating: 1230
+    techniques: [polynomial-remainder]
+    statement: When x^101 + 3x^50 + 7 is divided by x^2 - 1, the remainder is a x + b. Find a^2 + b^2.
+    hints:
+      - The remainder has degree less than 2, and the divisor factors into two linear terms. Evaluate the polynomial
+        at the divisor's roots.
+      - Write P(x) = (x^2 - 1) Q(x) + a x + b and substitute x = 1 and x = -1.
+      - P(1) = 11 and P(-1) = 9 give a + b = 11 and -a + b = 9. Solve and compute a^2 + b^2.
+  - id: own-polynomial-remainder-03
+    source: own
+    label: Remainder from three linear remainders
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '93'
+    tracks: [algebra]
+    level: 2
+    rating: 1330
+    techniques: [polynomial-remainder]
+    statement: A polynomial P(x) leaves remainder 3 when divided by x - 1, remainder 5 when divided by x - 2, and
+      remainder 9 when divided by x - 3. Let R(x) be the remainder when P(x) is divided by (x - 1)(x - 2)(x - 3).
+      Find R(10).
+    hints:
+      - The remainder R has degree at most 2, and P and R agree whenever x is a root of the divisor.
+      - By the remainder theorem P(1) = 3, P(2) = 5, P(3) = 9, and P(k) = R(k) at k = 1, 2, 3. So R is the quadratic
+        through these three points.
+      - Write R(x) = x^2 + p x + q from the second difference, or solve the three equations R(1) = 3, R(2) = 5,
+        R(3) = 9, then evaluate at 10.
+  - id: own-polynomial-remainder-04
+    source: own
+    label: Remainder of x^20 modulo a quadratic
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '10946'
+    tracks: [algebra]
+    level: 2
+    rating: 1480
+    techniques: [polynomial-remainder]
+    statement: When x^20 is divided by x^2 - x - 1, the remainder is a x + b. Find a + b.
+    hints:
+      - Modulo the divisor, x^2 behaves like x + 1. Track how the remainders of x^2, x^3, x^4, ... build up.
+      - 'Use x^2 = x + 1 repeatedly: if x^n leaves remainder p x + q then x^(n+1) leaves (p + q) x + p, so the coefficients
+        follow a Fibonacci-type recursion.'
+      - Compute the remainders of x^n for n up to 20 (or square repeatedly), then add the two coefficients of x^20.
+  - id: own-polynomial-remainder-05
+    source: own
+    label: A remainder fixed by a quadratic and a linear condition
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '25'
+    tracks: [algebra]
+    level: 2
+    rating: 1550
+    techniques: [polynomial-remainder]
+    statement: A polynomial P(x) leaves remainder x + 2 when divided by x^2 + 1 and remainder 7 when divided by
+      x - 1. Let R(x) be its remainder when divided by (x^2 + 1)(x - 1). Find R(3).
+    hints:
+      - R has degree at most 2, and reducing it modulo each smaller divisor must reproduce the given remainders.
+      - Since R leaves remainder x + 2 mod x^2 + 1, write R(x) = x + 2 + c(x^2 + 1) for some constant c.
+      - R(1) = P(1) = 7 gives c. Then evaluate R(3).
+  - id: own-double-counting-01
+    source: own
+    label: Pairs with a bounded product
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '482'
+    tracks: [combinatorics]
+    level: 1
+    rating: 1180
+    techniques: [double-counting]
+    statement: How many ordered pairs (a, b) of positive integers satisfy a*b <= 100?
+    hints:
+      - Fix one of the two numbers and ask how many choices the other has.
+      - Count the pairs by first choosing a, then add up over all a; each count is a floor of 100 divided by something.
+      - For each a the number of valid b is floor(100/a). Sum floor(100/a) for a = 1 to 100, grouping equal values
+        of the floor (for a >= 11 the value only takes a few repeated values).
+  - id: own-double-counting-02
+    source: own
+    label: Total size of the smaller set
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '5103'
+    tracks: [combinatorics]
+    level: 2
+    rating: 1450
+    techniques: [double-counting]
+    statement: Over all ordered pairs (A, B) of subsets of {1, 2, ..., 7} with A a subset of B, what is the sum
+      of |A| over all such pairs?
+    hints:
+      - Instead of summing sizes pair by pair, ask how often one fixed number lies in A.
+      - 'Count the pairs (x, (A,B)) with x in A in two ways: sum of |A| over the pairs, or, for each x, the number
+        of pairs whose A contains x.'
+      - For a fixed x, x in A forces x in B, and each of the other 6 numbers independently has 3 options (in neither,
+        only in B, in both). So each x is counted 3^6 times; multiply by 7.
+  - id: own-bijections-01
+    source: own
+    label: Subsets with no neighbours
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '4368'
+    tracks: [combinatorics]
+    level: 1
+    rating: 1200
+    techniques: [bijections]
+    statement: How many 5-element subsets of {1, 2, ..., 20} contain no two consecutive integers?
+    hints:
+      - Write a chosen subset in increasing order and look at the gaps between consecutive elements.
+      - 'Shrink each gap by one: this gives a reversible map from these subsets to a simpler family of subsets.'
+      - Map a1 < a2 < ... < a5 to a1, a2 - 1, a3 - 2, a4 - 3, a5 - 4. This is a bijection onto all 5-element subsets
+        of {1, ..., 16}, so count those.
+  - id: own-bijections-02
+    source: own
+    label: Three distinct parts
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '61'
+    tracks: [combinatorics]
+    level: 1
+    rating: 1260
+    techniques: [bijections]
+    statement: How many triples (a, b, c) of positive integers with a < b < c satisfy a + b + c = 30?
+    hints:
+      - Compare this with the number of ways to split 30 into three positive parts with no order imposed.
+      - Subtract 0, 1, 2 from the sorted triple to turn the strict inequalities into weak ones, then pass to partitions
+        into at most three parts.
+      - The map (a, b, c) to (a, b - 1, c - 2) is a bijection onto weakly increasing triples of positive integers
+        with sum 27. Count those by the smallest entry.
+  - id: own-bijections-03
+    source: own
+    label: Paths that stay away from a line
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '1430'
+    tracks: [combinatorics]
+    level: 2
+    rating: 1520
+    techniques: [bijections]
+    statement: A lattice path goes from (0,0) to (7,7) using unit steps right or up. How many such paths never touch
+      the line y = x + 2?
+    hints:
+      - Look at the first moment a bad path touches the line y = x + 2, and what you can do to the rest of the path
+        from there.
+      - Reflect the remainder of the path in that line; this pairs the bad paths with all paths to a different endpoint.
+      - Reflecting the end (7,7) in y = x + 2 gives (5,9). Bad paths are in bijection with all paths from (0,0)
+        to (5,9), so the answer is C(14,7) - C(14,5).
+  - id: own-inclusion-exclusion-01
+    source: own
+    label: Coprime to three small primes
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '138'
+    tracks: [combinatorics]
+    level: 1
+    rating: 1150
+    techniques: [inclusion-exclusion]
+    statement: How many integers from 1 to 300 are divisible by none of 3, 5 and 7?
+    hints:
+      - It is easier to count the integers that are divisible by at least one of the numbers.
+      - Use the sizes of the sets of multiples of 3, of 5, of 7, then correct for overlaps such as multiples of
+        15.
+      - Count 100 + 60 + 42, subtract 20 + 14 + 8 for the pairwise overlaps, add back 2 for multiples of 105, and
+        subtract the total from 300.
+  - id: own-inclusion-exclusion-02
+    source: own
+    label: Strings using all three letters
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '150'
+    tracks: [combinatorics]
+    level: 1
+    rating: 1240
+    techniques: [inclusion-exclusion]
+    statement: How many strings of length 5 over the alphabet {A, B, C} contain all three letters at least once?
+    hints:
+      - Count the strings that miss at least one letter instead.
+      - The strings missing a given letter, or a given pair of letters, are easy to count; combine the cases with
+        alternating signs.
+      - Compute 3^5 - 3*2^5 + 3*1^5 (the all-three-missing term is 0).
+  - id: own-inclusion-exclusion-03
+    source: own
+    label: No consecutive neighbours in a permutation
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '16687'
+    tracks: [combinatorics]
+    level: 2
+    rating: 1500
+    techniques: [inclusion-exclusion]
+    statement: How many permutations of 1, 2, ..., 8, written as a sequence, have no position where a number k is
+      immediately followed by k + 1?
+    hints:
+      - Think of the 7 forbidden adjacencies 1 then 2, 2 then 3, ..., 7 then 8, and count permutations containing
+        a chosen set of them.
+      - If j specified adjacencies are forced, glue the numbers into blocks; count the arrangements of the blocks.
+      - Forcing j of the 7 adjacencies leaves (8 - j)! arrangements, so the answer is the sum over j = 0 to 7 of
+        (-1)^j * C(7, j) * (8 - j)!.
+  - id: own-inclusion-exclusion-04
+    source: own
+    label: Bounded sum of four numbers
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '161'
+    tracks: [combinatorics]
+    level: 2
+    rating: 1410
+    techniques: [inclusion-exclusion]
+    statement: How many ordered quadruples (x1, x2, x3, x4) of integers with 0 <= xi <= 7 satisfy x1 + x2 + x3 +
+      x4 = 20?
+    hints:
+      - First ignore the upper bound 7 and count solutions with all xi >= 0.
+      - Count the solutions in which a chosen set of variables is at least 8, by shifting those variables down by
+        8, and alternate signs.
+      - The answer is C(23,3) - 4*C(15,3) + 6*C(7,3), since three variables being >= 8 would need a sum of at least
+        24.
+  - id: own-generating-functions-01
+    source: own
+    label: Four dice summing to 14
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '146'
+    tracks: [combinatorics]
+    level: 1
+    rating: 1130
+    techniques: [generating-functions]
+    statement: Four fair six-sided dice are rolled. In how many of the 6^4 outcomes (ordered) is the sum of the
+      four numbers equal to 14?
+    hints:
+      - Each die contributes a factor to a product of polynomials; the sum is read off from one coefficient.
+      - Use (x + x^2 + ... + x^6)^4 and find the coefficient of x^14, which is the coefficient of x^10 in ((1 -
+        x^6)/(1 - x))^4.
+      - Expand (1 - x^6)^4 = 1 - 4x^6 + ... and multiply by the series for (1 - x)^(-4); the coefficient is C(13,3)
+        - 4*C(7,3).
+  - id: own-generating-functions-02
+    source: own
+    label: Splitting 16 into distinct parts
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '32'
+    tracks: [combinatorics]
+    level: 1
+    rating: 1280
+    techniques: [generating-functions]
+    statement: In how many ways can 16 be written as a sum of distinct positive integers, where the order of the
+      summands does not matter?
+    hints:
+      - Each integer k is either used once or not at all.
+      - Encode the choices as the product of (1 + x^k) over k = 1, 2, 3, ..., and look for the coefficient of x^16.
+      - Expand the product only up to x^16 term by term, multiplying in the factors (1 + x), (1 + x^2), ..., (1
+        + x^16) and tracking coefficients; the coefficient of x^16 is the answer.
+  - id: own-generating-functions-03
+    source: own
+    label: Compositions with three part sizes
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '714'
+    tracks: [combinatorics]
+    level: 2
+    rating: 1380
+    techniques: [generating-functions]
+    statement: In how many ways can 15 be written as an ordered sum of terms, each equal to 1, 3 or 4? Different
+      orders count as different ways.
+    hints:
+      - Look at the first term of the sum and what is left afterwards.
+      - Let a_n be the count for n; the first term gives a recurrence, which becomes an equation for the series
+        sum a_n x^n.
+      - The series is 1/(1 - x - x^3 - x^4), so a_n = a_(n-1) + a_(n-3) + a_(n-4) with a_0 = 1 and a_n = 0 for n
+        < 0. Compute up to a_15.
+  - id: own-generating-functions-04
+    source: own
+    label: Digit strings with a given sum
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '55252'
+    tracks: [combinatorics]
+    level: 2
+    rating: 1470
+    techniques: [generating-functions]
+    statement: How many strings of 6 digits (each digit from 0 to 9, leading zeros allowed) have digit sum 27?
+    hints:
+      - One digit contributes anything from 0 to 9, and the total is read off as one coefficient.
+      - The count is the coefficient of x^27 in (1 + x + ... + x^9)^6 = ((1 - x^10)/(1 - x))^6.
+      - 'Use symmetry or expand: coefficient of x^27 is C(32,5) - 6*C(22,5) + 15*C(12,5) - 20*C(2,5), and the last
+        term is 0.'
+  - id: own-generating-functions-05
+    source: own
+    label: Fruit basket with restrictions
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '17'
+    tracks: [combinatorics]
+    level: 2
+    rating: 1560
+    techniques: [generating-functions]
+    statement: A basket holds exactly 12 pieces of fruit, all apples, bananas, oranges and pears, where fruits of
+      the same type are identical. There are at most 3 apples, an even number of bananas, a number of oranges divisible
+      by 3, and at most 1 pear. How many different baskets are possible?
+    hints:
+      - Each fruit type has its own allowed counts; the allowed counts for each type can be written as a polynomial
+        or series.
+      - Multiply the four series (1 + x + x^2 + x^3), 1/(1 - x^2), 1/(1 - x^3), (1 + x) and find the coefficient
+        of x^12.
+      - Simplify the product to a rational function and expand, or multiply the first and last factors into 1 +
+        2x + 2x^2 + 2x^3 + x^4, then combine with the other two series coefficient by coefficient.
+  - id: own-linearity-of-expectation-01
+    source: own
+    label: Adjacent heads
+    where: content/problems/own.yaml
+    kind: answer
+    answer: 19/4
+    tracks: [combinatorics]
+    level: 1
+    rating: 1170
+    techniques: [linearity-of-expectation]
+    statement: A fair coin is flipped 20 times. Let X be the number of positions i from 1 to 19 where flip i and
+      flip i + 1 are both heads. Find the expected value of X, written as a fraction.
+    hints:
+      - Break X into 19 small pieces, one for each pair of neighbouring flips.
+      - Define an indicator variable for each pair; the expected value of an indicator is a probability.
+      - Each pair is HH with probability 1/4, and expectations add even though neighbouring pairs overlap. Multiply
+        by 19.
+  - id: own-linearity-of-expectation-02
+    source: own
+    label: Adjacent S in a word
+    where: content/problems/own.yaml
+    kind: answer
+    answer: 12/11
+    tracks: [combinatorics]
+    level: 1
+    rating: 1260
+    techniques: [linearity-of-expectation]
+    statement: The 11 letters of MISSISSIPPI are arranged in a uniformly random order (all distinct arrangements
+      equally likely). What is the expected number of positions where two adjacent letters are both S? Give the
+      answer as a fraction.
+    hints:
+      - Count the adjacent places and look at one place at a time.
+      - Use one indicator per pair of adjacent positions; its expectation is the chance both letters are S.
+      - Positions are equivalent to a random order of the 11 letters, so P(both S) = (4/11)*(3/10). Multiply by
+        the 10 adjacent pairs.
+  - id: own-linearity-of-expectation-03
+    source: own
+    label: Record highs in a shuffle
+    where: content/problems/own.yaml
+    kind: answer
+    answer: 49/20
+    tracks: [combinatorics]
+    level: 2
+    rating: 1390
+    techniques: [linearity-of-expectation]
+    statement: The numbers 1, 2, ..., 6 are arranged in a uniformly random order. Call a number a record if it is
+      larger than every number before it (the first number is always a record). What is the expected number of records?
+      Give a fraction in lowest terms.
+    hints:
+      - Decide for each position whether it is a record and consider the chance of that for one position at a time.
+      - 'For position k, only the relative order of the first k numbers matters: the k-th is a record exactly when
+        it is the largest of the first k.'
+      - Each position k is a record with probability 1/k, so the expected number is 1 + 1/2 + 1/3 + 1/4 + 1/5 +
+        1/6.
+  - id: own-linearity-of-expectation-04
+    source: own
+    label: Pairs with sum divisible by 3
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '2'
+    tracks: [combinatorics]
+    level: 2
+    rating: 1490
+    techniques: [linearity-of-expectation]
+    statement: Four distinct numbers are chosen uniformly at random from {1, 2, ..., 12}. Among the 6 pairs of chosen
+      numbers, what is the expected number of pairs whose sum is divisible by 3?
+    hints:
+      - Treat each of the 6 pairs of chosen numbers separately and ask about one pair.
+      - By symmetry every pair of chosen numbers looks like a uniformly random 2-element subset of {1, ..., 12};
+        so you only need that one probability.
+      - 'Count 2-subsets of {1, ..., 12} with sum divisible by 3: 4*4 mixed pairs of residues 1 and 2, plus C(4,2)
+        pairs of residue 0, which is 22 out of 66, so the probability is 1/3. Multiply by 6.'
+  - id: own-linearity-of-expectation-05
+    source: own
+    label: Empty restaurants
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '143661'
+    tracks: [combinatorics]
+    level: 1
+    rating: 1270
+    techniques: [linearity-of-expectation]
+    statement: Each of 8 people independently chooses one of 5 restaurants uniformly at random. The expected number
+      of restaurants that nobody chooses equals m/n in lowest terms. Find m + n.
+    hints:
+      - Instead of looking at the people, look at the restaurants one by one.
+      - Define an indicator for each restaurant being empty; the indicators are not independent but you do not need
+        that.
+      - A given restaurant is empty with probability (4/5)^8, so the expectation is 5*(4/5)^8 = 65536/78125. Add
+        numerator and denominator.
+  - id: own-roots-of-unity-01
+    source: own
+    label: Subset sums divisible by 5
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '208'
+    tracks: [combinatorics]
+    level: 1
+    rating: 1260
+    techniques: [roots-of-unity]
+    statement: How many subsets of {1, 2, ..., 10}, including the empty set, have a sum of elements divisible by
+      5?
+    hints:
+      - Encode each subset by the product of (1 + x^k) over k = 1 to 10 and think about which exponents are multiples
+        of 5.
+      - To keep only exponents divisible by 5, average the polynomial over the fifth roots of unity.
+      - At x = 1 the value is 1024; at each primitive fifth root w the product equals 4, since the numbers 1..10
+        cover each residue twice and the product of (1 + w^j) for j = 0..4 is 2. The count is (1024 + 4*4)/5.
+  - id: own-roots-of-unity-02
+    source: own
+    label: Subset sums divisible by 7
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '586'
+    tracks: [combinatorics]
+    level: 2
+    rating: 1500
+    techniques: [roots-of-unity]
+    statement: How many subsets of {1, 2, ..., 12}, including the empty set, have a sum of elements divisible by
+      7?
+    hints:
+      - 'Look at the elements modulo 7: they do not form complete cycles, which is where the care is needed.'
+      - Filter the generating polynomial product of (1 + x^k) for k = 1 to 12 with the seventh roots of unity w.
+      - For a primitive seventh root w, the factors for k = 1..7 multiply to 2 (they are 1 + w^j over a full cycle,
+        using the product of x - w^j equal to x^7 - 1 at x = -1). The factors k = 8..12 reduce to (1 + w)...(1 +
+        w^5), so P(w) = 2/(1 + w^6); sum P over the six primitive roots and add P(1) = 4096, then divide by 7.
+  - id: own-complex-numbers-in-geometry-01
+    source: own
+    label: Square from a vertex and its centre
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '18'
+    tracks: [geometry]
+    level: 1
+    rating: 1150
+    techniques: [complex-numbers-in-geometry]
+    statement: Square ABCD has its vertices labelled counterclockwise, with A = (1, 1) and centre M = (4, 5). Find
+      the sum of the four coordinates of B and D together.
+    hints:
+      - Look at the vector from the centre M to the vertex A, and where the other vertices sit relative to M.
+      - 'Treat points as complex numbers: turning a vertex about the centre by 90 degrees is multiplication of (A
+        - M) by i.'
+      - B = M + i(A - M) and D = M - i(A - M); work out both points and add their coordinates.
+  - id: own-complex-numbers-in-geometry-02
+    source: own
+    label: Rotating a point a quarter turn
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '61'
+    tracks: [geometry]
+    level: 1
+    rating: 1230
+    techniques: [complex-numbers-in-geometry]
+    statement: In the plane, B is the image of A = (6, 9) after a rotation by 90 degrees counterclockwise about
+      P = (2, 1). If O is the origin, find OB^2.
+    hints:
+      - Describe A relative to P, as the displacement from P to A.
+      - Write the displacement as a complex number; a counterclockwise quarter turn about P multiplies it by i.
+      - B = P + i(A - P) with A - P = 4 + 8i. Compute B and then its squared distance from the origin.
+  - id: own-complex-numbers-in-geometry-03
+    source: own
+    label: Centres of outward squares
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '68'
+    tracks: [geometry]
+    level: 2
+    rating: 1450
+    techniques: [complex-numbers-in-geometry]
+    statement: Convex quadrilateral ABCD has A = (0, 0), B = (4, 0), C = (5, 3) and D = (1, 5). On each side a square
+      is erected outward, and its centre is P on AB, Q on BC, R on CD and S on DA. Find PR^2.
+    hints:
+      - For each side, express the centre of its square using the midpoint of the side and a half-side vector turned
+        a quarter turn.
+      - 'Use complex numbers: with the quadrilateral counterclockwise, the outward centre on side UV is (U+V)/2
+        - i(V-U)/2.'
+      - Compute P and R as complex numbers from these formulas, then take |R - P|^2.
+  - id: own-complex-numbers-in-geometry-04
+    source: own
+    label: Two Napoleon triangles
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '113'
+    tracks: [geometry]
+    level: 2
+    rating: 1540
+    techniques: [complex-numbers-in-geometry]
+    statement: Triangle ABC has side lengths 5, 6 and 7. Equilateral triangles are built on its three sides, first
+      all outward and then all inward, and in each case the three centres form a triangle with side length s (outward
+      case) and t (inward case). If s^2 + t^2 = m/n in lowest terms, find m + n.
+    hints:
+      - Compare how each centre is obtained from the vertices, and how the inward construction differs from the
+        outward one.
+      - Put the vertices as complex numbers and use a sixth root of unity as the rotation that builds each equilateral
+        triangle; the two constructions use conjugate rotations.
+      - Compute s^2 and t^2 in terms of a, b, c and the area; the area terms cancel when you add them, leaving (a^2+b^2+c^2)/3.
+  - id: own-coordinates-and-vectors-01
+    source: own
+    label: Distances from a point inside a rectangle
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '60'
+    tracks: [geometry]
+    level: 1
+    rating: 1240
+    techniques: [coordinates-and-vectors]
+    statement: Point P lies inside rectangle ABCD, with PA = 7, PB = 5 and PC = 6. Find PD^2.
+    hints:
+      - Describe where each vertex sits if you set up axes along the sides of the rectangle.
+      - Place A, B, C, D at (0,0), (w,0), (w,h), (0,h) and P at (x,y), and write each squared distance.
+      - Add PA^2 + PC^2 and PB^2 + PD^2 in coordinates; the w and h terms cancel, so PD^2 = PA^2 + PC^2 - PB^2.
+  - id: own-coordinates-and-vectors-02
+    source: own
+    label: Orthocentre to circumcentre distance
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '329'
+    tracks: [geometry]
+    level: 2
+    rating: 1480
+    techniques: [coordinates-and-vectors]
+    statement: Triangle ABC has AB = 13, BC = 14 and CA = 15. Let O be its circumcentre and H its orthocentre. If
+      OH^2 = m/n in lowest terms, find m + n.
+    hints:
+      - This triangle has a nice height onto the longest convenient side, so its vertices can have integer coordinates.
+      - Put B = (0,0), C = (14,0), A = (5,12) and find O and H as intersections of perpendicular bisectors and altitudes.
+      - H has x-coordinate 5 and lies on the altitude from B perpendicular to AC; O = (7, y) is equidistant from
+        B and A. Find both points, then compute |OH|^2.
+  - id: own-symmetry-and-transformations-01
+    source: own
+    label: Shortest broken path
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '13'
+    tracks: [geometry]
+    level: 1
+    rating: 1170
+    techniques: [symmetry-and-transformations]
+    statement: Find the minimum value, over all real x, of sqrt(x^2 + 1) + sqrt((12 - x)^2 + 16).
+    hints:
+      - Read each square root as a distance from the point (x, 0) on the x-axis to a fixed point.
+      - The fixed points are (0, 1) and (12, 4), both above the x-axis; reflect one of them across the x-axis so
+        the broken path becomes a straight one.
+      - With (0, 1) replaced by (0, -1), the minimum is the straight-line distance from (0, -1) to (12, 4); compute
+        it.
+  - id: own-symmetry-and-transformations-02
+    source: own
+    label: Lattice points in a disc
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '97'
+    tracks: [geometry]
+    level: 1
+    rating: 1260
+    techniques: [symmetry-and-transformations]
+    statement: How many points (x, y) with integer coordinates satisfy x^2 + y^2 <= 30?
+    hints:
+      - The region looks the same after certain reflections of the plane, so you do not need to count it all at
+        once.
+      - 'Use the symmetry across both axes: count the points in one quarter and reassemble with the axes handled
+        separately.'
+      - Count points with x >= 1 and y >= 1 in the disc, multiply by 4, then add the points on the axes.
+  - id: own-symmetry-and-transformations-03
+    source: own
+    label: Bouncing off two axes
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '15'
+    tracks: [geometry]
+    level: 2
+    rating: 1420
+    techniques: [symmetry-and-transformations]
+    statement: A particle starts at A = (3, 4), travels in a straight segment to a point on the y-axis, then in
+      another straight segment to a point on the x-axis, then in a third straight segment to B = (9, 5). What is
+      the least possible total length of the path?
+    hints:
+      - The path touches the two axes in a fixed order; think about how each touch could be removed from the picture.
+      - Reflect A across the y-axis and B across the x-axis, so each bounce becomes part of a straight line.
+      - The path length is at least the distance from (-3, 4) to (9, -5), and that straight segment meets the axes
+        in the required order, so compute it.
+  - id: own-vieta-01
+    source: own
+    label: A product of shifted squares
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '17'
+    tracks: [algebra]
+    level: 1
+    rating: 1280
+    techniques: [vieta]
+    statement: The cubic polynomial x^3 - 4x^2 + 5x - 3 has roots a, b and c. Find (a^2 + 1)(b^2 + 1)(c^2 + 1).
+    hints:
+      - Notice that each factor a^2 + 1 can be split into smaller factors.
+      - a^2 + 1 = (a - i)(a + i), so the product is built from P(i) and P(-i) where P is the cubic, using the factored
+        form P(x) = (x-a)(x-b)(x-c).
+      - Compute P(i) = 1 + 4i, then the product equals P(i) * P(-i) = |P(i)|^2.
+  - id: own-p-adic-valuation-01
+    source: own
+    label: Powers of three in a central binomial
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '5'
+    tracks: [number-theory]
+    level: 2
+    rating: 1450
+    techniques: [p-adic-valuation]
+    statement: What is the largest integer k such that 3^k divides C(1000, 300)?
+    hints:
+      - Write C(1000,300) in terms of factorials, and ask how many times 3 divides each factorial.
+      - Use Legendre's formula for the power of 3 in n!, so the exponent in the binomial is v(1000!) - v(300!) -
+        v(700!).
+      - Compute floor(1000/3^j), floor(300/3^j) and floor(700/3^j) for j = 1 to 6, sum each, and combine.
+  - id: own-monotone-bounded-sequences-01
+    source: own
+    label: A quadratic recurrence
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '2'
+    tracks: [analysis]
+    level: 3
+    rating: 1600
+    techniques: [monotone-bounded-sequences]
+    statement: The sequence satisfies a_1 = 0 and a_(n+1) = (a_n^2 + 6)/5 for n >= 1, and it converges. Find its
+      limit.
+    hints:
+      - Compute a few terms and watch the direction they move and what number they stay under.
+      - Show by induction that the sequence is increasing and bounded above by 2, so it converges.
+      - The limit L satisfies L = (L^2 + 6)/5, so L^2 - 5L + 6 = 0; pick the root that the bound allows.
+  - id: own-monotone-bounded-sequences-02
+    source: own
+    label: A continued fraction recurrence
+    where: content/problems/own.yaml
+    kind: answer
+    answer: 2-sqrt(3)
+    tracks: [analysis]
+    level: 3
+    rating: 1635
+    techniques: [monotone-bounded-sequences]
+    statement: Let a_1 = 0 and a_(n+1) = 1/(4 - a_n) for n >= 1. The sequence converges; find its limit in exact
+      form.
+    hints:
+      - Compute a_2, a_3 and a_4 and compare with the fixed points of the rule.
+      - Show the terms are increasing and stay below 1/2, hence converge (the map is increasing, so order is preserved).
+      - The limit satisfies L(4 - L) = 1, i.e. L^2 - 4L + 1 = 0; choose the root below 1/2.
+  - id: own-monotone-bounded-sequences-03
+    source: own
+    label: A square root iteration
+    where: content/problems/own.yaml
+    kind: answer
+    answer: sqrt(7)
+    tracks: [analysis]
+    level: 3
+    rating: 1660
+    techniques: [monotone-bounded-sequences]
+    statement: Let a_1 = 3 and a_(n+1) = (a_n + 7/a_n)/2. Find lim a_n in exact form.
+    hints:
+      - Check how a_n compares to a fixed number after the first step, and whether the next term is larger or smaller.
+      - By AM-GM a_(n+1) >= sqrt(7), and then a_(n+1) <= a_n, so the sequence is decreasing and bounded below after
+        the first term.
+      - The limit L satisfies L = (L + 7/L)/2, giving L^2 = 7; L is positive.
+  - id: own-monotone-bounded-sequences-04
+    source: own
+    label: Two sequences averaging each other
+    where: content/problems/own.yaml
+    kind: answer
+    answer: 16/3
+    tracks: [analysis]
+    level: 3
+    rating: 1685
+    techniques: [monotone-bounded-sequences]
+    statement: Let a_1 = 2 and b_1 = 7, and for n >= 1 put a_(n+1) = (a_n + b_n)/2 and b_(n+1) = (a_(n+1) + b_n)/2.
+      Both sequences converge to the same limit L. Find L as a fraction.
+    hints:
+      - Compute a_2, b_2 and see how the gap between the two sequences behaves.
+      - One sequence increases and the other decreases and they squeeze each other; look for a combination a_n +
+        c*b_n whose value never changes.
+      - The quantity a_n + 2 b_n is constant, so it equals 2 + 14 = 16; at the limit 3L = 16.
+  - id: own-monotone-bounded-sequences-05
+    source: own
+    label: A square root of the previous term
+    where: content/problems/own.yaml
+    kind: answer
+    answer: (3+sqrt(5))/2
+    tracks: [analysis]
+    level: 3
+    rating: 1700
+    techniques: [monotone-bounded-sequences]
+    statement: Let a_1 = 1 and a_(n+1) = 1 + sqrt(a_n) for n >= 1. The sequence converges; find its limit in exact
+      form.
+    hints:
+      - Compute the first few terms and compare consecutive ones; find a number they never exceed.
+      - Show by induction that a_n < 3 and a_(n+1) > a_n, so the increasing bounded sequence converges.
+      - The limit L satisfies L = 1 + sqrt(L); put s = sqrt(L) so s^2 - s - 1 = 0, take the positive root, and square
+        it.
+  - id: own-mean-value-theorem-01
+    source: own
+    label: Real solutions of a cubic and exponential
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '2'
+    tracks: [analysis]
+    level: 3
+    rating: 1605
+    techniques: [mean-value-theorem]
+    statement: How many real numbers x satisfy x^3 = e^x?
+    hints:
+      - Move everything to one side and think of the difference as a function whose derivative you can analyse.
+      - 'Let g(x) = e^x - x^3 and use Rolle''s theorem: between two zeros of g lies a zero of g'', and between two
+        zeros of g'' a zero of g''''.'
+      - Count the zeros of g' and g'' to bound those of g, then use signs at a few points such as x = 0, 1, 3, 4
+        to find the exact number.
+  - id: own-mean-value-theorem-02
+    source: own
+    label: Bounds from a derivative range
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '14'
+    tracks: [analysis]
+    level: 3
+    rating: 1630
+    techniques: [mean-value-theorem]
+    statement: A differentiable function f on the real line has f(1) = 5 and 2 <= f'(x) <= 3 for all x. Find the
+      largest real number C such that f(6) + f(-1) >= C for every such function.
+    hints:
+      - Look at how far f can move over each of the intervals [-1,1] and [1,6].
+      - Apply the mean value theorem on each interval to bound the change of f by the slope bounds times the length.
+      - f(6) - f(1) >= 2*5, and f(1) - f(-1) <= 3*2; combine these to a lower bound for f(6) + f(-1), and notice
+        it can be approached.
+  - id: own-mean-value-theorem-03
+    source: own
+    label: Parameter for three real roots
+    where: content/problems/own.yaml
+    kind: answer
+    answer: '31'
+    tracks: [analysis]
+    level: 3
+    rating: 1655
+    techniques: [mean-value-theorem]
+    statement: For how many integers k does the equation x^3 - 12x + k = 0 have three distinct real roots?
+    hints:
+      - 'Think about the shape of the cubic: where it turns and the values at those turning points.'
+      - By Rolle's theorem, between two roots lies a root of the derivative, so three distinct roots need both critical
+        points to lie between them.
+      - The critical points are x = -2 and x = 2; require the value at -2 to be positive and at 2 to be negative,
+        then count the integers k.
+  - id: own-mean-value-theorem-04
+    source: own
+    label: The point promised by the mean value theorem
+    where: content/problems/own.yaml
+    kind: answer
+    answer: e^(1/(e-1))
+    tracks: [analysis]
+    level: 3
+    rating: 1680
+    techniques: [mean-value-theorem]
+    statement: Let f(x) = x ln x on [1, e]. The mean value theorem gives a point c in (1, e) with f'(c) = (f(e)
+      - f(1))/(e - 1). Find c in exact form.
+    hints:
+      - Find the slope of the chord from (1, f(1)) to (e, f(e)) first.
+      - Compute f'(x) = ln x + 1, and set it equal to the chord slope e/(e - 1).
+      - Then ln c = e/(e-1) - 1 = 1/(e-1), so exponentiate.

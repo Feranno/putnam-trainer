@@ -7,7 +7,24 @@ import { replay } from "../src/replay.ts";
 import type { AttemptEvent } from "../src/schema.ts";
 import type { State } from "../src/state.ts";
 
-export const content = (): Content => bundledContent();
+/**
+ * The shipped content without its Putnam catalog and per-technique practice: engine tests add the Putnam problems
+ * their scenario needs, and a full archive or ladder would add halves, unlocked problems and frontier picks they do not mean.
+ * tests/weeks.test.ts exercises the whole shipped content.
+ */
+export const content = (): Content => {
+  const c = bundledContent();
+  const practice = new RegExp(`^own-(${c.techniques.map((t) => t.id).join("|")})-\\d+$`);
+  const keep = new Set(c.problems.filter((p) => p.source !== "putnam" && !practice.test(p.id)).map((p) => p.id));
+  return {
+    ...c,
+    problems: c.problems.filter((p) => keep.has(p.id)),
+    techniques: c.techniques.map((t) => ({
+      ...t,
+      ladder: Object.fromEntries(Object.entries(t.ladder).map(([r, ids]) => [r, ids.filter((i) => keep.has(i))])) as typeof t.ladder,
+    })),
+  };
+};
 
 export const fixtureText = (name: string): string => readFileSync(new URL(`../fixtures/${name}.jsonl`, import.meta.url), "utf8");
 export const fixtureEvents = (name: string): AttemptEvent[] => {

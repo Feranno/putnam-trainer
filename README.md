@@ -7,8 +7,11 @@ bare debug page; screens come from a separate design plan.
 
 Two inputs, everything else derived:
 
-- **Content** (`content/`, YAML, versioned): `roadmap.yaml` (36 track-by-level nodes, four absent), `techniques.yaml`
-  (30 technique cards), `problems/<source>.yaml` (one file per source). Validated with zod on load.
+- **Content** (`content/`, YAML, versioned): `roadmap.yaml` (36 track-by-level nodes, four absent, a 12-problem
+  `placement` set and the eight `weeks`), `techniques.yaml` (30 technique cards with `prerequisites`, one worked
+  `example` and a four-rung `ladder`), `problems/<source>.yaml` (one file per source: `own` practice, `amc12`, `aime`,
+  and `putnam`, a label and link for each archived problem with hints on the slot 1-2 problems of 2016-2025).
+  Validated with zod on load, including unknown or cyclic prerequisites and unknown placement problems.
 - **Attempt log** (`attempts.jsonl`, one JSON event per line, append-only, never in this repo).
 
 `replay(events, content) -> State` and `plan(State, today, settings) -> TodayPlan` are pure functions in `src/`.
@@ -49,6 +52,13 @@ start the server and reload. Use `?store=browser` (or `VITE_PROGRESS_STORE=brows
 practice), `packet.finished`, `problem.added`, `settings.changed`. Every event is `{id, at, v: 1, type, ...}` with `at`
 an ISO time carrying its UTC offset; its date part is the writer's local day. Well-formed events of other types are
 ignored, not reported.
+
+## Content sources
+
+AMC 12 and AIME problems are linked to the Art of Problem Solving wiki with their official answer; Putnam problems
+are linked to the Kedlaya archive. No contest statement is stored. Original `own` problems (free practice written
+for the techniques, and level 3 analysis and linear algebra bridge problems) carry their own statements, answers
+and hints. Worked examples and technique notes cite free sources only.
 
 ## Calls the spec left open
 

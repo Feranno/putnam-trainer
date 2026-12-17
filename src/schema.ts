@@ -53,6 +53,10 @@ export const techniqueSchema = z.object({
   name: z.string().min(1),
   trigger: z.string().min(10),
   tracks: z.array(trackSchema).min(1),
+  /** Techniques to master before this one; the loader rejects unknown ids and cycles. */
+  prerequisites: z.array(id).default([]),
+  /** A worked example the lesson shows before practice: the problem and a full solution, in Markdown with KaTeX math. */
+  example: z.object({ problem: z.string().min(1), solution: z.string().min(1) }).optional(),
   ladder: z.object({
     apply: z.array(id),
     choose: z.array(id),
@@ -84,6 +88,20 @@ export const roadmapSchema = z.object({
       focus: z.string().min(1).optional(),
     }),
   ),
+  /** The placement packet: problems that sample the tracks and levels, in the order they are offered. */
+  placement: z.array(id).default([]),
+  /** What each of the first eight weeks is for. */
+  weeks: z
+    .array(
+      z.object({
+        week: z.number().int().min(1).max(8),
+        theme: z.string().min(1),
+        focus: z.array(trackSchema).default([]),
+        goal: z.string().min(1),
+        milestone: z.string().min(1).optional(),
+      }),
+    )
+    .default([]),
 });
 export type Roadmap = z.output<typeof roadmapSchema>;
 

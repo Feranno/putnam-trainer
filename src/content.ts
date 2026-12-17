@@ -151,8 +151,52 @@ export function loadContent(files: Record<string, string>): Content {
     }
   }
 
+  for (const t of techniques) {
+    for (const pre of t.prerequisites) {
+      if (!seenTech.has(pre)) errors.push(`techniques.yaml: ${t.id} names unknown prerequisite ${pre}`);
+      if (pre === t.id) errors.push(`techniques.yaml: ${t.id} lists itself as a prerequisite`);
+    }
+  }
+  const cycle = prerequisiteCycle(techniques);
+  if (cycle) errors.push(`techniques.yaml: prerequisites form a cycle: ${cycle.join(" -> ")}`);
+
+  if (roadmap) {
+    for (const id of roadmap.placement) {
+      if (!problemIds.has(id)) errors.push(`roadmap.yaml: placement names unknown problem ${id}`);
+    }
+    if (new Set(roadmap.placement).size !== roadmap.placement.length) errors.push("roadmap.yaml: placement repeats a problem");
+    const weeks = roadmap.weeks.map((w) => w.week);
+    if (new Set(weeks).size !== weeks.length) errors.push("roadmap.yaml: a week is described twice");
+  }
+
   if (errors.length > 0 || !roadmap) throw new ContentError(errors);
   return { roadmap, techniques, problems };
+}
+
+/** The first cycle found in the prerequisite graph, as a path that returns to its start, or undefined. */
+export function prerequisiteCycle(techniques: readonly Technique[]): string[] | undefined {
+  const edges = new Map(techniques.map((t) => [t.id, t.prerequisites]));
+  const state = new Map<string, "open" | "done">();
+  const path: string[] = [];
+  const visit = (id: string): string[] | undefined => {
+    if (state.get(id) === "done") return undefined;
+    if (state.get(id) === "open") return [...path.slice(path.indexOf(id)), id];
+    state.set(id, "open");
+    path.push(id);
+    for (const pre of edges.get(id) ?? []) {
+      if (!edges.has(pre)) continue;
+      const found = visit(pre);
+      if (found) return found;
+    }
+    path.pop();
+    state.set(id, "done");
+    return undefined;
+  };
+  for (const id of edges.keys()) {
+    const found = visit(id);
+    if (found) return found;
+  }
+  return undefined;
 }
 
 function checkRoadmap(r: Roadmap): string[] {

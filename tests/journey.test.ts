@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { plan } from "../src/plan.ts";
-import { fixtureEvents, fixtureText, Log } from "./helpers.ts";
+import { content, fixtureEvents, fixtureText, Log } from "./helpers.ts";
 
 // Approved-source journey (review finding required-training-scenarios): problems shaped like the approved
 // AMC and AIME sources, from placement through the week-8 session and re-solve comparison.
@@ -29,7 +29,10 @@ describe("approved-source journey", () => {
     log.day("2026-12-08");
     const settings = { ...log.state().settings, weeklyHours: 20 };
     // Number theory is the first never-practised track, and its first level-1 approved problem is the frontier.
-    expect(plan(log.state(), "2026-12-08", settings).items.find((i) => i.kind === "frontier")?.problemId).toBe("amc12a-2020-13");
+    const fixtureOnly = log.state();
+    const shipped = new Set(content().problems.filter((p) => p.source === "aime" || p.source === "amc12").map((p) => p.id));
+    fixtureOnly.catalog = Object.fromEntries(Object.entries(fixtureOnly.catalog).filter(([id]) => !shipped.has(id)));
+    expect(plan(fixtureOnly, "2026-12-08", settings).items.find((i) => i.kind === "frontier")?.problemId).toBe("amc12a-2020-13");
     // Placement also made the free level 3 practice for linear algebra reachable.
     const la = plan(log.state(), "2026-12-08", { ...settings, trackFocus: ["linear-algebra"] }).items.find((i) => i.kind === "frontier");
     expect(la?.problemId).toBe("own-la-01");

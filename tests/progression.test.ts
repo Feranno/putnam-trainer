@@ -214,7 +214,7 @@ describe("tricks and milestones from the journal", () => {
   });
 
   it("achieves the Putnam and session milestones from putnam-sourced attempts and a finished session packet", () => {
-    const log = new Log();
+    const log = new Log().addProblem({ id: "putnam-2019-a1", source: "putnam", label: "Putnam 2019 A1", kind: "proof", tracks: ["number-theory"], level: 4, difficulty: 7 });
     log.attempt("putnam-2019-a1", { hints: [[1, 30], [2, 31]], minutes: 60, selfGrade: 8 });
     log.add("packet.started", { packetId: "s1", kind: "session", problemIds: ["putnam-2019-a1"] });
     log.tick(90);

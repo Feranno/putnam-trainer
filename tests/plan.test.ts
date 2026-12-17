@@ -96,7 +96,9 @@ describe("track interleaving", () => {
 // Spec: "no technique repeated within 3 days".
 describe("technique spacing", () => {
   it("skips a problem whose technique was practised in the last three days, then allows it", () => {
-    const s = week2State(); // am-gm was practised on 12-08 and 12-09
+    const week2 = week2State(); // am-gm was practised on 12-08 and 12-09
+    // The week-2 log's own candidates only: the shipped AMC and AIME problems would join the algebra pool.
+    const s = { ...week2, catalog: Object.fromEntries(Object.entries(week2.catalog).filter(([, p]) => p.source !== "aime" && p.source !== "amc12")) };
     const focus = { ...s.settings, trackFocus: ["algebra" as const] };
     const early = frontier(plan(s, "2026-12-10", focus).items);
     const late = frontier(plan(s, "2026-12-12", focus).items);
@@ -106,14 +108,14 @@ describe("technique spacing", () => {
 });
 
 describe("band edges", () => {
-  // Only analysis has an open node holding problems at its level: own-ana-01 is rated 1625.
+  // Only analysis has an open node holding problems at its level: its easiest is own-ana-01 at 1625, its hardest 1720.
   const onlyAnalysis = (rating: number) => {
     const others = Object.fromEntries(["algebra", "number-theory", "combinatorics", "geometry", "linear-algebra"].map((t) => [t, 1000]));
     return new Log().settings({ startRatings: { ...others, analysis: rating } }).state();
   };
   it.each([
     [1625, "an even chance (50%) is below the band"],
-    [1865, "an 80% chance is above the band"],
+    [1915, "a 75.4% chance against the hardest analysis problem (1720) is above the band"],
   ])("serves nothing at analysis rating %i: %s", (rating) => {
     expect(plan(onlyAnalysis(rating), "2026-12-07").items.filter((i) => i.kind === "frontier")).toEqual([]);
   });
