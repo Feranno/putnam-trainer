@@ -51,13 +51,13 @@ describe("written-proof credit", () => {
     expect(log.state().proofGate).toMatchObject({ have: 4, open: true });
   });
 
-  it("does not credit a Putnam solve for a proof marked solved with a grade under 6", () => {
+  it("does not credit a Putnam solve for a proof marked solved with a grade under 8", () => {
     const log = new Log();
-    log.attempt("putnam-2019-a1", { selfGrade: 3, minutes: 60 });
+    log.attempt("putnam-2019-a1", { selfGrade: 2, minutes: 60 });
     let m = log.state().milestones;
     expect(m.find((x) => x.id === "first-putnam-attempt")?.achievedAt).toBeDefined();
     expect(m.find((x) => x.id === "first-putnam-solve")?.achievedAt).toBeUndefined();
-    log.attempt("putnam-2019-a1", { selfGrade: 6, minutes: 60 });
+    log.attempt("putnam-2019-a1", { selfGrade: 8, minutes: 60 });
     m = log.state().milestones;
     expect(m.find((x) => x.id === "first-putnam-solve")?.achievedAt).toBeDefined();
   });
@@ -176,7 +176,7 @@ describe("proof credit edge cases", () => {
   it("calls a partial proof unfinished and a completed low-grade proof a rewrite", () => {
     const log = new Log();
     log.attempt("own-proof-01", { outcome: "partial", selfGrade: 5 });
-    log.attempt("own-proof-04", { selfGrade: 6 });
+    log.attempt("own-proof-04", { selfGrade: 2 });
     log.day("2026-12-08");
     const rewrites = plan(log.state(), "2026-12-08", { ...log.state().settings, dailyXpGoal: 120 }).items.filter((i) => i.kind === "rewrite");
     expect(rewrites.map((r) => r.reason.detail)).toEqual([expect.stringContaining("finish the write-up")]);
@@ -296,8 +296,8 @@ describe("rewrite evidence", () => {
   it("cites the completed grade, not an earlier higher partial grade", () => {
     const log = new Log();
     log.attempt("own-proof-01", { outcome: "partial", selfGrade: 9 });
-    log.attempt("own-proof-01", { selfGrade: 6 });
-    expect(rewrite(log)?.reason.detail).toBe("proof self-graded 6 of 10: rewrite it toward 8 or more");
+    log.attempt("own-proof-01", { selfGrade: 2 });
+    expect(rewrite(log)?.reason.detail).toBe("proof self-graded 2 of 10: rewrite it toward 8 or more");
   });
   it("treats a completed zero as completed, and an unfinished proof as unfinished", () => {
     const done = new Log();

@@ -2,7 +2,7 @@ import { unavailable } from "../../skills.ts";
 import { useEffect, useState } from "preact/hooks";
 import type { Problem } from "../../content.ts";
 import { workingMinutes } from "../../replay.ts";
-import { canOpenSolution, canRevealHint, hintUnlockMinutes, problemMinutes, MISS_TYPES, solutionUnlockMinutes, type MissType } from "../../rules.ts";
+import { canOpenSolution, canRevealHint, hintUnlockMinutes, problemMinutes, MISS_TYPES, PROOF_GRADES, PROOF_SOLVE_GRADE, solutionUnlockMinutes, type MissType } from "../../rules.ts";
 import type { AttemptRecord, State } from "../../state.ts";
 import { Button, Link, levelWord, Md, minutesText, SafeLink, techName, TRACK_NAME, useNow } from "../common.tsx";
 import { timedPacketOf } from "../actions.ts";
@@ -17,7 +17,7 @@ import { sessionCutoffMs, sessionTimeUp } from "./session.tsx";
 
 const norm = (s: string): string => s.trim().toLowerCase().replace(/\s+/g, "").replace(/\$/g, "");
 
-const RUBRIC = ["10: complete and correct", "8-9: correct with a minor gap", "5-7: right idea, a real gap", "1-4: partial progress", "0: nothing of value"];
+const RUBRIC = ["10: complete and correct", "9: complete, with a small slip", "8: complete, with a small gap anyone could fill", "2: real progress, but a real gap", "1: some progress", "0: nothing of value"];
 const CHECKLIST = ["Every case or step is justified", "The claim I proved is the claim asked", "A stranger could follow it"];
 
 const MISS_LABEL: Record<MissType, string> = {
@@ -38,7 +38,9 @@ function afterFinish(a: AttemptRecord, outcome: string, from: string | null): st
 
 function Finish({ a, p, grade, stuck, answerOk, locked, onDone }: { a: AttemptRecord; p: Problem; grade: number | null; stuck: string; answerOk: boolean; locked: () => boolean; onDone: (outcome: string) => void }) {
   const m = model.value!;
-  const [outcome, setOutcome] = useState<"solved" | "partial" | "read-solution" | "parked">("solved");
+  const [picked, setOutcome] = useState<"solved" | "partial" | "read-solution" | "parked">("solved");
+  // For a written proof the grade sets the outcome: 8 or more is solved, 0 to 2 is partial.
+  const outcome = p.kind === "proof" && (picked === "solved" || picked === "partial") ? (grade !== null && grade >= PROOF_SOLVE_GRADE ? "solved" : "partial") : picked;
   const [miss, setMiss] = useState<MissType | "">("");
   const [checks, setChecks] = useState([false, false, false]);
   const mins = workingMinutes(a, clock.now().getTime());
@@ -75,21 +77,20 @@ function Finish({ a, p, grade, stuck, answerOk, locked, onDone }: { a: AttemptRe
         <legend>How did it go?</legend>
         {(
           [
-            ["solved", "I solved it"],
-            ["partial", "I made partial progress"],
+            ...(p.kind === "proof" ? ([["solved", "I wrote the proof and graded it"]] as const) : ([["solved", "I solved it"], ["partial", "I made partial progress"]] as const)),
             ["read-solution", "I read the solution"],
             ["parked", "Park it for a week"],
           ] as const
         ).map(([v, label]) => (
           <label key={v} class="choice">
-            <input type="radio" name="outcome" checked={outcome === v} onChange={() => setOutcome(v)} /> {label}
+            <input type="radio" name="outcome" checked={(p.kind === "proof" && v === "solved" ? picked === "solved" || picked === "partial" : picked === v)} onChange={() => setOutcome(v)} /> {label}
           </label>
         ))}
       </fieldset>
       {outcome === "read-solution" && !canRead ? <p class="notice">The solution opens after {solutionUnlockMinutes(p.level)} working minutes and one line naming where you are stuck.</p> : null}
       {needsGrade ? (
         <div>
-          <p class="eyebrow">Self-grade {grade === null ? "(choose 0 to 10 above)" : `${grade} of 10`}</p>
+          <p class="eyebrow">Self-grade {grade === null ? "(choose a grade above)" : `${grade} of 10`}</p>
           <ul class="checklist">
             {CHECKLIST.map((c, i) => (
               <li key={c}>
@@ -317,7 +318,7 @@ export function ProblemScreen({ attemptId, from }: { attemptId: string; from: st
             <section class="panel" aria-label="Self-grade">
               <span class="eyebrow">Self-grade on the Putnam scale</span>
               <div class="row">
-                {Array.from({ length: 11 }, (_, i) => <button key={i} type="button" class={`chip ${grade === i ? "on" : ""}`} aria-pressed={grade === i} onClick={() => setGrade(i)}>{i}</button>)}
+                {PROOF_GRADES.map((i) => <button key={i} type="button" class={`chip ${grade === i ? "on" : ""}`} aria-pressed={grade === i} onClick={() => setGrade(i)}>{i}</button>)}
               </div>
               <ul class="muted">{RUBRIC.map((r) => <li key={r}>{r}</li>)}</ul>
             </section>

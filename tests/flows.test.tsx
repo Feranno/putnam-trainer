@@ -1,3 +1,4 @@
+import { act } from "preact/test-utils";
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from "vitest";
 import { advance, flush, mount, model, type Harness } from "./ui.ts";
@@ -892,5 +893,37 @@ describe("the placement packet", () => {
       const left = Object.values(state.catalog).filter((p) => p.tracks[0] === track && !checked.includes(p.id));
       expect(left.length).toBeGreaterThanOrEqual(20);
     }
+  });
+});
+
+// Source: the captain's strict-grading ruling (PUT-39, PUT-41): proof grades are 0, 1, 2, 8, 9 or 10, and the grade sets the outcome.
+describe("grading a written proof on the problem screen", () => {
+  const open = async (): Promise<string> => {
+    const l = log();
+    l.addProblem({ id: "own-gp-1", label: "Graded proof", tracks: ["number-theory"], level: 4, rating: 1900, kind: "proof", techniques: ["am-gm"] });
+    const id = l.add("attempt.started", { problemId: "own-gp-1", mode: "learn" });
+    h = await mount({ text: l.text(), content: graphContent(), hash: `#/problem/${id}` });
+    return id;
+  };
+  const chips = (): string[] => [...(h!.root.querySelector('[aria-label="Self-grade"]')!.querySelectorAll("button.chip"))].map((b) => b.textContent ?? "");
+
+  it("offers only 0, 1, 2, 8, 9 and 10, and records a grade of 2 as partial", async () => {
+    await open();
+    expect(chips()).toEqual(["0", "1", "2", "8", "9", "10"]);
+    await h!.click("2");
+    const sel = h!.root.querySelector("select") as HTMLSelectElement;
+    sel.value = "execution";
+    await act(async () => void sel.dispatchEvent(new Event("change", { bubbles: true })));
+    await h!.click("Finish attempt");
+    const fin = events().find((e) => e.type === "attempt.finished");
+    expect([fin?.outcome, fin?.selfGrade]).toEqual(["partial", 2]);
+  });
+
+  it("records a grade of 9 as solved without asking the outcome separately", async () => {
+    await open();
+    await h!.click("9");
+    await h!.click("Finish attempt");
+    const fin = events().find((e) => e.type === "attempt.finished");
+    expect([fin?.outcome, fin?.selfGrade]).toEqual(["solved", 9]);
   });
 });

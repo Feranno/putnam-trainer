@@ -22,7 +22,7 @@ describe("transferByWeek", () => {
 
   it("gives the median first-attempt proof grade", () => {
     const log = new Log("2026-12-07");
-    log.attempt("own-proof-01", { selfGrade: 6 });
+    log.attempt("own-proof-01", { selfGrade: 2 });
     log.attempt("own-proof-02", { selfGrade: 9 });
     log.attempt("own-proof-03", { selfGrade: 8 });
     expect(transferByWeek(log.state())[0]?.medianGrade).toBe(8);

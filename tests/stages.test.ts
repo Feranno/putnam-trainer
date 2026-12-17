@@ -25,7 +25,7 @@ describe("stages follow the kernel's milestones", () => {
   it("does not open the Chunin Exams for three proofs graded 8 and one graded 7", () => {
     const log = new Log();
     for (const p of ["own-proof-01", "own-proof-02", "own-proof-03"]) log.attempt(p, { selfGrade: 8 });
-    log.attempt("own-proof-04", { selfGrade: 7 });
+    log.attempt("own-proof-04", { selfGrade: 2 });
     const chunin = stagesOf(log.state()).find((s) => s.id === "chunin");
     expect(chunin).toMatchObject({ unlocked: false, have: 3, need: 4 });
     expect(chunin?.detail).toBe("3 of 4 written proofs graded 8 or more.");

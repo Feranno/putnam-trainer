@@ -31,7 +31,7 @@ describe("unlock", () => {
     expect(node(log.state(), "algebra", 3).status).toBe("locked");
     expect(node(log.state(), "algebra", 3).blockedBy).toBe("left-node");
     expect(node(log.state(), "algebra", 2).solves).toBe(2);
-    log.attempt(b, { selfGrade: 6 }); // exactly 0.6 counts
+    log.attempt(b, { selfGrade: 8 }); // a proof counts from grade 8
     const s = log.state();
     expect(node(s, "algebra", 2).solves).toBe(3);
     expect(node(s, "algebra", 3).status).toBe("unlocked");
@@ -40,7 +40,7 @@ describe("unlock", () => {
   it("blocks an even level on its hat once the three solves are in", () => {
     const log = beginner();
     const ids = addAlgebra(log, 1, 2).concat(addAlgebra(log, 1, 1, "proof"));
-    for (const id of ids) log.attempt(id, { selfGrade: 6 });
+    for (const id of ids) log.attempt(id, { selfGrade: 8 });
     const n = node(log.state(), "algebra", 2);
     expect(node(log.state(), "algebra", 1).solves).toBe(3);
     expect([n.status, n.blockedBy]).toEqual(["locked", "hat"]);

@@ -3,7 +3,7 @@ import { formatDebug } from "../src/debug.ts";
 import { loadFromText } from "../src/engine.ts";
 import { parseJsonl } from "../src/log.ts";
 import { plan } from "../src/plan.ts";
-import { replay } from "../src/replay.ts";
+import { isSolve, replay } from "../src/replay.ts";
 import { content, fixtureEvents, loadWeek2, Log, week2State, week2Text } from "./helpers.ts";
 
 // Spec: "replay is deterministic"; "a malformed line is skipped and reported, never fatal".
@@ -165,5 +165,25 @@ describe("placement", () => {
 describe("loaded fixture", () => {
   it("reads back through the text loader", () => {
     expect(loadWeek2().eventCount).toBe(77);
+  });
+});
+
+// Source: the captain's strict-grading ruling (PUT-39, PUT-41): a written proof is a solve only at grade 8 or more, as Putnam graders score it.
+describe("a written proof as a solve", () => {
+  it("is not a solve when graded 7 and is one when graded 8, though both keep their grade/10 score", () => {
+    const seven = new Log();
+    const a7 = seven.attempt("putnam-2019-a1", { selfGrade: 7, minutes: 60 });
+    const s7 = seven.state();
+    expect(s7.attempts[a7]?.score).toBeCloseTo(0.7);
+    expect(isSolve(s7.attempts[a7] as never, s7.catalog["putnam-2019-a1"] as never)).toBe(false);
+    expect(s7.putnam.solved).toEqual([]);
+    expect(s7.solved["putnam-2019-a1"]).toBeUndefined();
+
+    const eight = new Log();
+    const a8 = eight.attempt("putnam-2019-a1", { selfGrade: 8, minutes: 60 });
+    const s8 = eight.state();
+    expect(s8.attempts[a8]?.score).toBeCloseTo(0.8);
+    expect(isSolve(s8.attempts[a8] as never, s8.catalog["putnam-2019-a1"] as never)).toBe(true);
+    expect(s8.putnam.solved).toEqual(["putnam-2019-a1"]);
   });
 });

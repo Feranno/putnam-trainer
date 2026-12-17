@@ -96,7 +96,7 @@ describe("approved-source journey", () => {
     expect(l7(log)?.status).toBe("unlocked");
     const intro = plan(log.state(), "2026-12-21", { ...log.state().settings, weeklyHours: 20 }).items.find((i) => i.kind === "putnam-intro");
     expect(intro).toMatchObject({ problemId: "putnam-2014-a2", optional: true }); // the hinted problem, though a1 is easier
-    log.attempt(intro?.problemId ?? "", { selfGrade: 7, minutes: 60, hints: [[1, 30]] });
+    log.attempt(intro?.problemId ?? "", { selfGrade: 8, minutes: 60, hints: [[1, 30]] });
     expect(log.state().issues).toEqual([]); // the L7 hint opened at its 30 working minutes
     expect(log.state().milestones.find((m) => m.id === "first-putnam-solve")?.achievedAt).toBeDefined();
   });

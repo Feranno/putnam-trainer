@@ -92,6 +92,10 @@ export const UNLOCK_SCORE = 0.6;
 export const PASS_SOLVES = 5;
 export const PROOF_GATE_PROOFS = 4;
 export const PROOF_GATE_GRADE = 8;
+/** The grades a written proof is given, as Putnam graders give them; the log still accepts 0-10 so old logs replay. */
+export const PROOF_GRADES = [0, 1, 2, 8, 9, 10] as const;
+/** A written proof counts as a solve from this grade up; answer problems keep the UNLOCK_SCORE line. */
+export const PROOF_SOLVE_GRADE = 8;
 /** Levels at or above this need the proof gate. */
 export const PROOF_GATE_LEVEL = 7;
 /** The planner starts offering the gate proofs by name from this program week; the roadmap puts first proofs in week 3. */

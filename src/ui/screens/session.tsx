@@ -1,6 +1,6 @@
 import { useState } from "preact/hooks";
 import { workingMinutes } from "../../replay.ts";
-import { PUTNAM_QUARTER_MINUTES } from "../../rules.ts";
+import { PROOF_GRADES, PROOF_SOLVE_GRADE, PUTNAM_QUARTER_MINUTES } from "../../rules.ts";
 import { unavailable } from "../../skills.ts";
 import type { AttemptRecord, State } from "../../state.ts";
 import { Button, Link, levelWord, useNow } from "../common.tsx";
@@ -93,7 +93,7 @@ export function SessionScreen({ packetId }: { packetId: string }) {
       const p = state.catalog[a.problemId];
       // Proof text left in the editor is saved with the finish, as on the problem screen.
       const saved = p?.kind === "proof" ? pendingProofEvent(a.id) : undefined;
-      return [...(saved ? [saved] : []), makeEvent("attempt.finished", { attemptId: a.id, outcome: g >= 8 ? "solved" : "partial", minutes: minutesOf(a), ...(p?.kind === "proof" ? { selfGrade: g } : {}), ...(g < 8 ? { missType: "execution" } : {}) })];
+      return [...(saved ? [saved] : []), makeEvent("attempt.finished", { attemptId: a.id, outcome: g >= PROOF_SOLVE_GRADE ? "solved" : "partial", minutes: minutesOf(a), ...(p?.kind === "proof" ? { selfGrade: g } : {}), ...(g < PROOF_SOLVE_GRADE ? { missType: "execution" } : {}) })];
     });
     // packet.finished carries the whole session's working time: this half's open attempts plus the first half's finished ones.
     const all = [...att[0], ...att[1]];
@@ -156,11 +156,11 @@ export function SessionScreen({ packetId }: { packetId: string }) {
               </li>
             ))}
           </ul>
-          <span class="eyebrow">Grade each problem, 0 to 10 (8 or more counts as solved)</span>
+          <span class="eyebrow">Grade each problem: 0, 1, 2, 8, 9 or 10 (8 or more counts as solved)</span>
           {open.map((a) => (
             <div key={a.id} class="row" role="group" aria-label={`Grade for ${state.catalog[a.problemId]?.label}`}>
               <span>{state.catalog[a.problemId]?.label}</span>
-              {Array.from({ length: 11 }, (_, i) => <button key={i} type="button" class={`chip ${grades[a.id] === i ? "on" : ""}`} aria-pressed={grades[a.id] === i} onClick={() => setGrades({ ...grades, [a.id]: i })}>{i}</button>)}
+              {PROOF_GRADES.map((i) => <button key={i} type="button" class={`chip ${grades[a.id] === i ? "on" : ""}`} aria-pressed={grades[a.id] === i} onClick={() => setGrades({ ...grades, [a.id]: i })}>{i}</button>)}
             </div>
           ))}
           <Button disabled={!graded} onClick={finishHalf}>{current === 0 ? "Finish packet 1" : "Finish packet 2 and the session"}</Button>

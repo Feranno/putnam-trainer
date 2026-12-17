@@ -27,6 +27,7 @@ import {
   PARTIAL_FACTOR,
   PASS_SOLVES,
   PROOF_GATE_GRADE,
+  PROOF_SOLVE_GRADE,
   PROOF_GATE_LEVEL,
   PROOF_GATE_PROOFS,
   READ_SOLUTION_SCORE,
@@ -79,9 +80,9 @@ export function scoreOf(
   return outcome === "partial" ? full * PARTIAL_FACTOR : full;
 }
 
-/** A completed solve: finished as solved, and for a proof graded 6 or more. */
+/** A completed solve: finished as solved, and for a proof graded PROOF_SOLVE_GRADE (8) or more. */
 export function isSolve(a: AttemptRecord, p: Problem): boolean {
-  return a.outcome === "solved" && a.score !== undefined && (p.kind === "answer" || a.score >= UNLOCK_SCORE);
+  return a.outcome === "solved" && a.score !== undefined && (p.kind === "answer" || a.score >= PROOF_SOLVE_GRADE / 10);
 }
 
 /** Dictionaries keyed by ids from the log have no prototype, so an id like "constructor" is just a key. */
@@ -524,7 +525,7 @@ function clearQuizMisses(s: State, techniqueIds: readonly string[]): void {
 function recordQuizAttempt(s: State, a: AttemptRecord, p: Problem, score: number): void {
   const q = s.quizzes.find((x) => x.packetId === a.packetId);
   if (!q) return;
-  const passed = a.outcome === "solved" && score >= UNLOCK_SCORE && a.hints === 0;
+  const passed = a.outcome === "solved" && score >= (p.kind === "proof" ? PROOF_SOLVE_GRADE / 10 : UNLOCK_SCORE) && a.hints === 0;
   for (const tid of p.techniques) {
     const r = q.results.find((x) => x.techniqueId === tid);
     if (r) r.passed = r.passed && passed;
