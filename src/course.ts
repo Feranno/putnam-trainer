@@ -44,25 +44,24 @@ export function courseOf(state: State, today: Day): CourseSummary {
   const examsXp = HATS.reduce((n, h) => n + HAT_EXAM_XP[h], 0);
   const totalXp = nodesXp + examsXp;
   let doneXp = 0;
-  let passedXp = 0;
+  let skippedXp = 0;
   let passedNodes = 0;
   for (const n of present) {
     // Levels a placement skipped count as done: the learner starts above them.
     const skipped = state.placement.done && n.level < (state.placement.startNodes[n.track as Track] ?? 1);
     const share = n.status === "passed" || skipped ? 1 : Math.min(1, n.solves / PASS_SOLVES);
     doneXp += nodeXp(n.level) * share;
-    if (n.status === "passed") {
-      passedXp += nodeXp(n.level);
-      passedNodes++;
-    }
+    if (skipped) skippedXp += nodeXp(n.level);
+    if (n.status === "passed") passedNodes++;
   }
   for (const h of HATS) {
     if (!earned.has(h)) continue;
     doneXp += HAT_EXAM_XP[h];
-    passedXp += HAT_EXAM_XP[h];
   }
   const xp = xpOf(state, today);
-  const pace = passedNodes >= 3 && passedXp > 0 ? xp.total / passedXp : null;
+  // Everything earned over the estimate that earned work covers, so work in progress counts on both sides; levels a placement skipped earned nothing.
+  const covered = doneXp - skippedXp;
+  const pace = passedNodes >= 3 && covered > 0 ? xp.total / covered : null;
   const remainingXp = Math.max(0, totalXp - doneXp) * (pace ?? 1);
   const highest = (track: string): number => Math.max(0, ...state.nodes.filter((n) => n.track === track && (n.status === "unlocked" || n.status === "passed")).map((n) => n.level));
   const level = Math.max(1, Math.min(...CORE_TRACKS.map(highest))) as Level;

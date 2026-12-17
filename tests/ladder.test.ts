@@ -5,6 +5,7 @@ import { courseOf, focusOf } from "../src/course.ts";
 import { examPerformance, examProblemScore } from "../src/exams.ts";
 import type { Problem } from "../src/content.ts";
 import { buildQuiz } from "../src/quiz.ts";
+import { xpOf } from "../src/xp.ts";
 import { plan, sessionOpen } from "../src/plan.ts";
 import { replay } from "../src/replay.ts";
 import {
@@ -584,19 +585,42 @@ describe("daily XP, course and focus levels", () => {
     expect(c.level).toBe(4);
   });
 
-  it("scales the remaining XP by pace once three nodes are passed, not by work still in progress", () => {
+  it("scales the remaining XP by all XP over the estimate the learner's own work covers, once three nodes are passed", () => {
     const log = new Log().settings({ experience: "some" });
+    const solve = (t: string, n: number): void => {
+      for (let i = 1; i <= n; i++) {
+        const id = `own-pace-${t}-${i}`;
+        log.addProblem({ id, label: id, tracks: [t], level: 1, rating: 1000 });
+        log.attempt(id, { minutes: 20 });
+      }
+    };
+    for (const t of ["algebra", "number-theory", "combinatorics"]) solve(t, 5);
+    const passed = courseOf(log.state(), "2026-12-08");
+    expect(passed.passedNodes).toBe(3);
+    expect(passed.pace).toBe(0.2); // 150 XP over 3 x 250 estimated
+    solve("geometry", 4); // work in progress: 40 XP earned and 200 XP of estimate covered
+    const inProgress = courseOf(log.state(), "2026-12-08");
+    expect(inProgress.pace).toBeCloseTo(190 / 950, 9);
+    expect(inProgress.remainingXp).toBeCloseTo((19735 - 950) * (190 / 950), 6);
+  });
+
+  it("leaves the levels a placement skipped out of the pace divisor", () => {
+    const log = new Log().placeAt(2);
+    const c = courseOf(log.state(), "2026-12-08");
+    expect(c.pace).toBeNull(); // no node passed by solves yet
     for (const t of ["algebra", "number-theory", "combinatorics"]) for (let i = 1; i <= 5; i++) {
-      const id = `own-pace-${t}-${i}`;
-      log.addProblem({ id, label: id, tracks: [t], level: 1, rating: 1000 });
+      const id = `own-skip-${t}-${i}`;
+      log.addProblem({ id, label: id, tracks: [t], level: 2, rating: 1100 });
       log.attempt(id, { minutes: 20 });
     }
-    const c = courseOf(log.state(), "2026-12-08");
-    expect(c.passedNodes).toBe(3);
-    expect(c.pace).not.toBeNull();
-    expect(c.remainingXp).toBeCloseTo((c.totalXp - c.doneXp) * (c.pace as number), 6);
-    expect(c.pace).toBe(0.2);
+    const after = courseOf(log.state(), "2026-12-08");
+    expect(after.passedNodes).toBe(3);
+    // The four skipped L1 nodes (1000 XP) are done but earned nothing: counting them in the divisor would give a smaller pace.
+    const xp = xpOf(log.state(), "2026-12-08").total;
+    expect(after.pace).toBeCloseTo(xp / (after.doneXp - 1000), 9);
+    expect(after.pace as number).toBeGreaterThan(xp / after.doneXp);
   });
+
 });
 
 describe("replay of an older log", () => {
