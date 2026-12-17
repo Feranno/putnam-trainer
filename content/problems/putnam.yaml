@@ -2843,6 +2843,7 @@ problems:
   tracks: [algebra]
   level: 9
   difficulty: 9
+  techniques: [groups-orders-cosets]
   solutionUrl: https://kskedlaya.org/putnam-archive/2007s.pdf
   solutionArchiveUrl: https://web.archive.org/web/20251216061041/https://kskedlaya.org/putnam-archive/2007s.pdf
 - id: putnam-2007-a6
@@ -3120,6 +3121,7 @@ problems:
   tracks: [algebra, number-theory]
   level: 9
   difficulty: 9
+  techniques: [groups-orders-cosets]
   solutionUrl: https://kskedlaya.org/putnam-archive/2009s.pdf
   solutionArchiveUrl: https://web.archive.org/web/20251009214719/https://kskedlaya.org/putnam-archive/2009s.pdf
 - id: putnam-2009-a6
@@ -4132,6 +4134,7 @@ problems:
   tracks: [algebra]
   level: 9
   difficulty: 9
+  techniques: [groups-orders-cosets]
   solutionUrl: https://kskedlaya.org/putnam-archive/2016s.pdf
   solutionArchiveUrl: https://web.archive.org/web/20260910153853/https://kskedlaya.org/putnam-archive/2016s.pdf
 - id: putnam-2016-a6
@@ -4458,6 +4461,7 @@ problems:
   tracks: [algebra, number-theory]
   level: 8
   difficulty: 8
+  techniques: [groups-orders-cosets]
   solutionUrl: https://kskedlaya.org/putnam-archive/2018s.pdf
   solutionArchiveUrl: https://web.archive.org/web/20251218100835/https://kskedlaya.org/putnam-archive/2018s.pdf
   officialUrl: https://maa.org/wp-content/uploads/2024/10/2018PutnamProblems.pdf

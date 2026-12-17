@@ -484,3 +484,120 @@ problems:
   - Expand log(1-x) = -(x + x^2/2 + x^3/3 + ...) and divide by x. Every term has the same sign, so you may integrate term
     by term.
   - The n-th term integrates to -1/n^2. Sum over n and use the value of the Basel sum.
+- id: zhao-a34-alg-03
+  source: zhao
+  label: Zhao MIT 18.A34, Problems on Abstract Algebra, problem 3, p. 1
+  where: https://yufeizhao.com/a34/algebra.pdf
+  kind: proof
+  tracks: [linear-algebra, algebra]
+  level: 5
+  rating: 1525
+  techniques: [groups-orders-cosets]
+  hints:
+  - "If one of the two subgroups contains the other, the union is just the bigger one, which is proper; so assume neither contains the other."
+  - "Pick h in H that is not in K and k in K that is not in H, and ask where the product hk can live."
+  - "If hk were in H then k would be in H, and if hk were in K then h would be in K; so hk is outside the union. For three subgroups, look at the subgroups of order 2 of the Klein four-group."
+- id: zhao-a34-alg-02
+  source: zhao
+  label: Zhao MIT 18.A34, Problems on Abstract Algebra, problem 2, p. 1
+  where: https://yufeizhao.com/a34/algebra.pdf
+  kind: proof
+  tracks: [linear-algebra, algebra]
+  level: 5
+  rating: 1550
+  techniques: [groups-orders-cosets]
+  hints:
+  - "You want g = ab with a and b in A, which is the same as a = g b^{-1} for some b in A."
+  - "Compare A with the set of all g b^{-1} for b in A: how large is each?"
+  - "Inversion and multiplication by g are bijections of G, so the second set also has more than half the elements; two sets that large must meet."
+- id: zhao-a34-alg-01
+  source: zhao
+  label: Zhao MIT 18.A34, Problems on Abstract Algebra, problem 1, p. 1
+  where: https://yufeizhao.com/a34/algebra.pdf
+  kind: proof
+  tracks: [linear-algebra, algebra]
+  level: 5
+  rating: 1575
+  techniques: [groups-orders-cosets]
+  hints:
+  - "Group the word into copies of uv: w = (uv) u (uv)(uv)."
+  - "Write a = uv; then the pair (u, v) is determined by the pair (u, a), so count pairs (u, a) instead."
+  - "The equation becomes w = a u a^2, which solves uniquely for u = a^{-1} w a^{-2} once a is chosen, so the count is |G|."
+- id: zhao-a34-alg-13
+  source: zhao
+  label: Zhao MIT 18.A34, Problems on Abstract Algebra, problem 13, p. 2
+  where: https://yufeizhao.com/a34/algebra.pdf
+  kind: proof
+  tracks: [linear-algebra, algebra]
+  level: 5
+  rating: 1600
+  techniques: [groups-orders-cosets]
+  hints:
+  - "Fix a in S; its powers are finitely many, so a^m = a^n for some m < n. Put k = n - m."
+  - "Cancel on the left to get a * a^k = a, so a^k acts as a right identity on a; then for any b compute a(a^k b) = ab and cancel again."
+  - "This shows a^k is a two-sided identity for S (the same argument works from the right), and then a^(k-1) is an inverse of a, so S is a group."
+- id: zhao-a34-alg-33a
+  source: zhao
+  label: Zhao MIT 18.A34, Problems on Abstract Algebra, problem 33(a), p. 4
+  where: https://yufeizhao.com/a34/algebra.pdf
+  kind: proof
+  tracks: [linear-algebra, algebra]
+  level: 5
+  rating: 1650
+  techniques: [groups-orders-cosets]
+  hints:
+  - "First prove commutativity: use (xy)^2 = 1 together with x^2 = y^2 = 1."
+  - "From xyxy = 1 get xy = y^{-1}x^{-1} = yx, so any two elements commute."
+  - "If s_1, ..., s_k generate G and all commute with s_i^2 = 1, every element is a product of s_i^{e_i} with each e_i in {0, 1}, so G has at most 2^k elements."
+- id: zhao-a34-alg-31
+  source: zhao
+  label: Zhao MIT 18.A34, Problems on Abstract Algebra, problem 31, p. 4
+  where: https://yufeizhao.com/a34/algebra.pdf
+  kind: proof
+  tracks: [linear-algebra, algebra]
+  level: 5
+  rating: 1675
+  techniques: [groups-orders-cosets]
+  hints:
+  - "Split G into its Sylow subgroups, one for each prime dividing n; a product of cyclic groups of coprime orders is cyclic, so it is enough to treat one p-group P with a unique subgroup of order p."
+  - "On P the map x -> x^p is a homomorphism whose kernel is the p-torsion subgroup, which has order exactly p here; so the image has order |P|/p."
+  - "The image also has a unique subgroup of order p, so by induction on |P| it is cyclic; any x with x^p a generator of the image has order |P|, so P is cyclic."
+- id: zhao-a34-alg-40
+  source: zhao
+  label: Zhao MIT 18.A34, Problems on Abstract Algebra, problem 40, p. 5
+  where: https://yufeizhao.com/a34/algebra.pdf
+  kind: proof
+  tracks: [linear-algebra, algebra]
+  level: 6
+  rating: 1700
+  techniques: [groups-orders-cosets]
+  hints:
+  - "Fix u and count the v that commute with it: that is the centralizer of u."
+  - "By orbit-stabilizer, the conjugacy class of u has |G| / |C(u)| elements, so |C(u)| = |G| / |class(u)|."
+  - "Add over the elements of one class: each class contributes |class| * |G| / |class| = |G|, so the total over all k(G) classes is |G| k(G)."
+- id: zhao-a34-alg-07
+  source: zhao
+  label: Zhao MIT 18.A34, Problems on Abstract Algebra, problem 7, p. 1
+  where: https://yufeizhao.com/a34/algebra.pdf
+  kind: proof
+  tracks: [linear-algebra, algebra]
+  level: 6
+  rating: 1750
+  techniques: [groups-orders-cosets]
+  hints:
+  - "Rewrite ABA^{-1}B = 1 as ABA^{-1} = B^{-1}: conjugating by A inverts B. Every element is then B^i A^k with k = 0, 1, 2, 3."
+  - "For odd k a square collapses: (B^i A^{±1})^2 = B^i (A^{±1} B^i A^{∓1}) A^{±2} = B^i B^{-i} A^{±2} = A^2."
+  - "For even k, A^2 commutes with B, so (B^i A^k)^2 = B^{2i}, and 2 is invertible mod 7; so the squares are the seven powers of B and A^2, which is of order 2 and hence not in the group generated by B."
+- id: zhao-a34-alg-34
+  source: zhao
+  label: Zhao MIT 18.A34, Problems on Abstract Algebra, problem 34, p. 5
+  where: https://yufeizhao.com/a34/algebra.pdf
+  kind: proof
+  tracks: [linear-algebra, algebra]
+  level: 6
+  rating: 1825
+  techniques: [groups-orders-cosets]
+  hints:
+  - "Let G act on itself by left multiplication, which maps G into the permutations of its own |G| elements, and look at the sign of the permutation an element induces."
+  - "An element t of order 2 exists (pair each element with its inverse); it swaps elements in pairs with no fixed point, so it induces (4n+2)/2 = 2n+1 swaps, an odd number."
+  - "So the sign is a homomorphism from G onto {+1, -1}; its kernel has index 2, so it is a normal subgroup of order 2n+1 that is neither trivial nor all of G."

@@ -833,3 +833,25 @@ techniques:
     combine: [amc12a-2026-18, amc12b-2007-14, amc12b-2002-20]
     hidden: [aime-2014-i-15]
   sources: []
+- id: groups-orders-cosets
+  name: Groups, orders and cosets
+  level: 5
+  trigger: Count with a subgroup or with the order of an element, so that cosets partition the group, Lagrange divides its order and powers of one element repeat.
+  tracks: [linear-algebra, algebra, number-theory]
+  prerequisites: [residues-and-orders]
+  teach:
+    title: 'Judson, Abstract Algebra: Theory and Applications, ch. 6 Cosets and Lagrange''s Theorem'
+    url: https://judsonbooks.org/aata-files/aata-20260811.pdf#page=89
+  example:
+    title: 'Judson, Abstract Algebra: Theory and Applications, 6.3 Euler''s and Fermat''s theorems from Lagrange'
+    url: https://judsonbooks.org/aata-files/aata-20260811.pdf#page=93
+  ladder:
+    apply: [zhao-a34-alg-03, zhao-a34-alg-02, zhao-a34-alg-01, zhao-a34-alg-13]
+    choose: [zhao-a34-alg-33a, zhao-a34-alg-31, zhao-a34-alg-40]
+    combine: [zhao-a34-alg-07, zhao-a34-alg-34]
+    hidden: [putnam-2009-a5, putnam-2007-a5, putnam-2016-a5, putnam-2018-a4]
+  sources:
+  - title: Yufei Zhao, MIT 18.A34 problems on abstract algebra
+    url: https://yufeizhao.com/a34/algebra.pdf
+  - title: 'Thomas Judson, Abstract Algebra: Theory and Applications'
+    url: https://judsonbooks.org/abstract-algebra-theory-and-applications/

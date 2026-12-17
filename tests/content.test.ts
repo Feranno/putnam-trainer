@@ -45,8 +45,8 @@ describe("the committed content", () => {
     expect(c.roadmap.levels.map((l) => [l.level, l.threshold])).toEqual([[1, 1075], [2, 1225], [3, 1375], [4, 1525], [5, 1675], [6, 1825], [7, 1975], [8, 2125], [9, 2275]]);
   });
 
-  it("has thirty-six technique cards, each with a verb trigger and four ladder rungs", () => {
-    expect(c.techniques).toHaveLength(36);
+  it("has thirty-seven technique cards, each with a verb trigger and four ladder rungs", () => {
+    expect(c.techniques).toHaveLength(37);
     for (const t of c.techniques) {
       expect(Object.keys(t.ladder).sort()).toEqual(["apply", "choose", "combine", "hidden"]);
       expect(t.trigger.endsWith(".")).toBe(true);
