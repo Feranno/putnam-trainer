@@ -400,6 +400,6 @@ problems:
   rating: 1735
   techniques: [convergence-tests]
   hints:
-  - "Because a_k has the same sign as a_{k+8}, the sign pattern repeats with period 8. Let S be the sum of a_1,...,a_8; S = 0 exactly when four of them are positive."
-  - "Group the series into blocks of eight terms. The block of terms 8m+1,...,8m+8 equals S/(8m) plus an error of size O(1/m^2), since 1/(8m+j) - 1/(8m) = -j/(8m(8m+j))."
+  - "Write a_k = s_k/k with s_k = +1 or -1. Because a_k has the same sign as a_{k+8}, the signs repeat with period 8. Let S be the sum of s_1,...,s_8; S = 0 exactly when four of them are positive."
+  - "Group the series into blocks of eight terms. The block of terms 8m+1,...,8m+8 is the sum of s_j/(8m+j), which equals S/(8m) plus an error of size O(1/m^2), since 1/(8m+j) - 1/(8m) = -j/(8m(8m+j))."
   - "If S = 0 the blocks form a convergent series, and partial sums between block ends differ from block ends by at most 8/(8m), so the series converges. If S is not 0 the blocks behave like S/(8m) and diverge like the harmonic series, which gives the converse."

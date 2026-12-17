@@ -153,7 +153,7 @@ No problem statement is stored; each problem links to where it lives for free.
   earlier keeps the result it had; and an old attempt on one opens as a record with no source, checker, hint or solution link, showing its saved proof
   versions, any draft kept on the device and its saved journal text.
 - A lesson is mastered from solves only once its level is open and its exercises are reached, and a knowledge miss on a locked lesson's problem sends no one to it. A locked technique shows its name and what it needs: no trigger, links, exercises or recognition card, and Today never offers it as a prerequisite.
-- `content/problems/retired.yaml` holds bare stubs for the removed own problems so a log written before the links keeps its attempts and credit.
+- `content/problems/retired.yaml` holds bare stubs for the removed own problems, the three removed contest problems and `zhao-a34-linalg-08` (the same problem as Putnam 2002 B6, whose one live id is `putnam-2002-b6`) so a log written before the links keeps its attempts and credit.
   They have no answer or hints, are `ladderOnly`, and appear in no ladder or listing. A `problem.added` record that still carries a `statement` replays with the text dropped.
 - A beginner at 1000 has no problem in the 55-75% band, because every shipped level 1 prior is 1000 or more. The plan then offers the easiest
   unattempted AMC 8 problem as the first task (reason `easy-start`), and the published scale and bands are unchanged.
