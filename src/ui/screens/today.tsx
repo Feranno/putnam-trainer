@@ -135,7 +135,7 @@ function ItemCard({ item, index, state, timedId }: { item: PlanItem; index: numb
       {opens ? <p class="opens">{opens}</p> : null}
       {item.kind === "timed-packet" ? <TimedPacket item={item} state={state} packetId={timedId} /> : null}
       <div class="row">
-        {item.kind === "timed-packet" ? null : <Button onClick={start}>{verb}</Button>}
+        {item.kind === "timed-packet" || item.kind === "exam" ? null : <Button onClick={start}>{verb}</Button>}
         {alt && item.problemId ? (
           <Button kind="ghost" onClick={() => setSwapped(!swapped)} title={`Swap for ${state.catalog[alt.problemId]?.label ?? alt.problemId}`}>
             {swapped ? "Use the first one" : "Swap"}
@@ -153,7 +153,7 @@ export function Today() {
   const xp = xpOf(state);
   const week = xp.weeks.find((w) => w.week === m.plan.week)?.xp ?? 0;
   // An open placement stays reachable however many other tasks have been started since.
-  const showPlacement = !state.placement.done && (!!state.placement.packetId || (!placementSkipped.value && state.attemptOrder.filter((id) => state.attempts[id]?.mode !== "placement").length === 0));
+  const showPlacement = !state.placement.done && state.settings.experience !== "none" && (!!state.placement.packetId || (!placementSkipped.value && state.attemptOrder.filter((id) => state.attempts[id]?.mode !== "placement").length === 0));
   // A started packet stays listed until it is finished, even if the plan would no longer build it.
   // An open recorded packet stays reachable after midnight and keeps its own id; a new one is named for today.
   const open = Object.values(state.packets).filter((p) => p.kind === "timed" && p.id.startsWith("timed-") && !p.finishedAt).at(-1);

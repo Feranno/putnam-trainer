@@ -62,7 +62,7 @@ export function nextStep(state: State, id: string, plan: TodayPlan): { text: str
     const why = lockReason(state, t);
     if (why?.kind === "node") {
       const node = state.nodes.find((n) => n.track === why.track && n.level === why.level);
-      return { text: `Locked until the ${TRACK_NAME[why.track]} level ${why.level} node opens${node?.blockedBy ? ` (${blockText(node.blockedBy, why.level)})` : ""}.` };
+      return { text: `Locked until the ${TRACK_NAME[why.track]} level ${why.level} node opens${node?.blockedBy ? ` (${blockText(state, node.blockedBy, why.level)})` : ""}.` };
     }
     const gaps = [...ancestorDepths(state.content.techniques, id).entries()].filter(([q]) => state.skills[q]?.status !== "mastered").sort((a, b) => b[1] - a[1]);
     // Today's planner already chose the step, possibly on a prerequisite that is already mastered (a review after a miss).
@@ -177,11 +177,18 @@ function unlockItem(state: State, plan: TodayPlan, t: Track, level: number, bloc
 }
 
 /** Why a locked node is shut, in a few words; the solves rule applies only when the node to the left is what blocks it. */
-function blockText(blockedBy: string | undefined, level: number): string {
+/** " and the Genin exam" while the rank the level needs is not earned, else nothing. */
+function rankNeed(state: State, level: number): string {
+  const hat = hatForLevel(level);
+  return hat !== undefined && !state.ranks.some((r) => r.hat === hat) ? ` and the ${HAT_NAME[hat]} exam` : "";
+}
+
+function blockText(state: State, blockedBy: string | undefined, level: number): string {
+  const rank = rankNeed(state, level);
   if (blockedBy === "proof-gate") return "waits for the proof gate";
   if (blockedBy === "hat") return `needs the ${HAT_NAME[hatForLevel(level)!]} exam`;
   if (blockedBy === "core-level-5") return "opens with any core level 5 node";
-  return `needs ${UNLOCK_SOLVES} solves in L${level - 1}`;
+  return `needs ${UNLOCK_SOLVES} solves in L${level - 1}${rank}`;
 }
 
 function LevelMap({ state, plan, cell }: { state: State; plan: TodayPlan; cell: string | null }) {
@@ -208,7 +215,7 @@ function LevelMap({ state, plan, cell }: { state: State; plan: TodayPlan; cell: 
                 <span role="cell" key={l} class="cellwrap"><button type="button" class={`cell ${n.status} ${l === PROOF_GATE_LEVEL ? "gate-col" : ""} ${sel === n ? "sel" : ""}`} aria-label={`${TRACK_NAME[t]} ${levelWord(l)}: ${n.status}`} onClick={() => go(`map?cell=${t}:${l}`)}>
                   <b>{n.status}</b>
                   <small>{n.solves} of {PASS_SOLVES} solves</small>
-                  {n.status === "locked" ? <small>{blockText(n.blockedBy, l)}</small> : null}
+                  {n.status === "locked" ? <small>{blockText(state, n.blockedBy, l)}</small> : null}
                 </button></span>
               );
             })}
@@ -221,7 +228,7 @@ function LevelMap({ state, plan, cell }: { state: State; plan: TodayPlan; cell: 
           <span class="eyebrow">{TRACK_NAME[sel.track]} · {levelWord(sel.level)} · {sel.status}</span>
           {sel.status === "locked" ? (
             <>
-              <p>{sel.blockedBy === "proof-gate" ? `It waits for the proof gate: ${gate.have} of ${gate.need} written proofs graded 8 or more.` : sel.blockedBy === "left-node" ? `It needs ${UNLOCK_SOLVES} solves in ${levelWord(sel.level - 1)}: ${left?.solves ?? 0} so far.` : `It ${blockText(sel.blockedBy, sel.level)}.`}</p>
+              <p>{sel.blockedBy === "proof-gate" ? `It waits for the proof gate: ${gate.have} of ${gate.need} written proofs graded 8 or more.` : sel.blockedBy === "left-node" ? `It needs ${UNLOCK_SOLVES} solves in ${levelWord(sel.level - 1)}${rankNeed(state, sel.level)}: ${left?.solves ?? 0} so far.` : `It ${blockText(state, sel.blockedBy, sel.level)}.`}</p>
               {step?.problemId ? <Button onClick={() => startAttempt(state, step.problemId as string, step.kind === "resolve" ? "resolve" : "learn")}>Start {state.catalog[step.problemId]?.label} (on Today's list)</Button> : <p class="muted">Today's plan has no problem for this step yet. <Link to="today" kind="plain">Open Today</Link>.</p>}
             </>
           ) : (

@@ -73,10 +73,14 @@ export function examOnTime(state: State, packet: PacketRecord, attempt: AttemptR
     const q = Math.floor(packet.problemIds.indexOf(a.problemId) / 3) * 3;
     return endMs > firstStart(q, q + 3) + quarterMs;
   };
-  // A half takes one format, fixed by the first event that tells them apart, in log order: an answer ending past its quarter's 90 minutes
-  // makes it one 180-minute sitting, and a problem begun past the half's 180 minutes, with no such answer before it, makes it quarter sittings.
-  const longAnswer = overQuarter(attempt, finishMs) || inHalf(half, half + 6).some((a) => a.id !== attempt.id && a.finishedAt !== undefined && overQuarter(a, Date.parse(a.finishedAt)));
-  const quarters = !longAnswer && startedMs > halfStart + halfMs;
+  // A half takes one format, fixed by whichever comes first in time: a problem begun past the half's 180 minutes makes it quarter
+  // sittings, an answer ending past its quarter's 90 minutes makes it one 180-minute sitting (this answer counts).
+  const overEnds = [
+    ...(overQuarter(attempt, finishMs) ? [finishMs] : []),
+    ...inHalf(half, half + 6).filter((a) => a.id !== attempt.id && a.finishedAt !== undefined && overQuarter(a, Date.parse(a.finishedAt))).map((a) => Date.parse(a.finishedAt as string)),
+  ];
+  const lateStarts = inHalf(half, half + 6).map((a) => Date.parse(a.startedAt)).filter((t) => t > halfStart + halfMs);
+  const quarters = lateStarts.length > 0 && Math.min(...lateStarts) < Math.min(Infinity, ...overEnds);
   const deadline = quarters ? firstStart(quarter, quarter + 3) + quarterMs : halfStart + halfMs;
   return finishMs <= deadline + 1;
 }

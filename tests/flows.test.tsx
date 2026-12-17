@@ -212,6 +212,14 @@ describe("the roadmap and Today share their steps", () => {
     expect(new Set([...pos.values()].map((p) => `${p.col}:${p.row}`)).size).toBe(4);
   });
 
+  // Intent (review of PUT-25): a beginner who chose experience none sees no placement, and L2 names the solves and the rank exam together.
+  it("shows a beginner no placement and names both the solves and the Genin exam for level 2", async () => {
+    h = await mount({ text: log().settings({ experience: "none" }).text(), content: graphContent(), hash: "#/" });
+    expect(h.text()).not.toContain("Placement: where do you start?");
+    await h.go("#/map?cell=algebra:2");
+    expect(h.text()).toContain("It needs 3 solves in L1 and the Genin exam: 0 so far.");
+  });
+
   it("gives a locked level the unlock condition and its past problems once it is open", async () => {
     h = await mount({ text: gateLog(), content: graphContent(), hash: "#/map?cell=algebra:5" });
     expect(h.text()).toContain("It needs 3 solves in L4 Chūnin: 0 so far.");

@@ -388,6 +388,29 @@ describe("exams", () => {
     expect([c, d, g, f].map((id) => [s.attempts[id]?.late, s.attempts[id]?.score])).toEqual([[true, 0], [true, 0], [true, 0], [true, 0]]);
   });
 
+  it("keeps quarter sittings when the half's first start past 180 minutes comes before its first over-90 answer", () => {
+    const log = new Log().placeAt(8);
+    const paper = content().exams.find((p) => p.id === "exam-putnam-a");
+    log.add("packet.started", { packetId: "exam-open", kind: "exam", hat: "kage", paperId: "exam-putnam-a", problemIds: paper?.problemIds });
+    const begin = (i: number): string => log.add("attempt.started", { problemId: paper?.problemIds[i], mode: "exam" });
+    const end = (id: string, minutes: number): string => {
+      log.tick(minutes);
+      return log.add("attempt.finished", { attemptId: id, outcome: "solved", selfGrade: 10 });
+    };
+    end(begin(0), 40);
+    end(begin(1), 40);
+    const open = begin(2); // left open past the first quarter's 90 minutes
+    log.day("2026-12-09");
+    const q2a = begin(3); // begins past the half's 180 minutes, before any answer ended past its 90
+    end(q2a, 40);
+    end(open, 5); // ends the next day: late
+    const q2b = begin(4);
+    end(q2b, 40);
+    const s = log.state();
+    expect(s.attempts[open]).toMatchObject({ late: true, score: 0 });
+    expect([q2a, q2b].map((id) => s.attempts[id]?.late)).toEqual([undefined, undefined]);
+  });
+
   it("takes a Putnam half as four 90-minute sittings when each quarter ends inside its 90 minutes", () => {
     const log = new Log().placeAt(8);
     const paper = content().exams.find((p) => p.id === "exam-putnam-a");
