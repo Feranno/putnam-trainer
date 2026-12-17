@@ -1,3 +1,4 @@
+import preact from "@preact/preset-vite";
 import { cpSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -25,7 +26,8 @@ it("bundles the public content files and leaves a private cache out", async () =
     root,
     logLevel: "silent",
     configFile: false,
-    build: { write: false, minify: false, lib: { entry: { content: join(root, "src/bundledContent.ts"), page: join(root, "src/main.ts") }, formats: ["es"], cssFileName: "page" } },
+    plugins: [preact()],
+    build: { write: false, minify: false, lib: { entry: { content: join(root, "src/bundledContent.ts"), page: join(root, "src/main.tsx") }, formats: ["es"], cssFileName: "page" } },
   })) as { output: { type: string; code?: string }[] }[];
   const code = out.flatMap((o) => o.output).map((c) => c.code ?? "").join("\n");
   expect(code).toContain("public-roadmap-marker");
