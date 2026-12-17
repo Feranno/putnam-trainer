@@ -16,8 +16,10 @@ export const skipPlacement = (): void => {
   placementSkipped.value = true;
 };
 
-/** Two problems per track: the lowest level and the highest level up to 3, so the result can place you at L1, L2 or L3. */
+/** The content's checked placement set when it has one; otherwise two problems per track, the lowest level and the highest up to 3, so the result can place you at L1, L2 or L3. */
 export function pickPlacement(state: State): string[] {
+  const checked = state.content.roadmap.placement.filter((id) => state.catalog[id]);
+  if (checked.length > 0) return checked;
   const out: string[] = [];
   for (const track of Object.keys(state.ratings)) {
     const pool = Object.values(state.catalog)

@@ -854,3 +854,21 @@ describe("the graph opens the lesson Today opens for a multi-technique follow-up
     expect(step.to).toBe("lesson/cauchy");
   });
 });
+
+// Intent (PUT-24's review of PUT-4's content): the placement packet is the content's checked set, and the bridge tracks keep practice after it.
+
+describe("the placement packet", () => {
+  it("is the roadmap's checked placement set, and analysis and linear algebra keep unused practice after it", async () => {
+    const { pickPlacement } = await import("../src/ui/screens/placement.tsx");
+    const { bundledContent } = await import("../src/bundledContent.ts");
+    h = await mount({ text: "", hash: "#/today" });
+    const state = model.value!.loaded.state;
+    const checked = bundledContent().roadmap.placement;
+    expect(checked.length).toBe(12);
+    expect(pickPlacement(state)).toEqual(checked);
+    for (const track of ["analysis", "linear-algebra"]) {
+      const left = Object.values(state.catalog).filter((p) => p.tracks[0] === track && !checked.includes(p.id));
+      expect(left.length).toBeGreaterThanOrEqual(20);
+    }
+  });
+});
