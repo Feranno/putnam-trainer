@@ -1,6 +1,8 @@
 import { useState } from "preact/hooks";
 import { signal } from "@preact/signals";
 import type { Problem } from "../../content.ts";
+import { isSolve } from "../../replay.ts";
+import { UNLOCK_SCORE } from "../../rules.ts";
 import { nextPlacementProblem, placementReport } from "../../placement.ts";
 import type { State } from "../../state.ts";
 import { startAttempt, openAttemptFor } from "../actions.ts";
@@ -36,7 +38,7 @@ function NotationCheck({ drills, onDone }: { drills: Record<string, DrillState>;
   const cur = items[i];
   if (!cur) return null;
   const submit = async (): Promise<void> => {
-    await act([makeEvent("latex.drilled", { drillId: cur.d.id, correct: sameMath(cur.t.tex, val) })]);
+    await act([makeEvent("latex.drilled", { drillId: cur.d.id, correct: sameMath(cur.t.tex, val), diagnostic: true })]);
     setVal("");
     if (i + 1 >= items.length) onDone();
     else setI(i + 1);
@@ -50,7 +52,7 @@ function NotationCheck({ drills, onDone }: { drills: Record<string, DrillState>;
       <div class="preview"><Tex tex={val} /></div>
       <div class="row">
         <Button onClick={submit}>{i + 1 >= items.length ? "Finish the check" : "Next"}</Button>
-        <Button kind="ghost" onClick={async () => { await act([makeEvent("latex.drilled", { drillId: cur.d.id, correct: false })]); setVal(""); if (i + 1 >= items.length) onDone(); else setI(i + 1); }}>I don't know this</Button>
+        <Button kind="ghost" onClick={async () => { await act([makeEvent("latex.drilled", { drillId: cur.d.id, correct: false, diagnostic: true })]); setVal(""); if (i + 1 >= items.length) onDone(); else setI(i + 1); }}>I don't know this</Button>
       </div>
     </div>
   );
@@ -91,12 +93,15 @@ export function Placement() {
       <ul class="list">
         {entries.map(({ p, probe: isProbe }) => {
           const r = resultOf(p.id);
+          const at = r?.attemptId ? state.attempts[r.attemptId] : undefined;
+          // The kernel credits a start level only for a solve scoring 0.6 or more; anything else is shown as it was counted.
+          const credited = !!r && !!at && isSolve(at, p) && (r.score ?? 0) >= UNLOCK_SCORE;
           return (
             <li key={p.id} class="row between">
               <span>
                 {p.label} <small class="muted">{levelWord(p.level)} · {TRACK_NAME[p.tracks[0] ?? ""]}{isProbe ? " · probes a prerequisite" : ""}</small>
               </span>
-              {r ? <span class={(r.score ?? 0) >= 0.6 ? "ok" : "muted"}>{(r.score ?? 0) >= 0.6 ? "Solved" : "Missed"}</span> : <Button onClick={() => startAttempt(state, p.id, "placement")}>{openAttemptFor(state, p.id) ? "Continue" : "Start"}</Button>}
+              {r ? <span class={credited ? "ok" : "muted"}>{credited ? "Solved" : (r.score ?? 0) >= UNLOCK_SCORE ? "Partial: no level credited" : "Missed"}</span> : <Button onClick={() => startAttempt(state, p.id, "placement")}>{openAttemptFor(state, p.id, "placement") ? "Continue" : "Start"}</Button>}
             </li>
           );
         })}

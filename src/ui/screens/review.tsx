@@ -2,7 +2,8 @@ import { useState } from "preact/hooks";
 import type { RecallCard } from "../../state.ts";
 import { startAttempt } from "../actions.ts";
 import { Button, Link, levelWord, Md, techName } from "../common.tsx";
-import { dueDrills } from "../latex.ts";
+import { dayOf } from "../../dates.ts";
+import { dueDrills, latexReplay } from "../latex.ts";
 import { act, makeEvent, model } from "../model.ts";
 import { DrillPractice } from "./latex.tsx";
 
@@ -42,7 +43,8 @@ export function ReviewScreen() {
   const flash = [...recallIds, ...skillCards].map((id) => state.cards[id]).filter((c): c is RecallCard => !!c).slice(0, 10);
   const resolves = state.resolveQueue.filter((r) => r.dueDay <= m.today);
   const parked = state.parked.filter((p) => p.returnOn <= m.today);
-  const drills = dueDrills(m.drills, m.today);
+  // The day's drills are fixed from the state at the start of the day, so practising one never brings in another.
+  const drills = dueDrills(latexReplay(m.extras.drills.filter((d) => dayOf(d.at) < m.today)), m.today);
   const nothing = skillItems.length + flash.length + resolves.length + parked.length + drills.length === 0;
   return (
     <div>

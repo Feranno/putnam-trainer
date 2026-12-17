@@ -16,6 +16,8 @@ export class MemoryStore implements EventStore {
   text: string;
   down = false;
   posts = 0;
+  /** When set, an append waits for it first: a request still in flight. */
+  hold: Promise<void> | undefined;
   constructor(text = "") {
     this.text = text;
   }
@@ -24,6 +26,7 @@ export class MemoryStore implements EventStore {
     return this.text;
   }
   async append(jsonl: string): Promise<void> {
+    if (this.hold) await this.hold;
     if (this.down) throw new Error("server is down");
     this.posts++;
     const have = new Set(this.text.split("\n").flatMap((l) => (l.trim() ? [JSON.parse(l).id as string] : [])));
@@ -120,3 +123,4 @@ export async function mount(opts: { text?: string; content?: Content; now?: stri
 
 export const advance = (min: number): void => (globalThis as unknown as { __advance: (m: number) => void }).__advance(min);
 export { model, unsaved, load };
+export { retry } from "../src/ui/model.ts";

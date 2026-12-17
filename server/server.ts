@@ -1,9 +1,9 @@
 // Local progress store: GET /api/events returns attempts.jsonl, POST /api/events appends and fsyncs.
 // Run with `npm run server`; the data folder defaults to ~/Documents/Putnam Trainer.
-import { closeSync, copyFileSync, existsSync, fsyncSync, mkdirSync, openSync, readFileSync, readdirSync, unlinkSync, writeSync } from "node:fs";
+import { closeSync, copyFileSync, existsSync, fsyncSync, mkdirSync, openSync, readFileSync, readdirSync, statSync, unlinkSync, writeSync } from "node:fs";
 import { createServer, type Server } from "node:http";
 import { homedir } from "node:os";
-import { join } from "node:path";
+import { extname, join, normalize, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { decodeLine } from "../src/log.ts";
 
@@ -17,9 +17,27 @@ export interface ServerOptions {
   now?: () => Date;
   /** Replaced only by tests, to make the flush after a complete write fail. */
   flush?: (fd: number) => void;
+  /** A built app folder (vite build) to serve beside the API, so one process is the whole trainer; absent, only the API answers. */
+  staticDir?: string;
 }
 
-export function createApp({ dir, now = () => new Date(), flush = fsyncSync }: ServerOptions): Server {
+const TYPES: Record<string, string> = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".png": "image/png", ".webmanifest": "application/manifest+json", ".woff2": "font/woff2", ".woff": "font/woff", ".ttf": "font/ttf" };
+
+/** The file a GET path names inside the built app folder, or undefined when it names nothing there. */
+function staticFile(dir: string, urlPath: string): string | undefined {
+  let rel: string;
+  try {
+    rel = decodeURIComponent(urlPath);
+  } catch {
+    return undefined;
+  }
+  const root = normalize(dir + sep);
+  const file = normalize(join(dir, rel === "/" ? "index.html" : rel));
+  if (!file.startsWith(root) || !existsSync(file) || !statSync(file).isFile()) return undefined;
+  return file;
+}
+
+export function createApp({ dir, now = () => new Date(), flush = fsyncSync, staticDir }: ServerOptions): Server {
   const file = join(dir, "attempts.jsonl");
   const backups = join(dir, "backups");
   mkdirSync(backups, { recursive: true });
@@ -78,6 +96,12 @@ export function createApp({ dir, now = () => new Date(), flush = fsyncSync }: Se
     // Reject requests whose Host is not this machine's loopback name, which blocks DNS rebinding.
     const host = (req.headers.host ?? "").replace(/:\d+$/, "");
     if (host !== "127.0.0.1" && host !== "localhost") return send(403, '{"error":"forbidden host"}');
+    if (staticDir && (req.method === "GET" || req.method === "HEAD") && !(req.url ?? "").startsWith("/api/")) {
+      const file = staticFile(staticDir, (req.url ?? "/").split("?")[0] ?? "/");
+      if (!file) return send(404, '{"error":"not found"}');
+      res.writeHead(200, { "Content-Type": TYPES[extname(file)] ?? "application/octet-stream" });
+      return res.end(req.method === "HEAD" ? undefined : readFileSync(file));
+    }
     if (req.url !== "/api/events") return send(404, '{"error":"not found"}');
 
     if (req.method === "GET") {
@@ -153,5 +177,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const dir = process.env.PUTNAM_DATA_DIR ?? join(homedir(), "Documents", "Putnam Trainer");
   const port = Number(process.env.PORT ?? 5179);
   mkdirSync(dir, { recursive: true });
-  createApp({ dir }).listen(port, "127.0.0.1", () => console.log(`Putnam Trainer data: ${dir}\nListening on http://127.0.0.1:${port}`));
+  const built = join(fileURLToPath(new URL("..", import.meta.url)), "dist");
+  createApp({ dir, ...(existsSync(join(built, "index.html")) ? { staticDir: built } : {}) }).listen(port, "127.0.0.1", () => console.log(`Putnam Trainer data: ${dir}\nListening on http://127.0.0.1:${port}`));
 }

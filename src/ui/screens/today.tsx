@@ -3,7 +3,7 @@ import type { PlanItem } from "../../plan.ts";
 import { hintUnlockMinutes } from "../../rules.ts";
 import type { State } from "../../state.ts";
 import { xpOf } from "../../xp.ts";
-import { startAttempt } from "../actions.ts";
+import { openAttemptFor, startAttempt } from "../actions.ts";
 import { Button, Link, levelWord, pct, techName, TRACK_NAME } from "../common.tsx";
 import { act, makeEvent, model, newId } from "../model.ts";
 import { go } from "../router.ts";
@@ -39,7 +39,31 @@ export function opensText(state: State, item: PlanItem, problemId: string | null
   return undefined;
 }
 
-function ItemCard({ item, index, state }: { item: PlanItem; index: number; state: State }) {
+/** A triage-miss packet: started once, its problems opened one by one, finished when the time is spent. */
+function TimedPacket({ item, state, today }: { item: PlanItem; state: State; today: string }) {
+  const id = `timed-${today}`;
+  const rec = state.packets[id];
+  const ids = item.problemIds ?? [];
+  if (!rec) return <div class="row"><Button onClick={() => act([makeEvent("packet.started", { packetId: id, kind: "timed", problemIds: ids })])}>Start the packet</Button></div>;
+  return (
+    <div>
+      <ul class="list">
+        {ids.map((pid) => {
+          const done = (state.byProblem[pid] ?? []).some((a) => state.attempts[a]?.finishedAt && Date.parse(state.attempts[a]?.startedAt ?? "") >= Date.parse(rec.startedAt));
+          return (
+            <li key={pid} class="row between">
+              <span>{state.catalog[pid]?.label ?? pid}</span>
+              {done ? <small class="muted">done</small> : <Button kind="ghost" onClick={() => startAttempt(state, pid, "learn", "today")}>{openAttemptFor(state, pid, "learn") ? "Continue" : "Start"}</Button>}
+            </li>
+          );
+        })}
+      </ul>
+      <Button onClick={() => act([makeEvent("packet.finished", { packetId: id })])}>Finish the packet</Button>
+    </div>
+  );
+}
+
+function ItemCard({ item, index, state, today }: { item: PlanItem; index: number; state: State; today: string }) {
   const [swapped, setSwapped] = useState(false);
   const alt = item.alternate;
   const problemId = swapped && alt ? alt.problemId : item.problemId;
@@ -68,9 +92,13 @@ function ItemCard({ item, index, state }: { item: PlanItem; index: number; state
       }
       case "session":
         return go(`session/${item.packetId ?? "new"}`);
+      case "knowledge":
+        // With no ladder problem to attempt, the follow-up is answered by reading the technique's own page.
+        if (!problemId) return go(first ? `lesson/${first}` : "review");
+        break;
       default:
-        if (problemId) await startAttempt(state, problemId, item.kind === "resolve" ? "resolve" : "learn");
     }
+    if (problemId) await startAttempt(state, problemId, item.kind === "resolve" ? "resolve" : "learn");
   };
   const verb = item.kind === "recall" || item.kind === "skill-review" ? "Review" : item.kind === "lesson" ? "Open lesson" : item.kind === "session" ? "Open session" : item.kind === "quiz" ? "Open quiz" : "Start";
   return (
@@ -88,14 +116,14 @@ function ItemCard({ item, index, state }: { item: PlanItem; index: number; state
       </p>
       <p class="why">{item.reason.detail}</p>
       {opens ? <p class="opens">{opens}</p> : null}
+      {item.kind === "timed-packet" ? <TimedPacket item={item} state={state} today={today} /> : null}
       <div class="row">
-        <Button onClick={start}>{verb}</Button>
+        {item.kind === "timed-packet" ? null : <Button onClick={start}>{verb}</Button>}
         {alt && item.problemId ? (
           <Button kind="ghost" onClick={() => setSwapped(!swapped)} title={`Swap for ${state.catalog[alt.problemId]?.label ?? alt.problemId}`}>
             {swapped ? "Use the first one" : "Swap"}
           </Button>
         ) : null}
-        {item.kind === "session" ? null : null}
       </div>
     </li>
   );
@@ -107,7 +135,8 @@ export function Today() {
   const state = m.loaded.state;
   const xp = xpOf(state);
   const week = xp.weeks.find((w) => w.week === m.plan.week)?.xp ?? 0;
-  const showPlacement = !state.placement.done && !placementSkipped.value && state.attemptOrder.filter((id) => state.attempts[id]?.mode !== "placement").length === 0;
+  // An open placement stays reachable however many other tasks have been started since.
+  const showPlacement = !state.placement.done && (!!state.placement.packetId || (!placementSkipped.value && state.attemptOrder.filter((id) => state.attempts[id]?.mode !== "placement").length === 0));
   return (
     <div class="grid two">
       <div>
@@ -121,9 +150,9 @@ export function Today() {
         {showPlacement ? <Placement /> : null}
         {state.placement.done && state.placement.results.length > 0 && state.attemptOrder.length <= state.placement.results.length + 1 ? <PlacementReport /> : null}
         <ul class="tasks">
-          {m.plan.items.map((it, i) => <ItemCard key={`${it.kind}-${it.problemId ?? it.packetId ?? it.techniqueIds?.join(",") ?? i}`} item={it} index={i} state={state} />)}
+          {m.plan.items.map((it, i) => <ItemCard today={m.today} key={`${it.kind}-${it.problemId ?? it.packetId ?? it.techniqueIds?.join(",") ?? i}`} item={it} index={i} state={state} />)}
         </ul>
-        {m.plan.items.length === 0 && !showPlacement ? <p class="muted">Nothing is planned today. Any past problem is open from the Level map.</p> : null}
+        {m.plan.items.length === 0 && !showPlacement ? <p class="muted">Nothing is planned today. Any past problem is open from the <Link to="map" kind="plain">Level map</Link>.</p> : null}
         {m.plan.notices.map((n) => <p key={n} class="notice">{n}</p>)}
         <p class="muted">Take the tasks in any order. A miss brings help, never a penalty, and goals are weekly, so a quiet day costs nothing.</p>
       </div>

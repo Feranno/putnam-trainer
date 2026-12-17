@@ -61,24 +61,24 @@ function Screen() {
     case "today":
       return <Today />;
     case "problem":
-      return <ProblemScreen attemptId={r.id ?? ""} from={r.query.get("from")} />;
+      return <ProblemScreen key={r.id} attemptId={r.id ?? ""} from={r.query.get("from")} />;
     case "journal":
-      return <JournalScreen attemptId={r.id ?? ""} />;
+      return <JournalScreen key={r.id} attemptId={r.id ?? ""} />;
     case "lesson":
-      return <LessonScreen techniqueId={r.id ?? ""} />;
+      return <LessonScreen key={r.id} techniqueId={r.id ?? ""} />;
     case "graph":
     case "map":
-      return <GraphScreen tab={r.name === "map" || r.query.get("tab") === "map" ? "map" : "graph"} selected={r.query.get("node")} />;
+      return <GraphScreen tab={r.name === "map" || r.query.get("tab") === "map" ? "map" : "graph"} selected={r.query.get("node")} cell={r.query.get("cell")} />;
     case "tricks":
       return <TricksScreen />;
     case "review":
       return <ReviewScreen />;
     case "quiz":
-      return <QuizScreen packetId={r.id ?? ""} />;
+      return <QuizScreen key={r.id} packetId={r.id ?? ""} />;
     case "session":
-      return <SessionScreen packetId={r.id ?? ""} />;
+      return <SessionScreen key={r.id} packetId={r.id ?? ""} />;
     case "latex":
-      return <LatexScreen drillId={r.query.get("drill")} back={r.query.get("back")} />;
+      return <LatexScreen key={r.query.get("drill") ?? ""} drillId={r.query.get("drill")} back={r.query.get("back")} />;
     case "progress":
       return <ProgressScreen />;
     case "stages":
@@ -147,6 +147,17 @@ export function App() {
           <div class="bar warn" role="status">
             Not saved yet: {unsaved.value} event{unsaved.value === 1 ? "" : "s"} waiting for the server. They are sent when it answers.
           </div>
+        ) : null}
+        {m && (m.loaded.logIssues.length > 0 || m.loaded.state.issues.length > 0) ? (
+          <details class="bar warn">
+            <summary>
+              {m.loaded.logIssues.length} line{m.loaded.logIssues.length === 1 ? "" : "s"} of your log could not be read and {m.loaded.state.issues.length} event{m.loaded.state.issues.length === 1 ? "" : "s"} did not apply. They are skipped; the file is not changed.
+            </summary>
+            <ul class="list">
+              {m.loaded.logIssues.slice(0, 5).map((i) => <li key={`l${i.line}`}>Line {i.line}: {i.message}</li>)}
+              {m.loaded.state.issues.slice(0, 5).map((i, n) => <li key={`s${n}`}>{i.message}</li>)}
+            </ul>
+          </details>
         ) : null}
         {loadError.value ? (
           <section class="panel">

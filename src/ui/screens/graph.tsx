@@ -2,6 +2,8 @@ import { ancestorDepths, hasGraph } from "../../graph.ts";
 import { PASS_SOLVES, TRACKS, UNLOCK_SOLVES, type Track } from "../../rules.ts";
 import type { State } from "../../state.ts";
 import type { Technique } from "../../schema.ts";
+import type { TodayPlan } from "../../plan.ts";
+import { openAttemptFor, startAttempt } from "../actions.ts";
 import { Button, Link, levelWord, TRACK_NAME, techName } from "../common.tsx";
 import { model } from "../model.ts";
 import { go } from "../router.ts";
@@ -15,19 +17,28 @@ export const viewOf = (state: State, id: string, today: string): NodeView => {
   return sk.status;
 };
 
-/** Techniques in track columns, in rows by their longest prerequisite chain. */
+/**
+ * Techniques in track columns, one row per level of dependency: a technique always sits below every prerequisite, and a
+ * collision in a column moves it further down, never above something it needs.
+ */
 export function layout(techniques: readonly Technique[]): Map<string, { col: number; row: number }> {
-  const out = new Map<string, { col: number; row: number }>();
-  const depth = (id: string, seen = new Set<string>()): number => {
-    if (seen.has(id)) return 0;
-    const t = techniques.find((x) => x.id === id);
-    if (!t || t.prerequisites.length === 0) return 0;
-    return 1 + Math.max(...t.prerequisites.map((q) => depth(q, new Set([...seen, id]))));
+  const byId = new Map(techniques.map((t) => [t.id, t]));
+  const depthCache = new Map<string, number>();
+  const depth = (id: string, seen: Set<string>): number => {
+    const known = depthCache.get(id);
+    if (known !== undefined) return known;
+    const t = byId.get(id);
+    if (!t || seen.has(id) || t.prerequisites.length === 0) return 0;
+    const d = 1 + Math.max(...t.prerequisites.map((q) => depth(q, new Set([...seen, id]))));
+    depthCache.set(id, d);
+    return d;
   };
+  const order = [...techniques].sort((x, y) => depth(x.id, new Set()) - depth(y.id, new Set()));
+  const out = new Map<string, { col: number; row: number }>();
   const taken = new Set<string>();
-  for (const t of techniques) {
+  for (const t of order) {
     const col = Math.max(0, TRACKS.indexOf((t.tracks[0] ?? "algebra") as Track));
-    let row = depth(t.id);
+    let row = Math.max(0, ...t.prerequisites.flatMap((q) => (out.has(q) ? [(out.get(q) as { row: number }).row + 1] : [])));
     while (taken.has(`${col}:${row}`)) row++;
     taken.add(`${col}:${row}`);
     out.set(t.id, { col, row });
@@ -41,24 +52,31 @@ const GX = 22;
 const GY = 38;
 
 /** The next step that closes a gap: a lesson, a review, or the content notice when nothing can supply one. */
-export function nextStep(state: State, id: string): { text: string; to?: string; label?: string } {
+export function nextStep(state: State, id: string, plan: TodayPlan): { text: string; to?: string; label?: string } {
   const sk = state.skills[id];
   const t = state.content.techniques.find((x) => x.id === id);
   if (!t) return { text: "Unknown technique." };
   const lessonable = (x: Technique): boolean => x.ladder.apply.some((p) => state.catalog[p] && !state.byProblem[p]?.length);
   if (sk?.status === "locked") {
     const gaps = [...ancestorDepths(state.content.techniques, id).entries()].filter(([q]) => state.skills[q]?.status !== "mastered").sort((a, b) => b[1] - a[1]);
-    const ready = gaps.map(([q]) => state.content.techniques.find((x) => x.id === q)).find((x): x is Technique => !!x && state.skills[x.id]?.status !== "locked");
+    // Today's planner already chose which gap to close first; the graph offers that same step when it is one of these gaps.
+    const planned = plan?.items.find((i) => i.kind === "lesson" && i.techniqueIds?.some((q) => gaps.some(([g]) => g === q)));
+    const plannedId = planned?.techniqueIds?.find((q) => gaps.some(([g]) => g === q));
+    const ready = (plannedId ? state.content.techniques.find((x) => x.id === plannedId) : undefined) ?? gaps.map(([q]) => state.content.techniques.find((x) => x.id === q)).find((x): x is Technique => !!x && state.skills[x.id]?.status !== "locked");
     if (ready && lessonable(ready)) return { text: `Missing ${gaps.map(([q]) => techName(state, q)).join(", ")}. Start with ${ready.name}.`, to: `lesson/${ready.id}`, label: `Learn ${ready.name}` };
     const nearest = state.content.techniques.find((x) => state.skills[x.id]?.status === "ready" && lessonable(x));
     return { text: `Missing ${gaps.map(([q]) => techName(state, q)).join(", ") || "a prerequisite"}. The content has no practice for it yet.${nearest ? ` The nearest ready technique is ${nearest.name}.` : ""}`, ...(nearest ? { to: `lesson/${nearest.id}`, label: `Learn ${nearest.name}` } : {}) };
   }
-  if (sk?.status === "mastered") return { text: sk.dueDay ? `Next review ${sk.dueDay}.` : "Mastered.", to: "review", label: "Review it" };
+  if (sk?.status === "mastered") {
+    // Offer the review only when one is waiting, so the button never lands on an empty queue.
+    const due = !!sk.dueDay && sk.dueDay <= plan.date;
+    return { text: sk.dueDay ? (due ? `Review due since ${sk.dueDay}.` : `Next review ${sk.dueDay}.`) : "Mastered.", ...(due ? { to: "review", label: "Review it" } : {}) };
+  }
   if (lessonable(t)) return { text: "A lesson is ready.", to: `lesson/${id}`, label: sk?.status === "learning" ? "Continue the lesson" : "Learn it" };
   return { text: "No practice problems are listed for this technique yet.", to: `lesson/${id}`, label: "Open its page" };
 }
 
-function SkillGraph({ state, today, selected }: { state: State; today: string; selected: string | null }) {
+function SkillGraph({ state, today, plan, selected }: { state: State; today: string; plan: TodayPlan; selected: string | null }) {
   const techs = state.content.techniques;
   const pos = layout(techs);
   const rows = Math.max(1, ...[...pos.values()].map((p) => p.row + 1));
@@ -81,7 +99,7 @@ function SkillGraph({ state, today, selected }: { state: State; today: string; s
           {techs.flatMap((t) => t.prerequisites.map((q) => {
             const a = xy(q);
             const b = xy(t.id);
-            return <line key={`${q}>${t.id}`} class="edge" x1={a.x + W / 2} y1={a.y} x2={b.x + W / 2} y2={b.y + H} marker-end="url(#arrow)" />;
+            return <line key={`${q}>${t.id}`} class="edge" x1={a.x + W / 2} y1={a.y + H} x2={b.x + W / 2} y2={b.y} marker-end="url(#arrow)" />;
           }))}
           {techs.map((t) => {
             const { x, y } = xy(t.id);
@@ -101,7 +119,7 @@ function SkillGraph({ state, today, selected }: { state: State; today: string; s
       </div>
       <aside class="side">
         {sel ? (() => {
-          const step = nextStep(state, sel.id);
+          const step = nextStep(state, sel.id, plan);
           const sk = state.skills[sel.id];
           const unlocks = techs.filter((x) => x.prerequisites.includes(sel.id));
           const problems = Object.values(state.catalog).filter((p) => p.techniques.includes(sel.id));
@@ -128,8 +146,22 @@ function SkillGraph({ state, today, selected }: { state: State; today: string; s
   );
 }
 
-function LevelMap({ state }: { state: State }) {
+/** The planner's own step toward a locked node: the plan item whose problem sits in the node it waits on, or a proof for the gate. */
+function unlockItem(state: State, plan: TodayPlan, t: Track, level: number, blockedBy: string | undefined) {
+  return plan.items.find((i) => {
+    const p = i.problemId ? state.catalog[i.problemId] : undefined;
+    if (!p) return false;
+    return blockedBy === "proof-gate" ? p.kind === "proof" : p.tracks.includes(t) && p.level === level - 1;
+  });
+}
+
+function LevelMap({ state, plan, cell }: { state: State; plan: TodayPlan; cell: string | null }) {
   const gate = state.proofGate;
+  const [selT, selL] = (cell ?? "").split(":");
+  const sel = state.nodes.find((n) => n.track === selT && String(n.level) === selL && n.status !== "absent");
+  const problems = sel ? Object.values(state.catalog).filter((p) => p.tracks.includes(sel.track) && p.level === sel.level).sort((a, b) => a.rating - b.rating) : [];
+  const step = sel?.status === "locked" ? unlockItem(state, plan, sel.track, sel.level, sel.blockedBy) : undefined;
+  const left = sel ? state.nodes.find((n) => n.track === sel.track && n.level === sel.level - 1) : undefined;
   return (
     <div>
       <div class="map" role="table" aria-label="Level map">
@@ -144,22 +176,44 @@ function LevelMap({ state }: { state: State }) {
               const n = state.nodes.find((x) => x.track === t && x.level === l);
               if (!n || n.status === "absent") return <span role="cell" key={l} class={`cell absent ${l === 4 ? "gate-col" : ""}`}>no contest practice</span>;
               return (
-                <span role="cell" key={l} class={`cell ${n.status} ${l === 4 ? "gate-col" : ""}`}>
+                <span role="cell" key={l} class="cellwrap"><button type="button" class={`cell ${n.status} ${l === 4 ? "gate-col" : ""} ${sel === n ? "sel" : ""}`} aria-label={`${TRACK_NAME[t]} ${levelWord(l)}: ${n.status}`} onClick={() => go(`map?cell=${t}:${l}`)}>
                   <b>{n.status}</b>
                   <small>{n.solves} of {PASS_SOLVES} solves</small>
                   {n.status === "locked" ? <small>{n.blockedBy === "proof-gate" ? "waits for the proof gate" : `needs ${UNLOCK_SOLVES} solves in L${l - 1}`}</small> : null}
-                </span>
+                </button></span>
               );
             })}
           </div>
         ))}
       </div>
       <p class="muted">The dashed line before L4 is the proof gate: {gate.have} of {gate.need} written proofs graded 8 or more. {gate.open ? "It is open." : "Level 4 opens with it, plus three solves in the L3 node to its left."}</p>
+      {sel ? (
+        <section class="panel" aria-label="Node detail">
+          <span class="eyebrow">{TRACK_NAME[sel.track]} · {levelWord(sel.level)} · {sel.status}</span>
+          {sel.status === "locked" ? (
+            <>
+              <p>{sel.blockedBy === "proof-gate" ? `It waits for the proof gate: ${gate.have} of ${gate.need} written proofs graded 8 or more.` : `It needs ${UNLOCK_SOLVES} solves in ${levelWord(sel.level - 1)}: ${left?.solves ?? 0} so far.`}</p>
+              {step?.problemId ? <Button onClick={() => startAttempt(state, step.problemId as string, step.kind === "resolve" ? "resolve" : "learn")}>Start {state.catalog[step.problemId]?.label} (on Today's list)</Button> : <p class="muted">Today's plan has no problem for this step yet. <Link to="today" kind="plain">Open Today</Link>.</p>}
+            </>
+          ) : (
+            <>
+              <p>{sel.solves} of {PASS_SOLVES} solves. Any problem here can be started, new or old.</p>
+              <ul class="list">
+                {problems.slice(0, 15).map((p) => {
+                  const tried = (state.byProblem[p.id] ?? []).length > 0;
+                  return <li key={p.id} class="row between"><span>{p.label} <small class="muted">{tried ? "tried" : "new"}</small></span><Button kind="ghost" onClick={() => startAttempt(state, p.id, tried ? "resolve" : "learn")}>{openAttemptFor(state, p.id) ? "Continue" : tried ? "Try again" : "Start"}</Button></li>;
+                })}
+              </ul>
+              {problems.length === 0 ? <p class="muted">No problem is written for this node yet.</p> : null}
+            </>
+          )}
+        </section>
+      ) : <p class="muted">Select a level to see what it needs or to open any of its problems.</p>}
     </div>
   );
 }
 
-export function GraphScreen({ tab, selected }: { tab: "graph" | "map"; selected: string | null }) {
+export function GraphScreen({ tab, selected, cell }: { tab: "graph" | "map"; selected: string | null; cell: string | null }) {
   const m = model.value;
   if (!m) return null;
   const state = m.loaded.state;
@@ -169,7 +223,7 @@ export function GraphScreen({ tab, selected }: { tab: "graph" | "map"; selected:
         <Link to="graph" kind={tab === "graph" ? "primary" : "ghost"}>Skill graph</Link>
         <Link to="graph?tab=map" kind={tab === "map" ? "primary" : "ghost"}>Level map</Link>
       </div>
-      {tab === "map" ? <LevelMap state={state} /> : <SkillGraph state={state} today={m.today} selected={selected} />}
+      {tab === "map" ? <LevelMap state={state} plan={m.plan} cell={cell} /> : <SkillGraph state={state} today={m.today} plan={m.plan} selected={selected} />}
     </div>
   );
 }

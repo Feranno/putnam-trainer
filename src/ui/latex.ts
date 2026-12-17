@@ -166,13 +166,19 @@ export const DRILL_STREAK = 2;
 
 /** Reduces the screens-side drill events to a state per drill. A mastered drill comes back on an FSRS schedule. */
 export function latexReplay(drills: readonly LatexDrilled[]): Record<string, DrillState> {
-  const out: Record<string, DrillState> = {};
+  const out = Object.create(null) as Record<string, DrillState>;
   for (const d of DRILLS) out[d.id] = { tries: 0, correct: 0, streak: 0, mastered: false, due: null, card: createEmptyCard(new Date(0)) };
   for (const e of drills) {
     const s = out[e.drillId];
     if (!s) continue;
     s.tries++;
-    if (e.correct) {
+    // A copy of the worked example only advances the scaffold to the template; it is never one of the correct answers that master a drill.
+    if (e.example) continue;
+    // A correct notation check at placement is one real try that shows the notation is known.
+    if (e.diagnostic && e.correct) {
+      s.correct++;
+      s.streak = DRILL_STREAK;
+    } else if (e.correct) {
       s.correct++;
       s.streak++;
     } else s.streak = 0;

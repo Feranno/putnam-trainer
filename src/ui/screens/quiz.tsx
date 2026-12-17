@@ -1,9 +1,16 @@
 import { QUIZ_MAX_PROBLEMS } from "../../rules.ts";
+import type { State } from "../../state.ts";
 import { startAttempt } from "../actions.ts";
 import { Button, Link, techName, useNow } from "../common.tsx";
 import { act, makeEvent, model, newId } from "../model.ts";
 import { prefs } from "../prefs.ts";
 import { go } from "../router.ts";
+
+/** Milliseconds left of the quiz's stated limit; 0 once it has passed. */
+export function quizLeftMs(state: State, packetId: string, now: number): number {
+  const quiz = state.quizzes.find((q) => q.packetId === packetId);
+  return quiz ? Math.max(0, prefs.value.quizMinutes * 60_000 - (now - Date.parse(quiz.startedAt))) : 0;
+}
 
 export function QuizScreen({ packetId }: { packetId: string }) {
   const m = model.value;
@@ -15,27 +22,26 @@ export function QuizScreen({ packetId }: { packetId: string }) {
   if (!packet || !quiz) return <section class="panel"><p>This quiz is not in your log.</p><Link to="today">Back to Today</Link></section>;
   const attemptFor = (pid: string) => (state.byProblem[pid] ?? []).map((id) => state.attempts[id]).find((a) => a?.packetId === packetId);
   const done = packet.problemIds.filter((pid) => attemptFor(pid)?.finishedAt).length;
-  const limit = prefs.value.quizMinutes * 60_000;
-  const left = Math.max(0, limit - (now - Date.parse(quiz.startedAt)));
+  const left = quizLeftMs(state, packetId, now);
   const finished = !!packet.finishedAt;
   const missed = quiz.results.filter((r) => !r.passed);
   const waiting = state.followups.some((f) => f.kind === "quiz-miss" && f.techniqueIds.some((t) => missed.some((x) => x.techniqueId === t)));
   return (
     <div>
       <p class="lead">A timed quiz of {packet.problemIds.length} short problems over techniques you mastered since the last one. No hints, no notes.</p>
-      {!finished ? <p class="clock-line" aria-label="Time left">{left > 0 ? `${Math.floor(left / 60000)}:${String(Math.floor((left % 60000) / 1000)).padStart(2, "0")} left` : "Time is up. Finish what you are on; nothing is taken away."}</p> : null}
+      {!finished ? <p class="clock-line" aria-label="Time left">{left > 0 ? `${Math.floor(left / 60000)}:${String(Math.floor((left % 60000) / 1000)).padStart(2, "0")} left` : "Time is up. No new problem can be started; finish now and unfinished problems count as missed, with nothing taken away."}</p> : null}
       <ul class="tasks">
         {packet.problemIds.slice(0, QUIZ_MAX_PROBLEMS).map((pid, i) => {
           const a = attemptFor(pid);
           return (
             <li key={pid} class="task row between">
-              <span>{i + 1}. {state.catalog[pid]?.label ?? pid} {a?.finishedAt ? <small class="muted">{a.outcome}{a.hints ? "" : ""}</small> : null}</span>
-              {!finished && !a?.finishedAt ? <Button onClick={() => startAttempt(state, pid, "learn", `quiz/${packetId}`)}>{a ? "Continue" : "Start"}</Button> : null}
+              <span>{i + 1}. {state.catalog[pid]?.label ?? pid} {a?.finishedAt ? <small class="muted">{a.outcome}</small> : null}</span>
+              {!finished && !a?.finishedAt ? <Button disabled={!a && left === 0} onClick={() => startAttempt(state, pid, "learn", `quiz/${packetId}`, { activity: "quiz", packetId })}>{a ? "Continue" : "Start"}</Button> : null}
             </li>
           );
         })}
       </ul>
-      {!finished ? <Button disabled={done < packet.problemIds.length} onClick={() => act([makeEvent("packet.finished", { packetId })])}>Finish quiz ({done} of {packet.problemIds.length} done)</Button> : null}
+      {!finished ? <Button disabled={done < packet.problemIds.length && left > 0} onClick={() => act([makeEvent("packet.finished", { packetId })])}>Finish quiz ({done} of {packet.problemIds.length} done)</Button> : null}
       {finished ? (
         <section class="panel" aria-label="Quiz result">
           <h2>Result</h2>

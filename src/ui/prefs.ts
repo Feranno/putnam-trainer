@@ -34,7 +34,3 @@ export function setPref<K extends keyof Prefs>(k: K, v: Prefs[K]): void {
   prefs.value = { ...prefs.value, [k]: v };
   localStorage.setItem(KEY, JSON.stringify(prefs.value));
 }
-
-export const reloadPrefs = (): void => {
-  prefs.value = read();
-};

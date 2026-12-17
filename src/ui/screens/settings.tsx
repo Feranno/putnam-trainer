@@ -66,7 +66,7 @@ export function SettingsScreen() {
         <h2>Your log</h2>
         <div class="row">
           <Button kind="ghost" onClick={exportLog}>Export JSONL</Button>
-          <label class="btn ghost">Import JSONL<input type="file" accept=".jsonl" hidden onChange={async (e) => { const f = (e.target as HTMLInputElement).files?.[0]; if (f) { const r = await importJsonl(getStore(), await f.text()); setStatus(`Imported ${r.added} lines, skipped ${r.skipped}.`); await load(); } }} /></label>
+          <label class="btn ghost">Import JSONL<input type="file" accept=".jsonl" hidden onChange={async (e) => { const f = (e.target as HTMLInputElement).files?.[0]; if (!f) return; try { const r = await importJsonl(getStore(), await f.text()); setStatus(`Imported ${r.added} lines, skipped ${r.skipped}.`); await load(); } catch (err) { setStatus(`Import failed: ${(err as Error).message}. Nothing was changed.`); } }} /></label>
         </div>
         <p class="muted">Server: <code>{getStore().kind}</code> store.</p>
       </section>

@@ -1,8 +1,6 @@
 import { useEffect, useState } from "preact/hooks";
 import katex from "katex";
 import type { ComponentChildren } from "preact";
-import type { Problem } from "../content.ts";
-import type { Level } from "../rules.ts";
 import type { State } from "../state.ts";
 import { clock } from "./clock.ts";
 import { go } from "./router.ts";
@@ -25,7 +23,21 @@ export function techName(state: State, id: string): string {
   return state.content.techniques.find((t) => t.id === id)?.name ?? id;
 }
 
-export const problemName = (p: Problem | undefined, id: string): string => p?.label ?? id;
+/** Only ordinary web addresses become links; anything else in imported content (a javascript: or data: address, or a plain reference) shows as text. */
+export const safeHref = (url: string | undefined): string | undefined => {
+  if (!url) return undefined;
+  try {
+    const u = new URL(url);
+    return u.protocol === "https:" || u.protocol === "http:" ? u.href : undefined;
+  } catch {
+    return undefined;
+  }
+};
+
+export function SafeLink({ url, children }: { url: string | undefined; children: ComponentChildren }) {
+  const href = safeHref(url);
+  return href ? <a href={href} target="_blank" rel="noreferrer noopener">{children}</a> : <span>{children}{url && url !== children ? <small class="muted"> ({url})</small> : null}</span>;
+}
 
 /** Renders TeX with KaTeX; a parse error shows the source and the message, never a blank. */
 export function Tex({ tex, display = false }: { tex: string; display?: boolean }) {
@@ -89,5 +101,3 @@ export function Link({ to, children, kind = "ghost" }: { to: string; children: C
 }
 
 export const minutesText = (m: number): string => `${Math.floor(m)}:${String(Math.floor((m % 1) * 60)).padStart(2, "0")}`;
-
-export const levelOf = (n: number): Level => Math.min(6, Math.max(1, Math.round(n))) as Level;

@@ -1,6 +1,6 @@
 import { LESSON_MAX_PROBLEMS, MASTERY_STREAK } from "../../rules.ts";
-import { startAttempt } from "../actions.ts";
-import { Button, Link, Md, techName } from "../common.tsx";
+import { openAttemptFor, startAttempt } from "../actions.ts";
+import { Button, Link, Md, SafeLink, techName } from "../common.tsx";
 import { model } from "../model.ts";
 
 export function LessonScreen({ techniqueId }: { techniqueId: string }) {
@@ -12,8 +12,11 @@ export function LessonScreen({ techniqueId }: { techniqueId: string }) {
   const sk = state.skills[t.id];
   const missing = t.prerequisites.filter((q) => state.skills[q]?.status !== "mastered");
   const problems = t.ladder.apply.filter((id) => state.catalog[id]).slice(0, LESSON_MAX_PROBLEMS);
-  const tried = problems.filter((id) => state.byProblem[id]?.length);
-  const next = problems.find((id) => !state.byProblem[id]?.length);
+  const attemptsOn = (id: string) => (state.byProblem[id] ?? []).map((a) => state.attempts[a]);
+  const tried = problems.filter((id) => attemptsOn(id).some((a) => a?.finishedAt));
+  // An unfinished exercise is continued before the next one is offered.
+  const openId = problems.find((id) => openAttemptFor(state, id, "learn", { activity: "lesson" }));
+  const next = openId ?? problems.find((id) => !tried.includes(id));
   const lastAttempt = [...state.attemptOrder].reverse().map((id) => state.attempts[id]).find((a) => a && state.catalog[a.problemId]?.techniques.includes(t.id));
   const missed = lastAttempt?.finishedAt && (lastAttempt.score ?? 0) < 0.6;
   return (
@@ -33,7 +36,7 @@ export function LessonScreen({ techniqueId }: { techniqueId: string }) {
               <p><Md text={t.example.solution} /></p>
             </>
           ) : <p class="muted">This technique has no worked example in the content yet. Read its sources below, then go on to the problems.</p>}
-          {t.sources.length > 0 ? <ul>{t.sources.map((s) => <li key={s.title}>{s.url ? <a href={s.url} target="_blank" rel="noreferrer">{s.title}</a> : s.title}</li>)}</ul> : null}
+          {t.sources.length > 0 ? <ul>{t.sources.map((s) => <li key={s.title}><SafeLink url={s.url}>{s.title}</SafeLink></li>)}</ul> : null}
         </section>
         <section class="panel">
           <span class="eyebrow">3 · Practice</span>
@@ -44,10 +47,10 @@ export function LessonScreen({ techniqueId }: { techniqueId: string }) {
           {problems.length === 0 ? <p class="muted">No practice problems are listed for this technique yet.</p> : null}
           <ol>
             {problems.map((id) => (
-              <li key={id}>{state.catalog[id]?.label} {state.byProblem[id]?.length ? <small class="muted">tried</small> : null}</li>
+              <li key={id}>{state.catalog[id]?.label} {tried.includes(id) ? <small class="muted">tried</small> : null}</li>
             ))}
           </ol>
-          {next && missing.length === 0 && sk?.status !== "mastered" ? <Button onClick={() => startAttempt(state, next, "learn", `lesson/${t.id}`)}>Start practice problem {tried.length + 1}</Button> : null}
+          {next && missing.length === 0 && sk?.status !== "mastered" ? <Button onClick={() => startAttempt(state, next, "learn", `lesson/${t.id}`, { activity: "lesson" })}>{openId ? "Continue" : "Start"} practice problem {tried.length + 1}</Button> : null}
         </section>
       </div>
       <aside class="side">

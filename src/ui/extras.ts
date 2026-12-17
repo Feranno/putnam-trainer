@@ -7,7 +7,7 @@ const id = z.string().regex(/^[a-z0-9][a-z0-9-]*$/);
 const at = z.iso.datetime({ offset: true });
 
 export const proofSavedSchema = z.object({ v: z.literal(1), id, at, type: z.literal("proof.saved"), attemptId: id, version: z.number().int().min(1), markdown: z.string() });
-export const latexDrilledSchema = z.object({ v: z.literal(1), id, at, type: z.literal("latex.drilled"), drillId: id, correct: z.boolean() });
+export const latexDrilledSchema = z.object({ v: z.literal(1), id, at, type: z.literal("latex.drilled"), drillId: id, correct: z.boolean(), diagnostic: z.boolean().optional(), example: z.boolean().optional() });
 export type ProofSaved = z.output<typeof proofSavedSchema>;
 export type LatexDrilled = z.output<typeof latexDrilledSchema>;
 
@@ -18,7 +18,8 @@ export interface Extras {
 }
 
 export function readExtras(text: string): Extras {
-  const out: Extras = { drafts: {}, drills: [] };
+  // A null-prototype dictionary: an attempt id such as "constructor" must not reach an inherited value.
+  const out: Extras = { drafts: Object.create(null) as Record<string, ProofSaved[]>, drills: [] };
   const seen = new Set<string>();
   for (const raw of text.split("\n")) {
     if (raw.trim() === "") continue;

@@ -16,8 +16,8 @@ describe("transferByWeek", () => {
     log.attempt("own-t-l1", { minutes: 15 });
     log.attempt("own-t-l3", { hints: [[1, 16]] as [number, number][], minutes: 25 });
     const t = transferByWeek(log.state());
-    expect(t[0]).toEqual({ week: 1, hardest: null, hintsPerSolve: null, medianGrade: null });
-    expect(t[1]).toEqual({ week: 2, hardest: 3, hintsPerSolve: 1, medianGrade: null });
+    expect(t[0]).toEqual({ week: 1, attempted: 1, solved: 0, hardest: null, hintsPerSolve: null, medianGrade: null });
+    expect(t[1]).toEqual({ week: 2, attempted: 1, solved: 1, hardest: 3, hintsPerSolve: 1, medianGrade: null });
   });
 
   it("gives the median first-attempt proof grade", () => {
@@ -30,6 +30,7 @@ describe("transferByWeek", () => {
 
   it("reads the real week-2 log without a gap in weeks", () => {
     const t = transferByWeek(week2State());
+    expect(t.length).toBeGreaterThan(0);
     expect(t.map((x) => x.week)).toEqual(t.map((_, i) => i + 1));
   });
 });

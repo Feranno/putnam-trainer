@@ -3,12 +3,13 @@ import type { Problem } from "../../content.ts";
 import { workingMinutes } from "../../replay.ts";
 import { canOpenSolution, canRevealHint, hintUnlockMinutes, MISS_TYPES, solutionUnlockMinutes, type MissType } from "../../rules.ts";
 import type { AttemptRecord } from "../../state.ts";
-import { Button, Link, levelWord, Md, minutesText, techName, TRACK_NAME, useNow } from "../common.tsx";
+import { Button, Link, levelWord, Md, minutesText, SafeLink, techName, TRACK_NAME, useNow } from "../common.tsx";
 import { clock } from "../clock.ts";
 import { act, makeEvent, model } from "../model.ts";
 import { prefs, setPref } from "../prefs.ts";
 import { go } from "../router.ts";
-import { ProofEditor } from "./proof.tsx";
+import { ProofEditor, ProofHistory, unsavedProof } from "./proof.tsx";
+import { quizLeftMs } from "./quiz.tsx";
 
 const norm = (s: string): string => s.trim().toLowerCase().replace(/\s+/g, "").replace(/\$/g, "");
 
@@ -41,12 +42,16 @@ function Finish({ a, p, grade, stuck, answerOk, onDone }: { a: AttemptRecord; p:
   const needsGrade = p.kind === "proof" && (outcome === "solved" || outcome === "partial");
   const blocked =
     (needsGrade && grade === null) ||
-    (outcome === "solved" && p.kind === "answer" && !!p.answer && !answerOk && a.activity !== "quiz") ||
+    (outcome === "solved" && p.kind === "answer" && !!p.answer && !answerOk) ||
     (outcome === "read-solution" && !canRead) ||
     (outcome !== "solved" && miss === "" && outcome !== "parked");
   const submit = async (): Promise<void> => {
     const stuckOn = stuck.trim();
+    // Typed proof text not yet saved as a version is saved with the finish, so no draft is lost.
+    const draft = p.kind === "proof" ? unsavedProof(a.id) : undefined;
+    const version = (m.extras.drafts[a.id]?.at(-1)?.version ?? 0) + 1;
     await act([
+      ...(draft ? [makeEvent("proof.saved", { attemptId: a.id, version, markdown: draft })] : []),
       makeEvent("attempt.finished", {
         attemptId: a.id,
         outcome,
@@ -116,8 +121,10 @@ export function ProblemScreen({ attemptId, from }: { attemptId: string; from: st
   const p = a && m?.loaded.state.catalog[a.problemId];
   const paused = !!a && a.workStartedMs === null && !a.finishedAt;
 
+  // The same rule the visible controls follow: a quiz or a session gives no hints, and a problem with none written has none to reveal.
+  const noHints = !!a && (a.activity === "quiz" || a.mode === "session");
   const hint = async (level: 1 | 2 | 3): Promise<void> => {
-    if (!a || a.finishedAt || a.hints !== level - 1 || !p) return;
+    if (!a || a.finishedAt || a.hints !== level - 1 || !p || noHints || !p.hints?.[level - 1]) return;
     if (!canRevealHint(p.level, workingMinutes(a, clock.now().getTime()))) return;
     await act([makeEvent("hint.revealed", { attemptId: a.id, level })]);
   };
@@ -147,7 +154,10 @@ export function ProblemScreen({ attemptId, from }: { attemptId: string; from: st
   if (!a || !p) return <section class="panel"><p>This attempt is not in your log.</p><Link to="today">Back to Today</Link></section>;
 
   const mins = workingMinutes(a, now);
-  const noHints = a.activity === "quiz" || a.mode === "session";
+  const packet = a.packetId ? m.loaded.state.packets[a.packetId] : undefined;
+  // Hints and the solution open once the attempt is graded; a quiz's wait for the whole quiz to be finished.
+  const feedbackOpen = !!a.finishedAt && (a.activity !== "quiz" || !!packet?.finishedAt);
+  const quizLeft = a.activity === "quiz" && packet && !packet.finishedAt ? quizLeftMs(m.loaded.state, a.packetId ?? "", now) : undefined;
   const solution = canOpenSolution(p.level, mins, stuck);
   const layout = prefs.value.problemLayout;
   const unlock = hintUnlockMinutes(p.level);
@@ -167,13 +177,14 @@ export function ProblemScreen({ attemptId, from }: { attemptId: string; from: st
         ) : null}
         <Button kind="ghost" onClick={() => setPref("clock", prefs.value.clock === "min" ? "hidden" : "min")}>{prefs.value.clock === "min" ? "Hide clock" : "Show clock"}</Button>
       </div>
-      {!noHints ? (
+      {quizLeft !== undefined ? <div class="panel"><p class="clock-line" aria-label="Quiz time left">{quizLeft > 0 ? `Quiz time left: ${minutesText(quizLeft / 60_000)}` : "Quiz time is up. Finish this problem or go back and finish the quiz."}</p></div> : null}
+      {!noHints || feedbackOpen ? (
         <div class="panel">
           <span class="eyebrow">Hints open after {unlock} working minutes</span>
           {p.hints ? (
             <ol class="hints">
               {([1, 2, 3] as const).map((l) => {
-                const open = a.hints >= l;
+                const open = a.hints >= l || (feedbackOpen && !!p.hints?.[l - 1]);
                 const ready = !finished && a.hints === l - 1 && canRevealHint(p.level, mins);
                 return (
                   <li key={l}>
@@ -183,13 +194,14 @@ export function ProblemScreen({ attemptId, from }: { attemptId: string; from: st
               })}
             </ol>
           ) : <p class="muted">No hints are written for this problem yet.</p>}
+          {feedbackOpen && p.solutionUrl ? <p><SafeLink url={p.solutionUrl}>Open the solution</SafeLink></p> : null}
           {!finished && p.solutionUrl ? (
             <div>
               <label>
                 Where are you stuck? One line.
                 <input value={stuck} onInput={(e) => setStuck((e.target as HTMLInputElement).value)} />
               </label>
-              {solution.allowed ? <a href={p.solutionUrl} target="_blank" rel="noreferrer">Open the solution</a> : <p class="muted">The solution opens after {solutionUnlockMinutes(p.level)} working minutes and a line saying where you are stuck.</p>}
+              {solution.allowed ? <SafeLink url={p.solutionUrl}>Open the solution</SafeLink> : <p class="muted">The solution opens after {solutionUnlockMinutes(p.level)} working minutes and a line saying where you are stuck.</p>}
             </div>
           ) : null}
         </div>
@@ -208,7 +220,7 @@ export function ProblemScreen({ attemptId, from }: { attemptId: string; from: st
           <Button kind="ghost" onClick={() => setPref("problemLayout", layout === "side" ? "focus" : "side")}>{layout === "side" ? "Focus layout" : "Side layout"}</Button>
         </div>
         <section class="panel statement" aria-label="Problem statement">
-          {statement ? <Md text={statement} /> : <p>The statement is not stored for this problem. Open it from its source: <a href={p.where} target="_blank" rel="noreferrer">{p.label}</a>.</p>}
+          {statement ? <Md text={statement} /> : <p>The statement is not stored for this problem. Open it from its source: <SafeLink url={p.where}>{p.label}</SafeLink>.</p>}
         </section>
         {p.kind === "answer" && !finished ? (
           <form class="row" onSubmit={(e) => { e.preventDefault(); setChecked(p.answer ? (norm(answer) === norm(p.answer) ? "ok" : "no") : undefined); }}>
@@ -229,6 +241,7 @@ export function ProblemScreen({ attemptId, from }: { attemptId: string; from: st
             </section>
           </>
         ) : null}
+        {finished && p.kind === "proof" ? <ProofHistory attemptId={a.id} /> : null}
         {!finished && a.mode === "session" ? (
           <section class="panel"><p>This problem is graded with its packet, at the end of the 45 minutes.</p><Link to={`session/${a.packetId ?? ""}`} kind="primary">Back to the session</Link></section>
         ) : !finished ? (
@@ -237,6 +250,7 @@ export function ProblemScreen({ attemptId, from }: { attemptId: string; from: st
           <section class="panel">
             <h3>Finished: {a.outcome}</h3>
             <p>{a.minutes?.toFixed(1)} working minutes{a.score !== undefined ? ` · score ${a.score.toFixed(2)}` : ""}.</p>
+            {a.activity === "quiz" && !feedbackOpen ? <p class="muted">Hints and the solution open when the quiz is finished.</p> : null}
             <div class="row"><Link to={`journal/${a.id}`} kind="primary">Journal</Link><Link to="today">Today</Link></div>
           </section>
         )}

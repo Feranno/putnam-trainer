@@ -145,3 +145,7 @@ kbd { font-family: ui-monospace, Menlo, monospace; font-size: 11px; border: 1px 
   .grid.two, .split { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: no-preference) { .bar-fill { transition: width .3s; } }
+
+.cellwrap { display: grid; }
+button.cell { width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.cell.sel { outline: 2px solid var(--accent); outline-offset: 1px; }

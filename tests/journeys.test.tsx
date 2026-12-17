@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from "vitest";
-import { OUTBOX_KEY, flushOutbox, load } from "../src/ui/model.ts";
+import { OUTBOX_KEY, load, outboxKey, retry } from "../src/ui/model.ts";
 import { advance, flush, mount, model, unsaved, type Harness } from "./ui.ts";
 import { graphContent } from "./graphContent.ts";
 import { Log } from "./helpers.ts";
@@ -28,7 +28,7 @@ function withOpenAttempt(): { text: string; attemptId: string } {
 }
 
 describe("start, hint, finish and journal", () => {
-  it("appends exactly attempt.started, hint.revealed, attempt.finished and journal.saved, and refuses a hint before its time", async () => {
+  it("starts the first planned problem with exactly one attempt.started and opens it with its hints still locked", async () => {
     h = await mount({ text: "", hash: "#/today" });
     // Today starts whichever task the plan lists first; the attempt it opens is the one on screen.
     const item = model.value!.plan.items.find((i) => i.kind === "frontier")!;
@@ -138,31 +138,53 @@ describe("the weekly session", () => {
     return { text: l.text(), ids };
   };
 
-  it("grades two packets of three and appends packet.finished once, after packet 2", async () => {
+  /** Clicks one problem's grade chip inside its own group. */
+  const grade = async (label: string, value: string): Promise<void> => {
+    const group = h!.root.querySelector(`[aria-label="Grade for ${label}"]`) as HTMLElement;
+    await h!.click(value, group);
+  };
+
+  it("grades each problem on its own, sums the packets out of 30 and the session out of 60, and appends packet.finished once", async () => {
     const { text } = six();
     h = await mount({ text, hash: "#/session/session-1" });
     await h.click("Start packet 1");
     expect(types(h.store).slice(-5)).toEqual(["attempt.started", "attempt.started", "attempt.started", "attempt.paused", "attempt.paused"]);
-    await h.click("9");
+    advance(30);
+    await flush();
+    for (const [label, g] of [["Session 1", "9"], ["Session 2", "5"], ["Session 3", "8"]] as const) await grade(label, g);
     await h.click("Finish packet 1");
     await h.click("Start packet 2");
-    await h.click("6");
+    advance(20);
+    await flush();
+    for (const [label, g] of [["Session 4", "10"], ["Session 5", "7"], ["Session 6", "3"]] as const) await grade(label, g);
     await h.click("Finish packet 2 and the session");
     const finishes = h.store.events().filter((e) => e.type === "attempt.finished");
-    expect(finishes.map((e) => [e.outcome, e.selfGrade])).toEqual([["solved", 9], ["solved", 9], ["solved", 9], ["partial", 6], ["partial", 6], ["partial", 6]]);
-    expect(h.store.events().filter((e) => e.type === "packet.finished")).toHaveLength(1);
-    expect(h.store.events().filter((e) => e.type === "packet.finished")[0]).toMatchObject({ packetId: "session-1" });
+    expect(finishes.map((e) => [e.outcome, e.selfGrade, e.minutes])).toEqual([["solved", 9, 30], ["partial", 5, 0], ["solved", 8, 0], ["solved", 10, 20], ["partial", 7, 0], ["partial", 3, 0]]);
+    const done = h.store.events().filter((e) => e.type === "packet.finished");
+    expect(done).toHaveLength(1);
+    expect(done[0]).toMatchObject({ packetId: "session-1", minutes: 50 });
     expect(h.text()).toContain("Session finished");
-    expect(model.value!.loaded.state.packets["session-1"]?.finishedAt).toBeDefined();
-    // The finished session offers nothing that could append it again.
+    expect(h.text()).toContain("Packet 1: 22 of 30");
+    expect(h.text()).toContain("Packet 2: 20 of 30");
+    expect(h.text()).toContain("Session: 42 of 60");
+    expect(h.text().match(/Hints and solution/g)).toHaveLength(6);
     expect([...h.root.querySelectorAll("button")].map((b) => b.textContent)).not.toContain("Finish session");
+  });
+
+  it("will not finish a packet until every problem has its own grade", async () => {
+    const { text } = six();
+    h = await mount({ text, hash: "#/session/session-1" });
+    await h.click("Start packet 1");
+    await grade("Session 1", "9");
+    const finish = [...h.root.querySelectorAll("button")].find((b) => b.textContent === "Finish packet 1") as HTMLButtonElement;
+    expect(finish.disabled).toBe(true);
   });
 
   it("resumes after a reload mid-session and still appends packet.finished once", async () => {
     const { text } = six();
     h = await mount({ text, hash: "#/session/session-1" });
     await h.click("Start packet 1");
-    await h.click("8");
+    for (const n of [1, 2, 3]) await grade(`Session ${n}`, "8");
     await h.click("Finish packet 1");
     await h.click("Start packet 2");
     // A new page load reads the same log and continues at packet 2.
@@ -170,7 +192,7 @@ describe("the weekly session", () => {
     h.unmount();
     h = await mount({ text: saved, hash: "#/session/session-1" });
     expect(h.text()).toContain("Packet 2 of 2");
-    await h.click("7");
+    for (const n of [4, 5, 6]) await grade(`Session ${n}`, "7");
     await h.click("Finish packet 2 and the session");
     expect(h.store.events().filter((e) => e.type === "packet.finished")).toHaveLength(1);
     expect(h.store.events().filter((e) => e.type === "attempt.finished")).toHaveLength(6);
@@ -178,18 +200,42 @@ describe("the weekly session", () => {
 });
 
 describe("a LaTeX drill", () => {
-  it("passes an equivalent spelling and fails a wrong one, appending latex.drilled for each", async () => {
+  const target = (): string => (h!.root.querySelector('[aria-label="Target"]') as HTMLElement).innerHTML;
+
+  it("walks the scaffold: a worked example, then a template, then the whole expression, and fails a wrong spelling", async () => {
     h = await mount({ text: "", hash: "#/latex?drill=fractions-powers" });
-    // The first target is \frac{x^{2}+1}{2x}; an equivalent spelling renders the same expression.
+    // First try: the example's own typing, \frac{x^{2}+1}{2x}, spelled differently.
+    expect(h.text()).toContain("A worked example");
+    const shown = target();
     await h.type("Your LaTeX", "\\frac{x^2+1}{2 x}");
     await h.click("Check");
     expect(h.text()).toContain("Correct: that renders the same expression.");
+    // Checking must not swap the expression the feedback is about.
+    expect(target()).toBe(shown);
     await h.click("Next");
-    // After a correct try the next one asks for the whole expression: \sqrt{a^{2}+b^{2}}. A different one fails.
-    await h.type("Your LaTeX", "\\sqrt{a^{2}-b^{2}}");
+    // Second try: a template for \sqrt{a^{2}+b^{2}} with one blank; a right fill counts as the first correct answer.
+    expect(h.text()).toContain("Fill the blank in the template.");
+    await h.type("What goes in the blank?", "a^2+b^2");
+    await h.click("Check");
+    await h.click("Next");
+    // Third try: the whole expression 2^{n+1}-1; a different one fails.
+    expect(h.text()).toContain("Type the whole expression from its picture.");
+    await h.type("Your LaTeX", "2^{n+1}+1");
     await h.click("Check");
     expect(h.text()).toContain("Not the same expression");
-    expect(h.store.events().map((e) => [e.type, e.drillId, e.correct])).toEqual([["latex.drilled", "fractions-powers", true], ["latex.drilled", "fractions-powers", false]]);
+    expect(h.store.events().map((e) => [e.type, e.drillId, e.correct, e.example])).toEqual([
+      ["latex.drilled", "fractions-powers", true, true],
+      ["latex.drilled", "fractions-powers", true, undefined],
+      ["latex.drilled", "fractions-powers", false, undefined],
+    ]);
+    // The example copy is not a correct answer toward mastery: one real correct answer so far, then a miss.
+    expect(model.value!.drills["fractions-powers"]).toMatchObject({ tries: 3, correct: 1, streak: 0, mastered: false });
+  });
+
+  it("does not open a drill from a deep link while the drills it builds on are not mastered", async () => {
+    h = await mount({ text: "", hash: "#/latex?drill=sums-products" });
+    expect(h.root.querySelector(".drill")).toBeNull();
+    expect(h.text()).toContain("Needs Fractions and powers first");
   });
 
   it("shows a syntax error inline without blocking the Check button", async () => {
@@ -202,20 +248,53 @@ describe("a LaTeX drill", () => {
 });
 
 describe("the outage", () => {
-  it("shows Not saved yet, keeps the event in the outbox, and sends it exactly once when the server returns", async () => {
+  const idea = (store: { events(): { type: string }[] }): number => store.events().filter((e) => e.type === "idea.marked").length;
+
+  it("shows Not saved yet, keeps the event in the outbox, and sends it exactly once when the retry finds the server back", async () => {
     const { text, attemptId } = withOpenAttempt();
     h = await mount({ text, hash: `#/problem/${attemptId}` });
     h.store.down = true;
     await h.click(/^Mark first idea/);
     expect(unsaved.value).toBe(1);
     expect(h.text()).toContain("Not saved yet: 1 event waiting");
-    expect(JSON.parse(localStorage.getItem(OUTBOX_KEY) ?? "[]")).toHaveLength(1);
-    expect(h.store.events().filter((e) => e.type === "idea.marked")).toHaveLength(0);
+    expect(JSON.parse(localStorage.getItem(outboxKey()) ?? "[]")).toHaveLength(1);
+    expect(idea(h.store)).toBe(0);
+    // A local server restart fires no browser event; the timer's retry is what finds it.
     h.store.down = false;
-    await flushOutbox();
-    await flushOutbox();
-    expect(h.store.events().filter((e) => e.type === "idea.marked")).toHaveLength(1);
-    expect(localStorage.getItem(OUTBOX_KEY)).toBeNull();
+    await retry();
+    await retry();
+    expect(idea(h.store)).toBe(1);
+    expect(localStorage.getItem(outboxKey())).toBeNull();
+    expect(unsaved.value).toBe(0);
+  });
+
+  it("writes an event to the outbox before the request answers, so closing mid-request loses nothing", async () => {
+    const { text, attemptId } = withOpenAttempt();
+    h = await mount({ text, hash: `#/problem/${attemptId}` });
+    let release!: () => void;
+    h.store.hold = new Promise<void>((r) => (release = r));
+    const clicking = h.click(/^Mark first idea/);
+    await flush();
+    expect(JSON.parse(localStorage.getItem(outboxKey()) ?? "[]")).toHaveLength(1);
+    expect(idea(h.store)).toBe(0);
+    h.store.hold = undefined;
+    release();
+    await clicking;
+    await flush();
+    expect(idea(h.store)).toBe(1);
+    expect(localStorage.getItem(outboxKey())).toBeNull();
+  });
+
+  it("keeps two events made during an outage in order and sends each once", async () => {
+    const { text, attemptId } = withOpenAttempt();
+    h = await mount({ text, hash: `#/problem/${attemptId}` });
+    h.store.down = true;
+    await h.click(/^Mark first idea/);
+    await h.click(/^Pause/);
+    expect(unsaved.value).toBe(2);
+    h.store.down = false;
+    await retry();
+    expect(types(h.store).slice(-2)).toEqual(["idea.marked", "attempt.paused"]);
     expect(unsaved.value).toBe(0);
   });
 
@@ -224,20 +303,55 @@ describe("the outage", () => {
     h = await mount({ text, hash: `#/problem/${attemptId}` });
     await h.click(/^Mark first idea/);
     const stored = h.store.events().find((e) => e.type === "idea.marked")!;
-    localStorage.setItem(OUTBOX_KEY, JSON.stringify([JSON.stringify(stored)]));
+    localStorage.setItem(outboxKey(), JSON.stringify([JSON.stringify(stored)]));
     const posts = h.store.posts;
     await load();
     expect(h.store.posts).toBe(posts);
-    expect(h.store.events().filter((e) => e.type === "idea.marked")).toHaveLength(1);
-    expect(localStorage.getItem(OUTBOX_KEY)).toBeNull();
+    expect(idea(h.store)).toBe(1);
+    expect(localStorage.getItem(outboxKey())).toBeNull();
   });
 
-  it("shows an error and nothing else when the server is down on load", async () => {
+  it("never sends the browser store's pending events into the file server's history", async () => {
+    const { text } = withOpenAttempt();
+    h = await mount({ text, hash: "#/today" });
+    const foreign = JSON.stringify({ v: 1, id: "e-foreign", at: "2026-12-21T18:30:00-08:00", type: "idea.marked", attemptId: "nothing" });
+    localStorage.setItem(`${OUTBOX_KEY}.browser`, JSON.stringify([foreign]));
+    await load();
+    expect(h.store.text).not.toContain("e-foreign");
+    expect(localStorage.getItem(`${OUTBOX_KEY}.browser`)).toContain("e-foreign");
+  });
+
+  it("starts a pending line on its own line when the stored log lost its final newline", async () => {
+    const { text, attemptId } = withOpenAttempt();
+    h = await mount({ text: text.replace(/\n$/, ""), hash: "#/today" });
+    h.store.down = true;
+    await load();
+    h.store.down = false;
+    const pending = JSON.stringify({ v: 1, id: "e-wait", at: "2026-12-21T18:40:00-08:00", type: "idea.marked", attemptId });
+    localStorage.setItem(outboxKey(), JSON.stringify([pending]));
+    await load();
+    expect(model.value!.loaded.state.attempts[attemptId]?.firstIdeaMinutes).toBeDefined();
+    expect(model.value!.loaded.logIssues).toEqual([]);
+  });
+
+  it("shows an error and nothing else when the server is down on load, then loads by itself when it returns", async () => {
     const { text } = withOpenAttempt();
     h = await mount({ text, hash: "#/today" });
     h.store.down = true;
     await load();
     expect(h.text()).toContain("Cannot read progress");
+    h.store.down = false;
+    await retry();
+    expect(h.text()).not.toContain("Cannot read progress");
+    expect(model.value).toBeDefined();
+  });
+
+  it("replans on a new local day without any action", async () => {
+    const { text } = withOpenAttempt();
+    h = await mount({ text, hash: "#/today", now: "2026-12-21T23:50:00-08:00" });
+    expect(model.value!.today).toBe("2026-12-21");
+    advance(20);
+    await retry();
+    expect(model.value!.today).toBe("2026-12-22");
   });
 });
-

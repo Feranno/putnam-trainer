@@ -45,11 +45,20 @@ export function ProgressScreen() {
     <div>
       <section class="panel">
         <h2>Transfer on problems you had not seen</h2>
-        <p class="muted">First attempts only. A re-solve never counts here, so this shows whether practice carries to new problems.</p>
+        <p class="muted">Each row is one week, on first attempts only. A re-solve never counts here, so this shows whether practice carries to new problems.</p>
         {transfer.length === 0 ? <p class="muted">It fills in after your first finished problems.</p> : (
           <table>
-            <thead><tr><th>Week</th><th>Hardest level solved</th><th>Hints per solve</th><th>Median proof grade</th></tr></thead>
-            <tbody>{transfer.map((t) => <tr key={t.week}><td>{t.week}</td><td>{t.hardest ? `L${t.hardest}` : "—"}</td><td>{f1(t.hintsPerSolve)}</td><td>{f1(t.medianGrade)}</td></tr>)}</tbody>
+            <thead><tr><th>Week</th><th>New problems finished</th><th>Solved</th><th>Hardest level solved</th><th>Hints per solve</th><th>Median proof grade</th></tr></thead>
+            <tbody>{transfer.map((t) => <tr key={t.week}><td>{t.week}</td><td>{t.attempted}</td><td>{t.solved}</td><td>{t.hardest ? `L${t.hardest}` : "—"}</td><td>{f1(t.hintsPerSolve)}</td><td>{f1(t.medianGrade)}</td></tr>)}</tbody>
+          </table>
+        )}
+      </section>
+      <section class="panel">
+        <h2>Techniques mastered by week</h2>
+        {mastered.length === 0 ? <p class="muted">It fills in when your first technique is mastered.</p> : (
+          <table>
+            <thead><tr><th>Week</th><th>Mastered by the end of it</th></tr></thead>
+            <tbody>{mastered.map((w) => <tr key={w.week}><td>{w.week}</td><td>{w.mastered}</td></tr>)}</tbody>
           </table>
         )}
       </section>
@@ -77,10 +86,10 @@ export function ProgressScreen() {
       </section>
       <section class="panel">
         <h2>Then versus now</h2>
-        {comps.length === 0 ? <p class="muted">From week 8, re-solve week-1 problems to see how much faster you are. This is retention, not new problems.</p> : (
+        {comps.length === 0 ? <p class="muted">From week 8, re-solve week-1 problems to see how much faster you find the first idea. This is retention, not new problems.</p> : (
           <>
-            <p>Median time: {f1(medianOf(comps.map((c) => c.thenMinutes)))} min then, {f1(medianOf(comps.map((c) => c.nowMinutes)))} min now.</p>
-            <table><thead><tr><th>Problem</th><th>Then</th><th>Now</th></tr></thead><tbody>{comps.map((c) => <tr key={c.problemId}><td>{state.catalog[c.problemId]?.label}</td><td>{c.thenMinutes.toFixed(0)} min</td><td>{c.nowMinutes.toFixed(0)} min</td></tr>)}</tbody></table>
+            <p>Median time to first idea: {f1(medianOf(comps.map((c) => c.thenMinutes)))} min then, {f1(medianOf(comps.map((c) => c.nowMinutes)))} min now.</p>
+            <table><thead><tr><th>Problem</th><th>First idea then</th><th>First idea now</th></tr></thead><tbody>{comps.map((c) => <tr key={c.problemId}><td>{state.catalog[c.problemId]?.label}</td><td>{c.thenMinutes.toFixed(0)} min</td><td>{c.nowMinutes.toFixed(0)} min</td></tr>)}</tbody></table>
           </>
         )}
       </section>

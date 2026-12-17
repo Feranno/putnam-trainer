@@ -1,6 +1,7 @@
 import { signal } from "@preact/signals";
 import { bundledContent } from "../bundledContent.ts";
 import type { Content } from "../content.ts";
+import { decodeLine } from "../log.ts";
 import { loadFromText, type Loaded } from "../engine.ts";
 import { plan, type TodayPlan } from "../plan.ts";
 import { FileStore } from "../storage/fileStore.ts";
@@ -46,21 +47,24 @@ export function chooseStore(search: string): EventStore {
   return mode === "browser" ? new IdbStore() : new FileStore();
 }
 
+/** One outbox per destination, so a proof saved for the file server can never be sent into the browser store's history. */
+export const outboxKey = (): string => `${OUTBOX_KEY}.${store.kind}`;
 const readOutbox = (): string[] => {
   try {
-    const v = JSON.parse(localStorage.getItem(OUTBOX_KEY) ?? "[]") as unknown;
+    const v = JSON.parse(localStorage.getItem(outboxKey()) ?? "[]") as unknown;
     return Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : [];
   } catch {
     return [];
   }
 };
 const writeOutbox = (lines: string[]): void => {
-  if (lines.length === 0) localStorage.removeItem(OUTBOX_KEY);
-  else localStorage.setItem(OUTBOX_KEY, JSON.stringify(lines));
+  if (lines.length === 0) localStorage.removeItem(outboxKey());
+  else localStorage.setItem(outboxKey(), JSON.stringify(lines));
   unsaved.value = lines.length;
 };
 
-function build(text: string): Model {
+function build(raw: string): Model {
+  const text = raw === "" || raw.endsWith("\n") ? raw : `${raw}\n`;
   const loaded = loadFromText(text, (content ??= bundledContent()));
   const today = localDay(clock.now());
   const extras = readExtras(text);
@@ -75,30 +79,58 @@ const idOf = (line: string): string | undefined => {
   }
 };
 
-/** Sends everything waiting in the outbox. The server skips ids it already holds, so a retry cannot double a line. */
-export async function flushOutbox(): Promise<void> {
-  const lines = readOutbox();
-  if (lines.length === 0) return;
-  try {
-    await store.append(lines.map((l) => `${l}\n`).join(""));
-    writeOutbox([]);
-  } catch {
-    writeOutbox(lines);
+/** The ids the server counts as stored: only lines the app can read, as in server/server.ts. */
+const storedIds = (text: string): Set<string> => {
+  const found = new Set<string>();
+  for (const l of text.split("\n")) {
+    const d = l.trim() === "" ? undefined : decodeLine(l);
+    if (d && d.kind !== "bad") found.add(d.id);
   }
+  return found;
+};
+
+/** Sends run one at a time so overlapping acknowledgements and failures cannot overwrite each other's outbox. */
+let sending: Promise<void> = Promise.resolve();
+
+/** Sends what waits in the outbox, then removes exactly the lines the server acknowledged. The server skips ids it holds, so a resend cannot double a line. */
+export function flushOutbox(): Promise<void> {
+  sending = sending.then(async () => {
+    const lines = readOutbox();
+    if (lines.length === 0) return;
+    try {
+      await store.append(lines.map((l) => `${l}\n`).join(""));
+      const sent = new Set(lines.map(idOf));
+      writeOutbox(readOutbox().filter((l) => !sent.has(idOf(l))));
+    } catch {
+      unsaved.value = readOutbox().length;
+    }
+  });
+  return sending;
 }
 
 export async function load(): Promise<void> {
   try {
     const stored = await store.load();
-    const have = new Set(stored.split("\n").map(idOf));
-    const waiting = readOutbox().filter((l) => !have.has(idOf(l)));
+    const have = storedIds(stored);
+    // Read and rewritten in one step with no await between, so a line added by an action meanwhile is not dropped.
+    const waiting = readOutbox().filter((l) => !have.has(idOf(l) ?? ""));
     writeOutbox(waiting);
-    model.value = build(stored + waiting.map((l) => `${l}\n`).join(""));
+    // A crash can leave the stored text without its last newline; start pending lines on a fresh line.
+    const lead = stored !== "" && !stored.endsWith("\n") ? "\n" : "";
+    model.value = build(stored + lead + waiting.map((l) => `${l}\n`).join(""));
     loadError.value = undefined;
     if (waiting.length > 0) await flushOutbox();
   } catch (e) {
     loadError.value = (e as Error).message;
   }
+}
+
+/** Called on a timer and when the window returns: retries a failed load or unsent events, and replans when the local day has changed. */
+export async function retry(): Promise<void> {
+  if (loadError.value) return load();
+  if (readOutbox().length > 0) await flushOutbox();
+  const m = model.value;
+  if (m && m.today !== localDay(clock.now())) model.value = build(m.text);
 }
 
 let counter = 0;
@@ -111,19 +143,14 @@ export function makeEvent(type: string, rest: Record<string, unknown> = {}, id =
   return { v: 1, id, at: localIso(clock.now()), type, ...rest };
 }
 
-/** Appends events: replays them at once, then stores them; if the store refuses they wait in the outbox. */
+/** Appends events: stores them in the outbox first so closing the window cannot lose them, replays them at once, then sends. */
 export async function act(events: RawEvent[]): Promise<void> {
   if (events.length === 0) return;
   const lines = events.map((e) => JSON.stringify(e));
+  writeOutbox([...readOutbox(), ...lines]);
   const m = model.value;
   model.value = build((m?.text ?? "") + lines.map((l) => `${l}\n`).join(""));
-  const waiting = readOutbox();
-  try {
-    await store.append([...waiting, ...lines].map((l) => `${l}\n`).join(""));
-    writeOutbox([]);
-  } catch {
-    writeOutbox([...waiting, ...lines]);
-  }
+  await flushOutbox();
 }
 
 /** Test helper: forget everything so a screen test starts from nothing. */
@@ -133,4 +160,5 @@ export function resetModel(): void {
   loadError.value = undefined;
   content = undefined;
   store = new FileStore();
+  sending = Promise.resolve();
 }

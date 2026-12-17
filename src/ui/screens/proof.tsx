@@ -1,28 +1,18 @@
-import { useEffect, useState } from "preact/hooks";
+import { useState } from "preact/hooks";
 import type { Problem } from "../../content.ts";
-import { Button, Link, Tex } from "../common.tsx";
-import { braceNote, drillsForProblem, normalizedMathml } from "../latex.ts";
+import { Button, Link } from "../common.tsx";
+import { Markdown } from "../markdown.tsx";
+import { mathRuns } from "../mathRuns.ts";
+import { braceNote, drillReady, drillsForProblem, normalizedMathml } from "../latex.ts";
 import { act, makeEvent, model } from "../model.ts";
-
-/** Splits text into plain runs and $...$ or $$...$$ math runs; each math run is checked on its own. */
-export function mathRuns(text: string): { math: boolean; text: string; display: boolean; start: number }[] {
-  const out: { math: boolean; text: string; display: boolean; start: number }[] = [];
-  const re = /\$\$([\s\S]+?)\$\$|\$([^$\n]+?)\$/g;
-  let last = 0;
-  let m: RegExpExecArray | null;
-  while ((m = re.exec(text))) {
-    if (m.index > last) out.push({ math: false, text: text.slice(last, m.index), display: false, start: last });
-    out.push({ math: true, text: (m[1] ?? m[2]) as string, display: m[1] !== undefined, start: m.index });
-    last = m.index + m[0].length;
-  }
-  if (last < text.length) out.push({ math: false, text: text.slice(last), display: false, start: last });
-  return out;
-}
 
 /** Errors are shown at the command that causes them and never block saving. */
 export function mathProblems(text: string): { at: number; tex: string; message: string }[] {
   return mathRuns(text).flatMap((r) => {
-    if (!r.math) return [];
+    if (!r.math) {
+      const i = r.text.indexOf("$");
+      return i < 0 ? [] : [{ at: r.start + i, tex: "$", message: "This dollar sign has no closing dollar sign, so the math after it is shown as plain text." }];
+    }
     const note = braceNote(r.text);
     const res = normalizedMathml(r.text);
     const message = note ?? (res.ok ? undefined : res.message);
@@ -30,17 +20,63 @@ export function mathProblems(text: string): { at: number; tex: string; message: 
   });
 }
 
-export function ProofEditor({ attemptId, problem, onDraft }: { attemptId: string; problem: Problem; onDraft?: (text: string) => void }) {
+const draftKey = (attemptId: string): string => `putnam.draft.${attemptId}`;
+const readDraft = (attemptId: string): string | undefined => localStorage.getItem(draftKey(attemptId)) ?? undefined;
+
+/** Text typed in an attempt's editor and not yet saved as a version; kept in the browser so leaving the screen cannot lose it. */
+export function unsavedProof(attemptId: string): string | undefined {
+  const m = model.value;
+  const text = readDraft(attemptId);
+  const last = m?.extras.drafts[attemptId]?.at(-1);
+  return text && text.trim() !== "" && text !== last?.markdown ? text : undefined;
+}
+
+/** The last saved proof of the latest earlier attempt on this problem, for a rewrite to compare against. */
+function previousProof(attemptId: string, problemId: string) {
+  const m = model.value;
+  if (!m) return undefined;
+  const ids = m.loaded.state.byProblem[problemId] ?? [];
+  const at = ids.indexOf(attemptId);
+  for (const id of (at < 0 ? ids : ids.slice(0, at)).reverse()) {
+    const d = m.extras.drafts[id]?.at(-1);
+    if (d) return d;
+  }
+  return undefined;
+}
+
+/** Every saved version of an attempt's proof, newest first; shown on a finished attempt. */
+export function ProofHistory({ attemptId }: { attemptId: string }) {
+  const drafts = model.value?.extras.drafts[attemptId] ?? [];
+  if (drafts.length === 0) return null;
+  return (
+    <section class="panel" aria-label="Saved proof">
+      <span class="eyebrow">Your saved proof</span>
+      {[...drafts].reverse().map((d, i) => (
+        <details key={d.version} open={i === 0}>
+          <summary>Version {d.version}</summary>
+          <div class="preview-box"><Markdown text={d.markdown} /></div>
+        </details>
+      ))}
+    </section>
+  );
+}
+
+export function ProofEditor({ attemptId, problem }: { attemptId: string; problem: Problem }) {
   const m = model.value;
   const drafts = m?.extras.drafts[attemptId] ?? [];
   const last = drafts[drafts.length - 1];
-  const [text, setText] = useState(last?.markdown ?? "");
+  const [text, setTextState] = useState(readDraft(attemptId) ?? last?.markdown ?? "");
   const [savedAt, setSavedAt] = useState<number | undefined>(last?.version);
   const [dismissed, setDismissed] = useState(false);
-  useEffect(() => onDraft?.(text), [text]);
   if (!m) return null;
+  const setText = (t: string | ((x: string) => string)): void => {
+    const next = typeof t === "function" ? t(text) : t;
+    localStorage.setItem(draftKey(attemptId), next);
+    setTextState(next);
+  };
   const todo = drillsForProblem(problem.tracks, m.drills);
-  const offer = !dismissed && !last && todo[0] && todo[0].snippets.length > 0 ? todo[0] : undefined;
+  const first = todo.find((d) => drillReady(d, m.drills));
+  const offer = !dismissed && !last && first && first.snippets.length > 0 ? first : undefined;
   const problems = mathProblems(text);
   const insert = (tex: string): void => setText((t) => `${t}${t && !t.endsWith(" ") && !t.endsWith("\n") ? " " : ""}$${tex}$`);
   const save = async (): Promise<void> => {
@@ -49,11 +85,12 @@ export function ProofEditor({ attemptId, problem, onDraft }: { attemptId: string
     setSavedAt(version);
   };
   const earlier = last && text !== last.markdown ? last : drafts[drafts.length - 2];
+  const previous = previousProof(attemptId, problem.id);
   return (
     <section class="proof" aria-label="Proof editor">
       {offer ? (
         <div class="notice offer">
-          Your proof will use notation you have not practised: <b>{offer.name}</b>. A one-minute drill first?
+          Your proof will use notation you have not practised: <b>{offer.name}</b>. A one-minute drill first? Your text stays here while you do.
           <span class="row">
             <Link to={`latex?drill=${offer.id}&back=${encodeURIComponent(location.hash.replace(/^#\//, ""))}`} kind="primary">Practise it</Link>
             <Button kind="ghost" onClick={() => setDismissed(true)}>Skip</Button>
@@ -71,9 +108,7 @@ export function ProofEditor({ attemptId, problem, onDraft }: { attemptId: string
         </label>
         <div>
           <span class="eyebrow">Preview</span>
-          <div class="preview-box" aria-live="polite">
-            {mathRuns(text).map((r, i) => (r.math ? <Tex key={i} tex={r.text} display={r.display} /> : <span key={i} class="plain">{r.text}</span>))}
-          </div>
+          <div class="preview-box" aria-live="polite"><Markdown text={text} /></div>
         </div>
       </div>
       {problems.length > 0 ? (
@@ -83,12 +118,18 @@ export function ProofEditor({ attemptId, problem, onDraft }: { attemptId: string
       ) : null}
       <div class="row">
         <Button onClick={save} disabled={text.trim() === ""}>Save version {(drafts[drafts.length - 1]?.version ?? 0) + 1}</Button>
-        <small class="muted">{savedAt ? `Version ${savedAt} saved.` : "Not saved yet."} The notation never affects your grade.</small>
+        <small class="muted">{savedAt && text === last?.markdown ? `Version ${savedAt} saved.` : "Not saved yet; finishing saves it for you."} The notation never affects your grade.</small>
       </div>
+      {previous ? (
+        <details>
+          <summary>Your proof from the earlier attempt on this problem</summary>
+          <div class="preview-box"><Markdown text={previous.markdown} /></div>
+        </details>
+      ) : null}
       {earlier ? (
         <details>
           <summary>Earlier version {earlier.version}</summary>
-          <div class="preview-box">{mathRuns(earlier.markdown).map((r, i) => (r.math ? <Tex key={i} tex={r.text} display={r.display} /> : <span key={i} class="plain">{r.text}</span>))}</div>
+          <div class="preview-box"><Markdown text={earlier.markdown} /></div>
         </details>
       ) : null}
     </section>

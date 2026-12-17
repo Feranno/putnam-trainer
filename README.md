@@ -54,9 +54,14 @@ start the server and reload. Use `?store=browser` (or `VITE_PROGRESS_STORE=brows
 Hash routes: `#/today`, `#/problem/:attemptId`, `#/journal/:attemptId`, `#/lesson/:techniqueId`, `#/graph`, `#/map`,
 `#/tricks`, `#/review`, `#/quiz/:packetId`, `#/session/:packetId`, `#/latex`, `#/progress`, `#/stages`, `#/settings`.
 Press `g` then a letter to jump between them. Every action builds an event, replays it at once and sends it to the
-server; if the server is down the event waits in a browser outbox (a "Not saved yet" bar shows) and is sent once when
-it returns. Screen preferences (theme, clock, problem layout, scene, quiz minutes) stay in `localStorage`. The app has
-a web manifest; installing it as a login item is a separate step that needs the owner's consent and is not done here.
+server. The event is written to a browser outbox (one per store kind) before anything is sent, so it survives a closed
+tab or a restart; sends are in order, only acknowledged ids leave the outbox, and it is retried every 5 seconds, when the
+browser comes back online and when the tab is shown again. A "Not saved yet" bar shows while anything waits, and lines of
+the log that cannot be read are listed in a bar without changing the file. Screen preferences (theme, clock, problem
+layout, scene, quiz minutes) stay in `localStorage`, as do unsent proof drafts. After `npm run build` the server also
+serves `dist/` (`npm run server`). `npm run login-agent -- print|check|status` shows or lints a macOS launch agent that
+starts the server at login; `install` and `uninstall` exist but installing is a separate step that needs the owner's
+consent and is not done here.
 
 Stages are derived from the replayed state only, with no currency, streak or ranking:
 

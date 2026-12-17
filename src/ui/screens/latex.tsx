@@ -1,6 +1,6 @@
 import { useState } from "preact/hooks";
 import { Button, Link, Tex } from "../common.tsx";
-import { DRILL_STREAK, braceNote, drillById, drillReady, DRILLS, nextTarget, normalizedMathml, sameMath } from "../latex.ts";
+import { DRILL_STREAK, braceNote, drillById, drillReady, DRILLS, nextTarget, normalizedMathml, sameMath, type Drill, type DrillState } from "../latex.ts";
 import { act, makeEvent, model } from "../model.ts";
 import { go } from "../router.ts";
 
@@ -11,15 +11,18 @@ export function DrillPractice({ drillId, onDone }: { drillId: string; onDone?: (
   const [result, setResult] = useState<"ok" | "no" | undefined>();
   const drill = drillById(drillId);
   const st = m?.drills[drillId];
-  if (!m || !drill || !st) return null;
-  const target = nextTarget(drill, st);
-  const mode = st.tries === 0 ? "example" : st.streak === 0 ? "template" : "whole";
+  // The round is fixed until Next, so checking an answer never swaps the expression the feedback talks about.
+  const roundOf = (s: DrillState): { target: { tex: string; template: string }; mode: "example" | "template" | "whole" } =>
+    ({ target: nextTarget(drill as Drill, s), mode: s.tries === 0 ? "example" : s.streak === 0 ? "template" : "whole" });
+  const [round, setRound] = useState(() => (drill && st ? roundOf(st) : undefined));
+  if (!m || !drill || !st || !round) return null;
+  const { target, mode } = round;
   const full = (typed: string): string => (mode === "template" ? target.template.replace("\\square", typed) : typed);
   const note = val.trim() === "" ? undefined : braceNote(val) ?? (() => { const r = normalizedMathml(full(val)); return r.ok ? undefined : r.message; })();
   const check = async (): Promise<void> => {
     const correct = sameMath(target.tex, full(val));
     setResult(correct ? "ok" : "no");
-    await act([makeEvent("latex.drilled", { drillId, correct })]);
+    await act([makeEvent("latex.drilled", { drillId, correct, ...(mode === "example" ? { example: true } : {}) })]);
   };
   return (
     <div class="drill" aria-label={`Drill: ${drill.name}`}>
@@ -38,7 +41,7 @@ export function DrillPractice({ drillId, onDone }: { drillId: string; onDone?: (
         {result === undefined ? <Button onClick={check} disabled={val.trim() === ""}>Check</Button> : (
           <>
             <span class={result === "ok" ? "ok" : "muted"} role="status">{result === "ok" ? "Correct: that renders the same expression." : <>Not the same expression. One way to write it: <code>{target.tex}</code></>}</span>
-            <Button onClick={() => { setVal(""); setResult(undefined); onDone?.(); }}>{onDone ? "Done" : "Next"}</Button>
+            <Button onClick={() => { setVal(""); setResult(undefined); setRound(roundOf(model.value?.drills[drillId] ?? st)); onDone?.(); }}>{onDone ? "Done" : "Next"}</Button>
           </>
         )}
       </div>
@@ -48,7 +51,9 @@ export function DrillPractice({ drillId, onDone }: { drillId: string; onDone?: (
 
 export function LatexScreen({ drillId, back }: { drillId: string | null; back: string | null }) {
   const m = model.value;
-  const [open, setOpen] = useState<string | undefined>(drillId ?? undefined);
+  const wanted = drillId ? DRILLS.find((d) => d.id === drillId) : undefined;
+  // A deep link opens its drill only when the drills it builds on are mastered.
+  const [open, setOpen] = useState<string | undefined>(wanted && m && drillReady(wanted, m.drills) ? wanted.id : undefined);
   if (!m) return null;
   return (
     <div>
