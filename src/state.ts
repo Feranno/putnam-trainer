@@ -52,6 +52,10 @@ export interface AttemptRecord {
   missType?: MissType;
   stuckOn?: string;
   score?: number;
+  /** What the attempt was for, which sets how it earns XP: a lesson problem, a review problem, a quiz problem or any other. */
+  activity: "problem" | "lesson" | "review" | "quiz";
+  /** When its journal was saved, if it was. */
+  journalAt?: string;
   updates: RatingUpdate[];
   /** Working-clock bookkeeping, ms: accumulated work and the start of the open segment (null while paused). */
   workedMs: number;
@@ -86,6 +90,8 @@ export interface NodeState {
 export interface PlacementState {
   packetId?: string;
   problemIds: string[];
+  /** Problems picked from a prerequisite after a miss; they count as part of the placement. */
+  probeIds: string[];
   done: boolean;
   results: { problemId: string; attemptId?: string; score?: number }[];
   /** Per track the highest level the placement showed you can already work at. */
@@ -118,11 +124,50 @@ export interface ParkedProblem {
 
 export interface Followup {
   id: string;
-  kind: "knowledge" | "rewrite" | "timed-packet";
+  kind: "knowledge" | "rewrite" | "timed-packet" | "quiz-miss";
   problemId: string | null;
   techniqueIds: string[];
   dueDay: Day;
   fromAttempt: string;
+}
+
+export type SkillStatus = "locked" | "ready" | "learning" | "mastered";
+
+/** Where one technique stands: its place in the prerequisite graph and its memory (the technique recall card). */
+export interface Skill {
+  status: SkillStatus;
+  /** The technique's recall card, once it has one. */
+  cardId: string | null;
+  /** When the card is next due. */
+  dueDay: Day | null;
+  /** The last day an attempt on a problem using it, directly or as a prerequisite, was finished. */
+  lastSeen: Day | null;
+  /** Credit earned as a prerequisite of techniques you used: the sum of score x 0.5^depth. */
+  implicitCredit: number;
+  /** Attempts on problems using it, finished with a score. */
+  uses: number;
+  /** Consecutive successful attempts using it; two master it. */
+  streak: number;
+  /** The first day an attempt used it: a lesson taught that day. */
+  taughtDay: Day | null;
+  masteredAt?: string;
+  /** Set by placement: 0 for the technique of a solved problem, deeper for the prerequisites it credited. */
+  placedDepth?: number;
+}
+
+export interface QuizRecord {
+  packetId: string;
+  startedAt: string;
+  finishedAt?: string;
+  problemIds: string[];
+  /** Per technique of the quiz problems, from finished attempts: passed with a score of 0.6 or more, no hint. */
+  results: { techniqueId: string; passed: boolean }[];
+}
+
+export interface ReviewLogEntry {
+  cardId: string;
+  at: string;
+  rating: 1 | 2 | 3 | 4;
 }
 
 export interface Trick {
@@ -204,6 +249,11 @@ export interface State {
   milestones: Milestone[];
   resolveComparisons: ResolveComparison[];
   packets: Record<string, PacketRecord>;
+  /** Every technique in the content, by id. */
+  skills: Record<string, Skill>;
+  /** Quiz packets (ids start with "quiz-"), oldest first. */
+  quizzes: QuizRecord[];
+  reviewLog: ReviewLogEntry[];
   /** The session packet replay tags attempts for until it finishes; kept in the state so a copy plans the same session. */
   openSessionId?: string;
   issues: Issue[];

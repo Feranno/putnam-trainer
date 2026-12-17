@@ -59,6 +59,10 @@ export const techniqueSchema = z.object({
     combine: z.array(id),
     hidden: z.array(id),
   }),
+  /** Techniques to master first; the graph must have no cycle (checked on load). */
+  prerequisites: z.array(id).default([]),
+  /** A worked example from free sources, shown in the lesson. */
+  example: z.object({ problem: z.string().min(1), solution: z.string().min(1) }).optional(),
   sources: z.array(z.object({ title: z.string().min(1), url: z.url().optional() })).default([]),
 });
 export type Technique = z.output<typeof techniqueSchema>;
