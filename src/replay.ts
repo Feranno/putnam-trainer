@@ -88,7 +88,8 @@ export function isSolve(a: AttemptRecord, p: Problem): boolean {
 /** The recorded outcome, with a note when a proof was recorded as solved but its grade is under the solve line, so history does not show it as a solve. */
 export function outcomeLabel(a: AttemptRecord, p: Problem | undefined): string {
   const outcome = a.outcome ?? "finished";
-  return p?.kind === "proof" && a.outcome === "solved" && a.score !== undefined && !isSolve(a, p) ? `${outcome}, graded ${a.selfGrade ?? a.score * 10}: not counted as a solve` : outcome;
+  if (p?.kind !== "proof" || a.outcome !== "solved" || isSolve(a, p)) return outcome;
+  return `${outcome}, ${a.selfGrade === undefined ? "no grade" : `graded ${a.selfGrade}`}: not counted as a solve`;
 }
 
 /** Dictionaries keyed by ids from the log have no prototype, so an id like "constructor" is just a key. */
@@ -344,8 +345,8 @@ function onFinish(s: State, e: EventOf<"attempt.finished">): void {
     applyRating(s, a, problem, score, e.at);
   }
 
-  // A proof graded below the solve line is not a clean solve, so its re-solve stays due even when it was recorded as solved.
-  const cleanSolve = e.outcome === "solved" && a.hints === 0 && !(problem.kind === "proof" && score !== undefined && !isSolve(a, problem));
+  // A proof graded below the solve line, or never graded, is not a clean solve, so its re-solve stays due even when it was recorded as solved.
+  const cleanSolve = a.hints === 0 && isSolve(a, problem);
   if (cleanSolve) {
     s.resolveQueue = s.resolveQueue.filter((r) => r.problemId !== a.problemId);
   } else if (offerable(problem)) {

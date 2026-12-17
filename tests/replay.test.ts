@@ -3,7 +3,7 @@ import { formatDebug } from "../src/debug.ts";
 import { loadFromText } from "../src/engine.ts";
 import { parseJsonl } from "../src/log.ts";
 import { plan } from "../src/plan.ts";
-import { isSolve, replay } from "../src/replay.ts";
+import { isSolve, outcomeLabel, replay } from "../src/replay.ts";
 import { content, fixtureEvents, loadWeek2, Log, week2State, week2Text } from "./helpers.ts";
 
 // Spec: "replay is deterministic"; "a malformed line is skipped and reported, never fatal".
@@ -170,6 +170,16 @@ describe("loaded fixture", () => {
 
 // Source: the captain's strict-grading ruling (PUT-39, PUT-41): a written proof is a solve only at grade 8 or more, as Putnam graders score it.
 describe("a written proof as a solve", () => {
+  it("labels history by the recorded grade, and never turns a missing grade into a zero", () => {
+    const l = new Log();
+    const graded = l.attempt("own-proof-01", { selfGrade: 7 });
+    const ungraded = l.attempt("own-proof-01");
+    const s = l.state();
+    const p = s.catalog["own-proof-01"];
+    expect(outcomeLabel(s.attempts[graded] as never, p)).toBe("solved, graded 7: not counted as a solve");
+    expect(outcomeLabel(s.attempts[ungraded] as never, p)).toBe("solved, no grade: not counted as a solve");
+  });
+
   const nodeSolves = (s: ReturnType<Log["state"]>): number => s.nodes.find((n) => n.track === "number-theory" && n.level === s.catalog["own-proof-03"]!.level)?.solves ?? -1;
 
   it.each([
@@ -209,5 +219,8 @@ describe("a written proof as a solve", () => {
     const clean = new Log();
     clean.attempt("own-proof-01", { selfGrade: 8 });
     expect(clean.state().resolveQueue).toEqual([]);
+    const ungraded = new Log();
+    ungraded.attempt("own-proof-01");
+    expect(ungraded.state().resolveQueue.map((r) => r.problemId)).toEqual(["own-proof-01"]);
   });
 });

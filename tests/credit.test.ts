@@ -299,6 +299,17 @@ describe("rewrite evidence", () => {
     log.attempt("own-proof-01", { selfGrade: 6 });
     expect(rewrite(log)?.reason.detail).toBe("proof self-graded 6 of 10: rewrite it toward 8 or more");
   });
+  // Source: PUT-47 review: a historical partial already graded 9 keeps the finish-the-write-up advice; a newly recorded low-grade proof gets neutral revision advice.
+  it("tells a historical partial graded 9 to finish the write-up, and a partial graded 2 to revise toward 8", () => {
+    const high = new Log();
+    high.attempt("own-proof-01", { outcome: "partial", selfGrade: 9 });
+    high.day("2026-12-08");
+    expect(rewrite(high)?.reason.detail).toBe("unfinished proof self-graded 9 of 10: finish the write-up");
+    const low = new Log();
+    low.attempt("own-proof-01", { outcome: "partial", selfGrade: 2 });
+    low.day("2026-12-08");
+    expect(rewrite(low)?.reason.detail).toBe("proof self-graded 2 of 10: revise the write-up toward 8 or more");
+  });
   it("treats a completed zero as completed, and an unfinished proof as unfinished", () => {
     const done = new Log();
     done.attempt("own-proof-01", { selfGrade: 0 });
