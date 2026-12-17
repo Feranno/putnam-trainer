@@ -1,6 +1,5 @@
 import { readFileSync } from "node:fs";
-import { bundledContent } from "../src/bundledContent.ts";
-import type { Content } from "../src/content.ts";
+import { loadContent, type Content } from "../src/content.ts";
 import { loadFromText } from "../src/engine.ts";
 import { parseJsonl, serializeLog } from "../src/log.ts";
 import { replay } from "../src/replay.ts";
@@ -8,24 +7,13 @@ import type { AttemptEvent } from "../src/schema.ts";
 import type { State } from "../src/state.ts";
 
 /**
- * The shipped content without its Putnam catalog and per-technique practice: engine tests add the Putnam problems
- * their scenario needs, and a full archive or ladder would add halves, unlocked problems and frontier picks they do not mean.
- * Prerequisites are cleared because the engine tests predate the shipped graph and would otherwise meet lessons and
- * quizzes they do not mean; tests/weeks.test.ts and tests/graph.test.ts cover the graph, and weeks.test.ts the whole shipped content.
+ * The small engine fixture (tests/fixtures/engine-content): the kernel's original catalog with no prerequisite edges.
+ * Engine tests need exact problems and ratings, so they never read the shipped catalog; tests/weeks.test.ts does.
  */
 export const content = (): Content => {
-  const c = bundledContent();
-  const practice = new RegExp(`^own-(${c.techniques.map((t) => t.id).join("|")})-\\d+$`);
-  const keep = new Set(c.problems.filter((p) => p.source !== "putnam" && !practice.test(p.id)).map((p) => p.id));
-  return {
-    ...c,
-    problems: c.problems.filter((p) => keep.has(p.id)),
-    techniques: c.techniques.map((t) => ({
-      ...t,
-      prerequisites: [],
-      ladder: Object.fromEntries(Object.entries(t.ladder).map(([r, ids]) => [r, ids.filter((i) => keep.has(i))])) as typeof t.ladder,
-    })),
-  };
+  const dir = new URL("./fixtures/engine-content/", import.meta.url);
+  const read = (name: string): [string, string] => [`/content/${name}`, readFileSync(new URL(name, dir), "utf8")];
+  return loadContent(Object.fromEntries(["roadmap.yaml", "techniques.yaml", "problems/own.yaml", "problems/putnam.yaml"].map(read)));
 };
 
 export const fixtureText = (name: string): string => readFileSync(new URL(`../fixtures/${name}.jsonl`, import.meta.url), "utf8");

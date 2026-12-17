@@ -1,0 +1,54 @@
+# The roadmap: six tracks by six levels. A node unlocks after three solves scoring 0.6 or more
+# in the node to its left and passes at its level's rating threshold plus five solves.
+# Level 4 also needs the proof gate. Analysis and linear algebra start at L3 because AMC and AIME have no calculus.
+tracks:
+  - { id: algebra, name: Algebra }
+  - { id: number-theory, name: Number theory }
+  - { id: combinatorics, name: Combinatorics }
+  - { id: geometry, name: Geometry }
+  - { id: analysis, name: Analysis }
+  - { id: linear-algebra, name: Linear algebra }
+levels:
+  - { level: 1, label: L1, contest: "AMC 12 #11-20", difficulty: [2, 3], threshold: 1150 }
+  - { level: 2, label: L2, contest: "AMC 12 #21-25 and AIME 6-10", difficulty: [3, 4.5], threshold: 1300 }
+  - { level: 3, label: L3, contest: "AIME 11-15", difficulty: [5, 6.5], threshold: 1600 }
+  - { level: 4, label: L4, contest: "Putnam slots 1-2", difficulty: [7, 7], threshold: 1900 }
+  - { level: 5, label: L5, contest: "Putnam slots 3-4", difficulty: [8, 8], threshold: 2050 }
+  - { level: 6, label: L6, contest: "Putnam slots 5-6", difficulty: [9, 9], threshold: 2200 }
+nodes:
+  - { track: algebra, level: 1 }
+  - { track: algebra, level: 2 }
+  - { track: algebra, level: 3 }
+  - { track: algebra, level: 4 }
+  - { track: algebra, level: 5 }
+  - { track: algebra, level: 6 }
+  - { track: number-theory, level: 1 }
+  - { track: number-theory, level: 2 }
+  - { track: number-theory, level: 3 }
+  - { track: number-theory, level: 4 }
+  - { track: number-theory, level: 5 }
+  - { track: number-theory, level: 6 }
+  - { track: combinatorics, level: 1 }
+  - { track: combinatorics, level: 2 }
+  - { track: combinatorics, level: 3 }
+  - { track: combinatorics, level: 4 }
+  - { track: combinatorics, level: 5 }
+  - { track: combinatorics, level: 6 }
+  - { track: geometry, level: 1 }
+  - { track: geometry, level: 2 }
+  - { track: geometry, level: 3 }
+  - { track: geometry, level: 4 }
+  - { track: geometry, level: 5 }
+  - { track: geometry, level: 6 }
+  - { track: analysis, level: 1, absent: true }
+  - { track: analysis, level: 2, absent: true }
+  - { track: analysis, level: 3 }
+  - { track: analysis, level: 4 }
+  - { track: analysis, level: 5 }
+  - { track: analysis, level: 6 }
+  - { track: linear-algebra, level: 1, absent: true }
+  - { track: linear-algebra, level: 2, absent: true }
+  - { track: linear-algebra, level: 3 }
+  - { track: linear-algebra, level: 4 }
+  - { track: linear-algebra, level: 5 }
+  - { track: linear-algebra, level: 6 }

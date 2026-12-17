@@ -1,0 +1,12 @@
+# Putnam problems are listed by label and link only; statements are MAA copyright and are not stored here.
+source: putnam
+problems:
+  - id: putnam-2019-a1
+    source: putnam
+    label: Putnam 2019 A1
+    where: https://kskedlaya.org/putnam-archive/2019.pdf
+    kind: proof
+    tracks: [number-theory]
+    level: 4
+    difficulty: 7
+    solutionUrl: https://kskedlaya.org/putnam-archive/2019s.pdf

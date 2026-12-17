@@ -1,0 +1,223 @@
+# Problems written for this trainer. Statements and hints are original; answers are checked by hand.
+source: own
+problems:
+  - id: own-alg-01
+    source: own
+    label: Square of a reciprocal pair
+    where: content/problems/own.yaml
+    kind: answer
+    answer: "7"
+    tracks: [algebra]
+    level: 1
+    difficulty: 2.2
+    techniques: [vieta]
+    statement: If x + 1/x = 3, find x^2 + 1/x^2.
+  - id: own-alg-02
+    source: own
+    label: Two absolute values
+    where: content/problems/own.yaml
+    kind: answer
+    answer: "2"
+    tracks: [algebra]
+    level: 2
+    rating: 1350
+    statement: How many real numbers x satisfy |x - 1| + |x - 3| = 4?
+  - id: own-alg-03
+    source: own
+    label: Product of pair sums
+    where: content/problems/own.yaml
+    kind: answer
+    answer: "8"
+    tracks: [algebra]
+    level: 3
+    difficulty: 5.5
+    techniques: [am-gm]
+    statement: Positive reals a, b, c satisfy abc = 1. Find the minimum of (a + b)(b + c)(c + a).
+    hints:
+      - Look for a lower bound for each factor on its own.
+      - Each pair sum is at least twice the square root of the pair's product.
+      - Multiply the three bounds and use abc = 1; check equality at a = b = c = 1.
+  - id: own-proof-04
+    source: own
+    label: Squares dominate cross terms
+    where: content/problems/own.yaml
+    kind: proof
+    tracks: [algebra]
+    level: 1
+    rating: 1175
+    techniques: [am-gm]
+    statement: Prove that a^2 + b^2 + c^2 >= ab + bc + ca for all real a, b, c.
+  - id: own-proof-01
+    source: own
+    label: Sum of the first odd numbers
+    where: content/problems/own.yaml
+    kind: proof
+    tracks: [algebra]
+    level: 1
+    rating: 1150
+    techniques: [induction-minimal-counterexample]
+    statement: Prove that 1 + 3 + 5 + ... + (2n - 1) = n^2 for every positive integer n.
+  - id: own-nt-01
+    source: own
+    label: A power modulo 5
+    where: content/problems/own.yaml
+    kind: answer
+    answer: "1"
+    tracks: [number-theory]
+    level: 1
+    rating: 1150
+    techniques: [residues-and-orders]
+    statement: Find the remainder when 7^100 is divided by 5.
+  - id: own-nt-02
+    source: own
+    label: Divisors of 360
+    where: content/problems/own.yaml
+    kind: answer
+    answer: "24"
+    tracks: [number-theory]
+    level: 2
+    rating: 1325
+    statement: How many positive divisors does 360 have?
+  - id: own-nt-03
+    source: own
+    label: Trailing zeros in base 12
+    where: content/problems/own.yaml
+    kind: answer
+    answer: "1009"
+    tracks: [number-theory]
+    level: 2
+    rating: 1550
+    techniques: [p-adic-valuation]
+    statement: In base 12, how many zeros does 2026! end with?
+    hints:
+      - Write 12 as a product of prime powers; the zeros are limited by the scarcer prime.
+      - Count the factors of 2 and of 3 in 2026! by summing floor(2026 / p^k).
+      - 12 = 2^2 * 3, so the answer is the smaller of floor(v2 / 2) and v3, which are 1009 and 1010.
+  - id: own-proof-02
+    source: own
+    label: The square root of 2 is irrational
+    where: content/problems/own.yaml
+    kind: proof
+    tracks: [number-theory]
+    level: 1
+    rating: 1175
+    techniques: [descent]
+    statement: Prove that the square root of 2 is not a rational number.
+  - id: own-proof-03
+    source: own
+    label: Three of five sum to a multiple of 3
+    where: content/problems/own.yaml
+    kind: proof
+    tracks: [number-theory, combinatorics]
+    level: 2
+    rating: 1400
+    techniques: [residues-and-orders]
+    statement: Prove that among any five integers some three have a sum divisible by 3.
+  - id: own-comb-01
+    source: own
+    label: Two friends side by side
+    where: content/problems/own.yaml
+    kind: answer
+    answer: "48"
+    tracks: [combinatorics]
+    level: 1
+    rating: 1175
+    statement: In how many ways can 5 people sit in a row if two particular people must sit next to each other?
+  - id: own-comb-02
+    source: own
+    label: Binary strings without adjacent ones
+    where: content/problems/own.yaml
+    kind: answer
+    answer: "8"
+    tracks: [combinatorics]
+    level: 2
+    rating: 1350
+    techniques: [recurrences]
+    statement: How many binary strings of length 4 have no two adjacent 1s?
+  - id: own-comb-03
+    source: own
+    label: Subsets with no neighbours
+    where: content/problems/own.yaml
+    kind: answer
+    answer: "35"
+    tracks: [combinatorics]
+    level: 3
+    rating: 1625
+    techniques: [bijections]
+    statement: How many 4-element subsets of {1, 2, ..., 10} contain no two consecutive integers?
+    hints:
+      - Try listing the subsets of {1,...,5} of size 2 with no neighbours, then look for a pattern.
+      - Subtract 0, 1, 2, 3 from the sorted elements in turn to remove the gaps.
+      - The map sends each valid subset to a 4-element subset of {1,...,7}, giving C(7,4).
+  - id: own-geo-01
+    source: own
+    label: Area of the 13-14-15 triangle
+    where: content/problems/own.yaml
+    kind: answer
+    answer: "84"
+    tracks: [geometry]
+    level: 1
+    rating: 1200
+    statement: Find the area of a triangle with side lengths 13, 14 and 15.
+  - id: own-geo-02
+    source: own
+    label: Inradius of the 13-14-15 triangle
+    where: content/problems/own.yaml
+    kind: answer
+    answer: "4"
+    tracks: [geometry]
+    level: 2
+    rating: 1375
+    statement: Find the inradius of a triangle with side lengths 13, 14 and 15.
+  - id: own-geo-03
+    source: own
+    label: Circumradius of the 13-14-15 triangle
+    where: content/problems/own.yaml
+    kind: answer
+    answer: "73"
+    tracks: [geometry]
+    level: 3
+    rating: 1650
+    statement: The circumradius of a triangle with side lengths 13, 14 and 15 is m/n in lowest terms. Find m + n.
+  - id: own-ana-01
+    source: own
+    label: A limit that grows into e cubed
+    where: content/problems/own.yaml
+    kind: answer
+    answer: e^3
+    tracks: [analysis]
+    level: 3
+    rating: 1625
+    statement: Find the limit of (1 + 3/n)^n as n tends to infinity.
+  - id: own-ana-02
+    source: own
+    label: Integral of x e^x
+    where: content/problems/own.yaml
+    kind: answer
+    answer: "1"
+    tracks: [analysis]
+    level: 3
+    rating: 1650
+    statement: Evaluate the integral of x e^x from 0 to 1.
+  - id: own-la-01
+    source: own
+    label: A 3 by 3 determinant
+    where: content/problems/own.yaml
+    kind: answer
+    answer: "1"
+    tracks: [linear-algebra]
+    level: 3
+    rating: 1625
+    techniques: [rank-and-determinant]
+    statement: Find the determinant of the matrix with rows (1, 2, 3), (0, 1, 4) and (5, 6, 0).
+  - id: own-la-02
+    source: own
+    label: Rank of a dependent matrix
+    where: content/problems/own.yaml
+    kind: answer
+    answer: "2"
+    tracks: [linear-algebra]
+    level: 3
+    rating: 1650
+    techniques: [rank-and-determinant]
+    statement: Find the rank of the matrix with rows (1, 2, 3), (2, 4, 6) and (1, 0, 1).

@@ -51,7 +51,7 @@ describe("written-proof credit", () => {
   });
 
   it("does not credit a Putnam solve for a proof marked solved with a grade under 6", () => {
-    const log = new Log().addProblem({ id: "putnam-2019-a1", source: "putnam", label: "Putnam 2019 A1", kind: "proof", tracks: ["number-theory"], level: 4, difficulty: 7 });
+    const log = new Log();
     log.attempt("putnam-2019-a1", { selfGrade: 3, minutes: 60 });
     let m = log.state().milestones;
     expect(m.find((x) => x.id === "first-putnam-attempt")?.achievedAt).toBeDefined();
