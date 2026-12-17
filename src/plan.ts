@@ -304,12 +304,26 @@ export function plan(state: State, today: Day, settings: Settings = state.settin
     if (weak) {
       take({ kind: "rewrite", problemId: weak.problem.id, minutes: problemMinutes(weak.problem), reason: { code: "proof-rewrite", expected: expectedOf(weak.problem), track: trackOf(weak.problem), detail: weak.completed ? `proof self-graded ${weak.grade} of 10: rewrite it toward 8 or more` : `unfinished proof self-graded ${weak.grade} of 10: finish the write-up` } }, weak.problem.id);
     } else {
-      for (const t of order) {
-        if (t === frontierTrack) continue;
-        const pick = pickInBand(view, t, STRETCH_BAND, new Set([...avoid, ...frontierTech]), planned, dayMinutes - total);
+      const exclude = new Set([...avoid, ...frontierTech]);
+      const others = order.filter((t) => t !== frontierTrack);
+      let placed = false;
+      for (const t of others) {
+        const pick = pickInBand(view, t, STRETCH_BAND, exclude, planned, dayMinutes - total);
         if (!pick) continue;
         take({ kind: "stretch", problemId: pick.problem.id, minutes: problemMinutes(pick.problem), reason: { code: "stretch", expected: pick.expected, track: t, detail: "a stretch problem from a different track, harder than your usual" } }, pick.problem.id);
+        placed = true;
         break;
+      }
+      // An in-band stretch that only misses the day's minutes is shown as optional extra practice outside the budget,
+      // rather than dropped (the captain's choice), so the required plan and frontier stay intact.
+      if (!placed) {
+        for (const t of others) {
+          const pick = pickInBand(view, t, STRETCH_BAND, exclude, planned, Infinity);
+          if (!pick) continue;
+          items.push({ kind: "stretch", problemId: pick.problem.id, minutes: problemMinutes(pick.problem), optional: true, reason: { code: "stretch", expected: pick.expected, track: t, detail: `optional extra: a stretch problem from a different track; it does not fit in today's ${dayMinutes} minutes, so do it only if you have the time` } });
+          planned.add(pick.problem.id);
+          break;
+        }
       }
     }
   }

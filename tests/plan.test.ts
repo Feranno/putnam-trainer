@@ -39,6 +39,20 @@ describe("today's plan targets the solve-chance band", () => {
     expect(s?.reason.code).toBe("stretch");
   });
 
+  // Captain's choice on the stretch budget: an in-band stretch that cannot fit the day is shown as optional extra practice.
+  it("shows an in-band stretch that does not fit the day as optional extra practice outside the minute budget", () => {
+    const tight = { ...state.settings, weeklyHours: 3 }; // a 30-minute day: the 30-minute frontier fills it
+    const p = plan(state, "2026-12-10", tight);
+    const s = stretch(p.items);
+    expect(p.dayMinutes).toBe(30);
+    expect(s).toMatchObject({ optional: true, minutes: 20, reason: { code: "stretch" } });
+    expect(s?.reason.expected).toBeGreaterThanOrEqual(0.35);
+    expect(s?.reason.expected).toBeLessThanOrEqual(0.5);
+    expect(s?.reason.track).not.toBe(frontier(p.items)?.reason.track);
+    expect(p.items.filter((i) => !i.optional).map((i) => i.kind)).toEqual(["recall", "frontier"]); // the required plan is unchanged
+    expect(plan(state, "2026-12-09", tight).items.some((i) => i.kind === "stretch")).toBe(false); // not a stretch day
+  });
+
   it("never serves an attempted problem as frontier or stretch", () => {
     for (const d of days) {
       for (const i of plan(state, d).items.filter((x) => x.kind === "frontier" || x.kind === "stretch")) {
@@ -50,7 +64,7 @@ describe("today's plan targets the solve-chance band", () => {
   it("stays inside the day's minute budget apart from the mandatory frontier and recall", () => {
     for (const d of days) {
       const p = plan(state, d);
-      const optional = p.items.filter((i) => i.kind !== "frontier" && i.kind !== "recall").reduce((s, i) => s + i.minutes, 0);
+      const optional = p.items.filter((i) => i.kind !== "frontier" && i.kind !== "recall" && !i.optional).reduce((s, i) => s + i.minutes, 0);
       const mandatory = p.items.filter((i) => i.kind === "frontier" || i.kind === "recall").reduce((s, i) => s + i.minutes, 0);
       expect(optional + mandatory <= p.dayMinutes || optional === 0).toBe(true);
     }
