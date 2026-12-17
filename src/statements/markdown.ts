@@ -32,38 +32,46 @@ export function mathProblems(markdown: string): string[] {
   return bad;
 }
 
+/** Emphasis opened in one piece of text stays open across a math span, so `*see $x$ here*` is one emphasis. */
+interface Emphasis {
+  strong: boolean;
+  em: boolean;
+}
+
 /** Text between math spans: escapes, `*em*` and `**strong**`; everything else is HTML-escaped. */
-function inlineText(s: string): string {
+function inlineText(s: string, st: Emphasis): string {
   let out = "";
-  let strong = false;
-  let em = false;
   for (let i = 0; i < s.length; i++) {
     const c = s[i]!;
     if (c === "\\" && i + 1 < s.length && /[!-/:-@[-`{-~]/.test(s[i + 1]!)) {
       out += esc(s[++i]!);
     } else if (c === "*" && s[i + 1] === "*") {
-      out += strong ? "</strong>" : "<strong>";
-      strong = !strong;
+      out += st.strong ? "</strong>" : "<strong>";
+      st.strong = !st.strong;
       i++;
     } else if (c === "*") {
-      out += em ? "</em>" : "<em>";
-      em = !em;
+      out += st.em ? "</em>" : "<em>";
+      st.em = !st.em;
     } else out += esc(c);
   }
-  return out + (em ? "</em>" : "") + (strong ? "</strong>" : "");
+  return out;
 }
+
+const closeEmphasis = (st: Emphasis): string => (st.em ? "</em>" : "") + (st.strong ? "</strong>" : "");
 
 /** One paragraph or list item's inline content. A span KaTeX rejects is shown as its source text. */
 export function renderInline(s: string): string {
+  const st: Emphasis = { strong: false, em: false };
   let pieces: Piece[];
   try {
     pieces = splitMath(s);
   } catch {
-    return inlineText(s.replace(/\$/g, "\\$"));
+    const out = inlineText(s.replace(/\$/g, "\\$"), st);
+    return out + closeEmphasis(st);
   }
-  return pieces
+  const out = pieces
     .map((p) => {
-      if (p.kind === "text") return inlineText(p.text);
+      if (p.kind === "text") return inlineText(p.text, st);
       try {
         return renderMath(p.tex, p.display);
       } catch {
@@ -71,6 +79,7 @@ export function renderInline(s: string): string {
       }
     })
     .join("");
+  return out + closeEmphasis(st);
 }
 
 const BULLET = /^(- |\d+\. )/;

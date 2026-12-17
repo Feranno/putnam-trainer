@@ -1,7 +1,7 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { createServer as createHttp, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
-import { tmpdir } from "node:os";
+import { networkInterfaces, tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { createServer, type ViteDevServer } from "vite";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -63,5 +63,27 @@ describe("the proxy's refusal of statement requests from other machines", () => 
     expect(from("/api/statements?x=1", undefined)).toBe(false);
     expect(from("/api/statements", "127.0.0.1")).toBeUndefined();
     expect(from("/api/events", "192.168.1.20")).toBeUndefined();
+  });
+});
+
+// A request that reaches the dev server from this machine's own network address is not a loopback connection.
+const lanAddress = Object.values(networkInterfaces()).flat().find((i) => i && i.family === "IPv4" && !i.internal)?.address;
+
+describe.skipIf(lanAddress === undefined)("the running proxy and a request from a non-loopback address", () => {
+  it("answers 404 and never forwards a statement request, while other API paths are still forwarded", async () => {
+    const lan = await createServer({ root, configFile, server: { port: 0, host: "0.0.0.0" }, logLevel: "silent" });
+    await lan.listen();
+    try {
+      const port = (lan.httpServer!.address() as AddressInfo).port;
+      forwarded.length = 0;
+      const refused = await fetch(`http://${lanAddress}:${port}/api/statements`);
+      expect(refused.status).toBe(404);
+      expect(await refused.text()).not.toContain("from the local server");
+      expect(forwarded).toEqual([]);
+      expect(await (await fetch(`http://${lanAddress}:${port}/api/events`)).text()).toBe("from the local server");
+      expect(forwarded).toEqual(["/api/events"]);
+    } finally {
+      await lan.close();
+    }
   });
 });

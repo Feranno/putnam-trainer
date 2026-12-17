@@ -37,6 +37,10 @@ describe("rendering a statement", () => {
     expect(renderMarkdown("- a\n- b\n1. c\n2. d\n- e")).toBe("<ul><li><p>a</p></li><li><p>b</p></li></ul>\n<ol><li><p>c</p></li><li><p>d</p></li></ol>\n<ul><li><p>e</p></li></ul>");
   });
 
+  it("keeps one emphasis open across a math span", () => {
+    expect(renderMarkdown("*see $x$ here*")).toMatch(/^<p><em>see <span class="katex">.*<\/span> here<\/em><\/p>$/s);
+  });
+
   it("numbers an ordered list", () => {
     expect(renderMarkdown("1. one\n2. two")).toBe("<ol><li><p>one</p></li><li><p>two</p></li></ol>");
   });
