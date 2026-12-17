@@ -193,6 +193,8 @@ describe("the cache as the trainer uses it", () => {
   it("attaches a statement only to the Putnam problem with that id", async () => {
     const dir = scratch();
     const { cache } = await importYears({ dir, years: [2019], fetchYear: async (y) => web(y, texFile({ year: y, bodies: { A1: "Find all $n$." } })) });
+    // The shipped catalog lists all twelve 2019 problems, so keep only A1 in the cache to see that no other id picks it up.
+    for (const id of Object.keys(cache.statements)) if (id !== "putnam-2019-a1") delete cache.statements[id];
     const content = bundledContent();
     const attached = withStatements(content, cache);
     expect(attached.problems.find((p) => p.id === "putnam-2019-a1")?.statement).toBe("Find all $n$.");
