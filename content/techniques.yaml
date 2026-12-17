@@ -158,8 +158,8 @@ techniques:
     title: Kedlaya, Inequalities notes (smoothing and Jensen)
     url: https://igor-kortchemski.perso.math.cnrs.fr/olympiades/Cours/ineqs-080299.pdf
   example:
-    title: Evan Chen, A Brief Introduction to Olympiad Inequalities (worked examples on smoothing)
-    url: https://web.evanchen.cc/handouts/Ineq/en.pdf
+    title: Singapore IMO training, Heuristics for Inequalities (2021), Section 3 on smoothing, worked Examples 4 and 13
+    url: https://web.stanford.edu/~linkewei/pdf/2021_heuristics_ineq.pdf
   ladder:
     apply: [chen-ineq-ex-2-4, chen-ineq-ex-2-5, chen-ineq-ex-2-3]
     choose: [chen-ineq-ex-2-10, chen-ineq-ex-2-9]

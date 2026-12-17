@@ -200,6 +200,18 @@ describe("technique cards", () => {
     expect(lesson.example.title).toMatch(/8\.3/);
   });
 
+  // Source: PUT-30's review: the document a lesson's worked example links is not the document its apply exercises are taken from, so reading the
+  // example never hands over the solution to a mastering exercise. Compared by address without the page fragment; Lerma's one problem set holds
+  // many exercises and is compared by exercise number in the test above.
+  const document = (url: string): string => url.replace(/#.*$/, "");
+  const exampleIsExerciseSource = (exampleUrl: string, exerciseWhere: string): boolean => document(exampleUrl) === document(exerciseWhere);
+  it("does not link a worked example from the document that one of the lesson's apply exercises comes from", () => {
+    for (const t of shipped.techniques) for (const id of t.ladder.apply) if (byId.get(id)?.source !== "lerma") expect(exampleIsExerciseSource(t.example.url, byId.get(id)?.where ?? ""), `${t.id} example vs apply ${id}`).toBe(false);
+    // Smoothing once linked Chen's inequalities handout as its example and drew its three exercises from that handout's Examples 2.3 to 2.5.
+    expect(exampleIsExerciseSource("https://web.evanchen.cc/handouts/Ineq/en.pdf", "https://web.evanchen.cc/handouts/Ineq/en.pdf#page=5")).toBe(true);
+    expect(exampleIsExerciseSource("https://web.stanford.edu/~linkewei/pdf/2021_heuristics_ineq.pdf", "https://web.evanchen.cc/handouts/Ineq/en.pdf#page=5")).toBe(false);
+  });
+
   it("each has a teaching link and a worked-example link, known prerequisites, and a ladder whose problems use the technique", () => {
     expect(shipped.techniques).toHaveLength(36);
     const ids = new Set(shipped.techniques.map((t) => t.id));
@@ -442,5 +454,27 @@ describe("practice coverage", () => {
     expect(onPaper.size).toBe(25 * 3 + 25 * 3 + 15 * 3 + 12 * 2);
     for (const id of onPaper) expect(byId.get(id)?.exam, id).toBe(true);
     expect(shipped.problems.filter((p) => p.exam).map((p) => p.id).sort()).toEqual([...onPaper].sort());
+  });
+
+  // Source: PUT-23's plan, "exam papers ... from years not used in practice": a sitting is reserved as a whole, so a practice question from the same
+  // sitting is out even under another ID. AMC 10 and AMC 12 of one year and letter share questions, AIME I and II and the AMC letters are separate sittings.
+  const sittingOf = (id: string): string | undefined => {
+    const m = /^amc8-(\d{4})-\d+$/.exec(id) ?? /^amc(?:10|12)([ab])-(\d{4})-\d+$/.exec(id) ?? /^aime-(\d{4})-(i|ii)-\d+$/.exec(id) ?? /^putnam-(\d{4})-[ab]\d$/.exec(id);
+    if (!m) return undefined;
+    if (id.startsWith("amc8")) return `amc8:${m[1]}`;
+    if (id.startsWith("amc")) return `amc:${m[2]}${m[1]}`;
+    if (id.startsWith("aime")) return `aime:${m[1]}${m[2]}`;
+    return `putnam:${m[1]}`;
+  };
+  const reservedSittings = (): Set<string> => new Set(shipped.exams.map((e) => /^amc8-(\d{4})$/.exec(e.id) ? `amc8:${e.id.slice(5)}` : /^amc12-(\d{4})([ab])$/.exec(e.id) ? `amc:${e.id.slice(6, 10)}${e.id.slice(10)}` : /^aime-(\d{4})(i{1,2})$/.exec(e.id) ? `aime:${e.id.slice(5, 9)}${e.id.slice(9)}` : `putnam:${e.id.slice(7)}`));
+
+  it("keeps every question of a reserved sitting out of practice, whatever its ID", () => {
+    const reserved = reservedSittings();
+    expect([...reserved].sort()).toEqual(["aime:2024i", "aime:2025i", "aime:2025ii", "amc8:2023", "amc8:2024", "amc8:2025", "amc:2024a", "amc:2024b", "amc:2025b", "putnam:2012", "putnam:2014"]);
+    for (const p of shipped.problems) if (!p.exam) expect(reserved.has(sittingOf(p.id) ?? ""), `${p.id} is from a reserved sitting`).toBe(false);
+    for (const p of shipped.problems) if (p.exam) expect(reserved.has(sittingOf(p.id) ?? ""), `${p.id} is flagged but its sitting is not reserved`).toBe(true);
+    // The AMC 10 and AMC 12 questions once shared across the line, and sittings next to a reserved one that stay open.
+    for (const id of ["amc10a-2024-15", "amc10b-2024-1", "amc10b-2025-1", "aime-2024-i-3", "amc8-2025-1", "putnam-2012-a1"]) expect(reserved.has(sittingOf(id) ?? ""), id).toBe(true);
+    for (const id of ["amc10a-2025-1", "aime-2024-ii-3", "amc8-2022-1", "putnam-2013-a1", "amc12a-2025-1"]) expect(reserved.has(sittingOf(id) ?? ""), id).toBe(false);
   });
 });
