@@ -47,8 +47,7 @@ function Finish({ a, p, grade, stuck, answerOk, locked, onDone }: { a: AttemptRe
     (needsGrade && grade === null) ||
     (outcome === "solved" && p.kind === "answer" && !!p.answer && !answerOk) ||
     (outcome === "read-solution" && !canRead) ||
-    (outcome !== "solved" && miss === "" && outcome !== "parked") ||
-    (a.mode !== "exam" && unavailable(m.loaded.state, p.id));
+    (outcome !== "solved" && miss === "" && outcome !== "parked");
   const submit = async (): Promise<void> => {
     if (locked()) return;
     const stuckOn = stuck.trim();
@@ -86,7 +85,6 @@ function Finish({ a, p, grade, stuck, answerOk, locked, onDone }: { a: AttemptRe
           </label>
         ))}
       </fieldset>
-      {a.mode !== "exam" && unavailable(m.loaded.state, p.id) ? <p class="notice">This problem has left practice, so a new result cannot be recorded on it. Your earlier work stays in your log.</p> : null}
       {outcome === "read-solution" && !canRead ? <p class="notice">The solution opens after {solutionUnlockMinutes(p.level)} working minutes and one line naming where you are stuck.</p> : null}
       {needsGrade ? (
         <div>
@@ -135,6 +133,8 @@ export function ProblemScreen({ attemptId, from }: { attemptId: string; from: st
   const paused = !!a && a.workStartedMs === null && !a.finishedAt;
   const timedId = a && m ? timedPacketOf(m.loaded.state, a) : undefined;
 
+  const readOnly = !!a && !!p && !!m && a.mode !== "exam" && unavailable(m.loaded.state, p.id);
+
   // The same rule the visible controls follow: a quiz or a session gives no hints, and a problem with none written has none to reveal.
   const noHints = !!a && (a.activity === "quiz" || a.mode === "session");
   // Read from the current log and clock when an action runs, not from the last render, so a screen left open past a deadline takes no late work.
@@ -147,15 +147,15 @@ export function ProblemScreen({ attemptId, from }: { attemptId: string; from: st
     return cur.mode === "session" && sessionTimeUp(st, cur, at);
   };
   const hint = async (level: 1 | 2 | 3): Promise<void> => {
-    if (!a || a.finishedAt || a.hints !== level - 1 || !p || noHints || !p.hints?.[level - 1]) return;
+    if (readOnly || !a || a.finishedAt || a.hints !== level - 1 || !p || noHints || !p.hints?.[level - 1]) return;
     if (!canRevealHint(p.level, workingMinutes(a, clock.now().getTime()))) return;
     await act([makeEvent("hint.revealed", { attemptId: a.id, level })]);
   };
   const idea = async (): Promise<void> => {
-    if (a && !a.finishedAt && a.firstIdeaMinutes === undefined && !lockedNow()) await act([makeEvent("idea.marked", { attemptId: a.id })]);
+    if (!readOnly && a && !a.finishedAt && a.firstIdeaMinutes === undefined && !lockedNow()) await act([makeEvent("idea.marked", { attemptId: a.id })]);
   };
   const toggle = async (): Promise<void> => {
-    if (!a || a.finishedAt) return;
+    if (readOnly || !a || a.finishedAt) return;
     const evs = [];
     const locked = lockedNow();
     if (locked && paused) return;
@@ -184,6 +184,21 @@ export function ProblemScreen({ attemptId, from }: { attemptId: string; from: st
   });
   if (!m) return null;
   if (!a || !p) return <section class="panel"><p>This attempt is not in your log.</p><Link to="today">Back to Today</Link></section>;
+
+  // A problem that has left practice (a retired stub, or a question now held for an exam paper) keeps its saved attempt as a record only:
+  // no source, checker, hint or solution link opens, and nothing new can be recorded.
+  if (a.mode !== "exam" && unavailable(m.loaded.state, p.id)) {
+    return (
+      <section class="panel">
+        <h2>{p.label}</h2>
+        <p>This problem has left practice, so it can no longer be worked. Your saved attempt stays in your log{a.finishedAt ? `: ${a.outcome ?? "finished"}${a.minutes !== undefined ? `, ${a.minutes.toFixed(0)} min` : ""}` : ""}.</p>
+        <div class="row">
+          {a.finishedAt ? <Link to={`journal/${a.id}`}>Your journal entry</Link> : null}
+          <Link to="today">Back to Today</Link>
+        </div>
+      </section>
+    );
+  }
 
   // A session problem's clock stops at the packet's cutoff, as replay credits it.
   const mins = workingMinutes(a, a.mode === "session" && !a.finishedAt ? Math.min(now, sessionCutoffMs(m.loaded.state, a)) : now);

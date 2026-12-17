@@ -542,7 +542,7 @@ techniques:
     title: Po-Shen Loh, Convergence (CMU Putnam seminar 2026)
     url: https://www.math.cmu.edu/~ploh/docs/math/2026-295/07-convergence.pdf
   example:
-    title: 'Worked solution: Lerma Putnam Training Problems 2023, 8.2 (Calculus)'
+    title: 'Worked solution: Lerma Putnam Training Problems 2023, 8.3 (Putnam 1995, limit of a sequence)'
     url: https://putnam.math.northwestern.edu/training_problems-2023.pdf
   ladder:
     apply: [lerma-train-calc-8-2, loh26-convergence-03, amc12a-2009-24]

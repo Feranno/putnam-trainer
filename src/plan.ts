@@ -26,7 +26,7 @@ import {
 } from "./rules.ts";
 import type { Problem } from "./content.ts";
 import type { Settings, State } from "./state.ts";
-import { offerable, problemReached } from "./skills.ts";
+import { offerable, problemReached, unavailable } from "./skills.ts";
 import { ancestorDepths, hasGraph } from "./graph.ts";
 import { buildQuiz, quizStatus } from "./quiz.ts";
 import { openQuiz } from "./replay.ts";
@@ -554,7 +554,8 @@ export function sessionOpen(state: State): boolean {
 function openSession(state: State): { id: string; packets: [string[], string[]] } | undefined {
   const id = state.openSessionId;
   const open = id === undefined ? undefined : state.packets[id];
-  if (!open) return undefined;
+  // A session saved before one of its problems left practice stays readable on its screen but is no longer scheduled or credited.
+  if (!open || open.problemIds.some((pid) => unavailable(state, pid))) return undefined;
   // Replay tags each attempt begun inside the session with its packet id; one still running keeps its problem listed.
   const left = (ids: string[]): string[] =>
     ids.filter((id) => !(state.byProblem[id] ?? []).some((aid) => {

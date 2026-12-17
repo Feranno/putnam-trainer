@@ -148,8 +148,9 @@ No problem statement is stored; each problem links to where it lives for free.
   on two readings that disagree, or on a key a reading records as having no correct choice, and 2 when some key has no reading, so incomplete
   coverage never reads as a pass. A problem the contest accepted two choices for (AMC 12B 2012 #12, D or E) lists the extra choice in `alsoAccepted`.
 - A packet saved before its problems left practice (retired stubs, newly reserved exam problems) keeps its recorded work readable. Its screens offer no Start
-  on such a row, a half of a session not yet begun cannot start, a finished quiz is retaken only with the problems still offered, and a result cannot be recorded
-  on an attempt still open on one.
+  on such a row; a saved weekly session naming one is read-only and no longer scheduled; a finished quiz is retaken only with the problems still offered and
+  never counts such a row as a miss; and an old attempt on one opens as a record with no source, checker, hint or solution link.
+- A lesson is mastered from solves only once its level is open and its exercises are reached, and a knowledge miss on a locked lesson's problem sends no one to it.
 - `content/problems/retired.yaml` holds bare stubs for the removed own problems so a log written before the links keeps its attempts and credit.
   They have no answer or hints, are `ladderOnly`, and appear in no ladder or listing. A `problem.added` record that still carries a `statement` replays with the text dropped.
 - A beginner at 1000 has no problem in the 55-75% band, because every shipped level 1 prior is 1000 or more. The plan then offers the easiest

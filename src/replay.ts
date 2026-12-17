@@ -1,7 +1,7 @@
 import { type Grade } from "ts-fsrs";
 import { addCard, scheduler } from "./cards.ts";
 import { nextPlacementProblem } from "./placement.ts";
-import { creditAttempt, emptySkills, evaluateSkills, offerable, placeSolved, problemReached, techniqueCardId } from "./skills.ts";
+import { creditAttempt, emptySkills, evaluateSkills, offerable, placeSolved, lockReason, problemReached, techniqueCardId, unavailable } from "./skills.ts";
 import { checkProblem, nodeKey, resolveProblem, ABSENT_NODES, type Content, type Problem } from "./content.ts";
 import { examOffer, examOnTime, examPerformance, examProblemScore, paperOf } from "./exams.ts";
 import { addDays, dayAtOffset, dayOf, daysBetween, offsetMinutes } from "./dates.ts";
@@ -472,6 +472,13 @@ function missResponse(s: State, a: AttemptRecord, p: Problem, miss: NonNullable<
   switch (miss) {
     case "knowledge": {
       let ladderProblem: string | null = null;
+      // A technique whose own level or exercises are not reached has no lesson to send the learner to; one held back only by an unmastered
+      // prerequisite still goes to the planner, which teaches that prerequisite.
+      const open = p.techniques.filter((tid) => {
+        const t = s.content.techniques.find((x) => x.id === tid);
+        const why = t && s.skills[tid] ? lockReason(s, t) : undefined;
+        return !why || why.kind === "prerequisite";
+      });
       for (const tid of p.techniques) {
         const t = s.content.techniques.find((x) => x.id === tid);
         // A locked technique has no lesson yet, so its exercises are not offered through a miss either.
@@ -482,7 +489,7 @@ function missResponse(s: State, a: AttemptRecord, p: Problem, miss: NonNullable<
           break;
         }
       }
-      s.followups.push({ id: `knowledge:${a.id}`, kind: "knowledge", problemId: ladderProblem, techniqueIds: [...p.techniques], dueDay: day, fromAttempt: a.id });
+      if (p.techniques.length === 0 || open.length > 0) s.followups.push({ id: `knowledge:${a.id}`, kind: "knowledge", problemId: ladderProblem, techniqueIds: open, dueDay: day, fromAttempt: a.id });
       return;
     }
     case "recognition":
@@ -615,7 +622,8 @@ function finishQuiz(s: State, q: QuizRecord, at: string): void {
   q.finishedAt = at;
   for (const pid of q.problemIds) {
     const finished = (s.byProblem[pid] ?? []).some((id) => s.attempts[id]?.packetId === q.packetId && s.attempts[id]?.finishedAt !== undefined);
-    if (finished) continue;
+    // A row the learner can no longer open is not a miss.
+    if (finished || unavailable(s, pid)) continue;
     for (const tid of s.catalog[pid]?.techniques ?? []) {
       const r = q.results.find((x) => x.techniqueId === tid);
       if (r) r.passed = false;

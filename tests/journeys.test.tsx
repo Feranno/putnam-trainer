@@ -40,6 +40,10 @@ describe("start, hint, finish and journal", () => {
     expect(h.store.events().slice(1).map((e) => ({ type: e.type, problemId: e.problemId, mode: e.mode }))).toEqual([{ type: "attempt.started", problemId: item.problemId, mode: "learn" }]);
     expect(location.hash).toMatch(/^#\/problem\//);
     expect(h.text()).toContain("Hints open after 10 working minutes");
+    // The learner's way to the problem is its source link: Loh's page for that AMC 8 sitting and number, rendered on the screen.
+    const where = model.value!.loaded.state.catalog[item.problemId!]!.where;
+    expect(where).toMatch(/^https:\/\/live\.poshenloh\.com\/past-contests\/amc8\/\d{4}\/problem\/\d+$/);
+    expect(h.root.querySelector(`a[href="${where}"]`)).not.toBeNull();
   });
 
   it("walks a started problem to its journal", async () => {
@@ -481,13 +485,48 @@ describe("links and locks", () => {
       expect(retake?.problemIds).toEqual(["amc8-2002-1"]);
     });
 
-    it("blocks finishing a result on an attempt still open on a retired problem", async () => {
+    it("keeps an already-started session half read-only and off Today, without awarding anything", async () => {
       const l = log();
-      const id = l.add("attempt.started", { problemId: "own-la-01", mode: "learn" });
-      h = await mount({ text: l.text(), hash: `#/problem/${id}` });
-      expect(h.text()).toContain("has left practice");
-      const finish = [...h.root.querySelectorAll("button")].find((b) => /^Finish attempt/.test(b.textContent ?? ""));
-      expect(finish?.disabled ?? true).toBe(true);
+      const ids = ["a1", "a2", "a3", "b1", "b2", "b3"].map((s) => `putnam-2012-${s}`);
+      l.add("packet.started", { packetId: "session-1", kind: "session", problemIds: ids });
+      for (const id of ids.slice(0, 3)) l.add("attempt.started", { problemId: id, mode: "session" });
+      h = await mount({ text: l.text(), hash: "#/session/session-1" });
+      const before = h.store.events().length;
+      expect(h.text()).toContain("left practice");
+      expect(h.has(/^Finish/)).toBe(false);
+      expect(h.has(/^Start packet/)).toBe(false);
+      await h.go("#/today");
+      expect(model.value!.plan.items.some((i) => i.kind === "session")).toBe(false);
+      expect(model.value!.plan.items.length).toBeGreaterThan(0);
+      expect(h.store.events().length).toBe(before);
+    });
+
+    it("opens an old attempt on a retired or reserved problem as a record only: no source, answer box, hint, solution or Finish", async () => {
+      for (const problemId of ["own-la-01", "aime-2025-ii-12"]) {
+        const l = log();
+        const id = l.add("attempt.started", { problemId, mode: "learn" });
+        h = await mount({ text: l.text(), hash: `#/problem/${id}` });
+        const before = h.store.events().length;
+        expect(h.text(), problemId).toContain("has left practice");
+        expect(h.root.querySelector("input, textarea, a[href^='http']"), problemId).toBeNull();
+        expect(h.has(/^(Finish|Check|Hint)/), problemId).toBe(false);
+        document.dispatchEvent(new KeyboardEvent("keydown", { key: " " }));
+        window.dispatchEvent(new KeyboardEvent("keydown", { key: "i" }));
+        await flush();
+        expect(h.store.events().length, problemId).toBe(before);
+        h.unmount();
+        h = undefined;
+      }
+    });
+
+    it("does not count a retired quiz row as a miss when the quiz is finished", async () => {
+      const l = log();
+      l.add("packet.started", { packetId: "quiz-1", kind: "timed", problemIds: ["own-la-01"] });
+      l.add("packet.finished", { packetId: "quiz-1" });
+      h = await mount({ text: l.text(), hash: "#/quiz/quiz-1" });
+      const s = model.value!.loaded.state;
+      expect(s.quizzes[0]?.results).toEqual([]);
+      expect(s.followups.filter((f) => f.kind === "quiz-miss")).toEqual([]);
     });
   });
 

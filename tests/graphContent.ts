@@ -12,8 +12,8 @@ export function graphContent(): Content {
   const key = Object.keys(files).find((k) => k.endsWith("techniques.yaml")) as string;
   const doc = parse(files[key] as string) as { techniques: { id: string; level?: number; prerequisites?: string[]; ladder: { apply: string[]; choose: string[] }}[] };
   for (const t of doc.techniques) {
-    // The shipped ladders hold no level 1-2 exercise for these two, so the fixture teaches them at level 2 with its own.
-    if (t.id === "am-gm" || t.id === "smoothing") (t as { level?: number }).level = 2;
+    // The shipped ladders hold no level 1-2 exercise for these two, so the fixture teaches them at level 1 with its own.
+    if (t.id === "am-gm" || t.id === "smoothing") (t as { level?: number }).level = 1;
     if (t.id === "am-gm") {
       t.ladder.apply = ["own-fx-1", "own-fx-2"];
       t.ladder.choose = ["own-fx-1"];

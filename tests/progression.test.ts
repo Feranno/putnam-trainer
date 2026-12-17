@@ -181,11 +181,11 @@ describe("miss-type responses", () => {
     expect(log.state().followups).toEqual([]);
   });
 
-  // Source: PUT-30's review: the knowledge-miss path uses the lesson's eligibility, so it never queues a problem on a level that is still locked.
-  it("queues no ladder problem whose level node is still locked", () => {
+  // Source: PUT-30's review: the knowledge-miss path uses the lesson's eligibility, so it sends no one to a lesson, or a ladder problem, whose level is still locked.
+  it("queues no knowledge follow-up for a technique whose level node is still locked", () => {
     const log = new Log();
     log.attempt("own-alg-03", { outcome: "read-solution", minutes: 40, missType: "knowledge" });
-    expect(log.state().followups[0]).toMatchObject({ kind: "knowledge", problemId: null });
+    expect(log.state().followups.filter((f) => f.kind === "knowledge")).toEqual([]);
   });
 
   it("lets a knowledge follow-up with no ladder problem lapse the day after it was due", () => {

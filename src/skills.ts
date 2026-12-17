@@ -128,7 +128,8 @@ export function evaluateSkills(s: State, at: string): void {
       const skill = s.skills[t.id];
       if (!skill || skill.status === "mastered") continue;
       const prereqsMastered = t.prerequisites.every((q) => s.skills[q]?.status === "mastered");
-      if (skill.placedDepth !== undefined || (prereqsMastered && skill.streak >= MASTERY_STREAK)) {
+      // Solves of a locked lesson's problems before its level opens are kept, but only an open lesson can be mastered from them; placement is unaffected.
+      if (skill.placedDepth !== undefined || (prereqsMastered && skill.streak >= MASTERY_STREAK && nodeOpenFor(s, t) && exercisesReached(s, t))) {
         skill.status = "mastered";
         skill.masteredAt = at;
         const first = skill.placedDepth === undefined ? 1 : skill.placedDepth === 0 ? PLACEMENT_REVIEW_DAYS : PLACEMENT_PREREQ_REVIEW_DAYS;

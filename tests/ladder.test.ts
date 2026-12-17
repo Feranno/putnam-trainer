@@ -736,8 +736,21 @@ describe("a log written before the content was linked", () => {
     expect(s.skills["divisibility-and-primes"]?.status).toBe("mastered");
     expect(s.nodes.find((n) => n.track === "number-theory" && n.level === 2)?.status).toBe("locked");
     expect(s.skills["modular-arithmetic"]).toMatchObject({ status: "locked" });
-    const sent = plan(s, "2026-12-22").items.filter((i) => i.kind === "knowledge" || (i.kind === "lesson" && i.techniqueIds?.includes("modular-arithmetic")));
-    expect(sent).toEqual([]);
+    const wide = { ...s.settings, dailyXpGoal: 120 };
+    for (const day of ["2026-12-21", "2026-12-22"]) {
+      const sent = plan(s, day, wide).items.filter((i) => i.kind === "knowledge" || i.techniqueIds?.includes("modular-arithmetic"));
+      expect(sent, day).toEqual([]);
+    }
+    expect(s.followups.filter((f) => f.techniqueIds.includes("modular-arithmetic"))).toEqual([]);
+  });
+
+  // Source: PUT-30's review: solving a locked lesson's early problems keeps the credit but does not master the lesson before its level opens.
+  it("does not master Modular arithmetic from two solves of its level 1 problems while its level is closed", () => {
+    const l = new Log("2026-12-21", 18);
+    for (const id of ["amc10a-2019-2", "amc8-2017-5", "amc10b-2009-1", "amc10b-2012-4"]) l.attempt(id);
+    const s = replay(l.events, shipped);
+    expect(s.skills["divisibility-and-primes"]?.status).toBe("mastered");
+    expect(s.skills["modular-arithmetic"]).toMatchObject({ status: "locked", streak: 2 });
   });
 
 });

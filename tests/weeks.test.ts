@@ -183,6 +183,17 @@ describe("technique cards", () => {
     }
   });
 
+  // Source: PUT-30's review: a worked solution is read before the exercises, so it is never one of the two apply exercises that master the lesson.
+  it("does not use the problem of its worked example as one of its apply exercises", () => {
+    for (const t of shipped.techniques) {
+      for (const id of t.ladder.apply) {
+        const p = byId.get(id);
+        const num = /\b\d{1,2}\.\d{1,3}\b/.exec(p?.source === "lerma" ? p.label : "")?.[0];
+        if (num) expect(t.example.title, `${t.id} example vs apply ${id}`).not.toMatch(new RegExp(`(^|[ ,(])${num.replace(".", "\\.")}([ ,)]|$)`));
+      }
+    }
+  });
+
   it("each has a teaching link and a worked-example link, known prerequisites, and a ladder whose problems use the technique", () => {
     expect(shipped.techniques).toHaveLength(36);
     const ids = new Set(shipped.techniques.map((t) => t.id));
@@ -352,7 +363,8 @@ describe("Putnam problems before the proof gate", () => {
   it("never appear in a quiz while the gate is closed, though they fill one once it is open", () => {
     const id = "am-gm";
     const quizIds = (open: boolean): string[] => {
-      const log = new Log();
+      // Placement opens the levels am-gm is taught at; mastery from solves needs its lesson's node open.
+      const log = new Log().placeAt(5);
       for (const p of shipped.problems) if (p.source !== "putnam" && p.techniques.includes(id)) log.attempt(p.id, solving(p.id, { minutes: 10, idea: 2 }, PROOF_GATE_GRADE - 1));
       if (open) log.placeAt(9).openProofGate(SHIPPED_GATE_PROOFS);
       const s = replay(log.events, shipped);

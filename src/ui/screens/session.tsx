@@ -59,9 +59,6 @@ export function SessionScreen({ packetId }: { packetId: string }) {
   const current: 0 | 1 = finishedHalf(0) ? 1 : 0;
   const open = att[current].filter((a) => !a.finishedAt);
   const startedHalf = att[current].length > 0;
-  // A session saved before a problem left practice can be read and its finished half kept, but a half not yet begun is never started on it.
-  const gone = halves[current].filter((pid) => unavailable(state, pid));
-
   const startHalf = async (): Promise<void> => {
     const evs: RawEvent[] = [];
     const ids = halves[current].map(() => newId("a"));
@@ -105,6 +102,18 @@ export function SessionScreen({ packetId }: { packetId: string }) {
   };
 
   const allDone = finishedHalf(0) && finishedHalf(1);
+  // A session saved before one of its problems left practice is read-only: what was recorded stays, and no problem of it is worked, graded or finished any more.
+  const gone = rec.problemIds.filter((pid) => unavailable(state, pid));
+  if (!rec.finishedAt && gone.length > 0) {
+    return (
+      <section class="panel">
+        <h2>Weekly session no longer open</h2>
+        <p>{gone.map((id) => state.catalog[id]?.label ?? id).join(", ")} {gone.length === 1 ? "has" : "have"} left practice, so this saved session cannot be worked or finished. What you recorded stays in your log.</p>
+        <ol>{rec.problemIds.map((id) => { const a = att[rec.problemIds.indexOf(id) < 3 ? 0 : 1].find((x) => x.problemId === id); return <li key={id}>{state.catalog[id]?.label ?? id} <small class="muted">{a?.finishedAt ? `graded ${gradeOf(a)} of 10 · ${a.minutes?.toFixed(0)} min` : "not finished"}</small></li>; })}</ol>
+        <Link to="today">Back to Today</Link>
+      </section>
+    );
+  }
   if (rec.finishedAt) {
     return (
       <section class="panel">
@@ -129,12 +138,6 @@ export function SessionScreen({ packetId }: { packetId: string }) {
       ) : null}
       {allDone ? (
         <section class="panel"><p>Every problem is graded. Record the session as finished.</p><Button onClick={() => act([makeEvent("packet.finished", { packetId, minutes: Math.round([...att[0], ...att[1]].reduce((n, a) => n + (a.minutes ?? 0), 0) * 100) / 100 })])}>Finish session</Button></section>
-      ) : !startedHalf && gone.length > 0 ? (
-        <section class="panel">
-          <h2>Packet {current + 1}</h2>
-          <p>{gone.map((id) => state.catalog[id]?.label ?? id).join(", ")} {gone.length === 1 ? "has" : "have"} left practice, so this saved session cannot start this packet. What you already recorded stays in your log.</p>
-          <Link to="today">Back to Today</Link>
-        </section>
       ) : !startedHalf ? (
         <section class="panel">
           <h2>Packet {current + 1}</h2>
