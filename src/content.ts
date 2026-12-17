@@ -142,6 +142,8 @@ export function loadContent(files: Record<string, string>): Content {
   const absent = new Set(roadmap?.nodes.filter((n) => n.absent).map((n) => nodeKey(n.track, n.level)));
   for (const p of problems) errors.push(...checkProblem(p, absent, seenTech, p.id));
 
+  errors.push(...checkPrerequisites(techniques));
+
   const problemIds = new Set(problems.map((p) => p.id));
   for (const t of techniques) {
     for (const [rung, ids] of Object.entries(t.ladder)) {
@@ -150,15 +152,6 @@ export function loadContent(files: Record<string, string>): Content {
       }
     }
   }
-
-  for (const t of techniques) {
-    for (const pre of t.prerequisites) {
-      if (!seenTech.has(pre)) errors.push(`techniques.yaml: ${t.id} names unknown prerequisite ${pre}`);
-      if (pre === t.id) errors.push(`techniques.yaml: ${t.id} lists itself as a prerequisite`);
-    }
-  }
-  const cycle = prerequisiteCycle(techniques);
-  if (cycle) errors.push(`techniques.yaml: prerequisites form a cycle: ${cycle.join(" -> ")}`);
 
   if (roadmap) {
     for (const id of roadmap.placement) {
@@ -173,30 +166,32 @@ export function loadContent(files: Record<string, string>): Content {
   return { roadmap, techniques, problems };
 }
 
-/** The first cycle found in the prerequisite graph, as a path that returns to its start, or undefined. */
-export function prerequisiteCycle(techniques: readonly Technique[]): string[] | undefined {
-  const edges = new Map(techniques.map((t) => [t.id, t.prerequisites]));
-  const state = new Map<string, "open" | "done">();
-  const path: string[] = [];
-  const visit = (id: string): string[] | undefined => {
-    if (state.get(id) === "done") return undefined;
-    if (state.get(id) === "open") return [...path.slice(path.indexOf(id)), id];
-    state.set(id, "open");
-    path.push(id);
-    for (const pre of edges.get(id) ?? []) {
-      if (!edges.has(pre)) continue;
-      const found = visit(pre);
-      if (found) return found;
+/** Unknown ids, self-loops and cycles in the technique prerequisite graph, each named. */
+export function checkPrerequisites(techniques: readonly Technique[]): string[] {
+  const errors: string[] = [];
+  const byId = new Map(techniques.map((t) => [t.id, t]));
+  for (const t of techniques) {
+    for (const q of t.prerequisites) {
+      if (!byId.has(q)) errors.push(`techniques.yaml: ${t.id} has unknown prerequisite "${q}"`);
+      else if (q === t.id) errors.push(`techniques.yaml: ${t.id} lists itself as a prerequisite`);
     }
-    path.pop();
-    state.set(id, "done");
-    return undefined;
-  };
-  for (const id of edges.keys()) {
-    const found = visit(id);
-    if (found) return found;
   }
-  return undefined;
+  // Depth-first search for a cycle among the known ids.
+  const state = new Map<string, 1 | 2>();
+  const stack: string[] = [];
+  const visit = (id: string): void => {
+    state.set(id, 1);
+    stack.push(id);
+    for (const q of byId.get(id)?.prerequisites ?? []) {
+      if (!byId.has(q) || q === id) continue;
+      if (state.get(q) === 1) errors.push(`techniques.yaml: prerequisite cycle ${[...stack.slice(stack.indexOf(q)), q].join(" -> ")}`);
+      else if (!state.has(q)) visit(q);
+    }
+    stack.pop();
+    state.set(id, 2);
+  };
+  for (const t of techniques) if (!state.has(t.id)) visit(t.id);
+  return errors;
 }
 
 function checkRoadmap(r: Roadmap): string[] {

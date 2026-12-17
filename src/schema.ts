@@ -53,16 +53,16 @@ export const techniqueSchema = z.object({
   name: z.string().min(1),
   trigger: z.string().min(10),
   tracks: z.array(trackSchema).min(1),
-  /** Techniques to master before this one; the loader rejects unknown ids and cycles. */
-  prerequisites: z.array(id).default([]),
-  /** A worked example the lesson shows before practice: the problem and a full solution, in Markdown with KaTeX math. */
-  example: z.object({ problem: z.string().min(1), solution: z.string().min(1) }).optional(),
   ladder: z.object({
     apply: z.array(id),
     choose: z.array(id),
     combine: z.array(id),
     hidden: z.array(id),
   }),
+  /** Techniques to master first; the graph must have no cycle (checked on load). */
+  prerequisites: z.array(id).default([]),
+  /** A worked example from free sources, shown in the lesson. */
+  example: z.object({ problem: z.string().min(1), solution: z.string().min(1) }).optional(),
   sources: z.array(z.object({ title: z.string().min(1), url: z.url().optional() })).default([]),
 });
 export type Technique = z.output<typeof techniqueSchema>;

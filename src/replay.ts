@@ -1,4 +1,7 @@
-import { createEmptyCard, fsrs, generatorParameters, type Grade } from "ts-fsrs";
+import { type Grade } from "ts-fsrs";
+import { addCard, scheduler } from "./cards.ts";
+import { nextPlacementProblem } from "./placement.ts";
+import { creditAttempt, emptySkills, evaluateSkills, placeSolved, techniqueCardId } from "./skills.ts";
 import { checkProblem, nodeKey, resolveProblem, ABSENT_NODES, type Content, type Problem } from "./content.ts";
 import { addDays, dayAtOffset, dayOf, daysBetween, offsetMinutes } from "./dates.ts";
 import {
@@ -37,13 +40,11 @@ import type {
   Milestone,
   NodeState,
   RatingUpdate,
+  QuizRecord,
   RecallCard,
   Settings,
   State,
 } from "./state.ts";
-
-// Deterministic scheduling: fuzz would make the same log replay to different due dates.
-const scheduler = fsrs(generatorParameters({ enable_fuzz: false }));
 
 export const DEFAULT_SETTINGS: Settings = { weeklyHours: 7, trackFocus: [], sessionDay: 5, startRatings: {} };
 
@@ -102,7 +103,7 @@ export function emptyState(content: Content): State {
     solved: dict(),
     putnam: { tried: [], solved: [] },
     proofGate: { have: 0, need: PROOF_GATE_PROOFS, open: false, grades: [] },
-    placement: { problemIds: [], done: false, results: [], startNodes },
+    placement: { problemIds: [], probeIds: [], done: false, results: [], startNodes },
     cards: dict(),
     resolveQueue: [],
     parked: [],
@@ -111,6 +112,9 @@ export function emptyState(content: Content): State {
     milestones: [],
     resolveComparisons: [],
     packets: dict(),
+    skills: emptySkills(content.techniques.map((t) => t.id)),
+    quizzes: [],
+    reviewLog: [],
     issues: [],
   };
 }
@@ -195,17 +199,32 @@ function onStart(s: State, e: EventOf<"attempt.started">): void {
     startedAt: e.at,
     hints: 0,
     hintAtMinutes: {},
+    activity: "problem",
     updates: [],
     workedMs: 0,
     workStartedMs: Date.parse(e.at),
   };
   // Only an attempt begun while the placement packet is open, on one of its problems, counts toward placement.
   const pl = s.placement;
-  if (e.mode === "placement" && pl.packetId && !pl.done && pl.problemIds.includes(e.problemId)) rec.packetId = pl.packetId;
+  if (e.mode === "placement" && pl.packetId && !pl.done) {
+    if (pl.problemIds.includes(e.problemId) || pl.probeIds.includes(e.problemId)) rec.packetId = pl.packetId;
+    else if (nextPlacementProblem(s)?.id === e.problemId) {
+      pl.probeIds.push(e.problemId);
+      rec.packetId = pl.packetId;
+    }
+  }
   // Only a session-mode attempt on a problem of the open session belongs to it, whatever its time offset; learn-mode
   // practice and placement attempts of the same problem keep their own ownership.
   const open = s.openSessionId;
   if (e.mode === "session" && open && s.packets[open]?.problemIds.includes(e.problemId)) rec.packetId = open;
+  // An attempt on a problem of the open quiz is quiz work; a review-mode one is review work; one on a ladder.apply problem
+  // of a technique not yet mastered is a lesson problem. Quiz and review are checked first.
+  const quiz = openQuiz(s);
+  if (quiz && quiz.problemIds.includes(e.problemId) && e.mode !== "session" && e.mode !== "placement") {
+    rec.packetId = quiz.packetId;
+    rec.activity = "quiz";
+  } else if (e.mode === "review") rec.activity = "review";
+  else if (problem.techniques.some((t) => s.skills[t] && s.skills[t].status !== "mastered" && s.content.techniques.find((x) => x.id === t)?.ladder.apply.includes(problem.id))) rec.activity = "lesson";
   s.attempts[e.id] = rec;
   s.attemptOrder.push(e.id);
   (s.byProblem[e.problemId] ??= []).push(e.id);
@@ -301,6 +320,13 @@ function onFinish(s: State, e: EventOf<"attempt.finished">): void {
     s.resolveQueue.push({ problemId: a.problemId, dueDay: addDays(day, RESOLVE_DAYS), fromAttempt: a.id });
   }
 
+  if (score !== undefined) {
+    creditAttempt(s, problem, score, dayOf(a.startedAt), e.at);
+    clearQuizMisses(s, problem.techniques);
+    if (a.activity === "quiz" && a.packetId) recordQuizAttempt(s, a, problem, score);
+  }
+
+  // A card this attempt creates (a recognition miss) is first asked tomorrow, so the attempt does not review it.
   if (e.missType) missResponse(s, a, problem, e.missType, day, e.at);
 
   if (score !== undefined && a.packetId !== undefined && a.packetId === s.placement.packetId && !s.placement.done) {
@@ -308,6 +334,7 @@ function onFinish(s: State, e: EventOf<"attempt.finished">): void {
     rest.push({ problemId: a.problemId, attemptId: a.id, score });
     s.placement.results = rest;
     s.placement.startNodes = startNodesFrom(s);
+    if (isSolve(a, problem) && score >= UNLOCK_SCORE) placeSolved(s, problem);
   }
 
   if (isSolve(a, problem)) {
@@ -422,23 +449,33 @@ function missResponse(s: State, a: AttemptRecord, p: Problem, miss: NonNullable<
   }
 }
 
-function addCard(s: State, c: Pick<RecallCard, "id" | "kind" | "problemId" | "techniqueId" | "prompt" | "answer">, at: string): void {
-  const existing = s.cards[c.id];
-  if (existing) {
-    existing.prompt = c.prompt;
-    existing.answer = c.answer;
-    return;
+/** The quiz packet that has been started and not finished. */
+export function openQuiz(s: State): QuizRecord | undefined {
+  return s.quizzes.find((q) => q.finishedAt === undefined);
+}
+
+/** A technique that was reviewed (a scored attempt or its card graded) no longer waits on a quiz miss. */
+function clearQuizMisses(s: State, techniqueIds: readonly string[]): void {
+  if (techniqueIds.length === 0) return;
+  for (const f of s.followups) if (f.kind === "quiz-miss") f.techniqueIds = f.techniqueIds.filter((t) => !techniqueIds.includes(t));
+  s.followups = s.followups.filter((f) => f.kind !== "quiz-miss" || f.techniqueIds.length > 0);
+}
+
+function recordQuizAttempt(s: State, a: AttemptRecord, p: Problem, score: number): void {
+  const q = s.quizzes.find((x) => x.packetId === a.packetId);
+  if (!q) return;
+  const passed = a.outcome === "solved" && score >= UNLOCK_SCORE && a.hints === 0;
+  for (const tid of p.techniques) {
+    const r = q.results.find((x) => x.techniqueId === tid);
+    if (r) r.passed = r.passed && passed;
+    else q.results.push({ techniqueId: tid, passed });
   }
-  const fsrsCard = createEmptyCard(new Date(at));
-  // A new card is first asked the next day, not minutes after you wrote it.
-  const day = dayOf(at);
-  fsrsCard.due = new Date(Date.parse(at) + 86_400_000);
-  s.cards[c.id] = { ...c, fsrs: fsrsCard, dueDay: addDays(day, 1), reviews: 0 };
 }
 
 function onJournal(s: State, e: EventOf<"journal.saved">): void {
   const a = s.attempts[e.attemptId];
   if (!a) return issue(s, "unknown-attempt", `no attempt ${e.attemptId}`, e.id);
+  a.journalAt ??= e.at;
   const p = s.catalog[a.problemId];
   if (!p) return;
   if (e.firstMove.trim()) {
@@ -464,6 +501,8 @@ function onReview(s: State, e: EventOf<"review.graded">): void {
   c.fsrs = next;
   c.dueDay = dayAtOffset(next.due, offsetMinutes(e.at));
   c.reviews++;
+  s.reviewLog.push({ cardId: c.id, at: e.at, rating: e.rating });
+  if (c.kind === "technique" && c.techniqueId) clearQuizMisses(s, [c.techniqueId]);
 }
 
 function onPacketStart(s: State, e: EventOf<"packet.started">): void {
@@ -471,8 +510,9 @@ function onPacketStart(s: State, e: EventOf<"packet.started">): void {
   if (s.packets[e.packetId]) return;
   s.packets[e.packetId] = { id: e.packetId, kind: e.kind, problemIds: e.problemIds, startedAt: e.at };
   if (e.kind === "session" && e.problemIds.length === 6) s.openSessionId = e.packetId;
+  if (e.kind === "timed" && e.packetId.startsWith("quiz-") && !openQuiz(s)) s.quizzes.push({ packetId: e.packetId, startedAt: e.at, problemIds: e.problemIds, results: [] });
   if (e.kind === "placement") {
-    s.placement = { packetId: e.packetId, problemIds: e.problemIds, done: false, results: [], startNodes: defaultStartNodes(s.nodes) };
+    s.placement = { packetId: e.packetId, problemIds: e.problemIds, probeIds: [], done: false, results: [], startNodes: defaultStartNodes(s.nodes) };
   }
 }
 
@@ -498,7 +538,25 @@ function onPacketFinish(s: State, e: EventOf<"packet.finished">): void {
       }
     }
   }
-  if (p.kind === "timed") s.followups = s.followups.filter((f) => f.kind !== "timed-packet");
+  const quiz = s.quizzes.find((x) => x.packetId === p.id);
+  if (quiz) finishQuiz(s, quiz, e.at);
+  else if (p.kind === "timed") s.followups = s.followups.filter((f) => f.kind !== "timed-packet");
+}
+
+/** A technique of a quiz problem that was not passed (including a problem never finished) returns as a review the next day. */
+function finishQuiz(s: State, q: QuizRecord, at: string): void {
+  q.finishedAt = at;
+  for (const pid of q.problemIds) {
+    const finished = (s.byProblem[pid] ?? []).some((id) => s.attempts[id]?.packetId === q.packetId && s.attempts[id]?.finishedAt !== undefined);
+    if (finished) continue;
+    for (const tid of s.catalog[pid]?.techniques ?? []) {
+      const r = q.results.find((x) => x.techniqueId === tid);
+      if (r) r.passed = false;
+      else q.results.push({ techniqueId: tid, passed: false });
+    }
+  }
+  const missed = q.results.filter((r) => !r.passed).map((r) => r.techniqueId);
+  if (missed.length > 0) s.followups.push({ id: `quiz-miss:${q.packetId}`, kind: "quiz-miss", problemId: null, techniqueIds: missed, dueDay: addDays(dayOf(at), 1), fromAttempt: q.packetId });
 }
 
 function onProblemAdded(s: State, e: EventOf<"problem.added">): void {
@@ -530,6 +588,7 @@ function onSettings(s: State, e: EventOf<"settings.changed">): void {
 
 function evaluate(s: State, at: string): void {
   evaluateNodes(s, at);
+  evaluateSkills(s, at);
   evaluateMilestones(s, at);
 }
 

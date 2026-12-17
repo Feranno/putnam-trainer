@@ -7,6 +7,13 @@ import {
   STRETCH_BAND,
   TECHNIQUE_REPEAT_DAYS,
   TRACKS,
+  LESSON_MAX_PROBLEMS,
+  LESSON_MINUTES,
+  LESSON_PROBLEM_MINUTES,
+  QUIZ_PROBLEM_MINUTES,
+  SKILL_REVIEW_MAX_MINUTES,
+  SKILL_REVIEW_MINUTES,
+  problemMinutes as problemMinutesOf,
   WEEK8_RESOLVE_NEED,
   expectedScore,
   PROOF_GATE_GRADE,
@@ -14,6 +21,9 @@ import {
 } from "./rules.ts";
 import type { Problem } from "./content.ts";
 import type { Settings, State } from "./state.ts";
+import { ancestorDepths, hasGraph } from "./graph.ts";
+import { buildQuiz, quizStatus } from "./quiz.ts";
+import { openQuiz } from "./replay.ts";
 
 export type ReasonCode =
   | "least-recent-track"
@@ -24,7 +34,11 @@ export type ReasonCode =
   | "miss-response"
   | "recall"
   | "session"
-  | "putnam-intro";
+  | "putnam-intro"
+  | "skill-review"
+  | "lesson"
+  | "quiz"
+  | "prerequisite-gap";
 
 export interface PlanReason {
   code: ReasonCode;
@@ -35,7 +49,7 @@ export interface PlanReason {
 }
 
 export interface PlanItem {
-  kind: "recall" | "frontier" | "stretch" | "resolve" | "parked" | "rewrite" | "knowledge" | "timed-packet" | "session" | "putnam-intro";
+  kind: "recall" | "frontier" | "stretch" | "resolve" | "parked" | "rewrite" | "knowledge" | "timed-packet" | "session" | "putnam-intro" | "lesson" | "skill-review" | "quiz";
   minutes: number;
   /** The learner may skip it; its minutes are not part of the day's budget. */
   optional?: boolean;
@@ -46,6 +60,8 @@ export interface PlanItem {
   packetId?: string;
   cardIds?: string[];
   techniqueIds?: string[];
+  /** Another task that may take this one's place: a different problem the same rules would offer. */
+  alternate?: { problemId: string; track: Track; expected: number };
   /** Two packets of three problems for a 90-minute session. */
   packets?: [string[], string[]];
 }
@@ -61,7 +77,7 @@ export interface TodayPlan {
 
 export const dayMinutesFor = (s: Settings): number => Math.min(75, Math.max(30, Math.round((s.weeklyHours * 60) / 6)));
 
-const problemMinutes = (p: Problem): number => (p.level <= 2 ? 20 : p.level === 3 ? 30 : 45);
+const problemMinutes = (p: Problem): number => problemMinutesOf(p.level);
 
 function lastPracticeDay(state: State): Record<Track, Day | undefined> {
   const out = {} as Record<Track, Day | undefined>;
@@ -123,6 +139,8 @@ function pickInBand(
     if (!p.tracks.includes(track) || state.byProblem[p.id]?.length || exclude.has(p.id)) continue;
     if (!nodeOpen(state, track, p.level) || problemMinutes(p) > maxMinutes) continue;
     if (p.techniques.some((t) => avoid.has(t))) continue;
+    // A problem needs every technique it uses to be ready, being learned or mastered: none waits on a prerequisite.
+    if (p.techniques.some((t) => state.skills[t]?.status === "locked")) continue;
     const expected = expectedScore(rating, p.rating);
     if (expected < band.min || expected > band.max) continue;
     const dist = Math.abs(expected - band.target);
@@ -158,8 +176,10 @@ export function plan(state: State, today: Day, settings: Settings = state.settin
   const trackOf = (p: Problem): Track => p.tracks[0] ?? "algebra";
   const expectedOf = (p: Problem): number => expectedScore(view.ratings[trackOf(p)].rating, p.rating);
 
+  // A mastered technique's card is reviewed as a short problem under the technique reviews, not as a flashcard.
+  const graph = hasGraph(view.content.techniques);
   const dueCards = Object.values(view.cards)
-    .filter((c) => c.dueDay <= today)
+    .filter((c) => c.dueDay <= today && !(graph && c.kind === "technique" && c.techniqueId && view.skills[c.techniqueId]?.status === "mastered"))
     .sort((a, b) => (a.dueDay === b.dueDay ? (a.id < b.id ? -1 : 1) : a.dueDay < b.dueDay ? -1 : 1))
     .slice(0, MAX_RECALL_CARDS_PER_DAY);
   if (dueCards.length > 0) {
@@ -234,6 +254,30 @@ export function plan(state: State, today: Day, settings: Settings = state.settin
   let frontierTrack: Track | undefined;
   let frontierTech: string[] = [];
   const last = lastPracticeDay(view);
+
+  // Prerequisites first: the quiz, the weakest prerequisite of a knowledge miss, due technique reviews, then one lesson.
+  const quizItem = graph ? quizFor(view, today) : undefined;
+  if (quizItem) {
+    if (!add(quizItem.item, quizItem.continuing)) items.push({ ...quizItem.item, optional: true });
+    for (const id of quizItem.item.problemIds ?? []) planned.add(id);
+  }
+  const reviewed = new Set<string>();
+  const gapFollowup = !graph ? undefined : dueFollowups.find((f) => f.kind === "knowledge" && weakestPrerequisite(view, f.techniqueIds));
+  const weakest = gapFollowup && weakestPrerequisite(view, gapFollowup.techniqueIds);
+  if (weakest) {
+    const gap = view.skills[weakest]?.status === "mastered" ? reviewItem(view, [weakest], "prerequisite-gap", "you missed a technique that builds on this one: review its prerequisite first") : lessonFor(view, weakest, "prerequisite-gap", "you missed a technique that builds on this one: learn its prerequisite first");
+    if (gap && add(gap)) {
+      reviewed.add(weakest);
+      for (const id of gap.problemIds ?? []) planned.add(id);
+    }
+  }
+  const reviewIds = graph ? dueReviews(view, today, order, reviewed) : [];
+  if (reviewIds.length > 0) {
+    const item = reviewItem(view, reviewIds, "skill-review", `${reviewIds.length} technique${reviewIds.length === 1 ? "" : "s"} due for review, mixed across tracks`);
+    if (item && add(item)) for (const id of item.problemIds ?? []) planned.add(id);
+  }
+  const lesson = graph ? nextLesson(view, today, order) : undefined;
+  if (lesson && add(lesson)) for (const id of lesson.problemIds ?? []) planned.add(id);
   // The daily frontier is picked before any optional follow-up can use the minutes. It prefers one that fits, and
   // is still served when none does, because it is added regardless of the budget (recall may already fill it).
   for (const t of order) {
@@ -245,11 +289,13 @@ export function plan(state: State, today: Day, settings: Settings = state.settin
     frontierTech = pick.problem.techniques;
     planned.add(pick.problem.id);
     const since = last[t];
+    const alt = alternateFor(view, FRONTIER_BAND, order, avoid, planned);
     add(
       {
         kind: "frontier",
         problemId: pick.problem.id,
         minutes: problemMinutes(pick.problem),
+        ...(alt ? { alternate: alt } : {}),
         reason: { code: "least-recent-track", expected: pick.expected, track: t, detail: since ? `${t} was last practised on ${since}` : `${t} has not been practised yet` },
       },
       true,
@@ -310,7 +356,8 @@ export function plan(state: State, today: Day, settings: Settings = state.settin
       for (const t of others) {
         const pick = pickInBand(view, t, STRETCH_BAND, exclude, planned, dayMinutes - total);
         if (!pick) continue;
-        take({ kind: "stretch", problemId: pick.problem.id, minutes: problemMinutes(pick.problem), reason: { code: "stretch", expected: pick.expected, track: t, detail: "a stretch problem from a different track, harder than your usual" } }, pick.problem.id);
+        const alt = alternateFor(view, STRETCH_BAND, others, exclude, new Set([...planned, pick.problem.id]));
+        take({ kind: "stretch", problemId: pick.problem.id, minutes: problemMinutes(pick.problem), ...(alt ? { alternate: alt } : {}), reason: { code: "stretch", expected: pick.expected, track: t, detail: "a stretch problem from a different track, harder than your usual" } }, pick.problem.id);
         placed = true;
         break;
       }
@@ -430,4 +477,137 @@ function sessionPackets(state: State): [string[], string[]] | undefined {
   if (!intact) return undefined;
   const ids = [1, 2, 3, 4, 5, 6].map((n) => (intact[1].get(n) as Problem).id);
   return [ids.slice(0, 3), ids.slice(3, 6)];
+}
+
+function alternateFor(
+  state: State,
+  band: { min: number; max: number; target: number },
+  tracks: readonly Track[],
+  avoid: ReadonlySet<string>,
+  exclude: ReadonlySet<string>,
+): PlanItem["alternate"] {
+  for (const t of tracks) {
+    const pick = pickInBand(state, t, band, avoid, exclude);
+    if (pick) return { problemId: pick.problem.id, track: t, expected: pick.expected };
+  }
+  return undefined;
+}
+
+/** The recorded quiz still to finish, or a new one once 150 XP have been earned since the last quiz. */
+function quizFor(state: State, today: Day): { item: PlanItem; continuing: boolean } | undefined {
+  void today;
+  const open = openQuiz(state);
+  if (open) {
+    const left = open.problemIds.filter((id) => !(state.byProblem[id] ?? []).some((aid) => state.attempts[aid]?.packetId === open.packetId && state.attempts[aid]?.finishedAt !== undefined));
+    const techniqueIds = [...new Set(open.problemIds.flatMap((id) => state.catalog[id]?.techniques ?? []))];
+    return {
+      continuing: true,
+      item: { kind: "quiz", packetId: open.packetId, problemIds: left, techniqueIds, minutes: left.length * QUIZ_PROBLEM_MINUTES, reason: { code: "quiz", expected: null, track: null, detail: left.length === 0 ? "every quiz problem is finished: record the quiz as finished" : "quiz in progress: no hints, no notes" } },
+    };
+  }
+  if (!quizStatus(state).due) return undefined;
+  const q = buildQuiz(state);
+  if (!q) return undefined;
+  return {
+    continuing: false,
+    item: { kind: "quiz", packetId: `quiz-${state.quizzes.length + 1}`, problemIds: q.problemIds, techniqueIds: q.techniqueIds, minutes: q.problemIds.length * QUIZ_PROBLEM_MINUTES, reason: { code: "quiz", expected: null, track: null, detail: "150 XP since your last quiz: a short timed quiz on techniques you mastered since, with no hints" } },
+  };
+}
+
+/** The unmastered prerequisite to learn first, else the mastered one with the weakest memory, among the prerequisites of the missed techniques. */
+function weakestPrerequisite(state: State, techniqueIds: readonly string[]): string | undefined {
+  const all = new Set<string>();
+  for (const t of techniqueIds) for (const q of ancestorDepths(state.content.techniques, t).keys()) all.add(q);
+  const byId = new Map(state.content.techniques.map((t) => [t.id, t]));
+  const rank = (id: string): [number, number] => {
+    const sk = state.skills[id];
+    if (sk?.status !== "mastered") {
+      // Only one whose own prerequisites are mastered can be learned now.
+      const open = (byId.get(id)?.prerequisites ?? []).every((q) => state.skills[q]?.status === "mastered");
+      return [open ? 0 : 3, 0];
+    }
+    return [1, state.cards[sk.cardId ?? ""]?.fsrs.stability ?? 0];
+  };
+  return [...all].filter((id) => rank(id)[0] < 3).sort((a, b) => rank(a)[0] - rank(b)[0] || rank(a)[1] - rank(b)[1] || (a < b ? -1 : 1))[0];
+}
+
+/** Mastered techniques due today, plus those a quiz missed, taken in turn from each track up to 15 minutes. */
+function dueReviews(state: State, today: Day, order: readonly Track[], skip: ReadonlySet<string>): string[] {
+  const due = new Set<string>();
+  for (const t of state.content.techniques) {
+    const sk = state.skills[t.id];
+    if (sk?.status === "mastered" && sk.dueDay !== null && sk.dueDay <= today) due.add(t.id);
+  }
+  for (const f of state.followups) if (f.kind === "quiz-miss" && f.dueDay <= today) for (const t of f.techniqueIds) due.add(t);
+  const lanes = new Map<Track, string[]>();
+  for (const t of state.content.techniques) {
+    if (!due.has(t.id) || skip.has(t.id)) continue;
+    const track = t.tracks.find((x) => order.includes(x)) ?? "algebra";
+    const key = order.find((x) => t.tracks.includes(x)) ?? track;
+    const lane = lanes.get(key) ?? [];
+    lane.push(t.id);
+    lanes.set(key, lane);
+  }
+  for (const lane of lanes.values()) lane.sort((a, b) => ((state.skills[a]?.dueDay ?? "") < (state.skills[b]?.dueDay ?? "") ? -1 : (state.skills[a]?.dueDay ?? "") > (state.skills[b]?.dueDay ?? "") ? 1 : a < b ? -1 : 1));
+  const max = Math.floor(SKILL_REVIEW_MAX_MINUTES / SKILL_REVIEW_MINUTES);
+  const out: string[] = [];
+  while (out.length < max && [...lanes.values()].some((l) => l.length > 0)) {
+    for (const t of order) {
+      const next = lanes.get(t)?.shift();
+      if (next && out.length < max) out.push(next);
+    }
+  }
+  return out;
+}
+
+function reviewItem(state: State, techniqueIds: string[], code: "skill-review" | "prerequisite-gap", detail: string): PlanItem | undefined {
+  const byId = new Map(state.content.techniques.map((t) => [t.id, t]));
+  const problemIds = techniqueIds.flatMap((id) => {
+    const pid = byId.get(id)?.ladder.choose.find((x) => state.catalog[x]);
+    return pid ? [pid] : [];
+  });
+  const first = byId.get(techniqueIds[0] ?? "");
+  return {
+    kind: "skill-review",
+    techniqueIds,
+    cardIds: techniqueIds.flatMap((id) => (state.skills[id]?.cardId ? [state.skills[id].cardId as string] : [])),
+    problemIds,
+    minutes: techniqueIds.length * SKILL_REVIEW_MINUTES,
+    reason: { code, expected: null, track: first?.tracks[0] ?? null, detail },
+  };
+}
+
+function lessonFor(state: State, techniqueId: string, code: "lesson" | "prerequisite-gap", detail: string): PlanItem | undefined {
+  const t = state.content.techniques.find((x) => x.id === techniqueId);
+  if (!t) return undefined;
+  const problemIds = t.ladder.apply.filter((id) => state.catalog[id] && !state.byProblem[id]?.length).slice(0, LESSON_MAX_PROBLEMS);
+  if (problemIds.length === 0) return undefined;
+  return {
+    kind: "lesson",
+    techniqueIds: [t.id],
+    problemIds,
+    minutes: LESSON_MINUTES + LESSON_PROBLEM_MINUTES * problemIds.length,
+    reason: { code, expected: null, track: t.tracks[0] ?? null, detail },
+  };
+}
+
+/**
+ * At most one lesson a day. A technique already being learned is continued; otherwise a ready one (every prerequisite
+ * mastered) that is not a sibling, in a shared track, of a technique first taught today.
+ */
+function nextLesson(state: State, today: Day, order: readonly Track[]): PlanItem | undefined {
+  const techniques = state.content.techniques;
+  const taughtToday = techniques.filter((t) => state.skills[t.id]?.taughtDay === today);
+  const sibling = (id: string): boolean => {
+    const mine = techniques.find((t) => t.id === id)?.tracks ?? [];
+    return taughtToday.some((t) => t.id !== id && t.tracks.some((x) => mine.includes(x)));
+  };
+  const rank = (id: string): number => Math.min(...(techniques.find((t) => t.id === id)?.tracks ?? ["algebra" as Track]).map((x) => order.indexOf(x)));
+  const learning = techniques.filter((t) => state.skills[t.id]?.status === "learning").sort((a, b) => ((state.skills[a.id]?.taughtDay ?? "") < (state.skills[b.id]?.taughtDay ?? "") ? -1 : a.id < b.id ? -1 : 1));
+  const ready = techniques.filter((t) => state.skills[t.id]?.status === "ready" && !sibling(t.id)).sort((a, b) => rank(a.id) - rank(b.id) || (a.id < b.id ? -1 : 1));
+  for (const t of [...learning, ...ready]) {
+    const item = lessonFor(state, t.id, "lesson", state.skills[t.id]?.status === "learning" ? "continue the lesson: two correct in a row masters it" : "a new technique whose prerequisites you have mastered: a worked example, then up to 5 problems");
+    if (item) return item;
+  }
+  return undefined;
 }

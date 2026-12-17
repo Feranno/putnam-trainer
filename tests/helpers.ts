@@ -10,7 +10,8 @@ import type { State } from "../src/state.ts";
 /**
  * The shipped content without its Putnam catalog and per-technique practice: engine tests add the Putnam problems
  * their scenario needs, and a full archive or ladder would add halves, unlocked problems and frontier picks they do not mean.
- * tests/weeks.test.ts exercises the whole shipped content.
+ * Prerequisites are cleared because the engine tests predate the shipped graph and would otherwise meet lessons and
+ * quizzes they do not mean; tests/weeks.test.ts and tests/graph.test.ts cover the graph, and weeks.test.ts the whole shipped content.
  */
 export const content = (): Content => {
   const c = bundledContent();
@@ -21,6 +22,7 @@ export const content = (): Content => {
     problems: c.problems.filter((p) => keep.has(p.id)),
     techniques: c.techniques.map((t) => ({
       ...t,
+      prerequisites: [],
       ladder: Object.fromEntries(Object.entries(t.ladder).map(([r, ids]) => [r, ids.filter((i) => keep.has(i))])) as typeof t.ladder,
     })),
   };

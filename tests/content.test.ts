@@ -116,13 +116,6 @@ describe("content validation rejects, naming the problem", () => {
     expect(errorsOf(f).split("\n")).toHaveLength(2);
   });
 
-  // Plan: technique cards carry prerequisite edges, which must name real techniques and form no cycle.
-  it("a technique prerequisite that is unknown, is the technique itself, or closes a cycle", () => {
-    expect(errorsOf(mutated("techniques.yaml", /(- id: smoothing[\s\S]*?prerequisites: )\[am-gm\]/, "$1[am-gmm]"))).toMatch(/smoothing.*unknown prerequisite am-gmm/);
-    expect(errorsOf(mutated("techniques.yaml", /(- id: smoothing[\s\S]*?prerequisites: )\[am-gm\]/, "$1[smoothing]"))).toMatch(/smoothing lists itself/);
-    expect(errorsOf(mutated("techniques.yaml", /(- id: am-gm\n[\s\S]*?prerequisites: )\[\]/, "$1[smoothing]"))).toMatch(/cycle.*am-gm.*smoothing/);
-  });
-
   it("a placement set with an unknown or repeated problem, and a week listed twice", () => {
     expect(errorsOf(mutated("roadmap.yaml", /(placement:\n\s+- )(\S+)/, "$1own-nope-99"))).toMatch(/placement.*own-nope-99/);
     expect(errorsOf(mutated("roadmap.yaml", /(placement:\n\s+- )(\S+)(\n\s+- )(\S+)/, "$1$2$3$2"))).toMatch(/placement repeats a problem/);

@@ -120,3 +120,35 @@ export function priorRating(difficulty: number): number {
 export function expectedScore(you: number, problem: number): number {
   return 1 / (1 + 10 ** ((problem - you) / ELO_SCALE));
 }
+
+/** Minutes a problem is planned for, by level. */
+export const problemMinutes = (level: number): number => (level <= 2 ? 20 : level === 3 ? 30 : 45);
+
+// ---------- technique graph (PUT-5 K1-K6) ----------
+
+/** Consecutive successful attempts on problems using a technique that master it (the lesson rule). */
+export const MASTERY_STREAK = 2;
+/** A lesson offers at most this many ladder.apply problems. */
+export const LESSON_MAX_PROBLEMS = 5;
+export const LESSON_MINUTES = 10;
+export const LESSON_PROBLEM_MINUTES = 8;
+/** Technique reviews fill at most this many minutes a day, 3 minutes each. */
+export const SKILL_REVIEW_MAX_MINUTES = 15;
+export const SKILL_REVIEW_MINUTES = 3;
+/** Implicit credit: a prerequisite at graph depth d gets score x 0.5^d; a card due inside the window is pushed out. */
+export const IMPLICIT_FACTOR = 0.5;
+export const IMPLICIT_PUSH_MIN = 0.3;
+export const IMPLICIT_WINDOW_DAYS = 7;
+/** A technique mastered by placement is first reviewed after 7 days, and a prerequisite it credited after 14. */
+export const PLACEMENT_REVIEW_DAYS = 7;
+export const PLACEMENT_PREREQ_REVIEW_DAYS = 14;
+/** A quiz is due after this much XP since the previous quiz; it holds 4-5 problems. */
+export const QUIZ_XP = 150;
+export const QUIZ_MIN_PROBLEMS = 4;
+export const QUIZ_MAX_PROBLEMS = 5;
+export const QUIZ_PROBLEM_MINUTES = 5;
+/** XP counts working minutes up to 1.5x the planned minutes. */
+export const XP_CAP_FACTOR = 1.5;
+export const XP_NO_JOURNAL_SHARE = 0.5;
+/** Share of a flashcard minute earned by each recall rating (Again, Hard, Good, Easy). */
+export const REVIEW_XP_SCORE = { 1: 0.25, 2: 0.5, 3: 0.75, 4: 1 } as const;

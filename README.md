@@ -23,7 +23,12 @@ src/schema.ts      zod schemas for content and events
 src/content.ts     loadContent(files) with cross-checks
 src/log.ts         parseJsonl: bad lines skipped and reported, unknown event types ignored
 src/replay.ts      replay(): ratings, nodes, proof gate, placement, recall cards, queues, tricks, milestones
-src/plan.ts        plan(): recall, frontier, stretch, rewrite, re-solve, parked, session
+src/plan.ts        plan(): recall, quiz, prerequisite gaps, technique reviews, one lesson, frontier, stretch, rewrite, re-solve, parked, session
+src/graph.ts       prerequisite depths; hasGraph(): whether the content has any prerequisite edge
+src/skills.ts      State.skills: status, memory (technique recall card), implicit credit, placement mastery
+src/placement.ts   placementReport() and nextPlacementProblem(): placement over the graph
+src/quiz.ts        quizStatus() and buildQuiz(): a quiz after each 150 XP
+src/xp.ts          xpOf(): per-week XP, a pure function of the state
 src/storage/       FileStore (local server client), IdbStore (IndexedDB) with JSONL import
 server/server.ts   ~150-line Node server (the spec said ~100; it also fsyncs, recovers a torn last line and backs up on start): GET/POST /api/events
 ```
@@ -79,3 +84,13 @@ and hints. Worked examples and technique notes cite free sources only.
 - The weekly session is one recorded packet of six problems from one old Putnam half. The plan keeps the session listed, in any week or weekday, until its packet is finished: it lists the problems with no finished session-mode attempt begun inside the session (learn-mode and placement attempts of the same problem do not count), and a finish action once all six are done; a packet id or finish is recorded once.
 - The page uses the file server by default; if it is down the page shows an error and keeps trying the file, never switching progress to another store. The browser store is opt-in (`?store=browser` or `VITE_PROGRESS_STORE=browser`).
 - Only the roadmap, techniques and `content/problems/*.yaml` are bundled; `content/private/` is never built into the page.
+
+## Technique graph (PUT-5 K1-K6)
+
+- `techniques.yaml` entries take `prerequisites: [ids]` (default none) and an optional `example: {problem, solution}`. Load fails on an unknown id, a self-reference or a cycle.
+- `State.skills[id]` is `locked | ready | learning | mastered`. Two successful attempts in a row on problems using a technique master it once its prerequisites are mastered. Mastery creates the technique's recall card (first asked tomorrow). An attempt reviews that card (score 0.8+ Good, 0.6+ Hard, else Again) and credits each prerequisite `score x 0.5^depth`; a prerequisite card due within 7 days of a successful use at depth 1 is pushed to day 7.
+- The planner orders recall, quiz, prerequisite gap (the weakest prerequisite after a knowledge miss), technique reviews (5 at most, 15 minutes, mixed across tracks), one lesson (a technique with `ladder.apply` problems, not a sibling of one taught that day), then the existing items. Frontier and stretch problems never use a locked technique. New kinds: `lesson`, `skill-review`, `quiz`; frontier and stretch items may carry an `alternate`.
+- Placement: a solved placement problem masters its techniques and their prerequisites (first review after 7 and 14 days). After a miss, `nextPlacementProblem` picks a problem from the nearest unmastered prerequisite; attempts on it in placement mode count.
+- Quiz: packets whose id starts with `quiz-` and kind `timed`. Due after 150 XP since the last quiz started. Missed, hinted or unfinished problems return their techniques as a review the next day.
+- `xpOf(state)`: problem attempts earn working minutes (at most 1.5x planned) at half on finish and half when the journal is saved; lessons, reviews and quizzes earn minutes x score; a flashcard earns rating/4 of a minute. Goal is weeklyHours x 60.
+- Until the content has at least one prerequisite edge (PUT-4), technique cards, lessons, reviews and quizzes stay out of the plan so today's plans are unchanged; mastery is still tracked.
