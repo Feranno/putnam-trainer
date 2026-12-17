@@ -24,8 +24,8 @@ function collect(): string[] {
     if (typeof url === "string" && url.startsWith("http")) urls.add(url);
   };
   for (const f of readdirSync(join(root, "problems")).filter((x) => x.endsWith(".yaml"))) {
-    const doc = parse(readFileSync(join(root, "problems", f), "utf8")) as { problems: { where?: string; solutionUrl?: string; officialUrl?: string }[] };
-    for (const p of doc.problems) for (const u of [p.where, p.solutionUrl, p.officialUrl]) add(u);
+    const doc = parse(readFileSync(join(root, "problems", f), "utf8")) as { problems: { where?: string; solutionUrl?: string; officialUrl?: string; archiveUrl?: string; solutionArchiveUrl?: string }[] };
+    for (const p of doc.problems) for (const u of [p.where, p.solutionUrl, p.officialUrl, p.archiveUrl, p.solutionArchiveUrl]) add(u);
   }
   const tech = parse(readFileSync(join(root, "techniques.yaml"), "utf8")) as { techniques: { teach: { url: string }; example: { url: string }; sources: { url?: string }[] }[] };
   for (const t of tech.techniques) {

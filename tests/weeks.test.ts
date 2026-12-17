@@ -118,6 +118,24 @@ describe("Putnam catalog", () => {
     }
   });
 
+  // Source: PUT-30's proof read: every Kedlaya address fails certificate checks, so each statement and solution PDF carries a Web Archive copy of itself.
+  // Only the 2026 papers have no snapshot; the 2012 and 2014 statements already have a second copy (officialUrl); Kedlaya has no 2017 solutions PDF, so that copy is the MAA's.
+  it("gives every Kedlaya PDF a Web Archive copy of that same PDF, except the 2026 papers", () => {
+    const copyOf = (copy: string | undefined, original: string): boolean => {
+      const m = /^https:\/\/web\.archive\.org\/web\/\d{14}\/(.+)$/.exec(copy ?? "");
+      return m?.[1] === original;
+    };
+    for (const p of putnam) {
+      const year = Number(p.id.split("-")[1]);
+      const kage = String(year) in KAGE_COPY;
+      if (year === 2026 || kage) expect(p.archiveUrl, p.id).toBeUndefined();
+      else expect(copyOf(p.archiveUrl, p.where ?? ""), p.id).toBe(true);
+      if (year === 2026 || year < 1995) expect(p.solutionArchiveUrl, p.id).toBeUndefined();
+      else if (year === 2017) expect(p.solutionArchiveUrl, p.id).toMatch(/^https:\/\/web\.archive\.org\/web\/\d{14}\/https:\/\/maa\.org\/.+2017PutnamProblemsSolutions\.pdf$/);
+      else expect(copyOf(p.solutionArchiveUrl, p.solutionUrl ?? ""), p.id).toBe(true);
+    }
+  });
+
   // Source: the plan's Putnam priors: AoPS 7, 8, 9 for slots 1-2, 3-4, 5-6, moved -0.5 when half or more of the top scorers scored 10 and +0.5 at 2% or less.
   // The shares are Kedlaya's statistics pages (2019: top 414, A1 207 full marks, A2 290, A6 8; 2024: top 504, A1 449, A2 93, B4 95, A6 and B6 none).
   it("rates by slot, moved a half point by the share of top scorers with full marks", () => {

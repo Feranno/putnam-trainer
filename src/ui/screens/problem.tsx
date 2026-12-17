@@ -251,14 +251,14 @@ export function ProblemScreen({ attemptId, from }: { attemptId: string; from: st
               })}
             </ol>
           ) : <p class="muted">No hints are written for this problem yet.</p>}
-          {feedbackOpen && p.solutionUrl ? <p><SafeLink url={p.solutionUrl}>Open the solution</SafeLink></p> : null}
+          {feedbackOpen && p.solutionUrl ? <p><SafeLink url={p.solutionUrl}>Open the solution</SafeLink>{p.solutionArchiveUrl ? <> (<SafeLink url={p.solutionArchiveUrl}>Web Archive copy</SafeLink>)</> : null}</p> : null}
           {!finished && p.solutionUrl ? (
             <div>
               <label>
                 Where are you stuck? One line.
                 <input value={stuck} onInput={(e) => setStuck((e.target as HTMLInputElement).value)} />
               </label>
-              {solution.allowed ? <SafeLink url={p.solutionUrl}>Open the solution</SafeLink> : <p class="muted">The solution opens after {solutionUnlockMinutes(p.level)} working minutes and a line saying where you are stuck.</p>}
+              {solution.allowed ? <><SafeLink url={p.solutionUrl}>Open the solution</SafeLink>{p.solutionArchiveUrl ? <> (<SafeLink url={p.solutionArchiveUrl}>Web Archive copy</SafeLink>)</> : null}</> : <p class="muted">The solution opens after {solutionUnlockMinutes(p.level)} working minutes and a line saying where you are stuck.</p>}
             </div>
           ) : null}
         </div>
@@ -284,6 +284,7 @@ export function ProblemScreen({ attemptId, from }: { attemptId: string; from: st
             <p>
               The statement is not stored here. Open it at its source: <SafeLink url={p.where}>{p.label}</SafeLink>.
               {p.officialUrl ? <> If that archive does not open, use a second copy of the statements: <SafeLink url={p.officialUrl}>{p.label} (second copy)</SafeLink>.</> : null}
+              {p.archiveUrl ? <> A Web Archive copy of the same PDF: <SafeLink url={p.archiveUrl}>{p.label} (Web Archive copy)</SafeLink>.</> : null}
             </p>
           )}
         </section>

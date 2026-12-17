@@ -40,6 +40,9 @@ export const problemSchema = z
     solutionUrl: z.url().optional(),
     /** The official PDF of the paper, a second link beside `where` for Putnam 2018-2025. */
     officialUrl: z.url().optional(),
+    /** A Web Archive copy of the `where` PDF and of the `solutionUrl` PDF, for when the archive host's certificate fails in a browser. */
+    archiveUrl: z.url().optional(),
+    solutionArchiveUrl: z.url().optional(),
     /** Po-Shen Loh's rating of the problem and the day it was read; the prior is placed inside the AoPS range by it. */
     loh: z.object({ rating: z.number(), read: z.iso.date() }).optional(),
     /** On an exam paper: never offered as practice, placement, a lesson or a quiz problem. */
