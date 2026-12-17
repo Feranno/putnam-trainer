@@ -1,0 +1,562 @@
+# AMC 12 problems: label, link, official answer-key letter and original hints only. The statements are MAA copyright and live at the linked page.
+source: amc12
+problems:
+  - id: amc12b-2013-17
+    source: amc12
+    label: AMC 12B 2013
+    where: https://artofproblemsolving.com/wiki/index.php/2013_AMC_12B_Problems#Problem_17
+    kind: answer
+    answer: D
+    tracks: [algebra]
+    level: 1
+    rating: 1250
+    techniques: [cauchy-schwarz-engel]
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2013_AMC_12B_Problems/Problem_17
+    hints:
+      - Treat c as fixed. What do the first two conditions tell you about the sum and the sum of squares of a and
+        b alone?
+      - For real numbers a and b, (a+b)^2 is at most 2(a^2+b^2), a Cauchy-Schwarz (or QM-AM) fact. Use it to turn
+        the conditions into a restriction on which values of c can occur.
+      - Substituting a+b=2-c and a^2+b^2=12-c^2 gives (2-c)^2 <= 2(12-c^2), i.e. 3c^2-4c-20 <= 0. The extreme values
+        of c are the roots of that quadratic, and equality is attainable there, so subtract the roots.
+  - id: amc12b-2014-16
+    source: amc12
+    label: AMC 12B 2014
+    where: https://artofproblemsolving.com/wiki/index.php/2014_AMC_12B_Problems#Problem_16
+    kind: answer
+    answer: E
+    tracks: [algebra]
+    level: 1
+    rating: 1235
+    techniques: [interpolation]
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2014_AMC_12B_Problems/Problem_16
+    hints:
+      - Write P(x)=Ax^3+Bx^2+Cx+D. When you add P(2) and P(-2), which terms cancel?
+      - The odd-degree terms cancel, so P(2)+P(-2)=8B+2D, and D=P(0). You only need to find B from the other two
+        given values.
+      - Adding P(1) and P(-1) cancels the odd terms too and gives 2B+2D, which you know in terms of k. Solve for
+        B, then substitute B and D into 8B+2D.
+  - id: amc12b-2014-20
+    source: amc12
+    label: AMC 12B 2014
+    where: https://artofproblemsolving.com/wiki/index.php/2014_AMC_12B_Problems#Problem_20
+    kind: answer
+    answer: B
+    tracks: [algebra]
+    level: 1
+    rating: 1300
+    techniques: []
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2014_AMC_12B_Problems/Problem_20
+    hints:
+      - Combine the two logarithms into one. First, what range of x makes both logarithms defined?
+      - The sum of logs is the log of the product, so the inequality becomes a bound on (x-40)(60-x) compared with
+        a power of 10, with 40 < x < 60.
+      - The product (x-40)(60-x) equals 100-(x-50)^2, so the required bound fails for exactly one value of x in
+        the domain. Count the integers strictly between 40 and 60 and remove that one.
+  - id: amc12b-2013-15
+    source: amc12
+    label: AMC 12B 2013
+    where: https://artofproblemsolving.com/wiki/index.php/2013_AMC_12B_Problems#Problem_15
+    kind: answer
+    answer: B
+    tracks: [number-theory]
+    level: 1
+    rating: 1215
+    techniques: [extremal-choice, p-adic-valuation]
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2013_AMC_12B_Problems/Problem_15
+    hints:
+      - Factor 2013 into primes. Which factorial is the smallest one that can contain the largest of those primes?
+      - To keep a1 as small as possible, a1 must be that largest prime. Then ask which primes that are not factors
+        of 2013 appear inside a1!, and what in the denominator has to cancel them.
+      - a1! contains a prime just below a1 that 2013 does not have, so some denominator factorial must contain it,
+        forcing b1 to be at least that prime; the smallest choice works and minimises the sum. Then compute the
+        difference a1-b1.
+  - id: amc12a-2015-18
+    source: amc12
+    label: AMC 12A 2015
+    where: https://artofproblemsolving.com/wiki/index.php/2015_AMC_12A_Problems#Problem_18
+    kind: answer
+    answer: C
+    tracks: [number-theory]
+    level: 1
+    rating: 1265
+    techniques: [vieta]
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2015_AMC_12A_Problems/Problem_18
+    hints:
+      - If the zeros are the integers r and s, what do their sum and product say about a?
+      - Vieta gives r+s=a and rs=2a, so rs=2(r+s). Rearrange so that one side factors as a product of two shifted
+        integers.
+      - The relation rs-2r-2s=0 is equivalent to (r-2)(s-2)=4. List all integer factor pairs of 4, including negative
+        ones, recover r and s and then a=r+s, and add the distinct values of a.
+  - id: amc12b-2017-16
+    source: amc12
+    label: AMC 12B 2017
+    where: https://artofproblemsolving.com/wiki/index.php/2017_AMC_12B_Problems#Problem_16
+    kind: answer
+    answer: B
+    tracks: [number-theory]
+    level: 1
+    rating: 1235
+    techniques: [p-adic-valuation]
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2017_AMC_12B_Problems/Problem_16
+    hints:
+      - A divisor of 21! is odd exactly when it contains no factor of 2. How are divisors of a number described
+        using its prime factorization?
+      - Divisors correspond to choosing an exponent for each prime independently, so the chance of an odd divisor
+        depends only on the exponent of 2 in 21!, not on the other primes.
+      - Find the exponent e of 2 in 21! with Legendre's formula (floor(21/2)+floor(21/4)+...). The 2-exponent of
+        a random divisor is equally likely to be any of 0,...,e, and odd means 0, so the probability is 1/(e+1).
+  - id: amc12a-2015-17
+    source: amc12
+    label: AMC 12A 2015
+    where: https://artofproblemsolving.com/wiki/index.php/2015_AMC_12A_Problems#Problem_17
+    kind: answer
+    answer: A
+    tracks: [combinatorics]
+    level: 1
+    rating: 1250
+    techniques: [double-counting]
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2015_AMC_12A_Problems/Problem_17
+    hints:
+      - Each outcome is a stand/sit pattern around a circle of 8 seats. Count the patterns with no two adjacent
+        standers, out of 2^8.
+      - Split into cases by how many people stand. Be careful that seat 8 is adjacent to seat 1, and that standers
+        must be separated by seated people.
+      - For three standers, distribute the 5 seated people into the 3 gaps between consecutive standers with each
+        gap at least 1, then rotate to the 8 seatings; each pattern is counted once per stander used as the starting
+        point, so divide by 3. Handle the other cases similarly (0, 1, 2 and 4 standers) and add them.
+  - id: amc12b-2014-18
+    source: amc12
+    label: AMC 12B 2014
+    where: https://artofproblemsolving.com/wiki/index.php/2014_AMC_12B_Problems#Problem_18
+    kind: answer
+    answer: B
+    tracks: [combinatorics]
+    level: 1
+    rating: 1265
+    techniques: [symmetry-and-transformations]
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2014_AMC_12B_Problems/Problem_18
+    hints:
+      - The total of 1 through 5 is 15. If a block of consecutive numbers has sum n, what is true about the rest
+        of the circle?
+      - The rest of the circle is also a consecutive block, with sum 15-n. So you only need to check n up to 7;
+        the singletons already give 1 through 5.
+      - Only 6 and 7 can fail. Up to rotation and reflection there are just 12 arrangements; a block of 4 has sum
+        15 minus one number, so 6 or 7 can only come from blocks of 2 or 3 numbers. Check which arrangements miss
+        6 or 7 and count them.
+  - id: amc12b-2017-17
+    source: amc12
+    label: AMC 12B 2017
+    where: https://artofproblemsolving.com/wiki/index.php/2017_AMC_12B_Problems#Problem_17
+    kind: answer
+    answer: D
+    tracks: [combinatorics]
+    level: 1
+    rating: 1250
+    techniques: []
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2017_AMC_12B_Problems/Problem_17
+    hints:
+      - Compute each game's probability of winning separately. Which outcomes win Game A?
+      - For Game A, all three tosses match, so either all heads or all tails. For Game B, the pairs (toss 1, toss
+        2) and (toss 3, toss 4) are independent events, each of which wins with the same probability.
+      - P(A)=(2/3)^3+(1/3)^3 and P(B)=((2/3)^2+(1/3)^2)^2. Put both over the denominator 81 and compare them, then
+        match the difference to the choices.
+  - id: amc12a-2015-16
+    source: amc12
+    label: AMC 12A 2015
+    where: https://artofproblemsolving.com/wiki/index.php/2015_AMC_12A_Problems#Problem_16
+    kind: answer
+    answer: C
+    tracks: [geometry]
+    level: 1
+    rating: 1235
+    techniques: []
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2015_AMC_12A_Problems/Problem_16
+    hints:
+      - Look at triangles ABC and ABD. What kind of triangles are they, and where do the altitudes from C and D
+        to AB land?
+      - Both are 3-4-5 right triangles with common hypotenuse AB, so the feet of the altitudes from C and D coincide
+        and the two altitudes have equal length. Compare CD with these altitudes.
+      - Let T be the common foot, with CT=DT=12/5. Since CD^2=CT^2+DT^2, angle CTD is a right angle, so DT is perpendicular
+        to plane ABC. Use triangle ABC as the base and DT as the height in V=(1/3)(base)(height).
+  - id: amc12b-2013-19
+    source: amc12
+    label: AMC 12B 2013
+    where: https://artofproblemsolving.com/wiki/index.php/2013_AMC_12B_Problems#Problem_19
+    kind: answer
+    answer: B
+    tracks: [geometry]
+    level: 1
+    rating: 1285
+    techniques: []
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2013_AMC_12B_Problems/Problem_19
+    hints:
+      - Use the 13-14-15 triangle to find AD, BD and DC, then use similar triangles to get DE and AE. What does
+        AF perpendicular to BF say about where F lies?
+      - F lies on the circle with diameter AB, and that circle also passes through D because AD is perpendicular
+        to BC. Use the cyclic quadrilateral to relate angle AFE to angle ABC.
+      - In cyclic ABDF, angle AFE equals angle ABC. In right triangle AEF (right angle at E), EF=AE/tan(B), where
+        tan(B)=AD/BD. Then DF=DE-EF; add numerator and denominator of the reduced fraction.
+  - id: amc12b-2017-15
+    source: amc12
+    label: AMC 12B 2017
+    where: https://artofproblemsolving.com/wiki/index.php/2017_AMC_12B_Problems#Problem_15
+    kind: answer
+    answer: E
+    tracks: [geometry]
+    level: 1
+    rating: 1215
+    techniques: [symmetry-and-transformations]
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2017_AMC_12B_Problems/Problem_15
+    hints:
+      - Split triangle A'B'C' into triangle ABC and three outer triangles. How are the three outer triangles related
+        to each other?
+      - Rotation by 120 degrees about the center maps the configuration to itself, so the three outer triangles
+        are congruent. Compute the area of one using the sine area formula, with the side length of ABC as s.
+      - Triangle A'AB' has sides AA'=3s and AB'=4s with included angle 120 degrees. Since sin 120 = sin 60, compare
+        its area with (1/2)s^2 sin 60 to find the multiple of [ABC]; multiply by 3 and add 1.
+  - id: amc12a-2013-22
+    source: amc12
+    label: AMC 12A 2013
+    where: https://artofproblemsolving.com/wiki/index.php/2013_AMC_12A_Problems#Problem_22
+    kind: answer
+    answer: E
+    tracks: [number-theory, combinatorics]
+    level: 2
+    rating: 1375
+    techniques: [working-backward]
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2013_AMC_12A_Problems/Problem_22
+    hints:
+      - Count the sample space first, then ask which palindromes can arise as 11 times something. How many free
+        digits does a six-digit palindrome have?
+      - 'Work backwards: if n/11 is a palindrome, it must have five digits, say with digit pattern a b c b a. Write
+        n as 11 times this number and add the shifted copies column by column.'
+      - The product of 11 and a five-digit palindrome is a six-digit palindrome exactly when no column sum carries,
+        that is when a+b and b+c are at most 9. Count the triples (a,b,c) with a at least 1 satisfying these, and
+        divide by the total number of six-digit palindromes.
+  - id: amc12b-2014-23
+    source: amc12
+    label: AMC 12B 2014
+    where: https://artofproblemsolving.com/wiki/index.php/2014_AMC_12B_Problems#Problem_23
+    kind: answer
+    answer: C
+    tracks: [number-theory]
+    level: 2
+    rating: 1450
+    techniques: [residues-and-orders, telescoping]
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2014_AMC_12B_Problems/Problem_23
+    hints:
+      - Work modulo the prime 2017 and compare the top number of the binomial with a small negative number.
+      - Since 2014 is congruent to -3 modulo 2017, expand the binomial coefficient as a falling product and reduce
+        each factor. The result should be a signed binomial coefficient with small entries.
+      - You should find that each term is congruent to (-1)^k times the binomial coefficient C(k+2, 2), a triangular
+        number. Group consecutive terms of the alternating sum in pairs, find the pattern of partial sums, and evaluate
+        it for the last index.
+  - id: amc12a-2013-25
+    source: amc12
+    label: AMC 12A 2013
+    where: https://artofproblemsolving.com/wiki/index.php/2013_AMC_12A_Problems#Problem_25
+    kind: answer
+    answer: A
+    tracks: [algebra]
+    level: 2
+    rating: 1600
+    techniques: [complex-numbers-in-geometry]
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2013_AMC_12A_Problems/Problem_25
+    hints:
+      - 'Flip the question around: for each target value a+bi with small integer a and b, how many z with positive
+        imaginary part map to it? Try completing the square in the quadratic.'
+      - Writing f(z) = (z + i/2)^2 + 5/4, solve f(z) = a+bi with the quadratic formula. Show that exactly one of
+        the two roots can have imaginary part above zero, and find the condition on a and b for that to happen.
+      - The condition works out to a relation between a and b^2 (a is at most b^2). So the answer is the number
+        of integer pairs (a,b) with absolute values at most 10 satisfying it; count the pairs with a nonpositive
+        freely, and the pairs with a positive by summing over a.
+  - id: amc12a-2017-23
+    source: amc12
+    label: AMC 12A 2017
+    where: https://artofproblemsolving.com/wiki/index.php/2017_AMC_12A_Problems#Problem_23
+    kind: answer
+    answer: C
+    tracks: [algebra]
+    level: 2
+    rating: 1450
+    techniques: [vieta, polynomial-remainder]
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2017_AMC_12A_Problems/Problem_23
+    hints:
+      - The quartic has the three roots of the cubic plus one more root. Give that fourth root a name.
+      - Apply Vieta's formulas to both polynomials. The coefficient of x in the quartic involves the triple products
+        of its four roots, which you can express using quantities already known from the cubic.
+      - Use the linear coefficient 100 to solve for the fourth root, then notice the quartic equals (x minus that
+        root) times the cubic. The remaining unknown in the cubic comes from the x^3 coefficient; evaluate the factorization
+        at x = 1.
+  - id: amc12a-2017-22
+    source: amc12
+    label: AMC 12A 2017
+    where: https://artofproblemsolving.com/wiki/index.php/2017_AMC_12A_Problems#Problem_22
+    kind: answer
+    answer: E
+    tracks: [combinatorics]
+    level: 2
+    rating: 1375
+    techniques: [symmetry-and-transformations, recurrences]
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2017_AMC_12A_Problems/Problem_22
+    hints:
+      - Think about the probability of finishing at a corner, from each interior starting point. Many starting points
+        must give the same value.
+      - 'By symmetry the 9 interior lattice points fall into three types: the center, the points beside the center,
+        and the points diagonal to the center. Let a variable stand for the chance of ending at a corner from each
+        type, and write one equation per type by conditioning on the first step.'
+      - 'Each equation lists the possible first moves: back into the interior types with the right multiplicities,
+        onto a non-corner boundary point (value 0) or onto a corner (value 1). Solve the three linear equations
+        for the center value, reduce the fraction, and answer the sum asked for.'
+  - id: amc12b-2014-22
+    source: amc12
+    label: AMC 12B 2014
+    where: https://artofproblemsolving.com/wiki/index.php/2014_AMC_12B_Problems#Problem_22
+    kind: answer
+    answer: C
+    tracks: [combinatorics]
+    level: 2
+    rating: 1375
+    techniques: [recurrences, telescoping]
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2014_AMC_12B_Problems/Problem_22
+    hints:
+      - Let P(N) be the probability of eventually escaping starting from pad N, and write down the relation between
+        P(N) and its two neighbours from the rules of the jump.
+      - Rearrange the relation so that it compares the difference P(N+1)-P(N) with the previous difference P(N)-P(N-1).
+        That gives each difference as a known multiple of the previous one.
+      - Chain these ratios to express every difference in terms of the first one. The differences must add up to
+        the total change from pad 0 (probability 0) to pad 10 (probability 1), which pins down the first difference,
+        and that is the value for the start pad.
+  - id: amc12a-2015-21
+    source: amc12
+    label: AMC 12A 2015
+    where: https://artofproblemsolving.com/wiki/index.php/2015_AMC_12A_Problems#Problem_21
+    kind: answer
+    answer: D
+    tracks: [geometry, algebra]
+    level: 2
+    rating: 1300
+    techniques: [coordinates-and-vectors]
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2015_AMC_12A_Problems/Problem_21
+    hints:
+      - Put the ellipse in standard form and find its foci. A circle through both foci has its center on the perpendicular
+        bisector of the segment joining them, so you can slide its center along one line.
+      - As the center moves out along that line, the number of intersection points with the ellipse changes. Find
+        the smallest circle (it is forced by the foci) and the moment the count drops from four, which happens when
+        the circle passes through an end of the minor axis.
+      - The smallest radius is half the distance between the foci. For the largest, take the circle through both
+        foci and a vertex of the minor axis, and use a power-of-a-point or distance equation to find its radius.
+        Note which end is included in the interval and add the two radii.
+  - id: amc12b-2014-21
+    source: amc12
+    label: AMC 12B 2014
+    where: https://artofproblemsolving.com/wiki/index.php/2014_AMC_12B_Problems#Problem_21
+    kind: answer
+    answer: C
+    tracks: [geometry]
+    level: 2
+    rating: 1300
+    techniques: []
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2014_AMC_12B_Problems/Problem_21
+    hints:
+      - The tilted rectangle sits inside the unit square with three vertices on its sides, leaving four right triangles
+        around it. Compare those triangles with each other.
+      - The four triangles are similar, and the congruence of the two rectangles makes corresponding legs equal.
+        Call x = BE = HG and y = EJ = HD. Dropping the altitude from H to the bottom side, the pieces of the bottom
+        side have lengths x, y, x, y, so 2(x + y) = 1.
+      - Show that a vertex of the tilted rectangle is the midpoint of a side of the square. That makes one of the
+        triangles a 30-60-90 triangle, so you can chain the side lengths along the bottom edge to get the length
+        asked for.
+  - id: amc12a-2016-21
+    source: amc12
+    label: AMC 12A 2016
+    where: https://artofproblemsolving.com/wiki/index.php/2016_AMC_12A_Problems#Problem_21
+    kind: answer
+    answer: E
+    tracks: [geometry]
+    level: 2
+    rating: 1300
+    techniques: []
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2016_AMC_12A_Problems/Problem_21
+    hints:
+      - The three equal sides cut off three equal arcs of the circle. Draw the radii to the vertices and look for
+        isosceles triangles and equal angles.
+      - Let the fourth side AD cross the radii OB and OC at E and F. Angle BAD equals half the arc BCD, which equals
+        the central angle AOB, so triangles OAB and ABE are similar.
+      - From that similarity, with OA = OB, you get AE = AB = 200, and symmetrically DF = CD = 200. Also E is the
+        midpoint of OB, so triangle OEF is similar to triangle OBC with ratio 1 to 2, so EF is half of BC. The fourth
+        side is AE + EF + FD.
+  - id: amc12a-2019-21
+    source: amc12
+    label: 'AMC 12A 2019 #21'
+    where: https://artofproblemsolving.com/wiki/index.php/2019_AMC_12A_Problems#Problem_21
+    kind: answer
+    answer: C
+    tracks: [algebra]
+    level: 2
+    rating: 1300
+    techniques: [roots-of-unity, residues-and-orders]
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2019_AMC_12A_Problems/Problem_21
+    hints:
+      - Write z in polar form. What happens to its angle when you raise it to a power, and how soon do the powers
+        start repeating?
+      - z is a primitive eighth root of unity, so only each exponent k^2 modulo 8 matters. Work out which residues
+        the squares of 1 through 12 take, and how many times each residue occurs.
+      - Odd k give exponent congruent to 1, k congruent to 2 mod 4 give 4, and multiples of 4 give 0 (mod 8). So
+        the first sum collapses to a small combination of z and real numbers, and since |z|=1 the second sum is
+        the complex conjugate of the first; the product is the squared modulus of the first sum.
+  - id: amc12a-2019-22
+    source: amc12
+    label: 'AMC 12A 2019 #22'
+    where: https://artofproblemsolving.com/wiki/index.php/2019_AMC_12A_Problems#Problem_22
+    kind: answer
+    answer: E
+    tracks: [geometry]
+    level: 2
+    rating: 1375
+    techniques: []
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2019_AMC_12A_Problems/Problem_22
+    hints:
+      - Draw the perpendicular from O to line BC (it lands at the tangency point) and the altitude from A to BC.
+        Look at the two right triangles these make together with P.
+      - The two right triangles share the vertical angle at P, so they are similar. Put the side length s as the
+        unknown and use BP:CP = 3:1 to express the distance from P to the midpoint of BC in terms of s.
+      - With M the midpoint of BC, PM = s/4 and AM = s*sqrt(3)/2, so AP = s*sqrt(13)/4. Similarity of the triangles
+        gives (AM + 17)/20 = AM/AP; solve for s, write it as m/sqrt(n) - p/sqrt(q), and add the four numbers.
+  - id: amc12a-2019-24
+    source: amc12
+    label: 'AMC 12A 2019 #24'
+    where: https://artofproblemsolving.com/wiki/index.php/2019_AMC_12A_Problems#Problem_24
+    kind: answer
+    answer: D
+    tracks: [number-theory]
+    level: 2
+    rating: 1525
+    techniques: [p-adic-valuation, double-counting]
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2019_AMC_12A_Problems/Problem_24
+    hints:
+      - Do not compute the expression. Ask instead for which n a prime power in the denominator can fail to be covered
+        by the numerator.
+      - Rewrite the expression as ((n^2)!/(n!)^(n+1)) * (n!/n^2). The first factor is always an integer (it counts
+        ways to split n^2 objects into n unordered groups of size n), so the question becomes when n^2 divides n!.
+      - n^2 divides n! exactly when n divides (n-1)!, and this fails only for primes and for n = 4. Check with Legendre's
+        formula that the original expression really fails to be an integer in those cases, then count the primes
+        up to 50 and subtract those and 4 from 50.
+  - id: amc12a-2019-25
+    source: amc12
+    label: 'AMC 12A 2019 #25'
+    where: https://artofproblemsolving.com/wiki/index.php/2019_AMC_12A_Problems#Problem_25
+    kind: answer
+    answer: E
+    tracks: [geometry]
+    level: 2
+    rating: 1600
+    techniques: [recurrences]
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2019_AMC_12A_Problems/Problem_25
+    hints:
+      - Follow a single angle of the triangle through one step of the construction. The feet of two altitudes lie
+        on a circle with a convenient diameter.
+      - Use the cyclic quadrilaterals to show the angle at A_1 equals 180 degrees minus twice the angle at A_0,
+        and the same for the other two angles. Find the fixed point of x -> 180 - 2x and see how the distance from
+        it evolves.
+      - Each angle's deviation from 60 degrees is multiplied by -2 at every step. So after n steps the angles are
+        60 plus or minus 0.001*2^n degrees (and 60); find the least n for which that deviation exceeds 30.
+  - id: amc12a-2018-21
+    source: amc12
+    label: 'AMC 12A 2018 #21'
+    where: https://artofproblemsolving.com/wiki/index.php/2018_AMC_12A_Problems#Problem_21
+    kind: answer
+    answer: B
+    tracks: [algebra]
+    level: 2
+    rating: 1300
+    techniques: []
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2018_AMC_12A_Problems/Problem_21
+    hints:
+      - Each polynomial is strictly increasing, so it has exactly one real root. Evaluate them at -1 and 0 to see
+        roughly where the roots lie.
+      - The roots of the first four polynomials lie in (-1, 0), where a larger odd power of x is closer to 0, so
+        is larger. Since each polynomial is increasing, evaluating a polynomial at another one's root tells you
+        whose root is further right.
+      - 'Pairing the polynomials that differ only in one exponent shows that in each pair the one with the smaller
+        exponent has the larger root. That leaves one polynomial from the four to compare with the root -2018/2019
+        of the linear choice: plug that number into it and look at the sign.'
+  - id: amc12a-2018-25
+    source: amc12
+    label: 'AMC 12A 2018 #25'
+    where: https://artofproblemsolving.com/wiki/index.php/2018_AMC_12A_Problems#Problem_25
+    kind: answer
+    answer: D
+    tracks: [number-theory]
+    level: 2
+    rating: 1600
+    techniques: []
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2018_AMC_12A_Problems/Problem_25
+    hints:
+      - Write each repdigit as a digit times (10^k - 1)/9, and remember the equation must hold for two different
+        values of n.
+      - Cancel the common factor (10^n - 1)/9. The equation is then linear in 10^n, and having two different solutions
+        forces both its coefficients to vanish.
+      - This gives 9c = a^2 and 9b = 9c + a^2, so c = a^2/9 and b = 2a^2/9. Since the digits are nonzero and at
+        most 9, a must be a multiple of 3; try the allowed values of a from largest down and maximize a + b + c.
+  - id: amc12a-2022-24
+    source: amc12
+    label: 'AMC 12A 2022 #24'
+    where: https://artofproblemsolving.com/wiki/index.php/2022_AMC_12A_Problems#Problem_24
+    kind: answer
+    answer: E
+    tracks: [combinatorics]
+    level: 2
+    rating: 1525
+    techniques: [bijections]
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2022_AMC_12A_Problems/Problem_24
+    hints:
+      - 'Try small versions first: count strings of length 1, 2, 3 over digits 0 to n-1 with the analogous condition,
+        and look at the numbers you get.'
+      - The digits are already 0 to 4. Add the automatically true requirement j = 5 (at least five digits below
+        5) and allow strings over the six digits 0 to 5 satisfying j = 1 to 5; the j = 5 requirement forces every
+        digit below 5, so the count is unchanged. Now think of the string as parking preferences of cars on a circle
+        of spots, where the condition says the cars park with a particular spot left empty; cyclically shifting
+        all entries is a natural bijection.
+      - Over all strings of length n with n+1 allowed digits, adding 1 mod n+1 to every entry splits them into orbits
+        of size n+1, and exactly one string in each orbit satisfies the condition. So the count is the total number
+        of strings divided by n+1; apply it with n = 5.
+  - id: amc12b-2023-22
+    source: amc12
+    label: 'AMC 12B 2023 #22'
+    where: https://artofproblemsolving.com/wiki/index.php/2023_AMC_12B_Problems#Problem_22
+    kind: answer
+    answer: E
+    tracks: [algebra]
+    level: 2
+    rating: 1375
+    techniques: []
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2023_AMC_12B_Problems/Problem_22
+    hints:
+      - Plug in simple values, such as a = b = 0 and then a = b, to learn about f(0) and f(2a).
+      - f(0) must be 0 or 1. The value 0 forces f to be identically 0, and when f(0) = 1 the equation with a = b
+        reads f(2a) = 2 f(a)^2 - 1.
+      - So in the nonzero case f(x) >= -1 for every x (take x = 2a and use that a square is nonnegative). Use a
+        = 1/2 to bound f(1) below, then see which listed value breaks the bound; the others can be realised by constants
+        or by cos or cosh type functions.
+  - id: amc12b-2023-23
+    source: amc12
+    label: 'AMC 12B 2023 #23'
+    where: https://artofproblemsolving.com/wiki/index.php/2023_AMC_12B_Problems#Problem_23
+    kind: answer
+    answer: A
+    tracks: [combinatorics]
+    level: 2
+    rating: 1450
+    techniques: []
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2023_AMC_12B_Problems/Problem_23
+    hints:
+      - Every product of dice values has the form 2^h * 3^i * 5^j. The problem is to count how many distinct exponent
+        triples n dice can reach.
+      - Fix how many dice show a 5 (that is j) and how many show a 3 or a 6 (that is i). The remaining dice show
+        1, 2 or 4, and each 6 adds a factor of 2. Find the largest attainable h for that pair and argue every smaller
+        value of h is attainable too.
+      - For each pair with i + j <= n, h takes all values from 0 to 2n - i - 2j, so the number of products is the
+        sum of (2n + 1 - i - 2j) over such pairs. Evaluate this sum as a polynomial in n and set it equal to 936,
+        or test the answer choices in it.

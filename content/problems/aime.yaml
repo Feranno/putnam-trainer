@@ -1,0 +1,937 @@
+# AIME problems: label, link, official answer key and original hints only. The statements are MAA copyright and live at the linked page.
+source: aime
+problems:
+  - id: aime-2014-i-6
+    source: aime
+    label: 'AIME 2014 I #6'
+    where: https://artofproblemsolving.com/wiki/index.php/2014_AIME_I_Problems#Problem_6
+    kind: answer
+    answer: '36'
+    tracks: [algebra]
+    level: 2
+    rating: 1375
+    techniques: []
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2014_AIME_I_Problems/Problem_6
+    hints:
+      - The y-intercept of each parabola is known, so you can eliminate the constant term of each one in favour
+        of h. Then write down what it means for a positive integer x to be a zero of the first parabola.
+      - After eliminating the constant, a zero x of the first parabola satisfies an equation that is a difference
+        of two squares in h and x - h. Factor it, and use that the right-hand side is a fixed integer you can factor.
+      - The first parabola's zeros give x(2h - x) = 671. Each factor pair of 671 gives a candidate h; the second
+        parabola (with its own intercept, 2014) then rules out all but one candidate.
+  - id: aime-2014-ii-7
+    source: aime
+    label: 'AIME 2014 II #7'
+    where: https://artofproblemsolving.com/wiki/index.php/2014_AIME_II_Problems#Problem_7
+    kind: answer
+    answer: '21'
+    tracks: [algebra]
+    level: 2
+    rating: 1430
+    techniques: [telescoping]
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2014_AIME_II_Problems/Problem_7
+    hints:
+      - Factor the quadratic inside f, and ask what cos(pi x) equals when x is a positive integer.
+      - Each log10 f(k) becomes plus or minus the sum of two logarithms, log10(k+1) + log10(k+2), with the sign
+        set by the parity of k. Add consecutive terms and watch what cancels.
+      - The partial sum is log10((n+2)/2) when n is even and -log10(2(n+2)) when n is odd. Set each equal to 1 and
+        to -1, keep only positive integer n of the right parity, and add them.
+  - id: aime-2009-ii-7
+    source: aime
+    label: 'AIME 2009 II #7'
+    where: https://artofproblemsolving.com/wiki/index.php/2009_AIME_II_Problems#Problem_7
+    kind: answer
+    answer: '401'
+    tracks: [number-theory]
+    level: 2
+    rating: 1430
+    techniques: [p-adic-valuation]
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2009_AIME_II_Problems/Problem_7
+    hints:
+      - Try to write each term (2i-1)!!/(2i)!! using ordinary factorials. Multiplying top and bottom by (2i)!! is
+        a good start, and (2i)!! is 2^i times i!.
+      - Each term turns out to be a central binomial coefficient C(2i, i) divided by 4^i. Put every term over the
+        common denominator 4^2009 and ask how many factors of 2 divide each numerator; the denominator is a power
+        of 2, so only this count matters.
+      - The numerator of term i has 2-adic valuation (4018 - 2i) + s(i), where s(i) is the number of ones in the
+        binary expansion of i. These values strictly decrease as i grows, so the last term alone fixes the valuation
+        of the whole sum.
+  - id: aime-2013-ii-7
+    source: aime
+    label: 'AIME 2013 II #7'
+    where: https://artofproblemsolving.com/wiki/index.php/2013_AIME_II_Problems#Problem_7
+    kind: answer
+    answer: '945'
+    tracks: [number-theory]
+    level: 2
+    rating: 1430
+    techniques: [residues-and-orders]
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2013_AIME_II_Problems/Problem_7
+    hints:
+      - Let x be the starting number of clerks and t the number removed each time. Write the files sorted in each
+        of the four time stretches (the last one is only 10 minutes long, which is 1/6 of an hour).
+      - Setting the total equal to 1775 and dividing out the common factor gives a linear equation in x and t with
+        integer unknowns, namely 19x - 21t = 355.
+      - Reduce that equation modulo 19 to pin down t, then use the sizes involved (clerks must remain after three
+        removals, and 1775 files is not many) to pick the one valid pair. Then compute what 30 files per hour per
+        clerk gives over the first 1.5 hours.
+  - id: aime-2013-ii-9
+    source: aime
+    label: 'AIME 2013 II #9'
+    where: https://artofproblemsolving.com/wiki/index.php/2013_AIME_II_Problems#Problem_9
+    kind: answer
+    answer: '106'
+    tracks: [combinatorics]
+    level: 2
+    rating: 1545
+    techniques: [inclusion-exclusion]
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2013_AIME_II_Problems/Problem_9
+    hints:
+      - 'Split the problem in two: first decide where the tile boundaries go, then colour the tiles. Treat the number
+        of tiles k as the quantity to sum over.'
+      - A division into k tiles corresponds to choosing k - 1 of the 6 interior gaps between squares. For a fixed
+        k, count colourings of the k tiles that use all three colours with inclusion-exclusion.
+      - For k tiles the number of valid colourings is 3^k - 3*2^k + 3 and the number of divisions is C(6, k-1).
+        Sum the products for k = 3 through 7 and take the result mod 1000.
+  - id: aime-2014-ii-6
+    source: aime
+    label: 'AIME 2014 II #6'
+    where: https://artofproblemsolving.com/wiki/index.php/2014_AIME_II_Problems#Problem_6
+    kind: answer
+    answer: '167'
+    tracks: [combinatorics]
+    level: 2
+    rating: 1375
+    techniques: []
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2014_AIME_II_Problems/Problem_6
+    hints:
+      - Charles does not know which die he holds. After seeing two sixes, should he still think the two dice are
+        equally likely?
+      - 'Update the odds for the die using Bayes'' rule: the weight of each die is the chance of choosing it times
+        the chance it gives two sixes.'
+      - The posterior odds of fair to biased are 1/36 to 16/36, so 1 to 16. The chance of a third six is then the
+        average of 1/6 and 2/3 weighted by those odds; reduce the fraction and add numerator and denominator.
+  - id: aime-2014-ii-8
+    source: aime
+    label: 'AIME 2014 II #8'
+    where: https://artofproblemsolving.com/wiki/index.php/2014_AIME_II_Problems#Problem_8
+    kind: answer
+    answer: '254'
+    tracks: [geometry]
+    level: 2
+    rating: 1490
+    techniques: []
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2014_AIME_II_Problems/Problem_8
+    hints:
+      - Call the radius of circle E by r, so circle D has radius 3r. Mark the three centers and the foot of the
+        perpendicular from E to the diameter, and express each distance between centers in terms of r.
+      - Triangle with vertices at the centers of the big circle, circle D and circle E has sides 2 - 3r, 2 - r and
+        4r (tangency gives these). The altitude from E to the diameter is r, so the area can be found in two different
+        ways.
+      - Equate (1/2)(2 - 3r)r to the Heron area of that triangle (its semiperimeter is 2). This gives 9r^2 + 84r
+        - 44 = 0; solve for r, multiply by 3 to get the radius of D, and match it to the form sqrt(m) - n.
+  - id: aime-2014-ii-10
+    source: aime
+    label: 'AIME 2014 II #10'
+    where: https://artofproblemsolving.com/wiki/index.php/2014_AIME_II_Problems#Problem_10
+    kind: answer
+    answer: '147'
+    tracks: [geometry]
+    level: 2
+    rating: 1600
+    techniques: [roots-of-unity, complex-numbers-in-geometry]
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2014_AIME_II_Problems/Problem_10
+    hints:
+      - Clear the denominators in the condition on w and z, and look at what you get when you divide by z squared.
+      - The condition becomes a quadratic in the ratio w/z with the same shape as the relation satisfied by a nontrivial
+        cube root of unity. So w is z rotated about the origin by a fixed angle.
+      - The allowed w are z rotated by 120 degrees in each direction, so the three vertices form an equilateral
+        triangle inscribed in the circle of radius 2014. Its area is (3 sqrt(3)/4) R^2, which gives n; reduce mod
+        1000.
+  - id: aime-2013-ii-3
+    source: aime
+    label: 'AIME 2013 II #3'
+    where: https://artofproblemsolving.com/wiki/index.php/2013_AIME_II_Problems#Problem_3
+    kind: answer
+    answer: '350'
+    tracks: [algebra]
+    level: 1
+    rating: 1190
+    techniques: []
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2013_AIME_II_Problems/Problem_3
+    hints:
+      - First find T, the total burn time, as a sum over all 119 centimeters of the time each one takes.
+      - Burning k centimeters takes 10 times the sum 1 + 2 + ... + k seconds. Find the k for which that equals exactly
+        T/2.
+      - Use the triangular-number formula, so that k(k+1)/2 equals T/20; solve the resulting quadratic for k. The
+        height left is 119 - k, and the question asks for ten times it.
+  - id: aime-2014-i-3
+    source: aime
+    label: 'AIME 2014 I #3'
+    where: https://artofproblemsolving.com/wiki/index.php/2014_AIME_I_Problems#Problem_3
+    kind: answer
+    answer: '200'
+    tracks: [number-theory]
+    level: 1
+    rating: 1190
+    techniques: []
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2014_AIME_I_Problems/Problem_3
+    hints:
+      - Write r as x/y in lowest terms with x + y = 1000. What does gcd(x, y) = 1 say about the pair (x, 1000)?
+      - Since gcd(x, 1000 - x) = gcd(x, 1000), the condition is just that x is coprime to 1000. The condition r
+        < 1 turns into a bound on x.
+      - Count x from 1 to 499 coprime to 1000. The map x to 1000 - x pairs up the numbers coprime to 1000 below
+        1000, so you want half of phi(1000).
+  - id: aime-2014-ii-3
+    source: aime
+    label: 'AIME 2014 II #3'
+    where: https://artofproblemsolving.com/wiki/index.php/2014_AIME_II_Problems#Problem_3
+    kind: answer
+    answer: '720'
+    tracks: [geometry]
+    level: 1
+    rating: 1190
+    techniques: []
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2014_AIME_II_Problems/Problem_3
+    hints:
+      - Describe the hexagon as a simple shape plus leftovers, and write its area in terms of a.
+      - The hexagon is a rectangle of height 24 and width a, plus two congruent isosceles triangles whose sides
+        are 18, 18 and 24 (the hinges sit at the midpoints of the sides of length 36).
+      - Each triangle has area 72 sqrt(5) by Heron's formula, so the hexagon has area 24a + 144 sqrt(5). Set it
+        equal to the rectangle's area 36a, solve for a, and square.
+  - id: aime-2014-ii-2
+    source: aime
+    label: 'AIME 2014 II #2'
+    where: https://artofproblemsolving.com/wiki/index.php/2014_AIME_II_Problems#Problem_2
+    kind: answer
+    answer: '76'
+    tracks: [combinatorics]
+    level: 1
+    rating: 1130
+    techniques: []
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2014_AIME_II_Problems/Problem_2
+    hints:
+      - Pretend the population is exactly 100 men and draw a three-circle Venn diagram, writing the given numbers
+        in the regions they describe. Let x be the number with all three factors.
+      - 'The condition about men who have both A and B involves only two regions of the diagram: the one with exactly
+        A and B, and the one with all three. Turn it into an equation in x.'
+      - You get x/(x + 14) = 1/3, so x = 7. Then the 'none' region is 100 minus all the other regions, and the men
+        without A are 100 minus everyone inside circle A; form the ratio.
+  - id: aime-2016-i-6
+    source: aime
+    label: 'AIME 2016 I #6'
+    where: https://artofproblemsolving.com/wiki/index.php/2016_AIME_I_Problems#Problem_6
+    kind: answer
+    answer: '13'
+    tracks: [geometry]
+    level: 2
+    rating: 1375
+    techniques: []
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2016_AIME_I_Problems/Problem_6
+    hints:
+      - Look at the second intersection D of the angle bisector from C with the circumcircle. Chase angles to compare
+        the lengths DA, DB and DI.
+      - D is the midpoint of arc AB, and angle chasing shows triangle ADI is isosceles, so DA = DB = DI. That gives
+        you DA = DB = LI + LD.
+      - Triangles DLB and ALC are similar (inscribed angles on the same arc), which turns DL / DB into AL / AC.
+        Then AI bisects angle LAC in triangle ALC, so the angle bisector theorem gives CI / IL = AC / AL. Use IL
+        = 2 to get CI, then add numerator and denominator.
+  - id: aime-2022-i-8
+    source: aime
+    label: 'AIME 2022 I #8'
+    where: https://artofproblemsolving.com/wiki/index.php/2022_AIME_I_Problems#Problem_8
+    kind: answer
+    answer: '378'
+    tracks: [geometry]
+    level: 2
+    rating: 1490
+    techniques: [coordinates-and-vectors]
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2022_AIME_I_Problems/Problem_8
+    hints:
+      - First get the radius of each small circle. Extend the two sides at A until the small circle becomes the
+        incircle of a bigger equilateral triangle, and use the fact that the big circle's diameter is the altitude
+        of that triangle.
+      - 'Each small circle has radius 12, so its center lies 18 - 12 = 6 from the center O of the big circle, and
+        the three centers are 120 degrees apart. Put O at the origin and use symmetry: two circles meet on the line
+        through O that is perpendicular to the segment joining their centers.'
+      - With centers (0, -6), (3 sqrt 3, 3) and (-3 sqrt 3, 3), the two upper circles meet on x = 0 at y = 3 plus
+        or minus sqrt 117. The small triangle's vertices are the intersection points nearer O, so its circumradius
+        is sqrt 117 - 3. An equilateral triangle's side is sqrt 3 times its circumradius; write that as sqrt a -
+        sqrt b.
+  - id: aime-2016-i-10
+    source: aime
+    label: 'AIME 2016 I #10'
+    where: https://artofproblemsolving.com/wiki/index.php/2016_AIME_I_Problems#Problem_10
+    kind: answer
+    answer: '504'
+    tracks: [algebra]
+    level: 2
+    rating: 1600
+    techniques: [recurrences]
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2016_AIME_I_Problems/Problem_10
+    hints:
+      - Call the first term a and the second term k times a, where k is allowed to be a non-integer. Generate the
+        next several terms in terms of a and k, and watch the odd-numbered terms.
+      - 'Each geometric step and each arithmetic step determines the next term from the previous two, and a pattern
+        emerges: the odd-numbered terms are a times a perfect square of a linear expression in k, so a_13 = a times
+        (6k - 5)^2.'
+      - 'Now 2016 = a (6k - 5)^2, while every term must be an integer and the sequence must increase (so k > 1).
+        Test which square factors of 2016 are allowed: the case 6k - 5 = 2 keeps all terms integers, and it determines
+        a.'
+  - id: aime-2023-i-9
+    source: aime
+    label: 'AIME 2023 I #9'
+    where: https://artofproblemsolving.com/wiki/index.php/2023_AIME_I_Problems#Problem_9
+    kind: answer
+    answer: '738'
+    tracks: [algebra]
+    level: 2
+    rating: 1545
+    techniques: [vieta]
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2023_AIME_I_Problems/Problem_9
+    hints:
+      - 'Subtract: p(m) = p(2) means p(m) - p(2) = 0, and the constant term c disappears from that difference. What
+        factor does p(x) - p(2) always have?'
+      - Divide out x - 2 to get the quadratic x^2 + (a+2)x + (4+2a+b). You need exactly one integer root other than
+        2. That happens either when the quadratic has a double root different from 2, or when one root is 2 and
+        the other root is a different integer. The value of c is free, which multiplies the count by 41.
+      - 'Double root: the discriminant is zero, giving (a-2)^2 = 4(b+4), so b+4 must be a perfect square; list the
+        pairs in range and drop the one whose double root is 2. One root equal to 2: Vieta on the two roots gives
+        the linear relation 4a + b + 12 = 0; count pairs in range and drop the case where the other root is also
+        2. Add the two counts and multiply by 41.'
+  - id: aime-2017-i-9
+    source: aime
+    label: 'AIME 2017 I #9'
+    where: https://artofproblemsolving.com/wiki/index.php/2017_AIME_I_Problems#Problem_9
+    kind: answer
+    answer: '45'
+    tracks: [number-theory]
+    level: 2
+    rating: 1545
+    techniques: [recurrences, residues-and-orders]
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2017_AIME_I_Problems/Problem_9
+    hints:
+      - Only a_n modulo 99 matters. What does multiplying by 100 do modulo 99?
+      - Since 100 is 1 modulo 99, the recursion becomes a_n = a_(n-1) + n modulo 99, so a_n is congruent to 10 +
+        11 + ... + n. Sum that arithmetic series in closed form and factor it.
+      - The sum is (n+10)(n-9)/2, and since 99 is odd you need 99 to divide (n+10)(n-9). The two factors differ
+        by 19, so they cannot both be multiples of 3; hence one is divisible by 9 and one (possibly the same) by
+        11. Try the two combinations and take the smaller n.
+  - id: aime-2022-i-7
+    source: aime
+    label: 'AIME 2022 I #7'
+    where: https://artofproblemsolving.com/wiki/index.php/2022_AIME_I_Problems#Problem_7
+    kind: answer
+    answer: '289'
+    tracks: [number-theory]
+    level: 2
+    rating: 1430
+    techniques: [extremal-choice]
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2022_AIME_I_Problems/Problem_7
+    hints:
+      - A positive numerator is at least 1, and the denominator is at most 7*8*9 = 504. Ask what it would take to
+        have numerator 1, and compare with what a numerator of 2 or more would cost.
+      - Numerator 1 means the two triple products are consecutive integers. Their product is at least 720 (the six
+        digits are distinct), so the larger is at least 28, and both can only use the primes 2, 3, 5 and 7 because
+        all digits are at most 9.
+      - The first workable consecutive pair is 36 = 2*3*6 and 35 = 1*5*7, which leaves 4, 8, 9 for the denominator.
+        Argue that no pair with difference 1 leaves a bigger denominator, and that a numerator of at least 2 over
+        at most 504 is already larger than this value.
+  - id: aime-2023-i-6
+    source: aime
+    label: 'AIME 2023 I #6'
+    where: https://artofproblemsolving.com/wiki/index.php/2023_AIME_I_Problems#Problem_6
+    kind: answer
+    answer: '51'
+    tracks: [combinatorics]
+    level: 2
+    rating: 1375
+    techniques: [linearity-of-expectation]
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2023_AIME_I_Problems/Problem_6
+    hints:
+      - Split the total count of correct guesses into one indicator per card. What is the optimal guess when you
+        know how many of each color remain?
+      - Always guess the color with more cards left. If r red and b black cards remain, the chance of being right
+        is max(r, b) / (r + b), and the state after the card is revealed is again a pair of counts.
+      - Let E(r, b) be the expected number of correct guesses with r red and b black unseen. Then E(r, b) = max(r,
+        b)/(r + b) + r/(r+b) * E(r-1, b) + b/(r+b) * E(r, b-1), with E(0, k) = E(k, 0) = k. Build the table up to
+        E(3, 3).
+  - id: aime-2022-i-9
+    source: aime
+    label: 'AIME 2022 I #9'
+    where: https://artofproblemsolving.com/wiki/index.php/2022_AIME_I_Problems#Problem_9
+    kind: answer
+    answer: '247'
+    tracks: [combinatorics]
+    level: 2
+    rating: 1545
+    techniques: [parity]
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2022_AIME_I_Problems/Problem_9
+    hints:
+      - Number the twelve positions and ask what an even number of blocks between two positions tells you about
+        the positions themselves.
+      - The two positions of each color must have opposite parity. So every color occupies exactly one odd-numbered
+        and one even-numbered position.
+      - Place the six colors in the six odd positions in 6! ways and independently in the six even positions in
+        6! ways. Divide by the total number of arrangements, 12! / (2!)^6, and reduce the fraction.
+  - id: aime-2017-i-7
+    source: aime
+    label: 'AIME 2017 I #7'
+    where: https://artofproblemsolving.com/wiki/index.php/2017_AIME_I_Problems#Problem_7
+    kind: answer
+    answer: '564'
+    tracks: [combinatorics]
+    level: 2
+    rating: 1430
+    techniques: [double-counting, generating-functions]
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2017_AIME_I_Problems/Problem_7
+    hints:
+      - Rewrite the third binomial coefficient using C(6, k) = C(6, 6 - k) and give the leftover amount its own
+        name. What symmetry appears?
+      - With c = 6 - a - b, each summand is C(6,a) C(6,b) C(6,c) over all nonnegative a, b, c summing to 6. Read
+        that as choosing a items from one group of six, b from a second group, c from a third.
+      - Choosing 6 items in total from three groups of 6 is the same as choosing 6 items from 18 (Vandermonde, or
+        the coefficient of x^6 in (1+x)^18). So the sum equals one binomial coefficient; reduce it modulo 1000.
+  - id: aime-2022-i-1
+    source: aime
+    label: 'AIME 2022 I #1'
+    where: https://artofproblemsolving.com/wiki/index.php/2022_AIME_I_Problems#Problem_1
+    kind: answer
+    answer: '116'
+    tracks: [algebra]
+    level: 1
+    rating: 1075
+    techniques: [interpolation]
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2022_AIME_I_Problems/Problem_1
+    hints:
+      - You want P(0) + Q(0), so look at the polynomial R(x) = P(x) + Q(x). What happens to the x^2 terms?
+      - The leading terms cancel, so R is a linear polynomial, and you know R(16) = 54 + 54 and R(20) = 53 + 53.
+      - 'A line is determined by two points: find the slope from R(16) and R(20), then extend the line back to x
+        = 0.'
+  - id: aime-2017-i-2
+    source: aime
+    label: 'AIME 2017 I #2'
+    where: https://artofproblemsolving.com/wiki/index.php/2017_AIME_I_Problems#Problem_2
+    kind: answer
+    answer: '62'
+    tracks: [number-theory]
+    level: 1
+    rating: 1130
+    techniques: [residues-and-orders]
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2017_AIME_I_Problems/Problem_2
+    hints:
+      - If two numbers leave the same remainder on division by m, what can you say about their difference?
+      - So m divides every difference of the three numbers, hence it divides the gcd of those differences; because
+        the remainder is positive, m is larger than 1. Do the same separately for n.
+      - For the first triple the differences are 85 and 68, whose gcd is 17, a prime, so m = 17. Find r as the common
+        remainder, then repeat with the second triple (differences 310 and 93) to get n and s, and add all four.
+  - id: aime-2017-i-1
+    source: aime
+    label: 'AIME 2017 I #1'
+    where: https://artofproblemsolving.com/wiki/index.php/2017_AIME_I_Problems#Problem_1
+    kind: answer
+    answer: '390'
+    tracks: [combinatorics]
+    level: 1
+    rating: 1075
+    techniques: []
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2017_AIME_I_Problems/Problem_1
+    hints:
+      - Count all ways to choose three of the fifteen points, then ask which triples fail to give a triangle.
+      - A triple fails exactly when its three points are collinear, and since no three points are collinear except
+        along a side, that means all three lie on one side of the triangle.
+      - Each side holds its two vertices plus the extra points on it, so the sides contain 5, 6 and 7 points. Subtract
+        C(5,3) + C(6,3) + C(7,3) from C(15,3).
+  - id: aime-2017-i-4
+    source: aime
+    label: 'AIME 2017 I #4'
+    where: https://artofproblemsolving.com/wiki/index.php/2017_AIME_I_Problems#Problem_4
+    kind: answer
+    answer: '803'
+    tracks: [geometry]
+    level: 1
+    rating: 1245
+    techniques: []
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2017_AIME_I_Problems/Problem_4
+    hints:
+      - The apex is the same distance from all three base vertices. Where must the foot of its perpendicular to
+        the base lie?
+      - The foot is the circumcenter O of the 20-20-24 base triangle, so the height h satisfies 25^2 = h^2 + R^2,
+        where R is the base's circumradius. Find R using the base's axis of symmetry.
+      - The base has area 192 and the altitude to the side of length 24 is 16. If d is the distance from O to the
+        midpoint of that side, then d + R = 16 and R^2 = d^2 + 12^2; solve for R, then h, then use volume = (1/3)(base
+        area)(h) and write it as m sqrt n.
+  - id: aime-2008-i-11
+    source: aime
+    label: 'AIME 2008 I #11'
+    where: https://artofproblemsolving.com/wiki/index.php/2008_AIME_I_Problems#Problem_11
+    kind: answer
+    answer: '172'
+    tracks: [combinatorics]
+    level: 3
+    rating: 1600
+    techniques: [recurrences]
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2008_AIME_I_Problems/Problem_11
+    hints:
+      - Look at how a valid sequence can end, and ask what is left if you remove its last block of equal letters
+        (or a small piece of it).
+      - Count valid sequences of each length n, split by whether the last letter is A or B, and build a recurrence
+        from shorter lengths. A sequence ending in A must end in AA; one ending in B either has a single B after
+        an A, or has the last two B's removable.
+      - 'With a_n and b_n the counts ending in A and B: a_n = a_{n-2} + b_{n-2} and b_n = a_{n-1} + b_{n-2}, starting
+        from a_1=0, b_1=1, a_2=1, b_2=0. Iterate up to n=14 and add the two counts.'
+  - id: aime-2008-ii-11
+    source: aime
+    label: 'AIME 2008 II #11'
+    where: https://artofproblemsolving.com/wiki/index.php/2008_AIME_II_Problems#Problem_11
+    kind: answer
+    answer: '254'
+    tracks: [geometry]
+    level: 3
+    rating: 1600
+    techniques: []
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2008_AIME_II_Problems/Problem_11
+    hints:
+      - Drop perpendiculars from both circle centers to BC, and notice that each center lies on an angle bisector
+        of the triangle at a base vertex.
+      - The base angle at C has tangent 24/7 (from the altitude of the isosceles triangle), so the half-angle has
+        tangent 3/4. A circle of radius r tangent to BC and a leg therefore touches BC at distance 4r/3 from the
+        nearest base vertex.
+      - The horizontal gap between the two touching points on BC is 56 - 4*16/3 - 4r/3. Together with the radius
+        difference 16 - r, it forms a right triangle whose hypotenuse is the distance between centers, r + 16. Apply
+        Pythagoras, solve the quadratic for r, and keep the root that fits inside the triangle.
+  - id: aime-2009-ii-11
+    source: aime
+    label: 'AIME 2009 II #11'
+    where: https://artofproblemsolving.com/wiki/index.php/2009_AIME_II_Problems#Problem_11
+    kind: answer
+    answer: '125'
+    tracks: [number-theory]
+    level: 3
+    rating: 1600
+    techniques: []
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2009_AIME_II_Problems/Problem_11
+    hints:
+      - 'Get rid of the logarithms first: turn the condition into a double inequality that k must satisfy in terms
+        of m and n.'
+      - The condition becomes m/n < k < mn, so you are counting integers strictly inside an interval. Requiring
+        exactly 50 of them pins m into a narrow window depending only on n, roughly between 50n/(n^2-1) and 51n/(n^2-1).
+        Combine this with m >= n to bound n.
+      - The window for m is (50n/(n^2-1), 51n/(n^2-1)]. For n >= 8 it lies below n, and n=1 is impossible, so only
+        n from 2 to 7 need checking. List the integer m in each window (some n give none), then add up all the products
+        mn.
+  - id: aime-2011-i-11
+    source: aime
+    label: 'AIME 2011 I #11'
+    where: https://artofproblemsolving.com/wiki/index.php/2011_AIME_I_Problems#Problem_11
+    kind: answer
+    answer: '7'
+    tracks: [number-theory]
+    level: 3
+    rating: 1600
+    techniques: [residues-and-orders]
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2011_AIME_I_Problems/Problem_11
+    hints:
+      - Only remainders mod 1000 matter, and 1000 = 8 * 125. Think about when the sequence of remainders of 2^n
+        first repeats.
+      - After the first three terms every power of 2 is a multiple of 8, so the repetition is governed by the order
+        of 2 modulo 125 (a divisor of 100). Work out which divisor it is by ruling out the proper ones.
+      - The order of 2 mod 125 is 100, so the remainders of 2^0 through 2^102 are all distinct and then 2^103 repeats
+        the remainder of 2^3. The sum S is congruent mod 1000 to 2^0 + ... + 2^102 = 2^103 - 1; reduce using 2^103
+        = 2^3 mod 1000.
+  - id: aime-2011-i-13
+    source: aime
+    label: 'AIME 2011 I #13'
+    where: https://artofproblemsolving.com/wiki/index.php/2011_AIME_I_Problems#Problem_13
+    kind: answer
+    answer: '330'
+    tracks: [geometry]
+    level: 3
+    rating: 1715
+    techniques: [coordinates-and-vectors]
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2011_AIME_I_Problems/Problem_13
+    hints:
+      - Put one corner of the cube at the origin with the three edges along the axes, and describe the plane with
+        a unit normal vector.
+      - If the plane is ax+by+cz+d=0 with a^2+b^2+c^2=1, then the height of any point (x,y,z) is simply ax+by+cz+d,
+        and the height of A is the constant d.
+      - The neighbors of A are (10,0,0), (0,10,0), (0,0,10), giving 10a+d=10, 10b+d=11, 10c+d=12. Solve for a, b,
+        c in terms of d, substitute into a^2+b^2+c^2=1 to get a quadratic in d, and choose the root for which A
+        is the lowest vertex.
+  - id: aime-2008-ii-12
+    source: aime
+    label: 'AIME 2008 II #12'
+    where: https://artofproblemsolving.com/wiki/index.php/2008_AIME_II_Problems#Problem_12
+    kind: answer
+    answer: '310'
+    tracks: [combinatorics]
+    level: 3
+    rating: 1655
+    techniques: [bijections]
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2008_AIME_II_Problems/Problem_12
+    hints:
+      - Try to turn the two-pole arrangement into a single row of flags, so that the place where one pole ends and
+        the other begins is marked by something you can count.
+      - 'Add one extra blue flag to act as a divider: a row containing it and the other blue flags, with no two
+        greens adjacent, corresponds to a pair of poles. Count such rows by choosing which gaps between blue flags
+        receive a green, then handle the cases where a pole would be empty separately.'
+      - 'With 11 blues (10 plus the divider) there are 12 gaps for the 9 greens, giving C(12,9) rows, and the divider
+        can be any of the 11 blues. Subtract the arrangements where the divider is at an end (an empty pole): each
+        of those has 11 gaps for the greens. So N = 11*C(12,9) - 2*C(11,9); take it mod 1000.'
+  - id: aime-2009-ii-12
+    source: aime
+    label: 'AIME 2009 II #12'
+    where: https://artofproblemsolving.com/wiki/index.php/2009_AIME_II_Problems#Problem_12
+    kind: answer
+    answer: '803'
+    tracks: [combinatorics]
+    level: 3
+    rating: 1655
+    techniques: [extremal-choice]
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2009_AIME_II_Problems/Problem_12
+    hints:
+      - 'Compare two estimates of the total of all the numbers used in the pairs: one from below using that they
+        are distinct, one from above using that the pair sums are distinct and at most 2009.'
+      - The 2k numbers are distinct, so their total is at least 1+2+...+2k. The k pair sums are distinct and at
+        most 2009, so the total is at most 2009+2008+...+(2009-k+1). Compare to bound k, then try to build an example
+        that reaches the bound using the smallest 2k numbers.
+      - 'The comparison k(2k+1) <= k(4019-k)/2 reduces to 5k <= 4017. For the construction, split the numbers 1..1606
+        into four progressions: small odds paired with a decreasing run of middle numbers, and small evens paired
+        with a decreasing run of the largest numbers, so the pair sums run through consecutive integers in two blocks.'
+  - id: aime-2009-ii-13
+    source: aime
+    label: 'AIME 2009 II #13'
+    where: https://artofproblemsolving.com/wiki/index.php/2009_AIME_II_Problems#Problem_13
+    kind: answer
+    answer: '672'
+    tracks: [geometry]
+    level: 3
+    rating: 1715
+    techniques: [roots-of-unity]
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2009_AIME_II_Problems/Problem_13
+    hints:
+      - Each chord from an endpoint of the diameter to a point on the circle can be written as the distance between
+        two complex numbers on the unit circle; think of the division points as roots of unity.
+      - Scale the radius to 1 (multiply the final product by 2^12). Put B at 1 and A at -1. A half-turn about the
+        centre swaps A and B, so each chord AC_i has the same length as the chord from B to the antipode of C_i;
+        hence the twelve chords become segments from the single point 1 to the 14th roots of unity other than 1
+        and -1.
+      - The product of (x - w) over the 14th roots of unity w other than 1 and -1 is (x^14 - 1)/(x^2 - 1) = x^12
+        + x^10 + ... + x^2 + 1. At x = 1 this equals 7, so the radius-1 product is 7 and the radius-2 product is
+        7 * 2^12. Reduce mod 1000.
+  - id: aime-2008-i-13
+    source: aime
+    label: 'AIME 2008 I #13'
+    where: https://artofproblemsolving.com/wiki/index.php/2008_AIME_I_Problems#Problem_13
+    kind: answer
+    answer: '40'
+    tracks: [algebra]
+    level: 3
+    rating: 1715
+    techniques: []
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2008_AIME_I_Problems/Problem_13
+    hints:
+      - Plug the eight given points into p one at a time and look for pairs of equations (such as the points (1,0)
+        and (-1,0)) that you can add or subtract to kill terms.
+      - The first five points force a_0 = a_3 = a_5 = 0, a_6 = -a_1 and a_9 = -a_2; the points (1,1) and (1,-1)
+        force a_8 = 0 and a_7 = -a_4; the last point gives one more linear relation among a_1, a_2, a_4. So p depends
+        on two free parameters.
+      - Rewrite p as a_1*F + a_2*G with F and G polynomials in x and y. A point works for every such p exactly when
+        F = G = 0 there. F has a linear factor that gives y = 2(x+1)/3; substitute into G = 0, solve the resulting
+        quadratic in x, and discard the root that is the given point (2,2).
+  - id: aime-2009-ii-14
+    source: aime
+    label: 'AIME 2009 II #14'
+    where: https://artofproblemsolving.com/wiki/index.php/2009_AIME_II_Problems#Problem_14
+    kind: answer
+    answer: '983'
+    tracks: [algebra]
+    level: 3
+    rating: 1770
+    techniques: [recurrences]
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2009_AIME_II_Problems/Problem_14
+    hints:
+      - Remove the powers of 2 by looking at b_n = a_n / 2^n; the square root then simplifies and the coefficients
+        4/5 and 3/5 should look familiar.
+      - The new recurrence is b_{n+1} = (4/5)b_n + (3/5)*sqrt(1 - b_n^2). You can either recognise a sine addition
+        formula with sin t = 3/5, or simply compute exact fractions for the first several terms and watch for a
+        repeat.
+      - Computing gives b_1 = 3/5, b_2 = 24/25, b_3 = 117/125, b_4 = 24/25, so the sequence alternates from there
+        on and b_10 = 24/25. Then a_10 = 1024 * 24/25; take the floor.
+  - id: aime-2011-i-15
+    source: aime
+    label: 'AIME 2011 I #15'
+    where: https://artofproblemsolving.com/wiki/index.php/2011_AIME_I_Problems#Problem_15
+    kind: answer
+    answer: '98'
+    tracks: [algebra]
+    level: 3
+    rating: 1825
+    techniques: [vieta]
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2011_AIME_I_Problems/Problem_15
+    hints:
+      - 'Use Vieta''s formulas: what do the missing x^2 term and the x coefficient say about the three roots?'
+      - The roots satisfy a+b+c = 0 and ab+bc+ca = -2011. Let a be the root of largest absolute value, so b and
+        c have the same sign and b+c = -a, which gives bc = a^2 - 2011. Use bc > 0 and bc <= (a/2)^2 to trap |a|
+        between about 45 and 51.
+      - For each candidate |a| in that range, you need positive integers b and c with b + c = |a| and bc = a^2 -
+        2011. Test the values in increasing order; the first one that factors correctly gives all three roots, and
+        then add their absolute values.
+  - id: aime-2008-ii-15
+    source: aime
+    label: 'AIME 2008 II #15'
+    where: https://artofproblemsolving.com/wiki/index.php/2008_AIME_II_Problems#Problem_15
+    kind: answer
+    answer: '181'
+    tracks: [number-theory]
+    level: 3
+    rating: 1825
+    techniques: []
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2008_AIME_II_Problems/Problem_15
+    hints:
+      - Write the difference of consecutive cubes as 3m^2 + 3m + 1, then multiply by 4 and rearrange so that something
+        factors.
+      - You get (2n-1)(2n+1) = 3(2m+1)^2. The two factors on the left are odd and differ by 2, hence coprime, so
+        each must be a square or three times a square. Reduce mod 3 to decide which is which.
+      - This forces 2n-1 = b^2, and with 2n+79 = a^2 you get a^2 - b^2 = 80. Factor 80 into two even factors, pick
+        the factorization giving the largest n, and check that the resulting m is an integer.
+  - id: aime-2016-i-13
+    source: aime
+    label: 'AIME 2016 I #13'
+    where: https://artofproblemsolving.com/wiki/index.php/2016_AIME_I_Problems#Problem_13
+    kind: answer
+    answer: '273'
+    tracks: [combinatorics]
+    level: 3
+    rating: 1715
+    techniques: [recurrences, telescoping]
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2016_AIME_I_Problems/Problem_13
+    hints:
+      - The horizontal coordinate never affects when he reaches the river, so keep only the height. Let E(y) be
+        the expected number of jumps from height y, with E(24)=0.
+      - Write an averaging equation for each height 1 <= y <= 23 (two of the four moves leave the height unchanged),
+        and a separate one at y=0 where only three moves are allowed. Study the differences E(y)-E(y+1) rather than
+        E(y) itself.
+      - The differences start at E(0)-E(1)=3 and each next difference is 4 larger, so E(n)-E(n+1)=4n+3. Add the
+        differences for n=21, 22, 23 to get the expected number of jumps from height 21.
+  - id: aime-2016-i-15
+    source: aime
+    label: 'AIME 2016 I #15'
+    where: https://artofproblemsolving.com/wiki/index.php/2016_AIME_I_Problems#Problem_15
+    kind: answer
+    answer: '270'
+    tracks: [geometry]
+    level: 3
+    rating: 1825
+    techniques: []
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2016_AIME_I_Problems/Problem_15
+    hints:
+      - Look at the three lines AD, BC and XY. What do they have in common with respect to the circles you are given?
+      - By the radical axis argument they meet at one point P. Angle chasing in the cyclic quadrilaterals shows
+        triangles DXP and PXC are similar. Also let Z be where AB meets line XY and use that Z has equal power with
+        respect to both circles.
+      - The similarity gives PX^2 = XD * XC. Z is the midpoint of both AB and PY, so with y = PX we get ZX = (y-47)/2
+        and ZY = (y+47)/2, and power of the point Z gives AB^2 = 4 * ZX * ZY = y^2 - 47^2.
+  - id: aime-2017-i-11
+    source: aime
+    label: 'AIME 2017 I #11'
+    where: https://artofproblemsolving.com/wiki/index.php/2017_AIME_I_Problems#Problem_11
+    kind: answer
+    answer: '360'
+    tracks: [combinatorics]
+    level: 3
+    rating: 1600
+    techniques: []
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2017_AIME_I_Problems/Problem_11
+    hints:
+      - The overall median m is one of the three row medians, so first ask what it takes for 5 itself to be the
+        median of some row.
+      - Show that if 5 is the median of one row then m = 5 automatically. If m were not 5, say the 5-row has the
+        largest median, then each of the other two rows needs two numbers below 5 and the 5-row needs one more,
+        which is five numbers below 5, but only four exist. The other side is symmetric.
+      - 'So count arrangements where 5 is the median of its row: choose where 5 sits (9 ways), pick one smaller
+        and one larger number for its row (4 choices, 4 choices, 2 orders), and arrange the remaining six numbers
+        freely in 6! ways. Multiply and reduce mod 1000.'
+  - id: aime-2017-i-12
+    source: aime
+    label: 'AIME 2017 I #12'
+    where: https://artofproblemsolving.com/wiki/index.php/2017_AIME_I_Problems#Problem_12
+    kind: answer
+    answer: '252'
+    tracks: [combinatorics]
+    level: 3
+    rating: 1655
+    techniques: []
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2017_AIME_I_Problems/Problem_12
+    hints:
+      - The number 1 can never be in a product-free set, since 1*1=1. After that, think about which small elements
+        create the restrictions.
+      - Split by the smallest element of S. If it is at least 4, every product of two elements is at least 16, so
+        there is no restriction at all.
+      - If the smallest element is 3, only 9 is forbidden (other products exceed 10). If it is 2, then 4 is forbidden
+        and the rest splits into independent groups {3,6,9}, {5,10}, {7,8}, with the restrictions 2*3=6, 3*3=9,
+        2*5=10 inside them; count each group and multiply. Add the three cases.
+  - id: aime-2017-i-14
+    source: aime
+    label: 'AIME 2017 I #14'
+    where: https://artofproblemsolving.com/wiki/index.php/2017_AIME_I_Problems#Problem_14
+    kind: answer
+    answer: '896'
+    tracks: [algebra]
+    level: 3
+    rating: 1770
+    techniques: [residues-and-orders]
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2017_AIME_I_Problems/Problem_14
+    hints:
+      - In the first equation, merge log_a(log_a 2) + log_a 24 into a single logarithm, then undo the outer logarithm
+        using the right-hand side 128.
+      - After exponentiating twice, put u = a^128 and t = a^u. The equation becomes t^t = 2^24 = 8^8, which pins
+        down t.
+      - So a^u = 8. Raise both sides to the 128th power to get u^u = 8^128 = 64^64, hence a^128 = 64 and a = 2^(3/64).
+        The second equation then expresses x as a power of 2; finish by computing it mod 8 and mod 125 and combining.
+  - id: aime-2017-i-15
+    source: aime
+    label: 'AIME 2017 I #15'
+    where: https://artofproblemsolving.com/wiki/index.php/2017_AIME_I_Problems#Problem_15
+    kind: answer
+    answer: '145'
+    tracks: [geometry]
+    level: 3
+    rating: 1825
+    techniques: [coordinates-and-vectors, cauchy-schwarz-engel]
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2017_AIME_I_Problems/Problem_15
+    hints:
+      - Put the right angle of the triangle at the origin with the legs along the axes, and let two vertices of
+        the equilateral triangle sit on the legs, at (a,0) and (0,b).
+      - Rotate one of those vertices by 60 degrees about the other to find the third vertex, and demand that it
+        lie on the hypotenuse. This gives one linear equation in a and b, while the squared side length is a^2+b^2.
+      - The condition simplifies to (7/20)a + (11*sqrt(3)/60) b = 1. The smallest possible a^2+b^2 is the squared
+        distance from the origin to this line (or use Cauchy-Schwarz); the area is (sqrt(3)/4) times that.
+  - id: aime-2022-i-12
+    source: aime
+    label: 'AIME 2022 I #12'
+    where: https://artofproblemsolving.com/wiki/index.php/2022_AIME_I_Problems#Problem_12
+    kind: answer
+    answer: '245'
+    tracks: [combinatorics]
+    level: 3
+    rating: 1655
+    techniques: [double-counting]
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2022_AIME_I_Problems/Problem_12
+    hints:
+      - The elements 1,...,n play identical roles, so compute how much a single element, say 1, contributes to the
+        whole sum of |A intersect B|.
+      - Element 1 contributes once for every ordered pair (A,B) with |A|=|B| in which both sets contain it. Fix
+        the common size of the remaining parts and sum over that size; a sum of squared binomial coefficients appears.
+      - The sum of C(n-1,l)^2 over l equals C(2n-2,n-1) (Vandermonde), so S_n = n * C(2n-2,n-1). Form the ratio
+        S_2022/S_2021, cancel factorials, reduce the fraction, and add numerator and denominator mod 1000.
+  - id: aime-2022-i-13
+    source: aime
+    label: 'AIME 2022 I #13'
+    where: https://artofproblemsolving.com/wiki/index.php/2022_AIME_I_Problems#Problem_13
+    kind: answer
+    answer: '392'
+    tracks: [number-theory]
+    level: 3
+    rating: 1715
+    techniques: [inclusion-exclusion]
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2022_AIME_I_Problems/Problem_13
+    hints:
+      - A repeating block abcd equals k/9999 for an integer k with 1 <= k <= 9999. Factor 9999.
+      - 'A reduced fraction x/y has y dividing 9999 and gcd(x,y)=1. Ask which x can occur: x works if some divisor
+        y of 9999 coprime to x is larger than x. Sort x by which of 3, 11, 101 divide it.'
+      - For x coprime to 9999 all 6000 values work. If only 3 divides x, we need x < 1111; if only 11 divides x,
+        x < 909; if 33 divides x but not 101, x < 101; if 101 divides x, none work. Count each class (excluding
+        the forbidden prime factors), add, and reduce mod 1000.
+  - id: aime-2022-i-15
+    source: aime
+    label: 'AIME 2022 I #15'
+    where: https://artofproblemsolving.com/wiki/index.php/2022_AIME_I_Problems#Problem_15
+    kind: answer
+    answer: '33'
+    tracks: [algebra]
+    level: 3
+    rating: 1825
+    techniques: []
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2022_AIME_I_Problems/Problem_15
+    hints:
+      - Factor each left side so every term is a product like sqrt(x)*sqrt(2-y). The shape sqrt(p)*sqrt(2-q) + sqrt(q)*sqrt(2-p)
+        resembles a sine addition formula.
+      - Substitute x = 2 sin^2(a), y = 2 sin^2(b), z = 2 sin^2(c) with angles between 0 and 90 degrees. Each equation
+        then says 2 sin of a sum of two angles equals the right-hand side.
+      - This gives sin(a+b) = 1/2, sin(b+c) = sqrt(2)/2, sin(c+a) = sqrt(3)/2; take the sums 30, 45, 60 degrees
+        and solve for a, b, c (the other admissible choice gives the same final value). Since 1-x = cos(2a) and
+        similarly for y, z, evaluate the product of the three cosines and square it.
+  - id: aime-2024-ii-13
+    source: aime
+    label: 'AIME 2024 II #13'
+    where: https://artofproblemsolving.com/wiki/index.php/2024_AIME_II_Problems#Problem_13
+    kind: answer
+    answer: '321'
+    tracks: [algebra]
+    level: 3
+    rating: 1715
+    techniques: [roots-of-unity]
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AIME_II_Problems/Problem_13
+    hints:
+      - Try to rewrite 2 - 2w + w^2 as a sum of two squares.
+      - It equals (1-w)^2 + 1, which factors over the complex numbers as (1+i-w)(1-i-w). The product over k then
+        splits into two products of the form (c - w^k) over all 13th roots of unity.
+      - The product of (c - w^k) over k=0..12 equals c^13 - 1, because the w^k are exactly the roots of x^13 - 1.
+        So the quantity is ((1+i)^13 - 1)((1-i)^13 - 1); compute (1+i)^13 using (1+i)^2 = 2i, then reduce mod 1000.
+  - id: aime-2024-ii-14
+    source: aime
+    label: 'AIME 2024 II #14'
+    where: https://artofproblemsolving.com/wiki/index.php/2024_AIME_II_Problems#Problem_14
+    kind: answer
+    answer: '211'
+    tracks: [number-theory]
+    level: 3
+    rating: 1770
+    techniques: []
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AIME_II_Problems/Problem_14
+    hints:
+      - Write the two-digit number as x*b + y with digits x, y, so the condition is (x+y)^2 = x*b + y. Try to turn
+        this into a divisibility statement.
+      - Let z = x+y. The equation rearranges to z(z-1) = (b-1)x, so b-1 must divide z(z-1), with z between 2 and
+        b-1. Each valid z gives exactly one b-eautiful number.
+      - Since z and z-1 are coprime, each prime-power part of b-1 must divide z or z-1. That gives 2^w residue choices,
+        where w is the number of distinct primes dividing b-1, and removing z=0 and z=1 (but keeping z=b-1) leaves
+        2^w - 1 valid z. You need more than ten, so find the smallest b-1 with enough distinct prime factors.
+  - id: aime-2025-ii-12
+    source: aime
+    label: 'AIME 2025 II #12'
+    where: https://artofproblemsolving.com/wiki/index.php/2025_AIME_II_Problems#Problem_12
+    kind: answer
+    answer: '19'
+    tracks: [geometry]
+    level: 3
+    rating: 1655
+    techniques: []
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AIME_II_Problems/Problem_12
+    hints:
+      - Call A1A2 = x and A1A3 = y. Use the area and cosine information to find the product x*y, and see what that
+        forces for the next triangles.
+      - Each triangle A_i A1 A_{i+1} has area 1 and the same angle, so the two sides from A1 multiply to the same
+        constant. Hence the lengths A1A_i alternate between x and y, and every outer side A_iA_{i+1} (i = 2,...,10)
+        has the same length by the law of cosines.
+      - The law of cosines gives that common outer side as sqrt((x+y)^2 - 20). The perimeter is nine such sides
+        plus x+y. Set s = x+y and solve 9*sqrt(s^2-20) + s = 20 for s (a quadratic after squaring), keeping the
+        root that works.
+  - id: aime-2025-ii-13
+    source: aime
+    label: 'AIME 2025 II #13'
+    where: https://artofproblemsolving.com/wiki/index.php/2025_AIME_II_Problems#Problem_13
+    kind: answer
+    answer: '248'
+    tracks: [number-theory]
+    level: 3
+    rating: 1715
+    techniques: [recurrences, residues-and-orders]
+    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AIME_II_Problems/Problem_13
+    hints:
+      - Write x_k = a_k / b_k in lowest terms and express the next term as a single fraction in a_k and b_k.
+      - You get x_{k+1} = (a^2 - a*b + b^2) / (3ab). Show that a^2-ab+b^2 is divisible by 3 (residues a = 1, b =
+        2 mod 3 persist) and coprime to ab, so the new numerator and denominator are (a^2-ab+b^2)/3 and ab.
+      - Then a_{k+1}+b_{k+1} = (a_k+b_k)^2 / 3. With z_k = a_k+b_k and z_1 = 36, this gives a closed form z_k =
+        3 * 12^(2^(k-1)). Reduce z_2025 mod 8 and mod 125 using Euler's theorem on the exponent, and combine.

@@ -1,5 +1,5 @@
 // Tests for PUT-5 spec section K1-K6 (the technique graph, skill state, planner, placement, quiz and XP).
-// The committed content has no prerequisite edges yet, so the K2-K6 tests run on a small hand-built graph:
+// The K2-K6 tests run on a small hand-built graph, so they do not depend on the shipped edges:
 //   t-base -> t-mid -> t-top (algebra), t-nt and t-nt2 (number theory siblings), t-comb, and four flat techniques.
 import { describe, expect, it } from "vitest";
 import { bundledContentFiles } from "../src/bundledContent.ts";

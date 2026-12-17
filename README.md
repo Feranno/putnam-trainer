@@ -7,8 +7,11 @@ app themed as the Konoha Field Manual, where four scenes are unlocked by milesto
 
 Two inputs, everything else derived:
 
-- **Content** (`content/`, YAML, versioned): `roadmap.yaml` (36 track-by-level nodes, four absent), `techniques.yaml`
-  (30 technique cards), `problems/<source>.yaml` (one file per source). Validated with zod on load.
+- **Content** (`content/`, YAML, versioned): `roadmap.yaml` (36 track-by-level nodes, four absent, a 12-problem
+  `placement` set and the eight `weeks`), `techniques.yaml` (30 technique cards with `prerequisites`, one worked
+  `example` and a four-rung `ladder`), `problems/<source>.yaml` (one file per source: `own` practice, `amc12`, `aime`,
+  and `putnam`, a label and link for each archived problem with hints on the slot 1-2 problems of 2016-2025).
+  Validated with zod on load, including unknown or cyclic prerequisites and unknown placement problems.
 - **Attempt log** (`attempts.jsonl`, one JSON event per line, append-only, never in this repo).
 
 `replay(events, content) -> State` and `plan(State, today, settings) -> TodayPlan` are pure functions in `src/`.
@@ -123,6 +126,13 @@ practice), `packet.finished`, `problem.added`, `settings.changed`, plus the scre
 an ISO time carrying its UTC offset; its date part is the writer's local day. Well-formed events of other types are
 ignored, not reported.
 
+## Content sources
+
+AMC 12 and AIME problems are linked to the Art of Problem Solving wiki with their official answer; Putnam problems
+are linked to the Kedlaya archive. No contest statement is stored. Original `own` problems (free practice written
+for the techniques, and level 3 analysis and linear algebra bridge problems) carry their own statements, answers
+and hints. Worked examples and technique notes cite free sources only.
+
 ## Calls the spec left open
 
 - A new track starts at rating 1300 (an AIME-level start; lower starts leave no level-1 problem in the 55-75% band).
@@ -141,7 +151,10 @@ ignored, not reported.
 - Once a Putnam problem is unlocked, none of the unlocked ones falls in the stretch (35-50%) or frontier (55-75%) band for any track that unlocked it, and none has been tried, the plan adds one optional `putnam-intro` item for the easiest unlocked Putnam problem that has hints (untimed, hints allowed, outside the day's minutes); with no hinted candidate nothing is offered, and its reason says harder than usual below 35%, easier above 75%, otherwise outside the bands.
 - The weekly session is one recorded packet of six problems from one old Putnam half. The plan keeps the session listed, in any week or weekday, until its packet is finished: it lists the problems with no finished session-mode attempt begun inside the session (learn-mode and placement attempts of the same problem do not count), and a finish action once all six are done; a packet id or finish is recorded once.
 - The page uses the file server by default; if it is down the page shows an error and keeps trying the file, never switching progress to another store. The browser store is opt-in (`?store=browser` or `VITE_PROGRESS_STORE=browser`).
-- Only the roadmap, techniques and `content/problems/*.yaml` are bundled; `content/private/` is never built into the page.
+- Weeks 1-8 content: contest practice for levels 1-3 comes from AMC 12 and AIME problems (statements are linked, never stored; `where` is the problem page and `solutionUrl` the solution page); own problems fill the analysis and linear algebra bridge and the technique ladders, and an own problem marked `ladderOnly` is never offered by the frontier, a quiz or a placement probe. Putnam problems stay out of quizzes and placement probes until the proof gate is open, and while two Putnam picks fit equally in weeks 1-8 the hinted one wins.
+- Proof route: from week 3, while the gate is closed, the plan adds one mandatory `proof-gate` item per day, the next written proof of level 3 or below (unattempted first, then by rating), so the gate opens without lowering its 8-of-10 grade. `content/references.yaml` holds Prof. Omar's exercise index and the AoPS Volume 2 chapter map as links only; no plan reads it.
+- Engine tests read `tests/fixtures/engine-content/` (a small explicit catalog), never the shipped content; `tests/weeks.test.ts` and `tests/journey-weeks.test.ts` read the shipped content.
+- Only the roadmap, techniques, references and `content/problems/*.yaml` are bundled; `content/private/` is never built into the page.
 
 ## Technique graph (PUT-5 K1-K6)
 

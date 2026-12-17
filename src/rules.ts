@@ -85,6 +85,10 @@ export const PROOF_GATE_PROOFS = 4;
 export const PROOF_GATE_GRADE = 8;
 /** Levels at or above this need the proof gate. */
 export const PROOF_GATE_LEVEL = 4;
+/** The planner starts offering the gate proofs by name from this program week; the roadmap puts first proofs in week 3. */
+export const PROOF_ROUTE_WEEK = 3;
+/** Through this week the planner prefers a hinted Putnam problem among those that fit the band equally. */
+export const EARLY_WEEKS = 8;
 
 export const RESOLVE_DAYS = 14;
 export const PARKED_DAYS = 7;

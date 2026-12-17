@@ -11,9 +11,11 @@ import {
 } from "./rules.ts";
 import {
   problemFileSchema,
+  referencesSchema,
   roadmapSchema,
   techniqueFileSchema,
   type ProblemDef,
+  type References,
   type Roadmap,
   type Technique,
 } from "./schema.ts";
@@ -27,6 +29,8 @@ export interface Content {
   roadmap: Roadmap;
   techniques: Technique[];
   problems: Problem[];
+  /** Study references (Prof. Omar's index, the AoPS Volume 2 chapter map); not part of any plan. */
+  references?: References;
 }
 
 export class ContentError extends Error {
@@ -112,6 +116,14 @@ export function loadContent(files: Record<string, string>): Content {
     else errors.push(...fmt(tf[0], r.error));
   }
 
+  let references: References | undefined;
+  const rf = entry("references.yaml");
+  if (rf) {
+    const r = referencesSchema.safeParse(yamlOf(rf[0], rf[1], errors));
+    if (r.success) references = r.data;
+    else errors.push(...fmt(rf[0], r.error));
+  }
+
   const problems: Problem[] = [];
   const problemSources = new Map<string, string>();
   for (const [file, text] of Object.entries(files)) {
@@ -153,8 +165,23 @@ export function loadContent(files: Record<string, string>): Content {
     }
   }
 
+  if (roadmap) {
+    for (const id of roadmap.placement) {
+      if (!problemIds.has(id)) errors.push(`roadmap.yaml: placement names unknown problem ${id}`);
+    }
+    if (new Set(roadmap.placement).size !== roadmap.placement.length) errors.push("roadmap.yaml: placement repeats a problem");
+    const weeks = roadmap.weeks.map((w) => w.week);
+    if (new Set(weeks).size !== weeks.length) errors.push("roadmap.yaml: a week is described twice");
+  }
+
+  for (const sec of references?.omar.sections ?? []) {
+    for (const t of sec.techniques) if (!seenTech.has(t)) errors.push(`references.yaml: Omar section ${sec.section} names unknown technique "${t}"`);
+  }
+  const omarSections = (references?.omar.sections ?? []).map((x) => x.section);
+  if (new Set(omarSections).size !== omarSections.length) errors.push("references.yaml: an Omar section is listed twice");
+
   if (errors.length > 0 || !roadmap) throw new ContentError(errors);
-  return { roadmap, techniques, problems };
+  return { roadmap, techniques, problems, ...(references ? { references } : {}) };
 }
 
 /** Unknown ids, self-loops and cycles in the technique prerequisite graph, each named. */

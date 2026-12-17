@@ -1,13 +1,20 @@
 import { readFileSync } from "node:fs";
-import { bundledContent } from "../src/bundledContent.ts";
-import type { Content } from "../src/content.ts";
+import { loadContent, type Content } from "../src/content.ts";
 import { loadFromText } from "../src/engine.ts";
 import { parseJsonl, serializeLog } from "../src/log.ts";
 import { replay } from "../src/replay.ts";
 import type { AttemptEvent } from "../src/schema.ts";
 import type { State } from "../src/state.ts";
 
-export const content = (): Content => bundledContent();
+/**
+ * The small engine fixture (tests/fixtures/engine-content): the kernel's original catalog with no prerequisite edges.
+ * Engine tests need exact problems and ratings, so they never read the shipped catalog; tests/weeks.test.ts does.
+ */
+export const content = (): Content => {
+  const dir = new URL("./fixtures/engine-content/", import.meta.url);
+  const read = (name: string): [string, string] => [`/content/${name}`, readFileSync(new URL(name, dir), "utf8")];
+  return loadContent(Object.fromEntries(["roadmap.yaml", "techniques.yaml", "problems/own.yaml", "problems/putnam.yaml"].map(read)));
+};
 
 export const fixtureText = (name: string): string => readFileSync(new URL(`../fixtures/${name}.jsonl`, import.meta.url), "utf8");
 export const fixtureEvents = (name: string): AttemptEvent[] => {
@@ -64,7 +71,7 @@ export class Log {
     return this;
   }
   /** One finished attempt: hints are [level, minutes after start] pairs; `minutes` is the finish time. */
-  attempt(problemId: string, o: { mode?: string; hints?: [number, number][]; minutes?: number; outcome?: string; selfGrade?: number; missType?: string; idea?: number } = {}): string {
+  attempt(problemId: string, o: { mode?: string; hints?: [number, number][]; minutes?: number; outcome?: string; selfGrade?: number; missType?: string; idea?: number; stuckOn?: string } = {}): string {
     const id = this.add("attempt.started", { problemId, mode: o.mode ?? "learn" });
     const start = this.clock;
     if (o.idea !== undefined) {
@@ -81,6 +88,7 @@ export class Log {
       outcome: o.outcome ?? "solved",
       ...(o.selfGrade !== undefined ? { selfGrade: o.selfGrade } : {}),
       ...(o.missType ? { missType: o.missType } : {}),
+      ...(o.stuckOn ? { stuckOn: o.stuckOn } : {}),
     });
     this.clock += 5 * 60_000;
     return id;

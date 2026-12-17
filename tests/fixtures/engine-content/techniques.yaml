@@ -1,0 +1,273 @@
+# Technique cards. The trigger says what to notice; the ladder lists problems from direct use to hidden use.
+# Problems for the ladders come with the weeks 1-8 content; empty rungs are filled there.
+techniques:
+  - id: invariants-and-colouring
+    name: Invariants and colouring
+    trigger: "Colour the board or find a quantity that never changes, then compare it at the start and the goal."
+    tracks: [combinatorics, number-theory]
+    ladder:
+      apply: []
+      choose: []
+      combine: []
+      hidden: []
+  - id: extremal-choice
+    name: Extremal choice
+    trigger: "Pick the largest, smallest or closest object in the configuration and show it forces a contradiction or a structure."
+    tracks: [combinatorics, algebra, geometry]
+    ladder:
+      apply: []
+      choose: []
+      combine: []
+      hidden: []
+  - id: pigeonhole-partial-sums
+    name: Pigeonhole on partial sums
+    trigger: "Form the partial sums of the sequence and compare their remainders to find a block with the property."
+    tracks: [combinatorics, number-theory]
+    ladder:
+      apply: []
+      choose: []
+      combine: []
+      hidden: []
+  - id: induction-minimal-counterexample
+    name: Induction and minimal counterexample
+    trigger: "Strengthen the statement for induction, or take the smallest counterexample and shrink it."
+    tracks: [algebra, number-theory, combinatorics]
+    ladder:
+      apply: [own-proof-01]
+      choose: []
+      combine: []
+      hidden: []
+  - id: am-gm
+    name: AM-GM
+    trigger: "Bound a sum below by the product of its terms when the terms are positive and the equality case is symmetric."
+    tracks: [algebra]
+    ladder:
+      apply: [own-proof-04]
+      choose: [own-alg-03]
+      combine: []
+      hidden: []
+  - id: cauchy-schwarz-engel
+    name: Cauchy-Schwarz in Engel form
+    trigger: "Rewrite a sum of fractions as squares over positives, then bound it below by the square of the total over the total."
+    tracks: [algebra]
+    ladder:
+      apply: []
+      choose: []
+      combine: []
+      hidden: []
+  - id: smoothing
+    name: Smoothing
+    trigger: "Move two variables toward each other, show the expression improves, and conclude the extreme sits at equal values."
+    tracks: [algebra, analysis]
+    ladder:
+      apply: []
+      choose: []
+      combine: []
+      hidden: []
+  - id: vieta
+    name: Vieta's formulas
+    trigger: "Replace the unknowns by roots of a polynomial and read their symmetric sums from its coefficients."
+    tracks: [algebra]
+    ladder:
+      apply: [own-alg-01]
+      choose: []
+      combine: []
+      hidden: []
+  - id: roots-of-unity
+    name: Roots of unity
+    trigger: "Sum over the roots of unity to filter terms by residue class or to factor x^n - 1."
+    tracks: [algebra, combinatorics, number-theory]
+    ladder:
+      apply: []
+      choose: []
+      combine: []
+      hidden: []
+  - id: interpolation
+    name: Interpolation
+    trigger: "Fix a polynomial by its values at enough points, then compare it with a second polynomial that agrees there."
+    tracks: [algebra]
+    ladder:
+      apply: []
+      choose: []
+      combine: []
+      hidden: []
+  - id: residues-and-orders
+    name: Residues and orders
+    trigger: "Pass to residues modulo a well-chosen number when a process repeats, then use the order of an element."
+    tracks: [number-theory]
+    ladder:
+      apply: [own-nt-01]
+      choose: [own-proof-03]
+      combine: []
+      hidden: []
+  - id: p-adic-valuation
+    name: p-adic valuation
+    trigger: "Compare the power of each prime on both sides, or count it with Legendre's formula."
+    tracks: [number-theory]
+    ladder:
+      apply: []
+      choose: [own-nt-03]
+      combine: []
+      hidden: []
+  - id: descent
+    name: Infinite descent
+    trigger: "Assume a solution exists, build a smaller one from it, and contradict the minimum."
+    tracks: [number-theory]
+    ladder:
+      apply: [own-proof-02]
+      choose: []
+      combine: []
+      hidden: []
+  - id: double-counting
+    name: Double counting
+    trigger: "Count the same set of pairs in two ways and equate the totals."
+    tracks: [combinatorics]
+    ladder:
+      apply: []
+      choose: []
+      combine: []
+      hidden: []
+  - id: bijections
+    name: Bijections
+    trigger: "Match the objects with a simpler family that is easy to count by an explicit reversible map."
+    tracks: [combinatorics]
+    ladder:
+      apply: [own-comb-03]
+      choose: []
+      combine: []
+      hidden: []
+  - id: inclusion-exclusion
+    name: Inclusion-exclusion
+    trigger: "Add the sizes of the single sets, subtract the overlaps, and alternate to count a union."
+    tracks: [combinatorics, number-theory]
+    ladder:
+      apply: []
+      choose: []
+      combine: []
+      hidden: []
+  - id: generating-functions
+    name: Generating functions
+    trigger: "Encode the sequence as a power series and turn the counting rule into an equation for it."
+    tracks: [combinatorics, algebra]
+    ladder:
+      apply: []
+      choose: []
+      combine: []
+      hidden: []
+  - id: recurrences
+    name: Recurrences
+    trigger: "Split the objects by their last step to write a recurrence, then solve or iterate it."
+    tracks: [combinatorics, algebra]
+    ladder:
+      apply: [own-comb-02]
+      choose: []
+      combine: []
+      hidden: []
+  - id: graph-encoding
+    name: Graph encoding
+    trigger: "Encode the situation as vertices and edges, then apply degree counts, connectivity or colouring."
+    tracks: [combinatorics]
+    ladder:
+      apply: []
+      choose: []
+      combine: []
+      hidden: []
+  - id: coordinates-and-vectors
+    name: Coordinates and vectors
+    trigger: "Place the figure in coordinates or vectors so the conditions become equations you can compute."
+    tracks: [geometry, linear-algebra]
+    ladder:
+      apply: []
+      choose: []
+      combine: []
+      hidden: []
+  - id: complex-numbers-in-geometry
+    name: Complex numbers in geometry
+    trigger: "Put the figure in the complex plane so rotations and cyclic conditions become algebra."
+    tracks: [geometry, algebra]
+    ladder:
+      apply: []
+      choose: []
+      combine: []
+      hidden: []
+  - id: telescoping
+    name: Telescoping
+    trigger: "Rewrite each term as a difference of consecutive terms so the sum collapses."
+    tracks: [algebra, analysis]
+    ladder:
+      apply: []
+      choose: []
+      combine: []
+      hidden: []
+  - id: monotone-bounded-sequences
+    name: Monotone and bounded sequences
+    trigger: "Show the sequence is monotone and bounded, then name its limit from the recurrence."
+    tracks: [analysis]
+    ladder:
+      apply: []
+      choose: []
+      combine: []
+      hidden: []
+  - id: mean-value-theorem
+    name: Mean value theorem
+    trigger: "Apply Rolle's or the mean value theorem to an auxiliary function built from the data."
+    tracks: [analysis]
+    ladder:
+      apply: []
+      choose: []
+      combine: []
+      hidden: []
+  - id: rank-and-determinant
+    name: Rank and determinant tricks
+    trigger: "Use rank, determinant or a nonzero kernel vector to turn a structural claim into a count of dimensions."
+    tracks: [linear-algebra]
+    ladder:
+      apply: [own-la-01, own-la-02]
+      choose: []
+      combine: []
+      hidden: []
+  - id: working-backward
+    name: Working backward
+    trigger: "Start from the target, ask what it needs one step earlier, and chain the answers into a proof."
+    tracks: [algebra, combinatorics, number-theory]
+    ladder:
+      apply: []
+      choose: []
+      combine: []
+      hidden: []
+  - id: parity
+    name: Parity
+    trigger: "Track evenness through the process to rule out an outcome or to split the cases."
+    tracks: [combinatorics, number-theory]
+    ladder:
+      apply: []
+      choose: []
+      combine: []
+      hidden: []
+  - id: linearity-of-expectation
+    name: Linearity of expectation
+    trigger: "Write the count as a sum of indicator variables and add their expectations without independence."
+    tracks: [combinatorics]
+    ladder:
+      apply: []
+      choose: []
+      combine: []
+      hidden: []
+  - id: symmetry-and-transformations
+    name: Symmetry and transformations
+    trigger: "Apply a reflection, rotation or relabelling that preserves the problem to cut the work in half."
+    tracks: [geometry, combinatorics]
+    ladder:
+      apply: []
+      choose: []
+      combine: []
+      hidden: []
+  - id: polynomial-remainder
+    name: Polynomial remainder
+    trigger: "Divide by a linear or quadratic factor and read the remainder to get a condition on the coefficients."
+    tracks: [algebra]
+    ladder:
+      apply: []
+      choose: []
+      combine: []
+      hidden: []

@@ -33,6 +33,8 @@ export const problemSchema = z
     hints: z.tuple([z.string().min(1), z.string().min(1), z.string().min(1)]).optional(),
     solutionUrl: z.url().optional(),
     statement: z.string().min(1).optional(),
+    /** Practice that belongs to its technique's lessons and reviews and is never picked as the daily frontier or stretch. */
+    ladderOnly: z.boolean().optional(),
   })
   .refine((p) => p.rating !== undefined || p.difficulty !== undefined, {
     message: "give a rating prior or an AoPS difficulty to derive it from",
@@ -88,8 +90,51 @@ export const roadmapSchema = z.object({
       focus: z.string().min(1).optional(),
     }),
   ),
+  /** The placement packet: problems that sample the tracks and levels, in the order they are offered. */
+  placement: z.array(id).default([]),
+  /** What each of the first eight weeks is for. */
+  weeks: z
+    .array(
+      z.object({
+        week: z.number().int().min(1).max(8),
+        theme: z.string().min(1),
+        focus: z.array(trackSchema).default([]),
+        goal: z.string().min(1),
+        milestone: z.string().min(1).optional(),
+      }),
+    )
+    .default([]),
 });
 export type Roadmap = z.output<typeof roadmapSchema>;
+
+/**
+ * Study references that no daily plan, ladder or placement uses: Prof. Omar's course by section and exercise number,
+ * and the chapter-to-track map of AoPS Volume 2, which the starter route does not use. Links only, no copied text.
+ */
+export const referencesSchema = z.object({
+  omar: z.object({
+    title: z.string().min(1),
+    url: z.url(),
+    note: z.string().min(1),
+    sections: z.array(
+      z.object({
+        section: z.number().int().min(1),
+        title: z.string().min(1),
+        page: z.number().int().min(1),
+        exercisesPage: z.number().int().min(1),
+        exercises: z.number().int().min(1),
+        tracks: z.array(trackSchema).default([]),
+        techniques: z.array(id).default([]),
+      }),
+    ),
+  }),
+  aops2: z.object({
+    title: z.string().min(1),
+    note: z.string().min(1),
+    chapters: z.array(z.object({ chapter: z.number().int().min(0), track: z.union([trackSchema, z.literal("mixed")]), levels: z.tuple([levelSchema, levelSchema]) })),
+  }),
+});
+export type References = z.output<typeof referencesSchema>;
 
 export const settingsSchema = z.object({
   weeklyHours: z.number().min(1).max(40).optional(),
