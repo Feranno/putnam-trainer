@@ -451,6 +451,45 @@ describe("links and locks", () => {
       expect(hrefs()).toContain(p.solutionArchiveUrl);
     });
 
+    // Source: PUT-30's review: after both Kage papers have been taken the picker reuses the oldest one, and its earlier sitting must not open the new sitting's solutions.
+    it("keeps the solutions shut during a retake of a paper taken before, and opens them when that sitting ends", async () => {
+      const q = ["a1", "a2", "a3", "a4", "a5", "a6", "b1", "b2", "b3", "b4", "b5", "b6"];
+      const text = (retakeProblems: number): { text: string; retake: string } => {
+        const l = log();
+        l.placeAt(8);
+        const sit = (year: string, day: string, packetId: string, problems: number): string => {
+          const ids = q.map((x) => `putnam-${year}-${x}`);
+          l.day(day);
+          l.add("packet.started", { packetId, kind: "exam", hat: "kage", paperId: `putnam-${year}`, problemIds: ids });
+          let first = "";
+          ids.slice(0, problems).forEach((pid, i) => {
+            const id = l.add("attempt.started", { problemId: pid, mode: "exam" });
+            if (i === 0) first = id;
+            l.tick(1);
+            l.add("attempt.finished", { attemptId: id, outcome: "partial", selfGrade: 0 });
+          });
+          if (problems === ids.length) l.add("packet.finished", { packetId });
+          return first;
+        };
+        sit("2012", "2026-12-21", "exam-1", 12);
+        sit("2014", "2026-12-29", "exam-2", 12);
+        const retake = sit("2012", "2027-01-06", "exam-3", retakeProblems);
+        return { text: l.text(), retake };
+      };
+      const open = text(1);
+      h = await mount({ text: open.text, hash: `#/problem/${open.retake}`, now: "2027-01-06T19:30:00-08:00" });
+      const p = model.value!.loaded.state.catalog["putnam-2012-a1"]!;
+      expect(model.value!.loaded.state.attempts[open.retake]?.packetId).toBe("exam-3");
+      expect(h.text()).toContain("Finished");
+      expect(hrefs()).not.toContain(p.solutionUrl);
+      expect(hrefs()).not.toContain(p.solutionArchiveUrl);
+      h.unmount();
+      const done = text(12);
+      h = await mount({ text: done.text, hash: `#/problem/${done.retake}`, now: "2027-01-06T20:30:00-08:00" });
+      expect(hrefs()).toContain(p.solutionUrl);
+      expect(hrefs()).toContain(p.solutionArchiveUrl);
+    });
+
     it("keeps an exam solution off a practice-mode record of an exam problem", async () => {
       const l = log();
       const id = l.attempt("putnam-2012-a2", { minutes: 5 });

@@ -4,7 +4,7 @@ import type { Problem } from "../../content.ts";
 import { isSolve } from "../../replay.ts";
 import { UNLOCK_SCORE } from "../../rules.ts";
 import { nextPlacementProblem, placementReport } from "../../placement.ts";
-import { unavailable } from "../../skills.ts";
+import { offerable, unavailable } from "../../skills.ts";
 import type { State } from "../../state.ts";
 import { startAttempt, openAttemptFor } from "../actions.ts";
 import { Button, levelWord, Tex, techName, TRACK_NAME } from "../common.tsx";
@@ -19,12 +19,12 @@ export const skipPlacement = (): void => {
 
 /** The content's checked placement set when it has one; otherwise two problems per track, the lowest level and the highest up to 3, so the result can place you at L1, L2 or L3. */
 export function pickPlacement(state: State): string[] {
-  const checked = state.content.roadmap.placement.filter((id) => state.catalog[id]);
+  const checked = state.content.roadmap.placement.filter((id) => offerable(state.catalog[id]));
   if (checked.length > 0) return checked;
   const out: string[] = [];
   for (const track of Object.keys(state.ratings)) {
     const pool = Object.values(state.catalog)
-      .filter((p) => p.tracks[0] === track && !state.byProblem[p.id]?.length && p.level <= 3)
+      .filter((p) => p.tracks[0] === track && offerable(p) && !state.byProblem[p.id]?.length && p.level <= 3)
       .sort((a, b) => (a.kind === b.kind ? 0 : a.kind === "answer" ? -1 : 1) || a.level - b.level || a.rating - b.rating);
     const lo = pool[0];
     const hi = [...pool].reverse().find((p) => p.level > (lo?.level ?? 0) && p.kind === "answer") ?? [...pool].reverse().find((p) => p !== lo);

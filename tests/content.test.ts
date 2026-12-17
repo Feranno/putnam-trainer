@@ -69,6 +69,11 @@ describe("the committed content", () => {
     expect(c.problems.find((p) => p.id === "chen-otis-22")?.rating).toBe(1525);
   });
 
+  // Source: PUT-30's review: a withheld problem is kept out of all new work, so an exam paper may not hold one.
+  it("rejects an exam problem that is also withheld", () => {
+    expect(errorsOf(mutated("putnam.yaml", "- id: putnam-2012-a1\n", "- id: putnam-2012-a1\n  withheld: true\n"))).toMatch(/withheld problem putnam-2012-a1/);
+  });
+
   // Source: PUT-23, "do not put problems on the page": a problem is a label and a link.
   it("rejects a problem that carries a statement", () => {
     expect(errorsOf(mutated("chen.yaml", "  kind: proof\n  tracks: [algebra]\n  level: 4", "  kind: proof\n  statement: Prove that a^4+b^4+c^4 >= abc(a+b+c).\n  tracks: [algebra]\n  level: 4"))).toMatch(/statement/);

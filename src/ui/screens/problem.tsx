@@ -122,9 +122,14 @@ function TimedBanner({ state, packetId, now }: { state: State; packetId: string;
   return <p class="notice" role="status">Triage packet: {left > 0 ? `${minutesText(left)} of ${planned} planned minutes left.` : "the planned time is spent. Finishing now counts as practice, not as part of the packet."}</p>;
 }
 
-/** An exam problem's solution opens only after the exam packet holding it is finished; any other problem is not held. */
+/**
+ * An exam problem's solution opens only once the exam packet holding it is finished. A sitting still open on the same problem wins over an earlier
+ * finished one, because the retake picker reuses a paper after every paper of its hat has been taken.
+ */
 export function examPaperFinished(state: State, p: Problem): boolean {
-  return !p.exam || Object.values(state.packets).some((k) => k.kind === "exam" && k.finishedAt !== undefined && k.problemIds.includes(p.id));
+  if (!p.exam) return true;
+  const sittings = Object.values(state.packets).filter((k) => k.kind === "exam" && k.problemIds.includes(p.id));
+  return sittings.length > 0 && sittings.every((k) => k.finishedAt !== undefined);
 }
 
 function SolutionLinks({ p }: { p: Problem }) {

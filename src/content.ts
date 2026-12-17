@@ -224,6 +224,7 @@ export function checkExams(exams: readonly ExamPaper[], problems: readonly Probl
       const p = byId.get(pid);
       if (!p) errors.push(`exams.yaml: ${paper.id} names unknown problem ${pid}`);
       else if (!p.exam) errors.push(`exams.yaml: ${paper.id} names ${pid}, which is not marked exam: true`);
+      else if (p.withheld) errors.push(`exams.yaml: ${paper.id} names withheld problem ${pid}`);
       const other = onPaper.get(pid);
       if (other) errors.push(`exams.yaml: problem ${pid} is on both ${other} and ${paper.id}`);
       onPaper.set(pid, paper.id);

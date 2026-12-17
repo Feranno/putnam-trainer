@@ -866,6 +866,20 @@ describe("the graph opens the lesson Today opens for a multi-technique follow-up
 // Intent (PUT-24's review of PUT-4's content): the placement packet is the content's checked set, and the bridge tracks keep practice after it.
 
 describe("the placement packet", () => {
+  // Source: PUT-30's review: without a checked placement set, the generated pool offers only problems still in practice.
+  it("builds its fallback pool from offerable problems, leaving out a withheld one", async () => {
+    const { pickPlacement } = await import("../src/ui/screens/placement.tsx");
+    const l = log();
+    l.addProblem({ id: "own-w-1", label: "Withheld", tracks: ["algebra"], level: 1, rating: 930, answer: "1", techniques: [], withheld: true });
+    l.addProblem({ id: "own-w-2", label: "Offered", tracks: ["algebra"], level: 1, rating: 940, answer: "1", techniques: [] });
+    const g = graphContent();
+    h = await mount({ text: l.text(), content: { ...g, roadmap: { ...g.roadmap, placement: [] } }, hash: "#/today" });
+    const picked = pickPlacement(model.value!.loaded.state);
+    expect(picked).toContain("own-w-2");
+    expect(picked).not.toContain("own-w-1");
+  });
+
+
   it("is the roadmap's checked placement set, and analysis and linear algebra keep unused practice after it", async () => {
     const { pickPlacement } = await import("../src/ui/screens/placement.tsx");
     const { bundledContent } = await import("../src/bundledContent.ts");
