@@ -14,7 +14,16 @@ export interface StatementView {
   html: string;
   figure: boolean;
   pdfUrl: string;
-  solutionUrl: string | undefined;
+  pdfArchiveUrl: string;
+}
+
+/**
+ * One problem's private statement. It carries no link to the solutions: the attempt screen reveals those only
+ * through its own solution gate, from the problem's `solutionUrl` in the content.
+ */
+export function statementViewFor(cache: StatementCache | undefined, id: string): StatementView | undefined {
+  const s = cache?.statements[id];
+  return s ? { id, label: `Putnam ${s.year} ${s.label}`, html: renderMarkdown(s.markdown), figure: s.figure, pdfUrl: s.pdfUrl, pdfArchiveUrl: s.pdfArchiveUrl } : undefined;
 }
 
 /**
@@ -23,10 +32,7 @@ export interface StatementView {
  */
 export function statementViews(plan: TodayPlan, cache: StatementCache | undefined, extra: string[] = []): StatementView[] {
   if (!cache) return [];
-  return [...new Set([...planProblemIds(plan), ...extra])].flatMap((id) => {
-    const s = cache.statements[id];
-    return s ? [{ id, label: `Putnam ${s.year} ${s.label}`, html: renderMarkdown(s.markdown), figure: s.figure, pdfUrl: s.pdfUrl, solutionUrl: s.solutionUrl }] : [];
-  });
+  return [...new Set([...planProblemIds(plan), ...extra])].flatMap((id) => statementViewFor(cache, id) ?? []);
 }
 
 /** Reads the private cache through the local server: undefined when it has none, an error for any other failure. */

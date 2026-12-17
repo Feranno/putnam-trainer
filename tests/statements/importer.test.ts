@@ -1,12 +1,12 @@
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { bundledContent } from "../../src/bundledContent.ts";
 import { CACHE_FILE, CACHE_SUBDIR, emptyCache, missingYears, parseCache, withStatements } from "../../src/statements/cache.ts";
-import { importYears } from "../../src/statements/importer.ts";
-import type { Fetched } from "../../src/statements/source.ts";
+import { assertPrivateDir, importYears } from "../../src/statements/importer.ts";
+import { RateLimited, type Fetched } from "../../src/statements/source.ts";
 import { texFile } from "./texFixtures.ts";
 
 // Task words: "reads the yearly TeX files ... into a git-ignored cache folder on this Mac ... keyed by problem id";
@@ -80,12 +80,74 @@ describe("importing years into the cache", () => {
   });
 });
 
+describe("a failed or interrupted import leaves earlier work intact", () => {
+  it("keeps a year's statements, provenance and saved TeX when its refresh fails to convert", async () => {
+    const dir = scratch();
+    await importYears({ dir, years: [2018], fetchYear: async (y) => web(y, texFile({ year: y })), now: NOW });
+    const rawBefore = readFileSync(join(dir, "raw", "2018.tex"), "utf8");
+    const { cache } = await importYears({ dir, years: [2018], refresh: true, fetchYear: async (y) => web(y, texFile({ year: y, bodies: { A1: "Let \\mystery be odd." } })) });
+    expect(readFileSync(join(dir, "raw", "2018.tex"), "utf8")).toBe(rawBefore);
+    expect(cache.years["2018"]?.retrievedAt).toBe("2026-12-16T09:00:00.000Z");
+    expect(cache.statements["putnam-2018-a1"]?.markdown).not.toContain("mystery");
+  });
+
+  it("changes neither the statements nor the provenance when the TeX cannot be saved", async () => {
+    const dir = scratch();
+    await importYears({ dir, years: [2018], fetchYear: async (y) => web(y, texFile({ year: y })), now: NOW });
+    const before = readFileSync(join(dir, CACHE_FILE), "utf8");
+    rmSync(join(dir, "raw"), { recursive: true });
+    writeFileSync(join(dir, "raw"), "a file where the folder should be");
+    const { cache, failures } = await importYears({ dir, years: [2018], refresh: true, fetchYear: async (y) => web(y, texFile({ year: y, bodies: { A1: "A new first problem." } })) });
+    expect(failures).toHaveLength(1);
+    expect(cache.statements["putnam-2018-a1"]?.markdown).not.toBe("A new first problem.");
+    expect(readFileSync(join(dir, CACHE_FILE), "utf8")).toBe(before);
+  });
+
+  it("reads a year again when its saved TeX no longer matches the recorded hash", async () => {
+    const dir = scratch();
+    let fetched = 0;
+    const fetchYear = async (y: number): Promise<Fetched> => (fetched++, web(y, texFile({ year: y })));
+    await importYears({ dir, years: [2019], fetchYear });
+    writeFileSync(join(dir, "raw", "2019.tex"), `${texFile({ year: 2019 })}% edited by hand\n`);
+    await importYears({ dir, years: [2019], fetchYear });
+    expect(fetched).toBe(2);
+    expect(readFileSync(join(dir, "raw", "2019.tex"), "utf8")).toBe(texFile({ year: 2019 }));
+  });
+
+  it("stops at the first rate limit, keeps the years already saved and names the years it skipped", async () => {
+    const dir = scratch();
+    const calls: number[] = [];
+    const { cache, failures } = await importYears({
+      dir,
+      years: [2017, 2018, 2019, 2020],
+      fetchYear: async (y) => {
+        calls.push(y);
+        if (y === 2018) throw new RateLimited("HTTP 429", 3_600_000);
+        return web(y, texFile({ year: y }));
+      },
+    });
+    expect(calls).toEqual([2017, 2018]);
+    expect(Object.keys(cache.years)).toEqual(["2017"]);
+    expect(failures).toEqual(["2018: HTTP 429", "2019: not attempted, the Web Archive is rate limiting this client", "2020: not attempted, the Web Archive is rate limiting this client"]);
+  });
+});
+
+describe("where the importer may write", () => {
+  it("accepts a folder inside content/private and refuses the project root, a sibling and a parent escape", () => {
+    const root = "/work/trainer";
+    expect(assertPrivateDir("/work/trainer/content/private/statements", root)).toBe("/work/trainer/content/private/statements");
+    for (const bad of ["/work/trainer", "/work/trainer/content", "/work/trainer/content/private", "/work/trainer/content/public/statements", "/work/trainer/content/private/../statements", "/tmp/statements"]) {
+      expect(() => assertPrivateDir(bad, root), bad).toThrow(/must be inside \/work\/trainer\/content\/private/);
+    }
+  });
+});
+
 describe("the cache as the trainer uses it", () => {
   it("lists years that are missing or short", async () => {
     const dir = scratch();
     const { cache } = await importYears({ dir, years: [1985, 1986], fetchYear: async (y) => web(y, texFile({ year: y, dashed: true })) });
     delete cache.statements["putnam-1986-b6"];
-    expect(missingYears(cache, 1985, 1987)).toEqual(["1986: 11 statements, expected 12", "1987: not imported"]);
+    expect(missingYears(cache, 1985, 1987)).toEqual(["1986: missing putnam-1986-b6", "1987: not imported"]);
   });
 
   it("attaches a statement only to the Putnam problem with that id", async () => {

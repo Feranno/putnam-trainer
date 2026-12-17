@@ -4,7 +4,7 @@
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { CACHE_FILE, CACHE_SUBDIR, FIRST_YEAR, LAST_YEAR, missingYears } from "../src/statements/cache.ts";
-import { importYears, readCache } from "../src/statements/importer.ts";
+import { assertPrivateDir, importYears, readCache } from "../src/statements/importer.ts";
 import { mathProblems } from "../src/statements/markdown.ts";
 import { YearSource } from "../src/statements/source.ts";
 
@@ -28,7 +28,7 @@ function parseYears(spec: string): number[] {
 async function main(): Promise<number> {
   const args = process.argv.slice(2);
   const value = (n: string): string | undefined => (args.includes(n) ? args[args.indexOf(n) + 1] : undefined);
-  const dir = value("--dir") ?? join(root, CACHE_SUBDIR);
+  const dir = assertPrivateDir(value("--dir") ?? join(root, CACHE_SUBDIR), root);
 
   if (args.includes("--check")) {
     const cache = readCache(dir);

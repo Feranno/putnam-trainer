@@ -1,4 +1,5 @@
 import { findInlineEnd } from "./math.ts";
+import { idFor, labelsFor } from "./numbering.ts";
 
 /** One problem of a yearly archive file, converted to Markdown with `$...$` and `$$...$$` KaTeX math. */
 export interface ParsedStatement {
@@ -14,19 +15,11 @@ export class TexError extends Error {
   override name = "TexError";
 }
 
-/** Until 2025 the exam had sessions A and B of six problems; from 2026 it has four sessions A-D of three. */
-const SHAPES: readonly (readonly string[])[] = [
-  ["A1", "A2", "A3", "A4", "A5", "A6", "B1", "B2", "B3", "B4", "B5", "B6"],
-  ["A1", "A2", "A3", "B1", "B2", "B3", "C1", "C2", "C3", "D1", "D2", "D3"],
-];
-
 /** The 2020 competition was postponed by the pandemic and held on February 20, 2021; its file is dated then. */
 const HELD_IN: Record<number, number | undefined> = { 2020: 2021 };
 
 const FIGURE = "\u0001FIGURE\u0001";
-export const FIGURE_NOTE = "*[A figure belongs here; it is not in the TeX. See the archive PDF.]*";
-
-const TOP_ITEM = /\\item\s*\[\s*([A-D])\s*-*\s*([1-6])\s*\]/g;
+export const FIGURE_NOTE = "*[A figure belongs here. This copy leaves it out; see the problem PDF.]*";
 
 /**
  * Converts one yearly TeX file (`YYYY.tex`, never the solutions file) into statements keyed `putnam-YYYY-xN`.
@@ -46,18 +39,21 @@ export function parseYearTex(tex: string, year: number): ParsedStatement[] {
   const macros = readMacros(clean.slice(0, end), where(""));
   const body = clean.slice(docStart, end);
 
-  const heads = [...body.matchAll(TOP_ITEM)];
-  const labels = heads.map((m) => `${m[1]}${m[2]}`);
-  const shape = SHAPES.find((s) => s.length === labels.length && s.every((l, i) => l === labels[i]));
-  if (!shape) throw new TexError(`${where("")}: found problems [${labels.join(", ")}], expected A1-B6 or A1-D3 in order`);
+  const listStart = body.indexOf("\\begin{itemize}");
+  if (listStart < 0) throw new TexError(`${where("")}: no itemize list of problems`);
+  const { items, before } = splitItems(body.slice(listStart + "\\begin{itemize}".length));
+  if (before.trim() !== "") throw new TexError(`${where("")}: text before the first problem`);
+  // Every top-level item must be a printed label, and the labels must be exactly this year's, in order.
+  const found = items.map((it) => /^([A-D])\s*-*\s*([1-6])$/.exec(it.label ?? "")?.slice(1).join("") ?? `"${it.label ?? "unlabelled item"}"`);
+  const expected = labelsFor(year);
+  if (found.join(",") !== expected.join(",")) throw new TexError(`${where("")}: found problems [${found.join(", ")}], expected [${expected.join(", ")}] in order`);
 
-  return heads.map((m, i) => {
-    const label = labels[i]!;
-    const raw = body.slice(m.index + m[0].length, heads[i + 1]?.index ?? body.length);
+  return items.map((it, i) => {
+    const label = expected[i]!;
     try {
-      const { markdown, figure } = convertProblem(expandMacros(raw, macros));
+      const { markdown, figure } = convertProblem(expandMacros(it.text, macros));
       if (markdown.trim() === "") throw new TexError("empty statement");
-      return { id: `putnam-${year}-${label.toLowerCase()}`, label, markdown, figure };
+      return { id: idFor(year, label), label, markdown, figure };
     } catch (e) {
       throw new TexError(`${where(label)}: ${(e as Error).message}`);
     }
@@ -214,10 +210,12 @@ function findEnd(s: string, from: number, name: string): number {
   throw new TexError(`\\begin{${name}} is never closed`);
 }
 
-function convertList(inner: string, ordered: boolean): Block {
+/** The items at the top of a list body (nested environments stay inside their item), and any text before the first. */
+function splitItems(inner: string): { items: { label: string | undefined; text: string }[]; before: string } {
   const items: { label: string | undefined; text: string }[] = [];
   let depth = 0;
   let cur: { label: string | undefined; from: number } | undefined;
+  let before = inner;
   const closeItem = (to: number): void => {
     if (cur) items.push({ label: cur.label, text: inner.slice(cur.from, to) });
   };
@@ -225,6 +223,7 @@ function convertList(inner: string, ordered: boolean): Block {
     if (inner.startsWith("\\begin{", i)) depth++;
     else if (inner.startsWith("\\end{", i)) depth--;
     else if (depth === 0 && inner.startsWith("\\item", i) && !/[A-Za-z]/.test(inner[i + 5] ?? "")) {
+      if (!cur) before = inner.slice(0, i);
       closeItem(i);
       let from = i + 5;
       let label: string | undefined;
@@ -237,20 +236,32 @@ function convertList(inner: string, ordered: boolean): Block {
     }
   }
   closeItem(inner.length);
+  return { items, before };
+}
+
+/**
+ * A list item's Markdown marker is always "- " or "N. " so nested content indents by the marker's width, which
+ * is what the renderer removes; a printed label such as (i) leads the item's first paragraph instead.
+ */
+function convertList(inner: string, ordered: boolean): Block {
+  const { items } = splitItems(inner);
   if (items.length === 0) throw new TexError("a list with no items");
   let n = 0;
   return {
     kind: "list",
     items: items.map((it) => {
       n++;
-      const marker = it.label !== undefined ? `- ${inlineLabel(it.label)} ` : ordered ? `${n}. ` : "- ";
-      return { marker, body: convertBody(it.text) };
+      const marker = it.label !== undefined || !ordered ? "- " : `${n}. `;
+      const body = convertBody(it.text);
+      if (it.label !== undefined) {
+        const label = inline(it.label);
+        const first = body[0];
+        if (first?.kind === "p") first.text = `${label} ${first.text}`;
+        else body.unshift({ kind: "p", text: label });
+      }
+      return { marker, body };
     }),
   };
-}
-
-function inlineLabel(label: string): string {
-  return escapeText(label.replace(/\$/g, ""));
 }
 
 /** Tidies TeX that sits between `\[` and `\]`: no blank lines; KaTeX has no `\parbox` or `\mbox`, so both become `\text`. */
@@ -259,14 +270,19 @@ function mathBody(s: string): string {
 }
 
 /**
- * The one table in the archive (the weights of 2013 B6) becomes a KaTeX array. Cells span columns with \multicolumn
- * and rows with \multirow in the TeX; the array repeats the cell and leaves the covered ones empty.
+ * The one table in the archive (the weights of 2013 A6) becomes a KaTeX array. KaTeX has no \multicolumn, so a
+ * cell spanning n columns sits in the middle one of its n and the others are empty; \multirow keeps its text.
  */
+function spanCell(n: number, cell: string): string {
+  const at = Math.floor((n - 1) / 2);
+  return Array.from({ length: n }, (_, i) => (i === at ? cell : "")).join(" & ");
+}
+
 function tabularToArray(inner: string): string {
   const specEnd = matchBrace(inner, inner.indexOf("{"));
   const spec = inner.slice(inner.indexOf("{") + 1, specEnd);
   let body = inner.slice(specEnd + 1);
-  body = body.replace(/\\multicolumn\s*\{(\d+)\}\s*\{[^}]*\}\s*\{((?:[^{}]|\{[^{}]*\})*)\}/g, (_m, n: string, cell: string) => cell + " &".repeat(Number(n) - 1));
+  body = body.replace(/\\multicolumn\s*\{(\d+)\}\s*\{[^}]*\}\s*\{((?:[^{}]|\{[^{}]*\})*)\}/g, (_m, n: string, cell: string) => spanCell(Number(n), cell));
   body = body.replace(/\\multirow\s*\{\d+\}\s*\{[^}]*\}\s*\{((?:[^{}]|\{[^{}]*\})*)\}/g, "$1");
   body = body.replace(/\$/g, "");
   return `\\begin{array}{${spec}}\n${body.trim()}\n\\end{array}`;

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { TodayPlan } from "../../src/plan.ts";
 import { emptyCache, type StatementCache } from "../../src/statements/cache.ts";
-import { loadStatementCache, planProblemIds, statementViews } from "../../src/statements/panel.ts";
+import { loadStatementCache, planProblemIds, statementViewFor, statementViews } from "../../src/statements/panel.ts";
 
 // Task words: "lets the trainer show it beside the timer".
 const reason = { code: "test", detail: "", expected: null, track: null } as unknown as TodayPlan["items"][number]["reason"];
@@ -20,8 +20,8 @@ const plan: TodayPlan = {
 const cache: StatementCache = {
   ...emptyCache(),
   statements: {
-    "putnam-2019-a1": { year: 2019, label: "A1", markdown: "Let $x$ be *odd*.", figure: false, pdfUrl: "https://kskedlaya.org/putnam-archive/2019.pdf", solutionUrl: "https://kskedlaya.org/putnam-archive/2019s.pdf" },
-    "putnam-2018-b2": { year: 2018, label: "B2", markdown: "See the figure.", figure: true, pdfUrl: "https://kskedlaya.org/putnam-archive/2018.pdf" },
+    "putnam-2019-a1": { year: 2019, label: "A1", markdown: "Let $x$ be *odd*.", figure: false, pdfUrl: "https://kskedlaya.org/putnam-archive/2019.pdf", pdfArchiveUrl: "https://web.archive.org/web/2/https://kskedlaya.org/putnam-archive/2019.pdf" },
+    "putnam-2018-b2": { year: 2018, label: "B2", markdown: "See the figure.", figure: true, pdfUrl: "https://kskedlaya.org/putnam-archive/2018.pdf", pdfArchiveUrl: "https://web.archive.org/web/2/https://kskedlaya.org/putnam-archive/2018.pdf" },
   },
 };
 
@@ -32,17 +32,25 @@ describe("statements beside the plan", () => {
 
   it("gives a rendered view for each planned problem the cache holds, with its links", () => {
     const views = statementViews(plan, cache);
-    expect(views.map((v) => [v.id, v.label, v.figure, v.solutionUrl])).toEqual([
-      ["putnam-2019-a1", "Putnam 2019 A1", false, "https://kskedlaya.org/putnam-archive/2019s.pdf"],
-      ["putnam-2018-b2", "Putnam 2018 B2", true, undefined],
+    expect(views.map((v) => [v.id, v.label, v.figure, v.pdfArchiveUrl])).toEqual([
+      ["putnam-2019-a1", "Putnam 2019 A1", false, "https://web.archive.org/web/2/https://kskedlaya.org/putnam-archive/2019.pdf"],
+      ["putnam-2018-b2", "Putnam 2018 B2", true, "https://web.archive.org/web/2/https://kskedlaya.org/putnam-archive/2018.pdf"],
     ]);
     expect(views[0]!.html).toContain("<em>odd</em>");
     expect(views[0]!.html).toContain('class="katex"');
+    // The solution link stays out of the view: the attempt timer's own gate decides when it is shown.
+    expect(JSON.stringify(views)).not.toMatch(/2019s\.pdf|solution/);
   });
 
   it("adds problems the learner asked for by id, after the plan's, once each", () => {
     expect(statementViews(plan, cache, ["putnam-2018-b2", "putnam-2019-b9", "putnam-2018-zz"]).map((v) => v.id)).toEqual(["putnam-2019-a1", "putnam-2018-b2"]);
     expect(statementViews({ ...plan, items: [] }, cache, ["putnam-2018-b2"]).map((v) => v.id)).toEqual(["putnam-2018-b2"]);
+  });
+
+  it("gives the view for one problem id, as the attempt timer needs it, or nothing", () => {
+    expect(statementViewFor(cache, "putnam-2019-a1")?.label).toBe("Putnam 2019 A1");
+    expect(statementViewFor(cache, "putnam-2019-b1")).toBeUndefined();
+    expect(statementViewFor(undefined, "putnam-2019-a1")).toBeUndefined();
   });
 
   it("shows nothing when there is no cache", () => {

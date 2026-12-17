@@ -25,10 +25,21 @@ describe("problem ids and numbering", () => {
     expect(parseYearTex(texFile({ year: 2020, heldIn: 2021 }), 2020)).toHaveLength(12);
   });
 
+  it("takes the labels from the year: A1-D3 is refused for 2019 and A1-B6 for 2026", () => {
+    expect(() => parseYearTex(texFile({ year: 2019, labels: ["A1", "A2", "A3", "B1", "B2", "B3", "C1", "C2", "C3", "D1", "D2", "D3"] }), 2019)).toThrow(/expected \[A1, A2, A3, A4, A5, A6, B1/);
+    expect(() => parseYearTex(texFile({ year: 2026, labels: ["A1", "A2", "A3", "A4", "A5", "A6", "B1", "B2", "B3", "B4", "B5", "B6"] }), 2026)).toThrow(/expected \[A1, A2, A3, B1, B2, B3, C1/);
+  });
+
+  it("refuses an unknown top-level item or text ahead of A1 instead of skipping it", () => {
+    expect(() => parseYearTex(texFile({ year: 2019, beforeFirst: "\\item[Z9] A stray problem.\n" }), 2019)).toThrow(/found problems \["Z9", A1/);
+    expect(() => parseYearTex(texFile({ year: 2019, beforeFirst: "\\item An unlabelled item.\n" }), 2019)).toThrow(/"unlabelled item"/);
+    expect(() => parseYearTex(texFile({ year: 2019, beforeFirst: "Some stray words.\n" }), 2019)).toThrow(/text before the first problem/);
+  });
+
   it.each([
-    ["a year with A1-B5 only", texFile({ year: 2019, labels: ["A1", "A2", "A3", "A4", "A5", "A6", "B1", "B2", "B3", "B4", "B5"] }), 2019, /expected A1-B6 or A1-D3/],
-    ["only six problems", texFile({ year: 2019, labels: ["A1", "A2", "A3", "B1", "B2", "B3"] }), 2019, /found problems \[A1, A2, A3, B1, B2, B3\]/],
-    ["labels out of order", texFile({ year: 2019, labels: ["B1", "B2", "B3", "B4", "B5", "B6", "A1", "A2", "A3", "A4", "A5", "A6"] }), 2019, /expected A1-B6/],
+    ["a year with A1-B5 only", texFile({ year: 2019, labels: ["A1", "A2", "A3", "A4", "A5", "A6", "B1", "B2", "B3", "B4", "B5"] }), 2019, /found problems \[A1, A2, A3, A4, A5, A6, B1, B2, B3, B4, B5\], expected/],
+    ["only six problems", texFile({ year: 2019, labels: ["A1", "A2", "A3", "B1", "B2", "B3"] }), 2019, /found problems \[A1, A2, A3, B1, B2, B3\], expected/],
+    ["labels out of order", texFile({ year: 2019, labels: ["B1", "B2", "B3", "B4", "B5", "B6", "A1", "A2", "A3", "A4", "A5", "A6"] }), 2019, /found problems \[B1, B2, B3, B4, B5, B6, A1/],
     ["a file for another year", texFile({ year: 2018 }), 2019, /title names year 2018, expected 2019/],
     ["a page that is not TeX", "<html><title>Internet Archive: Temporarily Offline</title></html>", 2019, /not TeX/],
   ])("rejects %s", (_name, text, year, message) => {
@@ -66,13 +77,21 @@ describe("converting a statement", () => {
     expect(one("\\begin{gather*}\na=1, b=2\n\\end{gather*}").markdown).toBe("$$\n\\begin{gathered}\na=1, b=2\n\\end{gathered}\n$$");
   });
 
-  it("expands the file's own \\newcommand macros, including after \\begin{document} text", () => {
-    expect(one("Let $\\RR$ be the reals and $x \\in \\RR^2$.", "\\newcommand{\\RR}{\\mathbb{R}}").markdown).toBe("Let $\\mathbb{R}$ be the reals and $x \\in \\mathbb{R}^2$.");
+  it("expands the file's own \\newcommand macros, whether they sit in the preamble or after \\begin{document}", () => {
+    const want = "Let $\\mathbb{R}$ be the reals and $x \\in \\mathbb{R}^2$.";
+    const body = "Let $\\RR$ be the reals and $x \\in \\RR^2$.";
+    expect(one(body, "\\newcommand{\\RR}{\\mathbb{R}}").markdown).toBe(want);
+    const late = parseYearTex(texFile({ year: 2019, bodies: { A1: body }, afterBegin: "\\newcommand{\\RR}{\\mathbb{R}}" }), 2019)[0]!;
+    expect(late.markdown).toBe(want);
   });
 
-  it("converts labelled and plain lists, one level inside another", () => {
-    const md = one("Consider the claims:\n\\begin{enumerate}\n\\item[(i)] $a>0$, and\n\\item[(ii)] $b>0$.\n\\end{enumerate}\nThen:\n\\begin{itemize}\n\\item first\n\\item second\n\\end{itemize}").markdown;
-    expect(md).toBe("Consider the claims:\n\n- (i) $a>0$, and\n- (ii) $b>0$.\n\nThen:\n\n- first\n- second");
+  it("converts labelled and plain lists, and a list nested inside a labelled item", () => {
+    const md = one("Consider the claims:\n\\begin{enumerate}\n\\item[(i)] $a>0$, and\n\\item[(ii)] $b>0$, where\n\\begin{itemize}\n\\item first\n\\item second\n\\end{itemize}\n\\end{enumerate}\nThen:\n\\begin{itemize}\n\\item one\n\\item two\n\\end{itemize}").markdown;
+    expect(md).toBe("Consider the claims:\n\n- (i) $a>0$, and\n- (ii) $b>0$, where\n\n  - first\n  - second\n\nThen:\n\n- one\n- two");
+  });
+
+  it("keeps math in a subpart label", () => {
+    expect(one("\\begin{enumerate}\n\\item[$(a_1)$] first\n\\end{enumerate}").markdown).toBe("- $(a_1)$ first");
   });
 
   it("numbers an unlabelled enumerate", () => {
@@ -98,9 +117,9 @@ describe("converting a statement", () => {
     expect(got.markdown).toBe(`Use the tiles:\n\n${FIGURE_NOTE}\n\nCover the board.`);
   });
 
-  it("turns a table into a KaTeX array, spanning cells with \\multicolumn", () => {
-    const md = one("The weights:\n\\begin{center}\n\\begin{tabular}{|c|c|}\n\\hline\n\\multicolumn{2}{|c|}{$w$} \\\\\n$a$ & 1 \\\\\n\\hline\n\\end{tabular}\n\\end{center}").markdown;
-    expect(md).toBe("The weights:\n\n$$\n\\begin{array}{|c|c|}\n\\hline\nw & \\\\\na & 1 \\\\\n\\hline\n\\end{array}\n$$");
+  it("turns a table into a KaTeX array and centres a cell that spans columns over them", () => {
+    const md = one("The weights:\n\\begin{center}\n\\begin{tabular}{|c|ccc|}\n\\hline\n$s$ & \\multicolumn{3}{|c|}{$b$} \\\\\n$a$ & 1 & 2 & 3 \\\\\n\\hline\n\\end{tabular}\n\\end{center}").markdown;
+    expect(md).toBe("The weights:\n\n$$\n\\begin{array}{|c|ccc|}\n\\hline\ns &  & b &  \\\\\na & 1 & 2 & 3 \\\\\n\\hline\n\\end{array}\n$$");
   });
 
   it("keeps an editor's footnote as a parenthetical note", () => {

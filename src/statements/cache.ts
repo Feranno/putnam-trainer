@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { Content } from "../content.ts";
+import { idFor, labelsFor } from "./numbering.ts";
 
 /**
  * The private statement cache, `content/private/statements/statements.json`, keyed by problem id.
@@ -22,6 +23,8 @@ export const statementSchema = z.object({
   figure: z.boolean(),
   /** The year's problem PDF, where figures and the original layout are. */
   pdfUrl: z.url(),
+  /** The Web Archive's copy of the same PDF, a link for while the archive's own certificate fails. */
+  pdfArchiveUrl: z.url(),
   /** The archive's solutions (for 1995 and later): a link only, the text is never copied. */
   solutionUrl: z.url().optional(),
 });
@@ -57,13 +60,22 @@ export function withStatements(content: Content, cache: StatementCache | undefin
   return { ...content, problems: content.problems.map((p) => (p.source === "putnam" && cache.statements[p.id] ? { ...p, statement: cache.statements[p.id]!.markdown } : p)) };
 }
 
-/** What a complete cache lacks: a year with no record, or fewer than 12 statements for it. */
+/** What a complete cache lacks or holds wrongly: for each year, exactly that year's problem ids, each with its own year and label. */
 export function missingYears(cache: StatementCache, first = FIRST_YEAR, last = LAST_YEAR): string[] {
   const out: string[] = [];
   for (let y = first; y <= last; y++) {
-    const n = Object.values(cache.statements).filter((s) => s.year === y).length;
-    if (!cache.years[String(y)]) out.push(`${y}: not imported`);
-    else if (n !== 12) out.push(`${y}: ${n} statements, expected 12`);
+    if (!cache.years[String(y)]) {
+      out.push(`${y}: not imported`);
+      continue;
+    }
+    const expected = labelsFor(y).map((l) => idFor(y, l));
+    const held = Object.entries(cache.statements).filter(([id, st]) => st.year === y || id.startsWith(`putnam-${y}-`)).map(([id]) => id);
+    for (const id of expected) if (!held.includes(id)) out.push(`${y}: missing ${id}`);
+    for (const id of held) if (!expected.includes(id)) out.push(`${y}: unexpected ${id}`);
+    for (const id of held) {
+      const st = cache.statements[id]!;
+      if (st.year !== y || id !== idFor(y, st.label)) out.push(`${id}: stored as year ${st.year} label ${st.label}`);
+    }
   }
   return out;
 }

@@ -97,7 +97,8 @@ export function renderMarkdown(md: string): string {
     } else if (BULLET.test(line)) {
       const ordered = /^\d/.test(line);
       const items: string[] = [];
-      while (i < lines.length && BULLET.test(lines[i]!)) {
+      // A change between "- " and "1. " ends the list: a bulleted and a numbered list are two lists.
+      while (i < lines.length && BULLET.test(lines[i]!) && /^\d/.test(lines[i]!) === ordered) {
         const marker = BULLET.exec(lines[i]!)![0].length;
         const body = [lines[i++]!.slice(marker)];
         // Following lines belong to the item while they are indented (or blank lines between indented ones).

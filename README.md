@@ -64,16 +64,26 @@ npm run statements:check                        # every year has 12 statements a
 
 It reads each year's `YYYY.tex` from `https://kskedlaya.org/putnam-archive/`. That site's certificate expired on December 12, 2026;
 while it fails verification the import reads the Web Archive copy of the same file instead. Certificate checks are never
-relaxed: the script refuses to run with `NODE_TLS_REJECT_UNAUTHORIZED=0`, and the Web Archive's rate limit is respected
-(waits as it asks, pauses between years). A year converts only if every problem parses and every math span renders in KaTeX;
-otherwise it is reported by year and problem and nothing wrong is stored.
+relaxed: the script refuses to run with `NODE_TLS_REJECT_UNAUTHORIZED=0`. Redirects are followed by hand and every address,
+the first and each hop, must be that year's statements file (a solutions file, another year, plain http or another host is
+refused). If the Web Archive answers 429 it is waited out as it asks (Retry-After in seconds or as a date); a wait over five
+minutes stops the whole run, and the years not reached are reported. A year converts only if its file has exactly the problem
+ids of that year (A1-B6 up to 2025, A1-D3 from 2026) and every math span renders in KaTeX; otherwise it is reported by year and
+problem, and the year's earlier statements, saved TeX and provenance stay as they were. The TeX is saved before the cache
+changes, and a saved TeX is reused only while its sha256 still matches the one recorded with where it came from.
+
+The importer writes only inside `content/private/`; `--dir` pointing anywhere else is refused. The Vite dev server denies
+that folder, and `GET /api/statements` answers only a connection from this machine (403 otherwise, 404 with no cache).
 
 The cache lives in `content/private/statements/` (git-ignored): `statements.json`, keyed by problem id
 (`putnam-2019-a1`; 2026 uses `putnam-2026-a1` to `d3`), and `raw/YYYY.tex`. Each entry holds the Markdown with `$...$` and
-`$$...$$` KaTeX math, a link to the year's problem PDF (for the figures, which the TeX does not hold) and, from 1995, to its
-solutions. `npm run server` serves it at `GET /api/statements` (404 with no cache) and the debug page shows the statement of
-each planned problem beside the plan (add `?problem=putnam-2019-a1,putnam-2026-d3` to the page address to show others); the attempt screen will place it beside the timer. `withStatements(content, cache)`
-attaches the text to each Putnam problem's `statement`.
+`$$...$$` KaTeX math, and links to the year's problem PDF, direct and as a Web Archive copy (the TeX holds no figures, so a
+statement with one shows a short note and these links; the Web Archive has no copy of the 2026 PDF yet). Solutions are linked
+only by `solutionUrl(year)` for the attempt timer's own gate; a statement view never carries the link. The debug page shows
+the statement of each planned problem beside the plan (add `?problem=putnam-2019-a1,putnam-2026-d3` to the page address to
+show others). For the attempt screen, `loadStatementCache()` reads the cache and `statementViewFor(cache, problemId)` gives
+the rendered statement of the started problem. `withStatements(content, cache)` attaches the text to each Putnam problem's
+`statement`.
 
 ## Event types
 

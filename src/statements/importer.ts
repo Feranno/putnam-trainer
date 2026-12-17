@@ -1,9 +1,9 @@
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { CACHE_FILE, emptyCache, parseCache, type StatementCache } from "./cache.ts";
 import { mathProblems } from "./markdown.ts";
-import { pdfUrl, solutionUrl, type Fetched } from "./source.ts";
+import { pdfArchiveUrl, pdfUrl, RateLimited, solutionUrl, type Fetched } from "./source.ts";
 import { parseYearTex } from "./tex.ts";
 
 export interface ImportOptions {
@@ -43,35 +43,55 @@ export function readCache(dir: string): StatementCache {
 export async function importYears({ dir, years, fetchYear, refresh = false, log = () => {}, now = () => new Date() }: ImportOptions): Promise<ImportResult> {
   const cache = readCache(dir);
   const failures: string[] = [];
-  for (const year of years) {
+  const sha = (tex: string): string => createHash("sha256").update(tex).digest("hex");
+  for (const [n, year] of years.entries()) {
     const rawPath = join(dir, "raw", `${year}.tex`);
     try {
-      let tex: string;
+      let tex: string | undefined;
       let meta = cache.years[String(year)];
+      // Saved TeX is reused only while it still matches the hash recorded with its provenance.
       if (existsSync(rawPath) && !refresh && meta) {
-        tex = readFileSync(rawPath, "utf8");
-      } else {
+        const saved = readFileSync(rawPath, "utf8");
+        if (sha(saved) === meta.sha256) tex = saved;
+        else log(`${year}: the saved TeX does not match its recorded hash; reading it again`);
+      }
+      if (tex === undefined) {
         const got = await fetchYear(year);
         tex = got.tex;
-        meta = { via: got.via, url: got.url, retrievedAt: now().toISOString(), sha256: createHash("sha256").update(tex).digest("hex") };
+        meta = { via: got.via, url: got.url, retrievedAt: now().toISOString(), sha256: sha(tex) };
       }
       const parsed = parseYearTex(tex, year);
       const bad = parsed.flatMap((s) => mathProblems(s.markdown).map((p) => `${s.id}: ${p}`));
       if (bad.length > 0) throw new Error(`math KaTeX rejects:\n    ${bad.join("\n    ")}`);
+      // The TeX is saved first: if that fails the year's statements and provenance are left as they were.
+      writeAtomic(rawPath, tex);
       for (const k of Object.keys(cache.statements)) if (cache.statements[k]!.year === year) delete cache.statements[k];
       const solutions = solutionUrl(year);
       for (const s of parsed) {
-        cache.statements[s.id] = { year, label: s.label, markdown: s.markdown, figure: s.figure, pdfUrl: pdfUrl(year), ...(solutions ? { solutionUrl: solutions } : {}) };
+        cache.statements[s.id] = { year, label: s.label, markdown: s.markdown, figure: s.figure, pdfUrl: pdfUrl(year), pdfArchiveUrl: pdfArchiveUrl(year), ...(solutions ? { solutionUrl: solutions } : {}) };
       }
-      cache.years[String(year)] = meta;
-      writeAtomic(rawPath, tex);
-      log(`${year}: ${parsed.length} statements (${meta.via})`);
+      cache.years[String(year)] = meta!;
+      log(`${year}: ${parsed.length} statements (${meta!.via})`);
     } catch (e) {
       failures.push(`${year}: ${(e as Error).message}`);
       log(`${year}: FAILED ${(e as Error).message}`);
+      if (e instanceof RateLimited) {
+        // The Web Archive is refusing this client; trying the next year would only spend more requests.
+        for (const rest of years.slice(n + 1)) failures.push(`${rest}: not attempted, the Web Archive is rate limiting this client`);
+        break;
+      }
     }
   }
   const sorted: StatementCache = { ...cache, statements: Object.fromEntries(Object.entries(cache.statements).sort(([a], [b]) => a.localeCompare(b))) };
   writeAtomic(join(dir, CACHE_FILE), `${JSON.stringify(sorted, null, 1)}\n`);
   return { cache: sorted, failures };
+}
+
+/** The private folder is the only place the importer may write: git ignores it and the build and dev server never serve it. */
+export function assertPrivateDir(dir: string, root: string): string {
+  const base = resolve(root, "content/private");
+  const target = resolve(dir);
+  const rel = relative(base, target);
+  if (rel.startsWith("..") || isAbsolute(rel) || rel === "") throw new Error(`refusing to write the statement cache to ${target}: it must be inside ${base}`);
+  return target;
 }

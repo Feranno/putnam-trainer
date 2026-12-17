@@ -12,6 +12,10 @@ const MAX_BODY = 1_000_000;
 
 const localDay = (d: Date): string => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
+const LOOPBACK = new Set(["127.0.0.1", "::1", "::ffff:127.0.0.1"]);
+/** True when the connection itself came from this machine, whatever Host header it carries (a dev proxy may forward others). */
+export const fromThisMachine = (address: string | undefined): boolean => address !== undefined && LOOPBACK.has(address);
+
 export interface ServerOptions {
   dir: string;
   /** The private statement cache written by `npm run statements:import`; absent in tests that do not use it. */
@@ -82,6 +86,7 @@ export function createApp({ dir, statementsFile, now = () => new Date(), flush =
     if (host !== "127.0.0.1" && host !== "localhost") return send(403, '{"error":"forbidden host"}');
     if (req.url === "/api/statements") {
       // Read-only and local: the cache holds MAA-copyright text for this machine's own use.
+      if (!fromThisMachine(req.socket.remoteAddress)) return send(403, '{"error":"forbidden"}');
       if (req.method !== "GET") return send(405, '{"error":"method not allowed"}');
       if (!statementsFile || !existsSync(statementsFile)) return send(404, '{"error":"no private statement cache; run npm run statements:import"}');
       try {

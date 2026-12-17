@@ -13,21 +13,26 @@ export interface FileOptions {
   /** Replaces the body of problems by label. */
   bodies?: Record<string, string>;
   preamble?: string;
+  /** Text placed right after \\begin{document}, as the 1991 file places its macros. */
+  afterBegin?: string;
+  /** Raw text placed between \\begin{itemize} and the first problem. */
+  beforeFirst?: string;
 }
 
-export function texFile({ year, heldIn = year, labels, dashed = false, bodies = {}, preamble = "" }: FileOptions): string {
+export function texFile({ year, heldIn = year, labels, dashed = false, bodies = {}, preamble = "", afterBegin = "", beforeFirst = "" }: FileOptions): string {
   const ls = labels ?? (year >= 2026 ? LABELS_AD : LABELS_AB);
   const items = ls.map((l) => `\\item[${dashed ? `${l[0]}--${l.slice(1)}` : l}]\n${bodies[l] ?? `Find the number of subsets of $\\{1,\\dots,${l.charCodeAt(0) + Number(l[1])}\\}$ that contain no two consecutive integers.\n`}`);
   return `\\documentclass[amssymb,twocolumn,pra,10pt,aps]{revtex4-1}
 \\usepackage{mathptmx,amsmath}
 ${preamble}
 \\begin{document}
+${afterBegin}
 \\title{The Test Competition \\\\
     Saturday, December 7, ${heldIn}}
 \\maketitle
 
 \\begin{itemize}
-
+${beforeFirst}
 ${items.join("\n\n")}
 
 \\end{itemize}

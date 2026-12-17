@@ -1,10 +1,10 @@
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { request, type Server } from "node:http";
-import type { AddressInfo } from "node:net";
+import { IncomingMessage, ServerResponse, request, type Server } from "node:http";
+import { Socket, type AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import { createApp } from "../server/server.ts";
+import { createApp, fromThisMachine } from "../server/server.ts";
 import { fixtureText } from "./helpers.ts";
 
 // Spec: "a ~100-line Node server appending to attempts.jsonl with a dated daily backup, last 30 kept".
@@ -128,5 +128,28 @@ describe("private statement route", () => {
     expect((await call(port, "POST", "x", { "Content-Type": "application/x-ndjson" }, "/api/statements")).status).toBe(405);
     expect((await call(port, "GET", undefined, { Host: "evil.example" }, "/api/statements")).status).toBe(403);
     expect(readFileSync(file, "utf8")).toBe(cache);
+  });
+
+  it("answers 403 to a connection that does not come from this machine, even with a loopback Host header", () => {
+    const dir = scratch();
+    const file = join(dir, "statements.json");
+    writeFileSync(file, cache);
+    const app = createApp({ dir, statementsFile: file });
+    const ask = (remoteAddress: string): ServerResponse => {
+      const socket = Object.defineProperty(new Socket(), "remoteAddress", { value: remoteAddress });
+      const req = Object.assign(new IncomingMessage(socket), { url: "/api/statements", method: "GET", headers: { host: "127.0.0.1:5173" } });
+      const res = new ServerResponse(req);
+      res.write = () => true;
+      res.end = (() => res) as typeof res.end;
+      app.emit("request", req, res);
+      return res;
+    };
+    expect(ask("192.168.1.20").statusCode).toBe(403);
+    expect(ask("127.0.0.1").statusCode).toBe(200);
+  });
+
+  it("treats only a connection from this machine as local, whatever Host it names", () => {
+    expect(["127.0.0.1", "::1", "::ffff:127.0.0.1"].map(fromThisMachine)).toEqual([true, true, true]);
+    expect([undefined, "192.168.1.20", "10.0.0.5", "::ffff:192.168.1.20"].map(fromThisMachine)).toEqual([false, false, false, false]);
   });
 });
