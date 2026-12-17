@@ -66,7 +66,7 @@ problems:
   tracks: [analysis]
   level: 5
   rating: 1600
-  techniques: []
+  techniques: [convergence-tests]
   hints:
   - The first two series are scalar multiples of the harmonic series; decide those, then look at the logarithmic ones.
   - Use the integral test or Cauchy condensation on the terms involving log n.
@@ -164,7 +164,7 @@ problems:
   tracks: [analysis]
   level: 6
   rating: 1750
-  techniques: []
+  techniques: [convergence-tests]
   hints:
   - For the first series, bound each term from below using only the first summand.
   - That comparison with the harmonic series settles the first question; the second series is the subtle one.
@@ -204,7 +204,7 @@ problems:
   tracks: [linear-algebra]
   level: 5
   rating: 1600
-  techniques: []
+  techniques: [eigenvalues-and-trace]
   hints:
   - Suppose (I - A)v = 0 for some nonzero v, and look at the coordinate of v with the largest absolute value.
   - 'Write out the equation for that coordinate: v_i is a combination of the entries v_j with weights a_ij.'
@@ -399,7 +399,7 @@ problems:
   tracks: [analysis]
   level: 6
   rating: 1735
-  techniques: []
+  techniques: [convergence-tests]
   hints:
   - Because a_k has the same sign as a_{k+8}, the sequence is periodic with period 8, and the signs in one period are fixed
     by a_1,...,a_8.

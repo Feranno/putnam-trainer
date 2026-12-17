@@ -116,7 +116,7 @@ problems:
   tracks: [linear-algebra, algebra]
   level: 9
   difficulty: 9
-  techniques: [rank-and-determinant]
+  techniques: [rank-and-determinant, eigenvalues-and-trace]
 - id: putnam-1986-a1
   source: putnam
   label: Putnam 1986 A1
@@ -519,6 +519,7 @@ problems:
   tracks: [algebra]
   level: 7
   difficulty: 7
+  techniques: [groups-orders-cosets]
 - id: putnam-1989-b3
   source: putnam
   label: Putnam 1989 B3
@@ -603,6 +604,7 @@ problems:
   tracks: [linear-algebra]
   level: 9
   difficulty: 9
+  techniques: [cayley-hamilton-matrix-powers]
 - id: putnam-1990-a6
   source: putnam
   label: Putnam 1990 A6
@@ -649,6 +651,7 @@ problems:
   tracks: [algebra, combinatorics]
   level: 8
   difficulty: 8
+  techniques: [groups-orders-cosets]
 - id: putnam-1990-b5
   source: putnam
   label: Putnam 1990 B5
@@ -759,6 +762,7 @@ problems:
   tracks: [number-theory]
   level: 8
   difficulty: 8
+  techniques: [finite-fields-mod-p]
 - id: putnam-1991-b5
   source: putnam
   label: Putnam 1991 B5
@@ -768,6 +772,7 @@ problems:
   tracks: [number-theory]
   level: 9
   difficulty: 9
+  techniques: [finite-fields-mod-p]
 - id: putnam-1991-b6
   source: putnam
   label: Putnam 1991 B6
@@ -1313,7 +1318,7 @@ problems:
   tracks: [number-theory]
   level: 9
   difficulty: 9.5
-  techniques: [residues-and-orders]
+  techniques: [residues-and-orders, finite-fields-mod-p]
   solutionUrl: https://kskedlaya.org/putnam-archive/1996s.pdf
   solutionArchiveUrl: https://web.archive.org/web/20261005145055/https://kskedlaya.org/putnam-archive/1996s.pdf
 - id: putnam-1996-a6
@@ -1371,6 +1376,7 @@ problems:
   tracks: [linear-algebra, analysis]
   level: 8
   difficulty: 8
+  techniques: [eigenvalues-and-trace]
   solutionUrl: https://kskedlaya.org/putnam-archive/1996s.pdf
   solutionArchiveUrl: https://web.archive.org/web/20261005145055/https://kskedlaya.org/putnam-archive/1996s.pdf
 - id: putnam-1996-b5
@@ -2160,6 +2166,7 @@ problems:
   tracks: [analysis]
   level: 9
   difficulty: 9.5
+  techniques: [convergence-tests]
   solutionUrl: https://kskedlaya.org/putnam-archive/2002s.pdf
   solutionArchiveUrl: https://web.archive.org/web/20250425101629/https://kskedlaya.org/putnam-archive/2002s.pdf
 - id: putnam-2002-b1
@@ -2229,7 +2236,7 @@ problems:
   tracks: [linear-algebra, algebra]
   level: 9
   difficulty: 9
-  techniques: [rank-and-determinant]
+  techniques: [rank-and-determinant, finite-fields-mod-p]
   solutionUrl: https://kskedlaya.org/putnam-archive/2002s.pdf
   solutionArchiveUrl: https://web.archive.org/web/20250425101629/https://kskedlaya.org/putnam-archive/2002s.pdf
 - id: putnam-2003-a1
@@ -2971,6 +2978,7 @@ problems:
   tracks: [analysis]
   level: 8
   difficulty: 8
+  techniques: [convergence-tests]
   solutionUrl: https://kskedlaya.org/putnam-archive/2008s.pdf
   solutionArchiveUrl: https://web.archive.org/web/20250420190401/https://kskedlaya.org/putnam-archive/2008s.pdf
 - id: putnam-2008-a5
@@ -3039,7 +3047,7 @@ problems:
   tracks: [number-theory, algebra]
   level: 8
   difficulty: 8
-  techniques: [residues-and-orders]
+  techniques: [residues-and-orders, finite-fields-mod-p]
   solutionUrl: https://kskedlaya.org/putnam-archive/2008s.pdf
   solutionArchiveUrl: https://web.archive.org/web/20250420190401/https://kskedlaya.org/putnam-archive/2008s.pdf
 - id: putnam-2008-b5
@@ -3340,7 +3348,7 @@ problems:
   tracks: [linear-algebra, algebra]
   level: 9
   difficulty: 9
-  techniques: [rank-and-determinant]
+  techniques: [rank-and-determinant, cayley-hamilton-matrix-powers]
   solutionUrl: https://kskedlaya.org/putnam-archive/2010s.pdf
   solutionArchiveUrl: https://web.archive.org/web/20261005145059/https://kskedlaya.org/putnam-archive/2010s.pdf
 - id: putnam-2011-a1
@@ -3478,6 +3486,7 @@ problems:
   tracks: [number-theory, algebra]
   level: 9
   difficulty: 9.5
+  techniques: [finite-fields-mod-p]
   solutionUrl: https://kskedlaya.org/putnam-archive/2011s.pdf
   solutionArchiveUrl: https://web.archive.org/web/20260910153907/https://kskedlaya.org/putnam-archive/2011s.pdf
 - id: putnam-2012-a1
@@ -3991,7 +4000,7 @@ problems:
   tracks: [linear-algebra]
   level: 9
   difficulty: 9
-  techniques: [rank-and-determinant]
+  techniques: [rank-and-determinant, eigenvalues-and-trace, cayley-hamilton-matrix-powers]
   solutionUrl: https://kskedlaya.org/putnam-archive/2015s.pdf
   solutionArchiveUrl: https://web.archive.org/web/20260910154023/https://kskedlaya.org/putnam-archive/2015s.pdf
 - id: putnam-2015-b1
@@ -4727,7 +4736,7 @@ problems:
   tracks: [linear-algebra]
   level: 8
   difficulty: 8
-  techniques: [rank-and-determinant]
+  techniques: [rank-and-determinant, eigenvalues-and-trace]
   solutionUrl: https://kskedlaya.org/putnam-archive/2019s.pdf
   solutionArchiveUrl: https://web.archive.org/web/20261005145056/https://kskedlaya.org/putnam-archive/2019s.pdf
   officialUrl: https://maa.org/wp-content/uploads/2024/10/2019PutnamProblems.pdf
@@ -4987,6 +4996,7 @@ problems:
   tracks: [analysis]
   level: 7
   difficulty: 7
+  techniques: [taylor-series-remainders]
   solutionUrl: https://kskedlaya.org/putnam-archive/2021s.pdf
   solutionArchiveUrl: https://web.archive.org/web/20250502000012/https://kskedlaya.org/putnam-archive/2021s.pdf
   officialUrl: https://maa.org/wp-content/uploads/2024/10/Putnam-2021-problems.pdf
@@ -5250,7 +5260,7 @@ problems:
   tracks: [analysis, number-theory]
   level: 7
   difficulty: 6.5
-  techniques: [p-adic-valuation]
+  techniques: [p-adic-valuation, taylor-series-remainders]
   solutionUrl: https://kskedlaya.org/putnam-archive/2022s.pdf
   solutionArchiveUrl: https://web.archive.org/web/20250507000145/https://kskedlaya.org/putnam-archive/2022s.pdf
   officialUrl: https://maa.org/wp-content/uploads/2024/10/2022_Putnam_Competitions.pdf
@@ -5342,6 +5352,7 @@ problems:
   tracks: [analysis]
   level: 7
   difficulty: 6.5
+  techniques: [taylor-series-remainders]
   solutionUrl: https://kskedlaya.org/putnam-archive/2023s.pdf
   solutionArchiveUrl: https://web.archive.org/web/20260910153901/https://kskedlaya.org/putnam-archive/2023s.pdf
   officialUrl: https://maa.org/wp-content/uploads/2025/02/2023-Putnam-Problems.pdf

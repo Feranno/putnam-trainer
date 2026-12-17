@@ -8,9 +8,9 @@ app themed as the Konoha Field Manual, where four scenes are unlocked by milesto
 Two inputs, everything else derived:
 
 - **Content** (`content/`, YAML, versioned): `roadmap.yaml` (nine AoPS levels, 46 track-by-level nodes, eight absent, a 12-problem
-  `placement` set and the eight `weeks`), `techniques.yaml` (36 technique cards with `prerequisites`, a `teach` link, an `example` link
+  `placement` set and the eight `weeks`), `techniques.yaml` (42 technique cards with `prerequisites`, a `teach` link, an `example` link
   and a four-rung `ladder`), `exams.yaml` (eleven exam papers) and `problems/<source>.yaml` (one file per source: `amc8`, `amc10`, `amc12`, `aime`,
-  `putnam`, and the handouts `lerma`, `loh26`, `zhao` and `chen`). A problem is a label, a link to its page, an answer key or a proof kind, three
+  `putnam`, and the handouts `lerma`, `loh26`, `loh12`, `axler`, `zhao` and `chen`). A problem is a label, a link to its page, an answer key or a proof kind, three
   original hints and a rating; it carries no statement.
   Validated with zod on load, including unknown or cyclic prerequisites and unknown placement problems.
 - **Attempt log** (`attempts.jsonl`, one JSON event per line, append-only, never in this repo).

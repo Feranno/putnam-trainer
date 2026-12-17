@@ -1,0 +1,82 @@
+# Exercises from Sheldon Axler's Linear Algebra Done Right, 4th edition (free PDF): label, link and hints only; the statements live in the linked PDF.
+# rating is the prior placed from the AoPS difficulty I gave the exercise. Hints are original.
+source: axler
+problems:
+- id: axler-8d-07
+  source: axler
+  label: Axler, Linear Algebra Done Right (4th ed.), exercise 8D.7, p. 330
+  where: https://linear.axler.net/LADR4e.pdf#page=344
+  kind: proof
+  tracks: [linear-algebra]
+  level: 5
+  rating: 1525
+  techniques: [eigenvalues-and-trace]
+  hints:
+  - "The trace of a matrix is the sum of its diagonal entries, and it also equals the sum of the eigenvalues counted with multiplicity."
+  - "Add the diagonal entries 51, -40 and 1 to get the trace 12."
+  - "Subtract the two known eigenvalues from the trace: 12 - (-48) - 24 = 36."
+- id: axler-8d-01
+  source: axler
+  label: Axler, Linear Algebra Done Right (4th ed.), exercise 8D.1, p. 330
+  where: https://linear.axler.net/LADR4e.pdf#page=344
+  kind: proof
+  tracks: [linear-algebra]
+  level: 5
+  rating: 1575
+  techniques: [eigenvalues-and-trace]
+  hints:
+  - "The operator T sends v to the multiple <v, u> of w, so its range lies in the line spanned by w."
+  - "Take an orthonormal basis e_1, ..., e_n; the trace is the sum of the diagonal entries <T e_j, e_j>, and T e_j = <e_j, u> w."
+  - "So <T e_j, e_j> = <w, e_j><e_j, u>, and summing over an orthonormal basis gives <w, u> by Parseval; the formula is tr T = <w, u>."
+- id: axler-8b-15
+  source: axler
+  label: Axler, Linear Algebra Done Right (4th ed.), exercise 8B.15, p. 317
+  where: https://linear.axler.net/LADR4e.pdf#page=331
+  kind: proof
+  tracks: [linear-algebra]
+  level: 5
+  rating: 1525
+  techniques: [cayley-hamilton-matrix-powers]
+  hints:
+  - "T shifts the coordinates one place to the right and drops the last, so applying T four times sends every vector to 0."
+  - "T e_1 = e_2, T e_2 = e_3 and T e_3 = e_4, so T^3 e_1 = e_4 is not 0, and no polynomial of degree 3 annihilates T."
+  - "The minimal polynomial is therefore z^4. It has degree 4 = dim V, and the characteristic polynomial is a multiple of it of the same degree, so it is z^4 too."
+- id: axler-8d-02
+  source: axler
+  label: Axler, Linear Algebra Done Right (4th ed.), exercise 8D.2, p. 330
+  where: https://linear.axler.net/LADR4e.pdf#page=344
+  kind: proof
+  tracks: [linear-algebra]
+  level: 5
+  rating: 1550
+  techniques: [cayley-hamilton-matrix-powers]
+  hints:
+  - "P^2 = P means P is killed by x^2 - x, so its only eigenvalues are 0 and 1."
+  - "On the range of P the operator acts as the identity: if v = P w then P v = P^2 w = P w = v."
+  - "Choose a basis of the range followed by a basis of the null space; the matrix is diagonal with dim range ones and zeros elsewhere, so the trace is dim range P."
+- id: axler-8d-03
+  source: axler
+  label: Axler, Linear Algebra Done Right (4th ed.), exercise 8D.3, p. 330
+  where: https://linear.axler.net/LADR4e.pdf#page=344
+  kind: proof
+  tracks: [linear-algebra]
+  level: 5
+  rating: 1600
+  techniques: [cayley-hamilton-matrix-powers]
+  hints:
+  - "The relation T^5 = T says T is killed by x^5 - x = x(x - 1)(x + 1)(x^2 + 1), so every eigenvalue is 0, 1, -1, i or -i."
+  - "Over the complex numbers the trace is the sum of the eigenvalues counted with multiplicity."
+  - "With integer multiplicities m_1, m_-1, m_i and m_-i, the sum is (m_1 - m_-1) + (m_i - m_-i) i, so the real and imaginary parts are integers."
+- id: axler-8b-19
+  source: axler
+  label: Axler, Linear Algebra Done Right (4th ed.), exercise 8B.19, p. 317
+  where: https://linear.axler.net/LADR4e.pdf#page=331
+  kind: proof
+  tracks: [linear-algebra]
+  level: 5
+  rating: 1675
+  techniques: [cayley-hamilton-matrix-powers]
+  hints:
+  - "The characteristic polynomial is the product of (z - lambda_j) over the eigenvalues counted with multiplicity, so its constant term is plus or minus the product of the eigenvalues."
+  - "A unitary operator preserves norms: if T v = lambda v with v not 0, then ||v|| = ||T v|| = |lambda| ||v||, so |lambda| = 1."
+  - "The constant term is then a product of n numbers of absolute value 1, so it has absolute value 1."

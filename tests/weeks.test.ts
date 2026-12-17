@@ -246,7 +246,7 @@ describe("technique cards", () => {
   });
 
   it("each has a teaching link and a worked-example link, known prerequisites, and a ladder whose problems use the technique", () => {
-    expect(shipped.techniques).toHaveLength(37);
+    expect(shipped.techniques).toHaveLength(42);
     const ids = new Set(shipped.techniques.map((t) => t.id));
     for (const t of shipped.techniques) {
       for (const link of [t.teach, t.example]) {

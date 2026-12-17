@@ -50,7 +50,7 @@ problems:
   tracks: [linear-algebra]
   level: 5
   rating: 1675
-  techniques: []
+  techniques: [eigenvalues-and-trace]
   hints:
   - A positive definite matrix B has a positive definite square root C with B = C^2.
   - Conjugate AB by C so that it becomes something familiar.
@@ -157,7 +157,7 @@ problems:
   tracks: [linear-algebra]
   level: 6
   rating: 1750
-  techniques: []
+  techniques: [eigenvalues-and-trace]
   hints:
   - Write the system as x' = A x with a matrix of positive entries and consider left eigenvectors.
   - Perron-Frobenius gives an eigenvalue r > 0 with a positive left eigenvector v.
@@ -198,7 +198,7 @@ problems:
   tracks: [linear-algebra]
   level: 6
   rating: 1750
-  techniques: []
+  techniques: [eigenvalues-and-trace]
   hints:
   - Compute the eigenvalues of A_1 and A_2 and look for a pattern.
   - Conjugating [[A, I],[I, A]] by [[I, I],[I, -I]] makes it block diagonal.
@@ -305,7 +305,7 @@ problems:
   tracks: [analysis]
   level: 6
   rating: 1750
-  techniques: [mean-value-theorem]
+  techniques: [mean-value-theorem, taylor-series-remainders]
   hints:
   - Fix x and a step h>0. Expand f(x+h) and f(x-h) about x to second order, using the Lagrange form of the remainder so
     that only the bound on f'' is needed.
@@ -403,7 +403,7 @@ problems:
   tracks: [analysis]
   level: 6
   rating: 1720
-  techniques: []
+  techniques: [taylor-series-remainders]
   hints:
   - Expand x^{-x} = exp(-x ln x) as a power series in (-x ln x) and integrate term by term over [0,1]; all terms are nonnegative,
     so swapping sum and integral is justified.
@@ -464,7 +464,7 @@ problems:
   tracks: [analysis]
   level: 6
   rating: 1690
-  techniques: []
+  techniques: [taylor-series-remainders]
   hints:
   - Rewrite x/(e^x - 1) = x e^{-x}/(1 - e^{-x}) and expand the geometric series in e^{-x} for x > 0.
   - 'Integrate term by term: each term is x e^{-nx}. All terms are nonnegative, so the interchange of sum and integral is
@@ -478,7 +478,7 @@ problems:
   tracks: [analysis]
   level: 6
   rating: 1690
-  techniques: []
+  techniques: [taylor-series-remainders]
   hints:
   - Near x = 0, log(1-x)/x is bounded, and near x = 1 the log singularity is integrable, so the improper integral exists.
   - Expand log(1-x) = -(x + x^2/2 + x^3/3 + ...) and divide by x. Every term has the same sign, so you may integrate term
@@ -523,19 +523,6 @@ problems:
   - "Group the word into copies of uv: w = (uv) u (uv)(uv)."
   - "Write a = uv; then the pair (u, v) is determined by the pair (u, a), so count pairs (u, a) instead."
   - "The equation becomes w = a u a^2, which solves uniquely for u = a^{-1} w a^{-2} once a is chosen, so the count is |G|."
-- id: zhao-a34-alg-13
-  source: zhao
-  label: Zhao MIT 18.A34, Problems on Abstract Algebra, problem 13, p. 2
-  where: https://yufeizhao.com/a34/algebra.pdf
-  kind: proof
-  tracks: [linear-algebra, algebra]
-  level: 5
-  rating: 1600
-  techniques: [groups-orders-cosets]
-  hints:
-  - "Fix a in S; its powers are finitely many, so a^m = a^n for some m < n. Put k = n - m."
-  - "Cancel on the left to get a * a^k = a, so a^k acts as a right identity on a; then for any b compute a(a^k b) = ab and cancel again."
-  - "This shows a^k is a two-sided identity for S (the same argument works from the right), and then a^(k-1) is an inverse of a, so S is a group."
 - id: zhao-a34-alg-33a
   source: zhao
   label: Zhao MIT 18.A34, Problems on Abstract Algebra, problem 33(a), p. 4
@@ -601,3 +588,107 @@ problems:
   - "Let G act on itself by left multiplication, which maps G into the permutations of its own |G| elements, and look at the sign of the permutation an element induces."
   - "An element t of order 2 exists (pair each element with its inverse); it swaps elements in pairs with no fixed point, so it induces (4n+2)/2 = 2n+1 swaps, an odd number."
   - "So the sign is a homomorphism from G onto {+1, -1}; its kernel has index 2, so it is a normal subgroup of order 2n+1 that is neither trivial nor all of G."
+- id: zhao-a34-linalg-19
+  source: zhao
+  label: Zhao MIT 18.A34, Problems on Linear Algebra, problem 19, p. 2
+  where: https://yufeizhao.com/a34/linalg.pdf
+  kind: proof
+  tracks: [linear-algebra, algebra]
+  level: 5
+  rating: 1575
+  techniques: [finite-fields-mod-p]
+  hints:
+  - "Number the rooms and record a set of flipped switches as a vector in F_2^n; lamp b changes exactly when an odd number of flipped switches are wired to it."
+  - "The wiring is symmetric and every switch is wired to its own lamp, so the change vector is W s for a symmetric matrix W over F_2 with ones on its diagonal."
+  - "You need the all-ones vector in the column space of W. If it is not, some x with W x = 0 has x . 1 = 1; but over F_2 the off-diagonal terms of x^T W x cancel in pairs, leaving x^T W x = sum of the x_i, a contradiction."
+- id: zhao-a34-cong-07
+  source: zhao
+  label: Zhao MIT 18.A34, Problems on Congruences and Divisibility, problem 7, p. 1
+  where: https://yufeizhao.com/a34/cong.pdf
+  kind: proof
+  tracks: [linear-algebra, number-theory]
+  level: 5
+  rating: 1625
+  techniques: [finite-fields-mod-p]
+  hints:
+  - "Write F(a) as S'(a), where S(x) = 1 + x + ... + x^(p-1), and differentiate the identity (x - 1) S(x) = x^p - 1 to get (x - 1) S'(x) + S(x) = p x^(p-1)."
+  - "Reduce modulo p with Fermat's little theorem: for a not congruent to 1, S(a) = (a^p - 1)/(a - 1) is congruent to 1, so F(a) is congruent to 1/(1 - a). For a = 1, F(1) = p(p-1)/2 is congruent to 0."
+  - "The map a -> 1/(1 - a) takes distinct nonzero values at distinct a other than 1, and F(1) is congruent to 0, which none of those values equal, so the values are all distinct modulo p."
+- id: zhao-a34-alg-10
+  source: zhao
+  label: Zhao MIT 18.A34, Problems on Abstract Algebra, problem 10, p. 2
+  where: https://yufeizhao.com/a34/algebra.pdf
+  kind: proof
+  tracks: [linear-algebra, algebra]
+  level: 5
+  rating: 1650
+  techniques: [finite-fields-mod-p]
+  hints:
+  - "Because the field has an odd number m of elements, 2 is invertible: x^2 + bx + c + k is irreducible exactly when its discriminant b^2 - 4(c + k) is not a square in the field."
+  - "As k runs over the field, the discriminant b^2 - 4c - 4k runs over every element of the field exactly once."
+  - "Squaring is two-to-one on the nonzero elements, so exactly (m - 1)/2 nonzero elements are non-squares, while 0 is a square. That is the count of k."
+- id: zhao-a34-linalg-22
+  source: zhao
+  label: Zhao MIT 18.A34, Problems on Linear Algebra, problem 22, p. 3
+  where: https://yufeizhao.com/a34/linalg.pdf
+  kind: proof
+  tracks: [linear-algebra, number-theory]
+  level: 6
+  rating: 1700
+  techniques: [finite-fields-mod-p]
+  hints:
+  - "Entry (i, j) is the coefficient of t^i in (1 - t)^(-(j+1)), so column j of A is the power series (1 - t)^(-(j+1)) cut off below t^p."
+  - "Modulo p and t^p, (1 - t)^p = 1, so that series equals the polynomial (1 - t)^(p-1-j). Hence A is the matrix, on polynomials of degree below p over F_p, of the reversal f(t) -> t^(p-1) f(1/t) followed by the substitution f(t) -> f(1 - t)."
+  - "Both maps are involutions, and the substitutions t -> 1/t and t -> 1 - t generate the group of six Moebius maps in which their product has order 3. Check that the relation survives the degree p-1 homogenisation to conclude A^3 = I."
+- id: zhao-a34-linalg-21
+  source: zhao
+  label: Zhao MIT 18.A34, Problems on Linear Algebra, problem 21, p. 3
+  where: https://yufeizhao.com/a34/linalg.pdf
+  kind: proof
+  tracks: [linear-algebra, algebra]
+  level: 6
+  rating: 1725
+  techniques: [finite-fields-mod-p]
+  hints:
+  - "A perfect matching is a permutation s with every edge (i, s(i)) present, so the number of perfect matchings is the permanent of the 0-1 biadjacency matrix."
+  - "Modulo 2 the permanent equals the determinant, because -1 and 1 agree; so the count is odd exactly when the biadjacency matrix is invertible over F_2."
+  - "Count invertible n by n matrices over F_2 row by row: row i must avoid the span of the previous i - 1 rows, which has 2^(i-1) vectors."
+- id: zhao-a34-alg-38
+  source: zhao
+  label: Zhao MIT 18.A34, Problems on Abstract Algebra, problem 38, p. 5
+  where: https://yufeizhao.com/a34/algebra.pdf
+  kind: proof
+  tracks: [linear-algebra, algebra]
+  level: 6
+  rating: 1775
+  techniques: [finite-fields-mod-p]
+  hints:
+  - "Sort the rank-r matrices by their column space W, an r-dimensional subspace of F_q^n."
+  - "The number of r-dimensional subspaces is the number of ordered independent r-tuples, the product over i below r of (q^n - q^i), divided by the number of ordered bases of an r-dimensional space, the product over i below r of (q^r - q^i)."
+  - "A matrix whose column space is exactly W is an onto linear map from F_q^n to W, that is an r by n matrix of full row rank; count those row by row, which gives the product over i below r of (q^n - q^i). Multiply the two counts."
+- id: zhao-a34-analysis-02
+  source: zhao
+  label: Zhao MIT 18.A34, Analysis Problems, problem 2, p. 1
+  where: https://yufeizhao.com/a34/analysis.pdf
+  kind: proof
+  tracks: [analysis]
+  level: 5
+  rating: 1550
+  techniques: [taylor-series-remainders]
+  hints:
+  - "Write x^(1/x) = exp((ln x)/x) and note that u = (ln x)/x tends to 0 as x grows."
+  - "Use the Taylor bound 0 <= e^u - 1 - u <= u^2 for 0 <= u <= 1, which comes from the Lagrange remainder of e^u."
+  - "Then x^(1/x) - 1 equals u plus an error of size at most u^2, which is negligible beside u, so f(x) = (ln x)/x."
+- id: zhao-a34-analysis-04
+  source: zhao
+  label: Zhao MIT 18.A34, Analysis Problems, problem 4, p. 1
+  where: https://yufeizhao.com/a34/analysis.pdf
+  kind: proof
+  tracks: [analysis]
+  level: 5
+  rating: 1650
+  techniques: [taylor-series-remainders]
+  hints:
+  - "Show the root a_n lies in (0, 1) and tends to 1, and write a_n = 1 - e_n with e_n tending to 0."
+  - "The equation becomes (1 - e_n)^n = e_n, so n ln(1 - e_n) = ln e_n. Use ln(1 - e) = -e + O(e^2) to get n e_n (1 + O(e_n)) = -ln e_n."
+  - "Test e = n^(-2) and e = n^(-1/2) in the equation to see that e_n lies between them, so -ln e_n is of order ln n; refine to -ln e_n ~ ln n and conclude e_n ~ (ln n)/n."
