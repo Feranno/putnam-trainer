@@ -176,13 +176,13 @@ function unlockItem(state: State, plan: TodayPlan, t: Track, level: number, bloc
   });
 }
 
-/** Why a locked node is shut, in a few words; the solves rule applies only when the node to the left is what blocks it. */
 /** " and the Genin exam" while the rank the level needs is not earned, else nothing. */
 function rankNeed(state: State, level: number): string {
   const hat = hatForLevel(level);
   return hat !== undefined && !state.ranks.some((r) => r.hat === hat) ? ` and the ${HAT_NAME[hat]} exam` : "";
 }
 
+/** Why a locked node is shut, in a few words; the solves rule applies only when the node to the left is what blocks it. */
 function blockText(state: State, blockedBy: string | undefined, level: number): string {
   const rank = rankNeed(state, level);
   if (blockedBy === "proof-gate") return "waits for the proof gate";
