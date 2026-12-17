@@ -1,0 +1,409 @@
+# Problems from Po-Shen Loh's CMU 2026 Putnam seminar handouts: label, link and hints only; the statements live in the linked PDF.
+# rating is the prior placed from the AoPS difficulty I gave the problem inside its handout's range (easy sets of a handout low, hard sets high).
+# Solutions are linked where the handout has them. Hints are original.
+source: loh26
+problems:
+- id: loh26-calculus-01
+  source: loh26
+  label: Loh CMU Putnam Seminar 2026, 4. Calculus, problem 1, p. 1
+  where: https://www.math.cmu.edu/~ploh/docs/math/2026-295/04-calculus.pdf
+  kind: proof
+  tracks: [analysis]
+  level: 5
+  rating: 1600
+  techniques: []
+  hints:
+  - Treat f as the square of a single function g defined by an integral with a variable upper limit.
+  - Differentiate the square with the chain rule, and differentiate g with the fundamental theorem of calculus.
+  - You get f'(x) = 2 g(x) g'(x) where g'(x) is just the integrand evaluated at x; leave g(x) as the integral.
+- id: loh26-calculus-03
+  source: loh26
+  label: Loh CMU Putnam Seminar 2026, 4. Calculus, problem 3, p. 1
+  where: https://www.math.cmu.edu/~ploh/docs/math/2026-295/04-calculus.pdf
+  kind: proof
+  tracks: [analysis]
+  level: 5
+  rating: 1600
+  techniques: []
+  hints:
+  - Let F be the antiderivative of f with F(0) = 0, so the equation links F and F'.
+  - The relation becomes a first-order differential equation for F; separate the variables.
+  - Solve for F on x > 0, differentiate to recover f, and check the family you found really satisfies the original equation,
+    including at 0.
+- id: loh26-convergence-05
+  source: loh26
+  label: Loh CMU Putnam Seminar 2026, 7. Convergence, problem 5, p. 1
+  where: https://www.math.cmu.edu/~ploh/docs/math/2026-295/07-convergence.pdf
+  kind: proof
+  tracks: [analysis]
+  level: 5
+  rating: 1675
+  techniques: [monotone-bounded-sequences]
+  hints:
+  - The recurrence inequality involves two previous terms; look for a combination of two consecutive terms that must decrease.
+  - 'Try the quantity a_n + 2 a_{n+1}: show it is strictly decreasing and positive, hence convergent.'
+  - Knowing that a_n + 2 a_{n+1} converges, treat it as a linear recurrence for a_n with a contracting factor to conclude
+    a_n converges.
+- id: loh26-convergence-06
+  source: loh26
+  label: Loh CMU Putnam Seminar 2026, 7. Convergence, problem 6, p. 1
+  where: https://www.math.cmu.edu/~ploh/docs/math/2026-295/07-convergence.pdf
+  kind: proof
+  tracks: [analysis]
+  level: 5
+  rating: 1675
+  techniques: [monotone-bounded-sequences]
+  hints:
+  - Call an index n a peak if a_n is at least as large as every later term.
+  - 'Split into two cases: there are infinitely many peaks, or only finitely many.'
+  - Infinitely many peaks give a non-increasing subsequence; if there are none past some index, build an increasing subsequence
+    by repeatedly choosing a strictly larger later term.
+- id: loh26-convergence-01
+  source: loh26
+  label: Loh CMU Putnam Seminar 2026, 7. Convergence, problem 1, p. 1
+  where: https://www.math.cmu.edu/~ploh/docs/math/2026-295/07-convergence.pdf
+  kind: proof
+  tracks: [analysis]
+  level: 5
+  rating: 1600
+  techniques: []
+  hints:
+  - The first two series are scalar multiples of the harmonic series; decide those, then look at the logarithmic ones.
+  - Use the integral test or Cauchy condensation on the terms involving log n.
+  - Each series inserts one more iterated logarithm; the antiderivative of the term is the next iterated logarithm, which
+    is unbounded, so each series behaves the same way.
+- id: loh26-calculus-04
+  source: loh26
+  label: Loh CMU Putnam Seminar 2026, 4. Calculus, problem 4, p. 1
+  where: https://www.math.cmu.edu/~ploh/docs/math/2026-295/04-calculus.pdf
+  kind: proof
+  tracks: [analysis]
+  level: 6
+  rating: 1750
+  techniques: [interpolation, mean-value-theorem]
+  hints:
+  - Introduce F(x) = integral of f from 0 to x; then F vanishes at 0 and at 1, and F'' = f'.
+  - A function vanishing at both ends with bounded second derivative is controlled by interpolation error; compare F with
+    a quadratic having the same end values.
+  - Apply Rolle's theorem twice to g(x) = F(x) - K x(1-x) with K chosen so that g(alpha) = 0; this bounds |F(alpha)| by
+    max|f'| times alpha(1-alpha)/2, then maximize over alpha.
+- id: loh26-calculus-07
+  source: loh26
+  label: Loh CMU Putnam Seminar 2026, 4. Calculus, problem 7, p. 1
+  where: https://www.math.cmu.edu/~ploh/docs/math/2026-295/04-calculus.pdf
+  kind: proof
+  tracks: [analysis]
+  level: 6
+  rating: 1750
+  techniques: []
+  hints:
+  - Let P_n be the product of all binomial coefficients in row n and compare P_n with P_{n-1}.
+  - The ratio P_n / P_{n-1} simplifies to n^n / n!.
+  - Take logs, sum, and use Stirling's estimate for m ln m - ln m!; then the n(n+1)-th root of P_n gives the limit.
+- id: loh26-calculus-08
+  source: loh26
+  label: Loh CMU Putnam Seminar 2026, 4. Calculus, problem 8, p. 2
+  where: https://www.math.cmu.edu/~ploh/docs/math/2026-295/04-calculus.pdf
+  kind: proof
+  tracks: [analysis]
+  level: 5
+  rating: 1675
+  techniques: []
+  hints:
+  - Choose a function on [-pi, pi] whose Fourier coefficients are easy to compute, such as x^2 or x.
+  - Compute its Fourier coefficients and use either Parseval's identity or evaluation at a convenient point.
+  - With f(x) = x^2, evaluating the series at x = pi (or applying Parseval to f(x) = x) gives a series in 1/n^2; watch the
+    constant term.
+- id: loh26-calculus-11
+  source: loh26
+  label: Loh CMU Putnam Seminar 2026, 4. Calculus, problem 11, p. 2
+  where: https://www.math.cmu.edu/~ploh/docs/math/2026-295/04-calculus.pdf
+  kind: proof
+  tracks: [analysis]
+  level: 6
+  rating: 1750
+  techniques: []
+  hints:
+  - This is a Dirichlet-type integral over a simplex.
+  - Integrate out one variable at a time; each inner integral is a scaled Beta integral.
+  - 'After all reductions the answer is a ratio of factorials: product of factorials of the exponents over a factorial of
+    their total plus the dimension.'
+- id: loh26-convergence-02
+  source: loh26
+  label: Loh CMU Putnam Seminar 2026, 7. Convergence, problem 2, p. 1
+  where: https://www.math.cmu.edu/~ploh/docs/math/2026-295/07-convergence.pdf
+  kind: proof
+  tracks: [analysis]
+  level: 6
+  rating: 1750
+  techniques: [monotone-bounded-sequences]
+  hints:
+  - Define the tower as the limit of t_1 = x, t_{n+1} = x^{t_n} and ask when it converges.
+  - A limit y must satisfy x^y = y, i.e. x = y^{1/y}; study the maximum of y^{1/y}.
+  - For x = 4^{1/4} both 2 and 4 are fixed points; show the iteration stays below 2 (monotone and bounded), so the tower
+    is 2, never 4.
+- id: loh26-convergence-03
+  source: loh26
+  label: Loh CMU Putnam Seminar 2026, 7. Convergence, problem 3, p. 1
+  where: https://www.math.cmu.edu/~ploh/docs/math/2026-295/07-convergence.pdf
+  kind: proof
+  tracks: [analysis]
+  level: 5
+  rating: 1675
+  techniques: [monotone-bounded-sequences]
+  hints:
+  - Find the fixed points of a -> sqrt(a - 2/9).
+  - Compare sqrt(a - 2/9) with a for values of a between the two fixed points to determine monotonicity.
+  - Show the sequence stays in the interval between the fixed points, is monotone there, and identify which fixed point
+    it approaches from the starting value 0.34.
+- id: loh26-convergence-07
+  source: loh26
+  label: Loh CMU Putnam Seminar 2026, 7. Convergence, problem 7, p. 1
+  where: https://www.math.cmu.edu/~ploh/docs/math/2026-295/07-convergence.pdf
+  kind: proof
+  tracks: [analysis]
+  level: 6
+  rating: 1750
+  techniques: []
+  hints:
+  - For the first series, bound each term from below using only the first summand.
+  - That comparison with the harmonic series settles the first question; the second series is the subtle one.
+  - For the geometric-mean series use weighted AM-GM with weights c_i proportional to i, so that the product of the weights
+    grows like (k+1)^k / k!, and compare with a convergent series.
+- id: loh26-linear-01
+  source: loh26
+  label: Loh CMU Putnam Seminar 2026, 9. Linear Algebra, problem 1, p. 1
+  where: https://www.math.cmu.edu/~ploh/docs/math/2026-295/09-linear.pdf
+  kind: proof
+  tracks: [linear-algebra]
+  level: 5
+  rating: 1600
+  techniques: [rank-and-determinant]
+  hints:
+  - Factor I + A^2 over the complex numbers.
+  - Use that the determinant is multiplicative and that A has real entries.
+  - I + A^2 = (I + iA)(I - iA); show det(I - iA) is the complex conjugate of det(I + iA), so the product is |det(I+iA)|^2.
+- id: loh26-linear-02
+  source: loh26
+  label: Loh CMU Putnam Seminar 2026, 9. Linear Algebra, problem 2, p. 1
+  where: https://www.math.cmu.edu/~ploh/docs/math/2026-295/09-linear.pdf
+  kind: proof
+  tracks: [linear-algebra]
+  level: 5
+  rating: 1600
+  techniques: [rank-and-determinant]
+  hints:
+  - Consider the block matrix and look for a factorization into simpler block matrices.
+  - You can factor it so that one factor has an identity block and the other has A in a corner.
+  - Write it as [[I, B],[0, D]] times [[A, 0],[0, I]] and compute the determinant of each factor.
+- id: loh26-linear-06
+  source: loh26
+  label: Loh CMU Putnam Seminar 2026, 9. Linear Algebra, problem 6, p. 2
+  where: https://www.math.cmu.edu/~ploh/docs/math/2026-295/09-linear.pdf
+  kind: proof
+  tracks: [linear-algebra]
+  level: 5
+  rating: 1600
+  techniques: []
+  hints:
+  - Suppose (I - A)v = 0 for some nonzero v, and look at the coordinate of v with the largest absolute value.
+  - 'Write out the equation for that coordinate: v_i is a combination of the entries v_j with weights a_ij.'
+  - Take absolute values and bound the sum by (row sum) times max|v_j|, which is strictly smaller than max|v|.
+- id: loh26-linear-03
+  source: loh26
+  label: Loh CMU Putnam Seminar 2026, 9. Linear Algebra, problem 3, p. 1
+  where: https://www.math.cmu.edu/~ploh/docs/math/2026-295/09-linear.pdf
+  kind: proof
+  tracks: [linear-algebra]
+  level: 5
+  rating: 1675
+  techniques: [rank-and-determinant]
+  hints:
+  - First treat the case where A is invertible.
+  - 'Use block elimination: det of the block matrix equals det A times det of the Schur complement D - C A^{-1} B.'
+  - Since AC = CA you may pull A inside the second determinant; the general case follows by replacing A with A + eps I and
+    letting eps go to 0.
+- id: loh26-linear-04
+  source: loh26
+  label: Loh CMU Putnam Seminar 2026, 9. Linear Algebra, problem 4, p. 1
+  where: https://www.math.cmu.edu/~ploh/docs/math/2026-295/09-linear.pdf
+  kind: proof
+  tracks: [linear-algebra]
+  level: 5
+  rating: 1675
+  techniques: [rank-and-determinant]
+  hints:
+  - Form the 2n by 2n block matrix with identity blocks on the diagonal and X and Y off the diagonal.
+  - 'Compute its determinant twice: eliminate the lower-left block, then eliminate the upper-right block.'
+  - The two Schur complements are I - YX and I - XY, while the pivot blocks are identity matrices, so the two determinants
+    must agree.
+- id: loh26-linear-07
+  source: loh26
+  label: Loh CMU Putnam Seminar 2026, 9. Linear Algebra, problem 7, p. 2
+  where: https://www.math.cmu.edu/~ploh/docs/math/2026-295/09-linear.pdf
+  kind: proof
+  tracks: [linear-algebra]
+  level: 5
+  rating: 1675
+  techniques: [rank-and-determinant]
+  hints:
+  - Ask what the equation ABA = A says in a basis where A is as simple as possible.
+  - Use the rank normal form A = P diag(I_r, 0) Q with P and Q invertible.
+  - Define B from the same factorization, using Q^{-1} and P^{-1} around the same diag(I_r, 0), and check ABA = A.
+- id: loh26-linear-05
+  source: loh26
+  label: Loh CMU Putnam Seminar 2026, 9. Linear Algebra, problem 5, p. 2
+  where: https://www.math.cmu.edu/~ploh/docs/math/2026-295/09-linear.pdf
+  kind: proof
+  tracks: [linear-algebra]
+  level: 5
+  rating: 1675
+  techniques: [rank-and-determinant]
+  hints:
+  - Show that every number has the same parity as the total sum.
+  - If all numbers are integers, subtract one of them from all and divide by 2; the property is preserved, so descend.
+  - Extend to rationals by clearing denominators, and to reals by viewing the conditions as a linear system with integer
+    coefficients, whose solution space has a rational basis.
+- id: loh26-linear-08
+  source: loh26
+  label: Loh CMU Putnam Seminar 2026, 9. Linear Algebra, problem 8, p. 2
+  where: https://www.math.cmu.edu/~ploh/docs/math/2026-295/09-linear.pdf
+  kind: answer
+  answer: '1'
+  tracks: [linear-algebra]
+  level: 6
+  rating: 1750
+  techniques: [rank-and-determinant]
+  hints:
+  - Try small values of n and k and compute the determinant directly.
+  - Use Pascal's rule C(m+1,j) - C(m,j) = C(m,j-1) to replace each row by its difference with the row above.
+  - Repeat the row reductions until the matrix is triangular with ones on the diagonal.
+- id: loh26-linear-09
+  source: loh26
+  label: Loh CMU Putnam Seminar 2026, 9. Linear Algebra, problem 9, p. 2
+  where: https://www.math.cmu.edu/~ploh/docs/math/2026-295/09-linear.pdf
+  kind: proof
+  tracks: [linear-algebra]
+  level: 6
+  rating: 1750
+  techniques: [rank-and-determinant]
+  hints:
+  - The quotient by 1!2!...(n-1)! suggests dividing a Vandermonde determinant by a product of factorials.
+  - Replace the monomials x^j in the Vandermonde matrix by the binomial polynomials C(x, j), which have leading coefficient
+    1/j!.
+  - Column operations show the Vandermonde determinant equals (product of j!) times det[C(x_i, j)], and the latter is an
+    integer determinant.
+- id: loh26-inequalities-06
+  source: loh26
+  label: Loh CMU Putnam Seminar 2026, 6. Inequalities, problem 6, p. 2
+  where: https://www.math.cmu.edu/~ploh/docs/math/2026-295/06-inequalities.pdf
+  kind: proof
+  tracks: [analysis]
+  level: 5
+  rating: 1600
+  techniques: [mean-value-theorem]
+  hints:
+  - Assume |f|<=A and |f''|<=B everywhere. Look at the difference quotient f(x+1)-f(x) and ask what it says about f' on
+    the interval [x, x+1].
+  - 'By the mean value theorem f(x+1)-f(x)=f''(c) for some c in (x,x+1), so |f''(c)|<=2A: f'' is small at some point of
+    every unit interval.'
+  - 'Now apply the mean value theorem to f'' itself: |f''(x)-f''(c)| <= B|x-c| <= B, so |f''(x)| <= 2A+B for every x.'
+- id: loh26-combinatorics-01
+  source: loh26
+  label: Loh CMU Putnam Seminar 2026, 10. Combinatorics, problem 1, p. 1
+  where: https://www.math.cmu.edu/~ploh/docs/math/2026-295/10-combinatorics.pdf
+  kind: proof
+  tracks: [combinatorics]
+  level: 4
+  rating: 1525
+  techniques: [graph-encoding]
+  ladderOnly: true
+  hints:
+  - 'Model the party as a graph: people are vertices, acquaintances are edges, every degree at most 7. You want two parts
+    in which every vertex has at most 3 neighbours on its own side.'
+  - Among all the finitely many ways to split the vertices into two rooms, choose one that maximises the number of edges
+    going between the rooms.
+  - If someone had 4 or more acquaintances in their own room, they would have at most 3 in the other; moving them would
+    strictly raise the crossing edges, contradicting the choice.
+- id: loh26-combinatorics-05
+  source: loh26
+  label: Loh CMU Putnam Seminar 2026, 10. Combinatorics, problem 5, p. 1
+  where: https://www.math.cmu.edu/~ploh/docs/math/2026-295/10-combinatorics.pdf
+  kind: proof
+  tracks: [combinatorics]
+  level: 5
+  rating: 1675
+  techniques: [graph-encoding]
+  ladderOnly: true
+  hints:
+  - Model imons as vertices and entanglements as edges. Operation (i) deletes a vertex of odd degree; operation (ii) makes
+    two copies of the graph and joins each vertex to its copy.
+  - 'Study what doubling does to degrees: every vertex gains exactly one neighbour, so every parity flips, and even-degree
+    imons become deletable.'
+  - Use strong induction on the number of imons, watching how the parities of the remaining degrees change after each deletion,
+    to clear all the entanglements.
+- id: loh26-combinatorics-10
+  source: loh26
+  label: Loh CMU Putnam Seminar 2026, 10. Combinatorics, problem 10, p. 2
+  where: https://www.math.cmu.edu/~ploh/docs/math/2026-295/10-combinatorics.pdf
+  kind: proof
+  tracks: [combinatorics]
+  level: 5
+  rating: 1600
+  techniques: [graph-encoding]
+  ladderOnly: true
+  hints:
+  - Give each vertex a 0/1 variable saying which part it is in, and write 'my number of neighbours in my own part is even'
+    as one equation mod 2 per vertex.
+  - With A the adjacency matrix and D the diagonal of degrees mod 2, the system is (A+D)x=d over F2, with d the degree vector.
+    Since A+D is symmetric, it is solvable iff d is orthogonal to its kernel.
+  - 'Take y in the kernel and expand y^T(A+D)y: the A part vanishes mod 2 (symmetric, zero diagonal) and the D part equals
+    d.y, which forces d.y=0.'
+- id: loh26-calculus-06
+  source: loh26
+  label: Loh CMU Putnam Seminar 2026, 4. Calculus, problem 6, p. 1
+  where: https://www.math.cmu.edu/~ploh/docs/math/2026-295/04-calculus.pdf
+  kind: proof
+  tracks: [analysis]
+  level: 6
+  rating: 1720
+  techniques: []
+  hints:
+  - Split the plane into S itself, where d = 0, and the outside. Outside, the points at distance at most t from S form a
+    region whose area you can write as p t + c t^2.
+  - The extra area comes from side strips of width t (area p t in total) and circular sectors at the vertices; the sectors'
+    angles sum to 2 pi because the polygon is convex.
+  - So the outside area at distance <= t is p t + pi t^2. Integrate e^{-t} against its derivative p + 2 pi t over t > 0,
+    and add A for the inside.
+- id: loh26-calculus-12
+  source: loh26
+  label: Loh CMU Putnam Seminar 2026, 4. Calculus, problem 12, p. 2
+  where: https://www.math.cmu.edu/~ploh/docs/math/2026-295/04-calculus.pdf
+  kind: proof
+  tracks: [analysis]
+  level: 6
+  rating: 1750
+  techniques: []
+  hints:
+  - For the region under y = f(x) on [0,a], the centroid's y-coordinate is (integral of f^2)/(2 * integral of f); the average
+    value of f is (integral of f)/a.
+  - 'Equate them: a * (integral of f^2 over [0,a]) = 2 * (integral of f over [0,a])^2 for all a. Differentiate in a, then
+    differentiate once more to remove the integrals.'
+  - The result is a homogeneous first-order equation for f' in terms of f and x. Try f = c x^k and solve a quadratic for
+    k; keep the root that gives a continuous f on [0,infinity).
+- id: loh26-convergence-04
+  source: loh26
+  label: Loh CMU Putnam Seminar 2026, 7. Convergence, problem 4, p. 1
+  where: https://www.math.cmu.edu/~ploh/docs/math/2026-295/07-convergence.pdf
+  kind: proof
+  tracks: [analysis]
+  level: 6
+  rating: 1735
+  techniques: []
+  hints:
+  - Because a_k has the same sign as a_{k+8}, the sequence is periodic with period 8, and the signs in one period are fixed
+    by a_1,...,a_8.
+  - With exactly four plus signs in a period, the eight signs sum to zero. Group the series into blocks of eight consecutive
+    terms.
+  - The block starting at 8m is a sum of a_j/(8m+j) with the a_j summing to 0, hence is O(1/m^2). The blocks form a convergent
+    series, and partial sums between block ends differ from block ends by at most 8/(8m).

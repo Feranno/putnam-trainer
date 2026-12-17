@@ -21,6 +21,8 @@ const tech = (id: string, tracks: Track[], prerequisites: string[], apply: strin
   tracks,
   prerequisites,
   level: 1,
+  teach: { title: "AoPS Wiki", url: "https://artofproblemsolving.com/wiki/" },
+  example: { title: "Kedlaya, Putnam solutions", url: "https://kskedlaya.org/putnam-archive/" },
   ladder: { apply, choose, combine: [], hidden: [] },
   sources: [],
 });
@@ -81,12 +83,12 @@ describe("K1: prerequisites in content", () => {
     }
     return "";
   };
-  const t = (id: string, pre: string) => `  - id: ${id}\n    name: ${id}\n    trigger: "Notice the structure, then apply it."\n    tracks: [algebra]\n    level: 1\n    prerequisites: [${pre}]\n    ladder: {apply: [], choose: [], combine: [], hidden: []}\n`;
+  const t = (id: string, pre: string) => `  - id: ${id}\n    name: ${id}\n    trigger: "Notice the structure, then apply it."\n    tracks: [algebra]\n    level: 1\n    teach: {title: "AoPS Wiki", url: "https://artofproblemsolving.com/wiki/"}\n    example: {title: "Kedlaya, Putnam solutions", url: "https://kskedlaya.org/putnam-archive/"}\n    prerequisites: [${pre}]\n    ladder: {apply: [], choose: [], combine: [], hidden: []}\n`;
 
-  it("defaults prerequisites to none and accepts an example", () => {
+  it("defaults prerequisites to none and takes a technique with its two links", () => {
     const c = loadContent(bundledContentFiles());
     expect(c.techniques.every((x) => Array.isArray(x.prerequisites))).toBe(true);
-    const y = "techniques:\n" + t("a", "") + t("b", "a").replace("prerequisites:", "example: {problem: 'Find x', solution: 'x = 1'}\n    prerequisites:");
+    const y = "techniques:\n" + t("a", "") + t("b", "a");
     expect(errors(withTechniques(y))).not.toMatch(/techniques\.yaml/);
   });
   it("fails to load on an unknown prerequisite id", () => {

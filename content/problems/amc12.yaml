@@ -1,562 +1,3886 @@
-# AMC 12 problems: label, link, official answer-key letter and original hints only. The statements are MAA copyright and live at the linked page.
+# AMC 12 problems: label, link and official answer key only; the statements are MAA copyright and live at each problem's page.
+# where is Po-Shen Loh's page for the problem; solutionUrl is the AoPS Wiki page. rating is the prior: AoPS section range for the problem's number,
+# placed inside it by one linear map of Loh's rating (loh.rating, read on loh.read) that spans the section's 5th to 95th percentile. Hints are original.
+# Problems marked exam: true are the exam papers in exams.yaml and are never practice.
 source: amc12
 problems:
-  - id: amc12b-2013-17
-    source: amc12
-    label: AMC 12B 2013
-    where: https://artofproblemsolving.com/wiki/index.php/2013_AMC_12B_Problems#Problem_17
-    kind: answer
-    answer: D
-    tracks: [algebra]
-    level: 3
-    rating: 1250
-    techniques: [cauchy-schwarz-engel]
-    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2013_AMC_12B_Problems/Problem_17
-    hints:
-      - Treat c as fixed. What do the first two conditions tell you about the sum and the sum of squares of a and
-        b alone?
-      - For real numbers a and b, (a+b)^2 is at most 2(a^2+b^2), a Cauchy-Schwarz (or QM-AM) fact. Use it to turn
-        the conditions into a restriction on which values of c can occur.
-      - Substituting a+b=2-c and a^2+b^2=12-c^2 gives (2-c)^2 <= 2(12-c^2), i.e. 3c^2-4c-20 <= 0. The extreme values
-        of c are the roots of that quadratic, and equality is attainable there, so subtract the roots.
-  - id: amc12b-2014-16
-    source: amc12
-    label: AMC 12B 2014
-    where: https://artofproblemsolving.com/wiki/index.php/2014_AMC_12B_Problems#Problem_16
-    kind: answer
-    answer: E
-    tracks: [algebra]
-    level: 3
-    rating: 1235
-    techniques: [interpolation]
-    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2014_AMC_12B_Problems/Problem_16
-    hints:
-      - Write P(x)=Ax^3+Bx^2+Cx+D. When you add P(2) and P(-2), which terms cancel?
-      - The odd-degree terms cancel, so P(2)+P(-2)=8B+2D, and D=P(0). You only need to find B from the other two
-        given values.
-      - Adding P(1) and P(-1) cancels the odd terms too and gives 2B+2D, which you know in terms of k. Solve for
-        B, then substitute B and D into 8B+2D.
-  - id: amc12b-2014-20
-    source: amc12
-    label: AMC 12B 2014
-    where: https://artofproblemsolving.com/wiki/index.php/2014_AMC_12B_Problems#Problem_20
-    kind: answer
-    answer: B
-    tracks: [algebra]
-    level: 3
-    rating: 1300
-    techniques: []
-    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2014_AMC_12B_Problems/Problem_20
-    hints:
-      - Combine the two logarithms into one. First, what range of x makes both logarithms defined?
-      - The sum of logs is the log of the product, so the inequality becomes a bound on (x-40)(60-x) compared with
-        a power of 10, with 40 < x < 60.
-      - The product (x-40)(60-x) equals 100-(x-50)^2, so the required bound fails for exactly one value of x in
-        the domain. Count the integers strictly between 40 and 60 and remove that one.
-  - id: amc12b-2013-15
-    source: amc12
-    label: AMC 12B 2013
-    where: https://artofproblemsolving.com/wiki/index.php/2013_AMC_12B_Problems#Problem_15
-    kind: answer
-    answer: B
-    tracks: [number-theory]
-    level: 2
-    rating: 1215
-    techniques: [extremal-choice, p-adic-valuation]
-    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2013_AMC_12B_Problems/Problem_15
-    hints:
-      - Factor 2013 into primes. Which factorial is the smallest one that can contain the largest of those primes?
-      - To keep a1 as small as possible, a1 must be that largest prime. Then ask which primes that are not factors
-        of 2013 appear inside a1!, and what in the denominator has to cancel them.
-      - a1! contains a prime just below a1 that 2013 does not have, so some denominator factorial must contain it,
-        forcing b1 to be at least that prime; the smallest choice works and minimises the sum. Then compute the
-        difference a1-b1.
-  - id: amc12a-2015-18
-    source: amc12
-    label: AMC 12A 2015
-    where: https://artofproblemsolving.com/wiki/index.php/2015_AMC_12A_Problems#Problem_18
-    kind: answer
-    answer: C
-    tracks: [number-theory]
-    level: 3
-    rating: 1265
-    techniques: [vieta]
-    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2015_AMC_12A_Problems/Problem_18
-    hints:
-      - If the zeros are the integers r and s, what do their sum and product say about a?
-      - Vieta gives r+s=a and rs=2a, so rs=2(r+s). Rearrange so that one side factors as a product of two shifted
-        integers.
-      - The relation rs-2r-2s=0 is equivalent to (r-2)(s-2)=4. List all integer factor pairs of 4, including negative
-        ones, recover r and s and then a=r+s, and add the distinct values of a.
-  - id: amc12b-2017-16
-    source: amc12
-    label: AMC 12B 2017
-    where: https://artofproblemsolving.com/wiki/index.php/2017_AMC_12B_Problems#Problem_16
-    kind: answer
-    answer: B
-    tracks: [number-theory]
-    level: 3
-    rating: 1235
-    techniques: [p-adic-valuation]
-    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2017_AMC_12B_Problems/Problem_16
-    hints:
-      - A divisor of 21! is odd exactly when it contains no factor of 2. How are divisors of a number described
-        using its prime factorization?
-      - Divisors correspond to choosing an exponent for each prime independently, so the chance of an odd divisor
-        depends only on the exponent of 2 in 21!, not on the other primes.
-      - Find the exponent e of 2 in 21! with Legendre's formula (floor(21/2)+floor(21/4)+...). The 2-exponent of
-        a random divisor is equally likely to be any of 0,...,e, and odd means 0, so the probability is 1/(e+1).
-  - id: amc12a-2015-17
-    source: amc12
-    label: AMC 12A 2015
-    where: https://artofproblemsolving.com/wiki/index.php/2015_AMC_12A_Problems#Problem_17
-    kind: answer
-    answer: A
-    tracks: [combinatorics]
-    level: 3
-    rating: 1250
-    techniques: [double-counting]
-    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2015_AMC_12A_Problems/Problem_17
-    hints:
-      - Each outcome is a stand/sit pattern around a circle of 8 seats. Count the patterns with no two adjacent
-        standers, out of 2^8.
-      - Split into cases by how many people stand. Be careful that seat 8 is adjacent to seat 1, and that standers
-        must be separated by seated people.
-      - For three standers, distribute the 5 seated people into the 3 gaps between consecutive standers with each
-        gap at least 1, then rotate to the 8 seatings; each pattern is counted once per stander used as the starting
-        point, so divide by 3. Handle the other cases similarly (0, 1, 2 and 4 standers) and add them.
-  - id: amc12b-2014-18
-    source: amc12
-    label: AMC 12B 2014
-    where: https://artofproblemsolving.com/wiki/index.php/2014_AMC_12B_Problems#Problem_18
-    kind: answer
-    answer: B
-    tracks: [combinatorics]
-    level: 3
-    rating: 1265
-    techniques: [symmetry-and-transformations]
-    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2014_AMC_12B_Problems/Problem_18
-    hints:
-      - The total of 1 through 5 is 15. If a block of consecutive numbers has sum n, what is true about the rest
-        of the circle?
-      - The rest of the circle is also a consecutive block, with sum 15-n. So you only need to check n up to 7;
-        the singletons already give 1 through 5.
-      - Only 6 and 7 can fail. Up to rotation and reflection there are just 12 arrangements; a block of 4 has sum
-        15 minus one number, so 6 or 7 can only come from blocks of 2 or 3 numbers. Check which arrangements miss
-        6 or 7 and count them.
-  - id: amc12b-2017-17
-    source: amc12
-    label: AMC 12B 2017
-    where: https://artofproblemsolving.com/wiki/index.php/2017_AMC_12B_Problems#Problem_17
-    kind: answer
-    answer: D
-    tracks: [combinatorics]
-    level: 3
-    rating: 1250
-    techniques: []
-    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2017_AMC_12B_Problems/Problem_17
-    hints:
-      - Compute each game's probability of winning separately. Which outcomes win Game A?
-      - For Game A, all three tosses match, so either all heads or all tails. For Game B, the pairs (toss 1, toss
-        2) and (toss 3, toss 4) are independent events, each of which wins with the same probability.
-      - P(A)=(2/3)^3+(1/3)^3 and P(B)=((2/3)^2+(1/3)^2)^2. Put both over the denominator 81 and compare them, then
-        match the difference to the choices.
-  - id: amc12a-2015-16
-    source: amc12
-    label: AMC 12A 2015
-    where: https://artofproblemsolving.com/wiki/index.php/2015_AMC_12A_Problems#Problem_16
-    kind: answer
-    answer: C
-    tracks: [geometry]
-    level: 3
-    rating: 1235
-    techniques: []
-    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2015_AMC_12A_Problems/Problem_16
-    hints:
-      - Look at triangles ABC and ABD. What kind of triangles are they, and where do the altitudes from C and D
-        to AB land?
-      - Both are 3-4-5 right triangles with common hypotenuse AB, so the feet of the altitudes from C and D coincide
-        and the two altitudes have equal length. Compare CD with these altitudes.
-      - Let T be the common foot, with CT=DT=12/5. Since CD^2=CT^2+DT^2, angle CTD is a right angle, so DT is perpendicular
-        to plane ABC. Use triangle ABC as the base and DT as the height in V=(1/3)(base)(height).
-  - id: amc12b-2013-19
-    source: amc12
-    label: AMC 12B 2013
-    where: https://artofproblemsolving.com/wiki/index.php/2013_AMC_12B_Problems#Problem_19
-    kind: answer
-    answer: B
-    tracks: [geometry]
-    level: 3
-    rating: 1285
-    techniques: []
-    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2013_AMC_12B_Problems/Problem_19
-    hints:
-      - Use the 13-14-15 triangle to find AD, BD and DC, then use similar triangles to get DE and AE. What does
-        AF perpendicular to BF say about where F lies?
-      - F lies on the circle with diameter AB, and that circle also passes through D because AD is perpendicular
-        to BC. Use the cyclic quadrilateral to relate angle AFE to angle ABC.
-      - In cyclic ABDF, angle AFE equals angle ABC. In right triangle AEF (right angle at E), EF=AE/tan(B), where
-        tan(B)=AD/BD. Then DF=DE-EF; add numerator and denominator of the reduced fraction.
-  - id: amc12b-2017-15
-    source: amc12
-    label: AMC 12B 2017
-    where: https://artofproblemsolving.com/wiki/index.php/2017_AMC_12B_Problems#Problem_15
-    kind: answer
-    answer: E
-    tracks: [geometry]
-    level: 2
-    rating: 1215
-    techniques: [symmetry-and-transformations]
-    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2017_AMC_12B_Problems/Problem_15
-    hints:
-      - Split triangle A'B'C' into triangle ABC and three outer triangles. How are the three outer triangles related
-        to each other?
-      - Rotation by 120 degrees about the center maps the configuration to itself, so the three outer triangles
-        are congruent. Compute the area of one using the sine area formula, with the side length of ABC as s.
-      - Triangle A'AB' has sides AA'=3s and AB'=4s with included angle 120 degrees. Since sin 120 = sin 60, compare
-        its area with (1/2)s^2 sin 60 to find the multiple of [ABC]; multiply by 3 and add 1.
-  - id: amc12a-2013-22
-    source: amc12
-    label: AMC 12A 2013
-    where: https://artofproblemsolving.com/wiki/index.php/2013_AMC_12A_Problems#Problem_22
-    kind: answer
-    answer: E
-    tracks: [number-theory, combinatorics]
-    level: 3
-    rating: 1375
-    techniques: [working-backward]
-    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2013_AMC_12A_Problems/Problem_22
-    hints:
-      - Count the sample space first, then ask which palindromes can arise as 11 times something. How many free
-        digits does a six-digit palindrome have?
-      - 'Work backwards: if n/11 is a palindrome, it must have five digits, say with digit pattern a b c b a. Write
-        n as 11 times this number and add the shifted copies column by column.'
-      - The product of 11 and a five-digit palindrome is a six-digit palindrome exactly when no column sum carries,
-        that is when a+b and b+c are at most 9. Count the triples (a,b,c) with a at least 1 satisfying these, and
-        divide by the total number of six-digit palindromes.
-  - id: amc12b-2014-23
-    source: amc12
-    label: AMC 12B 2014
-    where: https://artofproblemsolving.com/wiki/index.php/2014_AMC_12B_Problems#Problem_23
-    kind: answer
-    answer: C
-    tracks: [number-theory]
-    level: 4
-    rating: 1450
-    techniques: [residues-and-orders, telescoping]
-    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2014_AMC_12B_Problems/Problem_23
-    hints:
-      - Work modulo the prime 2017 and compare the top number of the binomial with a small negative number.
-      - Since 2014 is congruent to -3 modulo 2017, expand the binomial coefficient as a falling product and reduce
-        each factor. The result should be a signed binomial coefficient with small entries.
-      - You should find that each term is congruent to (-1)^k times the binomial coefficient C(k+2, 2), a triangular
-        number. Group consecutive terms of the alternating sum in pairs, find the pattern of partial sums, and evaluate
-        it for the last index.
-  - id: amc12a-2013-25
-    source: amc12
-    label: AMC 12A 2013
-    where: https://artofproblemsolving.com/wiki/index.php/2013_AMC_12A_Problems#Problem_25
-    kind: answer
-    answer: A
-    tracks: [algebra]
-    level: 5
+- id: amc12a-2002-1
+  source: amc12
+  label: AMC 12A 2002 · Problem 1
+  where: https://live.poshenloh.com/past-contests/amc12/2002A/problem/1
+  kind: answer
+  answer: A
+  tracks: [algebra]
+  level: 1
+  rating: 1042
+  loh:
+    rating: 1000
+    read: '2026-12-16'
+  techniques: [factoring-and-quadratics]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2002_AMC_12A_Problems/Problem_1
+  hints:
+  - Look at the expression for a common factor before expanding anything.
+  - Pull the shared binomial out, which leaves a product of two linear factors.
+  - The roots are where each linear factor vanishes; add those two values, or use the sum of roots directly.
+- id: amc12a-2002-12
+  source: amc12
+  label: AMC 12A 2002 · Problem 12
+  where: https://live.poshenloh.com/past-contests/amc12/2002A/problem/12
+  kind: answer
+  answer: B
+  tracks: [number-theory]
+  level: 2
+  rating: 1225
+  loh:
+    rating: 1330
+    read: '2026-12-16'
+  techniques: [vieta, parity]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2002_AMC_12A_Problems/Problem_12
+  hints:
+  - Use the sum and product of the roots, and note the sum is odd.
+  - Two primes with an odd sum must include the only even prime.
+  - So the roots are 2 and $63-2$; check the second is prime, and then there is exactly one product $k$.
+- id: amc12a-2002-15
+  source: amc12
+  label: AMC 12A 2002 · Problem 15
+  where: https://live.poshenloh.com/past-contests/amc12/2002A/problem/15
+  kind: answer
+  answer: D
+  tracks: [algebra]
+  level: 3
+  rating: 1271
+  loh:
+    rating: 1660
+    read: '2026-12-16'
+  techniques: [extremal-choice]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2002_AMC_12A_Problems/Problem_15
+  hints:
+  - The sum is fixed by the mean; use the range and median to constrain the numbers.
+  - Test a large maximum by bounding the smallest number via the range, and see whether the mean can still be 8.
+  - 'Check whether 15 works: it forces a minimum of 7 and a sum that makes the mode non-unique, then exhibit an example
+    with the next smaller value.'
+- id: amc12a-2002-21
+  source: amc12
+  label: AMC 12A 2002 · Problem 21
+  where: https://live.poshenloh.com/past-contests/amc12/2002A/problem/21
+  kind: answer
+  answer: B
+  tracks: [number-theory, combinatorics]
+  level: 3
+  rating: 1300
+  loh:
+    rating: 1840
+    read: '2026-12-16'
+  techniques: [recurrences, modular-arithmetic]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2002_AMC_12A_Problems/Problem_21
+  hints:
+  - Because each term depends only on the previous two, the sequence must eventually repeat.
+  - Find the period of the sequence and the sum over one period.
+  - Use as many full periods as fit under 10000, then add terms one by one to finish.
+- id: amc12b-2002-1
+  source: amc12
+  label: AMC 12B 2002 · Problem 1
+  where: https://live.poshenloh.com/past-contests/amc12/2002B/problem/1
+  kind: answer
+  answer: A
+  tracks: [number-theory]
+  level: 1
+  rating: 1035
+  loh:
+    rating: 960
+    read: '2026-12-16'
+  techniques: [counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2002_AMC_12B_Problems/Problem_1
+  hints:
+  - Each number is nine times a repunit, so the mean is much simpler than it looks.
+  - Divide each member of the set by 9 to get $1, 11, 111, \dots$ and add them column by column.
+  - The digit columns hold nine, eight, ..., one ones with no carrying, so the mean's digits appear in a pattern. Check
+    which digit is missing.
+- id: amc12b-2002-20
+  source: amc12
+  label: AMC 12B 2002 · Problem 20
+  where: https://live.poshenloh.com/past-contests/amc12/2002B/problem/20
+  kind: answer
+  answer: B
+  tracks: [geometry]
+  level: 3
+  rating: 1275
+  loh:
+    rating: 1680
+    read: '2026-12-16'
+  techniques: [similar-triangles-pythagoras]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2002_AMC_12B_Problems/Problem_20
+  hints:
+  - Use the right angle to write the two given median-like lengths with the half-legs.
+  - Let half the legs be a and b, so the two lengths come from Pythagoras with 2a, b and a, 2b.
+  - Add the two equations to find a^2+b^2, which is the squared length MN; relate XY to MN by similarity.
+- id: amc12a-2003-8
+  source: amc12
+  label: AMC 12A 2003 · Problem 8
+  where: https://live.poshenloh.com/past-contests/amc12/2003A/problem/8
+  kind: answer
+  answer: E
+  tracks: [number-theory, combinatorics]
+  level: 2
+  rating: 1092
+  loh:
+    rating: 1260
+    read: '2026-12-16'
+  techniques: [divisibility-and-primes]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2003_AMC_12A_Problems/Problem_8
+  hints:
+  - Make the list of favourable cases finite by listing the divisors.
+  - Use the prime factorisation $2^2\cdot3\cdot5$ to list every positive divisor of 60.
+  - There are 12 divisors; count how many are below 7 and write that count over 12.
+- id: amc12b-2003-4
+  source: amc12
+  label: AMC 12B 2003 · Problem 4
+  where: https://live.poshenloh.com/past-contests/amc12/2003B/problem/4
+  kind: answer
+  answer: C
+  tracks: [algebra]
+  level: 2
+  rating: 1077
+  loh:
+    rating: 1180
+    read: '2026-12-16'
+  techniques: [counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2003_AMC_12B_Problems/Problem_4
+  hints:
+  - The grass cut per pass is effectively less than 28 inches because of the overlap; convert everything to feet.
+  - Find how many passes are needed to cover the width, then multiply by the length of each pass for the total walked.
+  - Net advance per pass is 24 inches after the first; decide how many passes cover 90 ft (round up), then distance divided
+    by 5000 ft/h.
+- id: amc12b-2003-25
+  source: amc12
+  label: AMC 12B 2003 · Problem 25
+  where: https://live.poshenloh.com/past-contests/amc12/2003B/problem/25
+  kind: answer
+  answer: D
+  tracks: [geometry]
+  level: 4
+  rating: 1437
+  loh:
+    rating: 2270
+    read: '2026-12-16'
+  techniques: [symmetry-and-transformations, casework-and-complement]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2003_AMC_12B_Problems/Problem_25
+  hints:
+  - 'Fix the arrangement: all three chords below the radius means the points lie in a certain arc.'
+  - Chord shorter than the radius means arc under 60 degrees; all three points must fit within one short arc.
+  - Pick which point starts the arc (3 ways), and the other two both need to land in the next 60 degrees, each with probability
+    one sixth.
+- id: amc12a-2004-6
+  source: amc12
+  label: AMC 12A 2004 · Problem 6
+  where: https://live.poshenloh.com/past-contests/amc12/2004A/problem/6
+  kind: answer
+  answer: A
+  tracks: [algebra]
+  level: 2
+  rating: 1085
+  loh:
+    rating: 1220
+    read: '2026-12-16'
+  techniques: [factoring-and-quadratics]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2004_AMC_12A_Problems/Problem_6
+  hints:
+  - Don't expand the huge powers; look for common factors in each difference.
+  - Factor out the smaller power of 2004 in each difference.
+  - Compare them using $2004^{2005}=2004\cdot 2004^{2004}$, and see which factor is biggest.
+- id: amc12a-2004-21
+  source: amc12
+  label: AMC 12A 2004 · Problem 21
+  where: https://live.poshenloh.com/past-contests/amc12/2004A/problem/21
+  kind: answer
+  answer: D
+  tracks: [geometry]
+  level: 3
+  rating: 1300
+  loh:
+    rating: 1820
+    read: '2026-12-16'
+  techniques: [factoring-and-quadratics]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2004_AMC_12A_Problems/Problem_21
+  hints:
+  - Identify the series as a geometric series and find its ratio.
+  - Sum it with $\frac{1}{1-r}$ to get an equation in a single trig quantity.
+  - Solve for $\sin^2\theta$ and use a double-angle identity for $\cos2\theta$.
+- id: amc12b-2004-1
+  source: amc12
+  label: AMC 12B 2004 · Problem 1
+  where: https://live.poshenloh.com/past-contests/amc12/2004B/problem/1
+  kind: answer
+  answer: A
+  tracks: [geometry, algebra]
+  level: 1
+  rating: 1015
+  loh:
+    rating: 860
+    read: '2026-12-16'
+  techniques: [working-backward]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2004_AMC_12B_Problems/Problem_1
+  hints:
+  - The counts double each practice, so you can run the sequence backwards from the fifth practice.
+  - 'Work backwards: undo the doubling one practice at a time, starting from the known count.'
+  - Halve four times in a row starting from the fifth practice's count; that is the first practice's count.
+- id: amc12b-2004-23
+  source: amc12
+  label: AMC 12B 2004 · Problem 23
+  where: https://live.poshenloh.com/past-contests/amc12/2004B/problem/23
+  kind: answer
+  answer: C
+  tracks: [algebra]
+  level: 4
+  rating: 1441
+  loh:
+    rating: 2280
+    read: '2026-12-16'
+  techniques: [vieta, factoring-and-quadratics]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2004_AMC_12B_Problems/Problem_23
+  hints:
+  - Use the sum of the roots to find the integer root.
+  - Factor out that root and write the leftover quadratic in terms of one integer parameter.
+  - Count the integers $q$ for which the quadratic has distinct positive roots, then exclude those making another root an
+    integer.
+- id: amc12b-2004-25
+  source: amc12
+  label: AMC 12B 2004 · Problem 25
+  where: https://live.poshenloh.com/past-contests/amc12/2004B/problem/25
+  kind: answer
+  answer: B
+  tracks: [number-theory, combinatorics]
+  level: 4
+  rating: 1476
+  loh:
+    rating: 2360
+    read: '2026-12-16'
+  techniques: [bijections, counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2004_AMC_12B_Problems/Problem_25
+  hints:
+  - Powers of 2 starting with 1 appear once per digit length; think about the pattern of first digits between them.
+  - After a power beginning with 1, the next powers begin with 2/3, then 4 to 7, then 8/9, before a new 1.
+  - Count the leading-1 numbers, and use that each leading-4 power doubles into a leading-8/9 power and vice versa to relate
+    the counts to $2004$.
+- id: amc12a-2005-2
+  source: amc12
+  label: AMC 12A 2005 · Problem 2
+  where: https://live.poshenloh.com/past-contests/amc12/2005A/problem/2
+  kind: answer
+  answer: B
+  tracks: [algebra]
+  level: 1
+  rating: 1031
+  loh:
+    rating: 940
+    read: '2026-12-16'
+  techniques: [factoring-and-quadratics]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2005_AMC_12A_Problems/Problem_2
+  hints:
+  - The first equation has only one unknown, so it fixes the shared solution.
+  - Solve $2x+7=3$ for $x$ first.
+  - Substitute that value of $x$ into the second equation and solve the resulting linear equation for $b$.
+- id: amc12a-2005-25
+  source: amc12
+  label: AMC 12A 2005 · Problem 25
+  where: https://live.poshenloh.com/past-contests/amc12/2005A/problem/25
+  kind: answer
+  answer: C
+  tracks: [geometry]
+  level: 5
+  rating: 1596
+  loh:
+    rating: 2640
+    read: '2026-12-16'
+  techniques: [casework-and-complement, coordinates-and-vectors]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2005_AMC_12A_Problems/Problem_25
+  hints:
+  - Classify an equilateral triangle by how its coordinate differences contribute to the three squared side lengths.
+  - Use that each side has equal squared length; analyse contributions coordinate by coordinate.
+  - This reduces to a few structured families of triangles; count each family by position in the $3\times3\times3$ grid
+    and add.
+- id: amc12b-2005-9
+  source: amc12
+  label: AMC 12B 2005 · Problem 9
+  where: https://live.poshenloh.com/past-contests/amc12/2005B/problem/9
+  kind: answer
+  answer: B
+  tracks: [algebra]
+  level: 2
+  rating: 1123
+  loh:
+    rating: 1420
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2005_AMC_12B_Problems/Problem_9
+  hints:
+  - Find the missing percentage first, then compute mean and median separately.
+  - The mean is a weighted average; for the median, find where the cumulative percentage first passes 50.
+  - The mean works out to 86 and the median is the score where cumulative percentages cross 50; subtract.
+- id: amc12b-2005-22
+  source: amc12
+  label: AMC 12B 2005 · Problem 22
+  where: https://live.poshenloh.com/past-contests/amc12/2005B/problem/22
+  kind: answer
+  answer: E
+  tracks: [algebra]
+  level: 4
+  rating: 1394
+  loh:
+    rating: 2170
+    read: '2026-12-16'
+  techniques: [working-backward, complex-numbers-in-geometry]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2005_AMC_12B_Problems/Problem_22
+  hints:
+  - Show all terms stay on the unit circle, then simplify the rule.
+  - On the unit circle $1/\bar z=z$, so the rule becomes $z_{n+1}=iz_n^2$.
+  - 'Work backwards from 1: each step has two square roots on the circle, so the count doubles each of 2005 steps.'
+- id: amc12b-2005-25
+  source: amc12
+  label: AMC 12B 2005 · Problem 25
+  where: https://live.poshenloh.com/past-contests/amc12/2005B/problem/25
+  kind: answer
+  answer: A
+  tracks: [combinatorics]
+  level: 5
+  rating: 1544
+  loh:
+    rating: 2520
+    read: '2026-12-16'
+  techniques: [casework-and-complement, counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2005_AMC_12B_Problems/Problem_25
+  hints:
+  - Group the six vertices into three antipodal pairs, since an ant never moves to its opposite vertex.
+  - In a good outcome, every pair of destination vertices receives exactly two ants in total.
+  - Count by cases how the ants from the pairs distribute among destination pairs, then divide by $4^6$.
+- id: amc12a-2006-12
+  source: amc12
+  label: AMC 12A 2006 · Problem 12
+  where: https://live.poshenloh.com/past-contests/amc12/2006A/problem/12
+  kind: answer
+  answer: B
+  tracks: [algebra]
+  level: 2
+  rating: 1225
+  loh:
+    rating: 1350
+    read: '2026-12-16'
+  techniques: [counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2006_AMC_12A_Problems/Problem_12
+  hints:
+  - Notice how consecutive rings overlap vertically, so heights are not simply summed.
+  - Work out how much each ring adds below the one above it, given its thickness.
+  - The top ring adds its full diameter; each later one adds a diameter minus a fixed overlap, giving an arithmetic series
+    to sum.
+- id: amc12a-2006-24
+  source: amc12
+  label: AMC 12A 2006 · Problem 24
+  where: https://live.poshenloh.com/past-contests/amc12/2006A/problem/24
+  kind: answer
+  answer: D
+  tracks: [combinatorics]
+  level: 4
+  rating: 1467
+  loh:
+    rating: 2340
+    read: '2026-12-16'
+  techniques: [parity, counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2006_AMC_12A_Problems/Problem_24
+  hints:
+  - 'Compare the two expansions: some monomials cancel, others double.'
+  - The second expansion changes the sign by $(-1)^{b+c}$ on $x^ay^bz^c$, so only terms with $b+c$ even survive.
+  - For each even $b+c=2k$ there are $2k+1$ choices of $(b,c)$. Sum over $k=0..1003$.
+- id: amc12a-2006-25
+  source: amc12
+  label: AMC 12A 2006 · Problem 25
+  where: https://live.poshenloh.com/past-contests/amc12/2006A/problem/25
+  kind: answer
+  answer: E
+  tracks: [combinatorics]
+  level: 5
+  rating: 1557
+  loh:
+    rating: 2550
+    read: '2026-12-16'
+  techniques: [bijections, counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2006_AMC_12A_Problems/Problem_25
+  hints:
+  - For subsets of a given size k, the two conditions limit which k-element subsets you may use.
+  - Shift elements to remove the no-consecutive restriction, converting to choosing k numbers from a smaller range.
+  - The count for size k is a single binomial coefficient in k, nonzero only for small k; add the terms.
+- id: amc12b-2006-8
+  source: amc12
+  label: AMC 12B 2006 · Problem 8
+  where: https://live.poshenloh.com/past-contests/amc12/2006B/problem/8
+  kind: answer
+  answer: E
+  tracks: [algebra]
+  level: 2
+  rating: 1081
+  loh:
+    rating: 1200
+    read: '2026-12-16'
+  techniques: [factoring-and-quadratics]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2006_AMC_12B_Problems/Problem_8
+  hints:
+  - Both lines pass through (1,2), so that point satisfies each equation.
+  - Substitute x=1, y=2 into each equation separately.
+  - Each substitution leaves one linear equation for a or for b; solve both and add.
+- id: amc12b-2006-22
+  source: amc12
+  label: AMC 12B 2006 · Problem 22
+  where: https://live.poshenloh.com/past-contests/amc12/2006B/problem/22
+  kind: answer
+  answer: B
+  tracks: [algebra]
+  level: 4
+  rating: 1450
+  loh:
+    rating: 2300
+    read: '2026-12-16'
+  techniques: [p-adic-valuation]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2006_AMC_12B_Problems/Problem_22
+  hints:
+  - The exponent of 10 is limited by the factors of 5 in the factorials.
+  - Use Legendre's formula for each factorial, and think about how the sum of three floors compares with the floor of the
+    total.
+  - 'The minimum is reached when $a,b,c$ are chosen so that carries in base 5 are as large as possible: take values just
+    below multiples of high powers of 5 and sum to 2006.'
+- id: amc12a-2007-8
+  source: amc12
+  label: AMC 12A 2007 · Problem 8
+  where: https://live.poshenloh.com/past-contests/amc12/2007A/problem/8
+  kind: answer
+  answer: C
+  tracks: [geometry]
+  level: 2
+  rating: 1110
+  loh:
+    rating: 1350
+    read: '2026-12-16'
+  techniques: [symmetry-and-transformations]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2007_AMC_12A_Problems/Problem_8
+  hints:
+  - The vertices are twelve equally spaced points on a circle, so use circle angle facts.
+  - Look at the two chords at one vertex as an inscribed angle and find the arc it cuts off.
+  - The chords from a vertex to the points five steps either way cut off an arc of a certain number of hour marks; halve
+    its angular size.
+- id: amc12b-2007-1
+  source: amc12
+  label: AMC 12B 2007 · Problem 1
+  where: https://live.poshenloh.com/past-contests/amc12/2007B/problem/1
+  kind: answer
+  answer: E
+  tracks: [geometry]
+  level: 1
+  rating: 1006
+  loh:
+    rating: 810
+    read: '2026-12-16'
+  techniques: [counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2007_AMC_12B_Problems/Problem_1
+  hints:
+  - Only the four walls matter, not the floor or ceiling; find one room first.
+  - The walls form a band of perimeter 2(12+10) and height 8; subtract the unpainted area, then multiply by the number of
+    rooms.
+  - One room gives 352 square feet of wall; subtracting 60 leaves what is painted per room, then multiply that by 3.
+- id: amc12b-2007-14
+  source: amc12
+  label: AMC 12B 2007 · Problem 14
+  where: https://live.poshenloh.com/past-contests/amc12/2007B/problem/14
+  kind: answer
+  answer: D
+  tracks: [geometry]
+  level: 3
+  rating: 1271
+  loh:
+    rating: 1660
+    read: '2026-12-16'
+  techniques: [similar-triangles-pythagoras]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2007_AMC_12B_Problems/Problem_14
+  hints:
+  - Relate the three distances to the triangle's total area.
+  - Split the triangle into three pieces with $P$ as a common vertex and compute each area.
+  - The sum of distances is the triangle's height; use the equilateral height-to-side relationship.
+- id: amc12a-2008-2
+  source: amc12
+  label: AMC 12A 2008 · Problem 2
+  where: https://live.poshenloh.com/past-contests/amc12/2008A/problem/2
+  kind: answer
+  answer: A
+  tracks: [algebra]
+  level: 1
+  rating: 1025
+  loh:
+    rating: 910
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2008_AMC_12A_Problems/Problem_2
+  hints:
+  - First combine the two fractions into one, then think about what a reciprocal does.
+  - Use a common denominator to add them.
+  - Once the sum is a single fraction, flip numerator and denominator.
+- id: amc12a-2008-19
+  source: amc12
+  label: AMC 12A 2008 · Problem 19
+  where: https://live.poshenloh.com/past-contests/amc12/2008A/problem/19
+  kind: answer
+  answer: C
+  tracks: [algebra]
+  level: 3
+  rating: 1329
+  loh:
+    rating: 1930
+    read: '2026-12-16'
+  techniques: [counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2008_AMC_12A_Problems/Problem_19
+  hints:
+  - Each term of the expansion corresponds to choosing one exponent from each factor, with a sum constraint.
+  - Fix the exponents from the two smaller factors and see whether the first factor can supply the rest.
+  - The first factor's range is large enough except for one case; count the total choices minus that case.
+- id: amc12a-2008-22
+  source: amc12
+  label: AMC 12A 2008 · Problem 22
+  where: https://live.poshenloh.com/past-contests/amc12/2008A/problem/22
+  kind: answer
+  answer: C
+  tracks: [geometry]
+  level: 4
+  rating: 1381
+  loh:
+    rating: 2140
+    read: '2026-12-16'
+  techniques: [similar-triangles-pythagoras, symmetry-and-transformations]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2008_AMC_12A_Problems/Problem_22
+  hints:
+  - The inner corners also lie on a circle, giving a regular hexagon structure.
+  - Use the central angle of 60 degrees for the inner corners; a right triangle relates half of x to distances from the
+    center.
+  - Express the center distance to the outer chord and the inner chord (one unit closer) and solve the resulting equation
+    for x.
+- id: amc12b-2008-1
+  source: amc12
+  label: AMC 12B 2008 · Problem 1
+  where: https://live.poshenloh.com/past-contests/amc12/2008B/problem/1
+  kind: answer
+  answer: E
+  tracks: [combinatorics]
+  level: 1
+  rating: 1008
+  loh:
+    rating: 820
+    read: '2026-12-16'
+  techniques: [counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2008_AMC_12B_Problems/Problem_1
+  hints:
+  - 'Whatever the split of baskets, only one number matters: how many are worth 3 points.'
+  - Let k be the number of 3-point baskets, so 5-k are 2-point baskets, and write the total in terms of k.
+  - The total is a simple increasing function of k; check which whole values k can take and count the distinct totals.
+- id: amc12b-2008-3
+  source: amc12
+  label: AMC 12B 2008 · Problem 3
+  where: https://live.poshenloh.com/past-contests/amc12/2008B/problem/3
+  kind: answer
+  answer: C
+  tracks: [algebra]
+  level: 1
+  rating: 1037
+  loh:
+    rating: 970
+    read: '2026-12-16'
+  techniques: [extremal-choice]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2008_AMC_12B_Problems/Problem_3
+  hints:
+  - To make one salary as large as possible, what should happen to all the others?
+  - Give the other 20 players the minimum allowed, so the team budget is used up by the star as much as possible.
+  - Subtract $20\cdot 15{,}000$ from the team cap; the remainder is the most one player can receive.
+- id: amc12b-2008-13
+  source: amc12
+  label: AMC 12B 2008 · Problem 13
+  where: https://live.poshenloh.com/past-contests/amc12/2008B/problem/13
+  kind: answer
+  answer: B
+  tracks: [geometry]
+  level: 3
+  rating: 1286
+  loh:
+    rating: 1730
+    read: '2026-12-16'
+  techniques: [coordinates-and-vectors]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2008_AMC_12B_Problems/Problem_13
+  hints:
+  - 'Use coordinates: the distance to $AD$ is just one coordinate.'
+  - The triangle's apex and sides give two lines; the strip only has the triangle's tip removed.
+  - Subtract the part of the strip inside the triangle (a trapezoid under the lines) from the strip's area.
+- id: amc12a-2009-8
+  source: amc12
+  label: AMC 12A 2009 · Problem 8
+  where: https://live.poshenloh.com/past-contests/amc12/2009A/problem/8
+  kind: answer
+  answer: A
+  tracks: [geometry]
+  level: 2
+  rating: 1115
+  loh:
+    rating: 1380
+    read: '2026-12-16'
+  techniques: [factoring-and-quadratics]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2009_AMC_12A_Problems/Problem_8
+  hints:
+  - Let the rectangle sides be $x$ (short) and $y$ (long) and express both squares' sides in them.
+  - Outer side is the sum of the two rectangle sides, inner side is their difference.
+  - A 4:1 area ratio means a 2:1 side ratio; set up that equation and solve for $y/x$.
+- id: amc12a-2009-11
+  source: amc12
+  label: AMC 12A 2009 · Problem 11
+  where: https://live.poshenloh.com/past-contests/amc12/2009A/problem/11
+  kind: answer
+  answer: E
+  tracks: [algebra]
+  level: 3
+  rating: 1240
+  loh:
+    rating: 1520
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2009_AMC_12A_Problems/Problem_11
+  hints:
+  - Break the figure into the squares layered inside each other.
+  - Each new square has one more diamond per side; count the diamonds in a square ring without double counting corners.
+  - Add up ring counts from 2 to $n$ plus the center, or use the pattern from the given $13$.
+- id: amc12a-2009-14
+  source: amc12
+  label: AMC 12A 2009 · Problem 14
+  where: https://live.poshenloh.com/past-contests/amc12/2009A/problem/14
+  kind: answer
+  answer: B
+  tracks: [geometry]
+  level: 3
+  rating: 1305
+  loh:
+    rating: 1820
+    read: '2026-12-16'
+  techniques: [vieta, coordinates-and-vectors]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2009_AMC_12A_Problems/Problem_14
+  hints:
+  - The line passes through a vertex, so think about which segment it must hit to split the area.
+  - A line through a vertex halves a triangle only through the midpoint of the opposite side.
+  - Plug that midpoint into $y=mx$ to get a quadratic in $m$ and add its roots with Vieta.
+- id: amc12a-2009-17
+  source: amc12
+  label: AMC 12A 2009 · Problem 17
+  where: https://live.poshenloh.com/past-contests/amc12/2009A/problem/17
+  kind: answer
+  answer: C
+  tracks: [geometry, algebra]
+  level: 3
+  rating: 1353
+  loh:
+    rating: 2040
+    read: '2026-12-16'
+  techniques: [vieta]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2009_AMC_12A_Problems/Problem_17
+  hints:
+  - Turn each series' sum condition into an equation in its ratio.
+  - Both ratios satisfy the same equation, and they are different.
+  - The two ratios are the two roots of one quadratic, so apply the sum of roots.
+- id: amc12a-2009-24
+  source: amc12
+  label: AMC 12A 2009 · Problem 24
+  where: https://live.poshenloh.com/past-contests/amc12/2009A/problem/24
+  kind: answer
+  answer: E
+  tracks: [algebra]
+  level: 5
+  rating: 1600
+  loh:
+    rating: 2650
+    read: '2026-12-16'
+  techniques: [monotone-bounded-sequences]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2009_AMC_12A_Problems/Problem_24
+  hints:
+  - Each $\log_2$ peels one 2 off a tower of twos, so compare $B$ with towers of various heights.
+  - Bound the iterated logs of $B$ above and below by expressions of the form $T(j)$ times a small factor, using $T_{n+1}=2^{T_n}$.
+  - After three logs $B$ is slightly more than $T(2008)$ and after four slightly less; count how many more logs keep the
+    value above 0.
+- id: amc12b-2009-1
+  source: amc12
+  label: AMC 12B 2009 · Problem 1
+  where: https://live.poshenloh.com/past-contests/amc12/2009B/problem/1
+  kind: answer
+  answer: B
+  tracks: [number-theory]
+  level: 1
+  rating: 1000
+  loh:
+    rating: 770
+    read: '2026-12-16'
+  techniques: [modular-arithmetic]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2009_AMC_12B_Problems/Problem_1
+  hints:
+  - The weekly total is a whole number of dollars, so think about the cents.
+  - Start from the all-muffin total and track how each swap to a bagel changes it.
+  - Five muffins cost 250 cents; each swap adds 25 cents. Find the whole-dollar total reachable and count the swaps needed.
+- id: amc12b-2009-25
+  source: amc12
+  label: AMC 12B 2009 · Problem 25
+  where: https://live.poshenloh.com/past-contests/amc12/2009B/problem/25
+  kind: answer
+  answer: E
+  tracks: [combinatorics]
+  level: 5
+  rating: 1600
+  loh:
+    rating: 2650
+    read: '2026-12-16'
+  techniques: [symmetry-and-transformations, counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2009_AMC_12B_Problems/Problem_25
+  hints:
+  - The set splits into four 5x5 blocks, one in each quadrant, and a large square must use one vertex from each block.
+  - Slide the four blocks together so that the vertices all land on one 5x5 grid.
+  - The count becomes the number of grid points plus 4 times the number of squares in that grid; count axis-parallel and
+    tilted squares.
+- id: amc12a-2010-7
+  source: amc12
+  label: AMC 12A 2010 · Problem 7
+  where: https://live.poshenloh.com/past-contests/amc12/2010A/problem/7
+  kind: answer
+  answer: C
+  tracks: [geometry]
+  level: 2
+  rating: 1123
+  loh:
+    rating: 1420
+    read: '2026-12-16'
+  techniques: [similar-triangles-pythagoras]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2010_AMC_12A_Problems/Problem_7
+  hints:
+  - Volume scales with the cube of length for similar shapes.
+  - Find the ratio of the two volumes, then take the cube root to get the ratio of lengths.
+  - Divide the real tower height by that length ratio.
+- id: amc12a-2010-14
+  source: amc12
+  label: AMC 12A 2010 · Problem 14
+  where: https://live.poshenloh.com/past-contests/amc12/2010A/problem/14
+  kind: answer
+  answer: B
+  tracks: [geometry]
+  level: 3
+  rating: 1258
+  loh:
     rating: 1600
-    techniques: [complex-numbers-in-geometry]
-    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2013_AMC_12A_Problems/Problem_25
-    hints:
-      - 'Flip the question around: for each target value a+bi with small integer a and b, how many z with positive
-        imaginary part map to it? Try completing the square in the quadratic.'
-      - Writing f(z) = (z + i/2)^2 + 5/4, solve f(z) = a+bi with the quadratic formula. Show that exactly one of
-        the two roots can have imaginary part above zero, and find the condition on a and b for that to happen.
-      - The condition works out to a relation between a and b^2 (a is at most b^2). So the answer is the number
-        of integer pairs (a,b) with absolute values at most 10 satisfying it; count the pairs with a nonpositive
-        freely, and the pairs with a positive by summing over a.
-  - id: amc12a-2017-23
-    source: amc12
-    label: AMC 12A 2017
-    where: https://artofproblemsolving.com/wiki/index.php/2017_AMC_12A_Problems#Problem_23
-    kind: answer
-    answer: C
-    tracks: [algebra]
-    level: 4
-    rating: 1450
-    techniques: [vieta, polynomial-remainder]
-    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2017_AMC_12A_Problems/Problem_23
-    hints:
-      - The quartic has the three roots of the cubic plus one more root. Give that fourth root a name.
-      - Apply Vieta's formulas to both polynomials. The coefficient of x in the quartic involves the triple products
-        of its four roots, which you can express using quantities already known from the cubic.
-      - Use the linear coefficient 100 to solve for the fourth root, then notice the quartic equals (x minus that
-        root) times the cubic. The remaining unknown in the cubic comes from the x^3 coefficient; evaluate the factorization
-        at x = 1.
-  - id: amc12a-2017-22
-    source: amc12
-    label: AMC 12A 2017
-    where: https://artofproblemsolving.com/wiki/index.php/2017_AMC_12A_Problems#Problem_22
-    kind: answer
-    answer: E
-    tracks: [combinatorics]
-    level: 3
-    rating: 1375
-    techniques: [symmetry-and-transformations, recurrences]
-    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2017_AMC_12A_Problems/Problem_22
-    hints:
-      - Think about the probability of finishing at a corner, from each interior starting point. Many starting points
-        must give the same value.
-      - 'By symmetry the 9 interior lattice points fall into three types: the center, the points beside the center,
-        and the points diagonal to the center. Let a variable stand for the chance of ending at a corner from each
-        type, and write one equation per type by conditioning on the first step.'
-      - 'Each equation lists the possible first moves: back into the interior types with the right multiplicities,
-        onto a non-corner boundary point (value 0) or onto a corner (value 1). Solve the three linear equations
-        for the center value, reduce the fraction, and answer the sum asked for.'
-  - id: amc12b-2014-22
-    source: amc12
-    label: AMC 12B 2014
-    where: https://artofproblemsolving.com/wiki/index.php/2014_AMC_12B_Problems#Problem_22
-    kind: answer
-    answer: C
-    tracks: [combinatorics]
-    level: 3
-    rating: 1375
-    techniques: [recurrences, telescoping]
-    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2014_AMC_12B_Problems/Problem_22
-    hints:
-      - Let P(N) be the probability of eventually escaping starting from pad N, and write down the relation between
-        P(N) and its two neighbours from the rules of the jump.
-      - Rearrange the relation so that it compares the difference P(N+1)-P(N) with the previous difference P(N)-P(N-1).
-        That gives each difference as a known multiple of the previous one.
-      - Chain these ratios to express every difference in terms of the first one. The differences must add up to
-        the total change from pad 0 (probability 0) to pad 10 (probability 1), which pins down the first difference,
-        and that is the value for the start pad.
-  - id: amc12a-2015-21
-    source: amc12
-    label: AMC 12A 2015
-    where: https://artofproblemsolving.com/wiki/index.php/2015_AMC_12A_Problems#Problem_21
-    kind: answer
-    answer: D
-    tracks: [geometry, algebra]
-    level: 3
+    read: '2026-12-16'
+  techniques: [similar-triangles-pythagoras, divisibility-and-primes]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2010_AMC_12A_Problems/Problem_14
+  hints:
+  - BD bisects an angle, so the point D splits the opposite side in a ratio tied to the two adjacent sides.
+  - Apply the angle bisector theorem to get AB:BC = 3:8 and see what integrality forces on these sides.
+  - Try the smallest multiple first and test the triangle inequality with AC = 11; move to the next multiple if it fails.
+- id: amc12b-2010-2
+  source: amc12
+  label: AMC 12B 2010 · Problem 2
+  where: https://live.poshenloh.com/past-contests/amc12/2010B/problem/2
+  kind: answer
+  answer: A
+  tracks: [geometry]
+  level: 1
+  rating: 1019
+  loh:
+    rating: 880
+    read: '2026-12-16'
+  techniques: [counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2010_AMC_12B_Problems/Problem_2
+  hints:
+  - Cut the L into two simple rectangles, being careful with how wide the foot really is.
+  - 'Use the picture''s dimensions: one tall rectangle and one foot whose length is the total width minus the tall part''s
+    width.'
+  - Compute the two rectangle areas separately and add them, making sure no region is counted twice.
+- id: amc12b-2010-21
+  source: amc12
+  label: AMC 12B 2010 · Problem 21
+  where: https://live.poshenloh.com/past-contests/amc12/2010B/problem/21
+  kind: answer
+  answer: B
+  tracks: [number-theory]
+  level: 4
+  rating: 1459
+  loh:
+    rating: 2320
+    read: '2026-12-16'
+  techniques: [polynomial-remainder, interpolation]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2010_AMC_12B_Problems/Problem_21
+  hints:
+  - Use the repeated values to factor the polynomial minus a constant.
+  - Write $P(x)-a$ as a product with the four odd roots times an integer polynomial.
+  - Evaluate at even inputs to get divisibility conditions on $a$; the least common multiple of the odd constraints gives
+    the minimum, then check it is achievable.
+- id: amc12b-2010-25
+  source: amc12
+  label: AMC 12B 2010 · Problem 25
+  where: https://live.poshenloh.com/past-contests/amc12/2010B/problem/25
+  kind: answer
+  answer: D
+  tracks: [number-theory]
+  level: 5
+  rating: 1596
+  loh:
+    rating: 2640
+    read: '2026-12-16'
+  techniques: [p-adic-valuation, divisibility-and-primes]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2010_AMC_12B_Problems/Problem_25
+  hints:
+  - For each prime, ask how many integers up to 5300 contribute to a given power of it as the largest prime.
+  - The binding primes are 2, 3, 5 and 67; compute each one's total exponent in the product and compare.
+  - Counting multiples of $67$ and powers dividing them gives a total, and the other primes have larger totals. Take the
+    smallest.
+- id: amc12a-2011-2
+  source: amc12
+  label: AMC 12A 2011 · Problem 2
+  where: https://live.poshenloh.com/past-contests/amc12/2011A/problem/2
+  kind: answer
+  answer: E
+  tracks: [combinatorics]
+  level: 1
+  rating: 1012
+  loh:
+    rating: 840
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2011_AMC_12A_Problems/Problem_2
+  hints:
+  - Ask which coin has no other coin covering any part of it.
+  - Start with the coin drawn as a whole circle; then decide at each overlap which coin's edge is visible.
+  - 'Chain the overlaps: the coin on top covers the next, and so on, until all five are ordered.'
+- id: amc12a-2011-22
+  source: amc12
+  label: AMC 12A 2011 · Problem 22
+  where: https://live.poshenloh.com/past-contests/amc12/2011A/problem/22
+  kind: answer
+  answer: C
+  tracks: [geometry]
+  level: 5
+  rating: 1527
+  loh:
+    rating: 2480
+    read: '2026-12-16'
+  techniques: [inclusion-exclusion, coordinates-and-vectors]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2011_AMC_12A_Problems/Problem_22
+  hints:
+  - Each corner must be joined to the point $X$; then each side contributes equal triangles.
+  - Along each side the triangle bases must be equal, so $X$'s distances from the sides are rational multiples of $2/n$.
+  - Count lattice points for $n=100$ in a square, then subtract those that also work for $n=60$ (use gcd/lcm of the structures).
+- id: amc12a-2011-23
+  source: amc12
+  label: AMC 12A 2011 · Problem 23
+  where: https://live.poshenloh.com/past-contests/amc12/2011A/problem/23
+  kind: answer
+  answer: C
+  tracks: [algebra]
+  level: 5
+  rating: 1561
+  loh:
+    rating: 2560
+    read: '2026-12-16'
+  techniques: [factoring-and-quadratics, complex-numbers-in-geometry]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2011_AMC_12A_Problems/Problem_23
+  hints:
+  - $g(g(z))=z$ for all $z$ forces the coefficients of the resulting rational function to match the identity function.
+  - Compute $g$ and then $g\circ g$ as Möbius-type maps and demand the unwanted coefficients vanish.
+  - The condition factors; one case gives $|b|=1$ and the other gives $b^2=-(1+2a)$ with $|a|=1$, whose modulus ranges over
+    an interval; subtract the extremes.
+- id: amc12b-2011-8
+  source: amc12
+  label: AMC 12B 2011 · Problem 8
+  where: https://live.poshenloh.com/past-contests/amc12/2011B/problem/8
+  kind: answer
+  answer: A
+  tracks: [geometry]
+  level: 2
+  rating: 1110
+  loh:
+    rating: 1350
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2011_AMC_12B_Problems/Problem_8
+  hints:
+  - 'Compare the two paths: what part of their lengths is the same and what differs?'
+  - The straight parts cancel, and the two semicircles on each path form a full circle; compare the circles' circumferences.
+  - The extra distance is 2 pi times the width 6; the speed times 36 seconds equals that extra distance.
+- id: amc12b-2011-17
+  source: amc12
+  label: AMC 12B 2011 · Problem 17
+  where: https://live.poshenloh.com/past-contests/amc12/2011B/problem/17
+  kind: answer
+  answer: B
+  tracks: [algebra]
+  level: 3
+  rating: 1340
+  loh:
+    rating: 1980
+    read: '2026-12-16'
+  techniques: [recurrences]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2011_AMC_12B_Problems/Problem_17
+  hints:
+  - Simplify $h_1$ first; the logarithm should cancel the exponential.
+  - $h_1(x)$ is linear in $x$; find the formula and iterate it.
+  - $h_n(1)$ is $10^n$ minus a repunit-like sum; read off the digits (a units digit then a run of equal digits) and add
+    them.
+- id: amc12b-2011-18
+  source: amc12
+  label: AMC 12B 2011 · Problem 18
+  where: https://live.poshenloh.com/past-contests/amc12/2011B/problem/18
+  kind: answer
+  answer: A
+  tracks: [geometry]
+  level: 3
+  rating: 1364
+  loh:
+    rating: 2090
+    read: '2026-12-16'
+  techniques: [similar-triangles-pythagoras]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2011_AMC_12B_Problems/Problem_18
+  hints:
+  - Cut the solid with a vertical plane through opposite base corners so the cube becomes a rectangle.
+  - In this cross-section, the pyramid is an isosceles right triangle, with the cube as a rectangle inside it.
+  - Using the hypotenuse $\sqrt2$, set it equal to the cube's width plus two small triangle legs, solve for the side and
+    then cube it.
+- id: amc12b-2011-21
+  source: amc12
+  label: AMC 12B 2011 · Problem 21
+  where: https://live.poshenloh.com/past-contests/amc12/2011B/problem/21
+  kind: answer
+  answer: D
+  tracks: [number-theory]
+  level: 4
+  rating: 1399
+  loh:
+    rating: 2180
+    read: '2026-12-16'
+  techniques: [factoring-and-quadratics, divisibility-and-primes]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2011_AMC_12B_Problems/Problem_21
+  hints:
+  - Write the arithmetic and geometric means as two-digit numbers with swapped digits.
+  - Express $(x-y)^2$ using $x+y$ and $xy$, which gives a product involving the digits' sum and difference.
+  - Find digits making that product a perfect square and then take the square root.
+- id: amc12b-2011-24
+  source: amc12
+  label: AMC 12B 2011 · Problem 24
+  where: https://live.poshenloh.com/past-contests/amc12/2011B/problem/24
+  kind: answer
+  answer: B
+  tracks: [algebra]
+  level: 5
+  rating: 1544
+  loh:
+    rating: 2520
+    read: '2026-12-16'
+  techniques: [complex-numbers-in-geometry, roots-of-unity]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2011_AMC_12B_Problems/Problem_24
+  hints:
+  - Factor the polynomial as a quadratic in $z^4$ and find the roots.
+  - 'The roots lie on two squares: the first of radius 1, the second of larger radius at 45 degrees from it.'
+  - The shortest closed route visits vertices in angular order alternating between the squares; compute one such side by
+    the law of cosines and multiply by 8.
+- id: amc12a-2012-3
+  source: amc12
+  label: AMC 12A 2012 · Problem 3
+  where: https://live.poshenloh.com/past-contests/amc12/2012A/problem/3
+  kind: answer
+  answer: D
+  tracks: [geometry, algebra]
+  level: 1
+  rating: 1019
+  loh:
+    rating: 880
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2012_AMC_12A_Problems/Problem_3
+  hints:
+  - Clay capacity scales with volume, so compare the boxes by how each dimension changes.
+  - Find the scale factor for volume by multiplying the individual dimension multipliers.
+  - The second box has 2 times 3 times 1 as much volume, so multiply that factor by 40 grams.
+- id: amc12a-2012-15
+  source: amc12
+  label: AMC 12A 2012 · Problem 15
+  where: https://live.poshenloh.com/past-contests/amc12/2012A/problem/15
+  kind: answer
+  answer: A
+  tracks: [combinatorics]
+  level: 3
+  rating: 1336
+  loh:
+    rating: 1960
+    read: '2026-12-16'
+  techniques: [symmetry-and-transformations, counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2012_AMC_12A_Problems/Problem_15
+  hints:
+  - The center cell never moves under rotation, while the other cells split into rotating cycles.
+  - Each of the two 4-cycles (corners, edges) behaves independently; ask when a cell ends up white after the repaint.
+  - A cell ends white only if it and the cell rotating into it are both white, so count colourings of a 4-cycle with no
+    two adjacent whites, then combine with the center.
+- id: amc12a-2012-19
+  source: amc12
+  label: AMC 12A 2012 · Problem 19
+  where: https://live.poshenloh.com/past-contests/amc12/2012A/problem/19
+  kind: answer
+  answer: B
+  tracks: [combinatorics]
+  level: 3
+  rating: 1375
+  loh:
+    rating: 2140
+    read: '2026-12-16'
+  techniques: [casework-and-complement, graph-encoding]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2012_AMC_12A_Problems/Problem_19
+  hints:
+  - Everyone has the same number of friends; find the possible values and pair them by complement.
+  - Swapping friend and non-friend pairs matches $k$ friends each with $4-k$ each, so only 1 and 2 friends need counting.
+  - Count 1-regular graphs (perfect matchings) and 2-regular graphs (6-cycle or two triangles), double the total.
+- id: amc12b-2012-1
+  source: amc12
+  label: AMC 12B 2012 · Problem 1
+  where: https://live.poshenloh.com/past-contests/amc12/2012B/problem/1
+  kind: answer
+  answer: C
+  tracks: [algebra]
+  level: 1
+  rating: 1000
+  loh:
+    rating: 500
+    read: '2026-12-16'
+  techniques: [counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2012_AMC_12B_Problems/Problem_1
+  hints:
+  - Find the difference within one classroom before scaling up.
+  - Per classroom subtract rabbits from students, then count how many classrooms there are.
+  - Multiply the per-room difference by the number of rooms.
+- id: amc12b-2012-12
+  source: amc12
+  label: AMC 12B 2012 · Problem 12
+  where: https://live.poshenloh.com/past-contests/amc12/2012B/problem/12
+  kind: answer
+  answer: E
+  tracks: [combinatorics]
+  level: 3
+  rating: 1271
+  loh:
+    rating: 1660
+    read: '2026-12-16'
+  techniques: [inclusion-exclusion]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2012_AMC_12B_Problems/Problem_12
+  hints:
+  - Count each condition separately, then fix any overlap.
+  - Sequences with all zeros together are determined by where the zero block starts and ends; count by block length.
+  - Use inclusion-exclusion with the sequences where both symbols form blocks; at most two switches occur there.
+- id: amc12b-2012-18
+  source: amc12
+  label: AMC 12B 2012 · Problem 18
+  where: https://live.poshenloh.com/past-contests/amc12/2012B/problem/18
+  kind: answer
+  answer: B
+  tracks: [combinatorics]
+  level: 3
+  rating: 1349
+  loh:
+    rating: 2020
+    read: '2026-12-16'
+  techniques: [working-backward, bijections]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2012_AMC_12B_Problems/Problem_18
+  hints:
+  - Consider what the first $i$ entries of every valid list must look like.
+  - Each prefix is a block of consecutive integers, so the list builds an interval step by step.
+  - 'Reverse it: each step removes the min or max; count the binary choices.'
+- id: amc12b-2012-25
+  source: amc12
+  label: AMC 12B 2012 · Problem 25
+  where: https://live.poshenloh.com/past-contests/amc12/2012B/problem/25
+  kind: answer
+  answer: B
+  tracks: [geometry]
+  level: 5
+  rating: 1600
+  loh:
+    rating: 2650
+    read: '2026-12-16'
+  techniques: [symmetry-and-transformations]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2012_AMC_12B_Problems/Problem_25
+  hints:
+  - Reflections of the grid pair triangles with reciprocal tangent factors, so many products cancel.
+  - The full grid has product 1, so the answer is the reciprocal of the product over triangles using the removed corner.
+  - Reflections in x=y and y=5/2 cancel most of those; the survivors involve a point (u,5) on the top row, so compute those
+    few tangents.
+- id: amc12a-2013-22
+  source: amc12
+  label: AMC 12A 2013 · Problem 22
+  where: https://live.poshenloh.com/past-contests/amc12/2013A/problem/22
+  kind: answer
+  answer: E
+  tracks: [number-theory]
+  level: 4
+  rating: 1510
+  loh:
+    rating: 2440
+    read: '2026-12-16'
+  techniques: [working-backward]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2013_AMC_12A_Problems/Problem_22
+  hints:
+  - Count the sample space first, then ask which palindromes can arise as 11 times something. How many free digits does
+    a six-digit palindrome have?
+  - 'Work backwards: if n/11 is a palindrome, it must have five digits, say with digit pattern a b c b a. Write n as 11
+    times this number and add the shifted copies column by column.'
+  - The product of 11 and a five-digit palindrome is a six-digit palindrome exactly when no column sum carries, that is
+    when a+b and b+c are at most 9. Count the triples (a,b,c) with a at least 1 satisfying these, and divide by the total
+    number of six-digit palindromes.
+- id: amc12a-2013-25
+  source: amc12
+  label: AMC 12A 2013 · Problem 25
+  where: https://live.poshenloh.com/past-contests/amc12/2013A/problem/25
+  kind: answer
+  answer: A
+  tracks: [geometry, algebra]
+  level: 5
+  rating: 1600
+  loh:
+    rating: 2790
+    read: '2026-12-16'
+  techniques: [complex-numbers-in-geometry]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2013_AMC_12A_Problems/Problem_25
+  hints:
+  - 'Flip the question around: for each target value a+bi with small integer a and b, how many z with positive imaginary
+    part map to it? Try completing the square in the quadratic.'
+  - Writing f(z) = (z + i/2)^2 + 5/4, solve f(z) = a+bi with the quadratic formula. Show that exactly one of the two roots
+    can have imaginary part above zero, and find the condition on a and b for that to happen.
+  - The condition works out to a relation between a and b^2 (a is at most b^2). So the answer is the number of integer pairs
+    (a,b) with absolute values at most 10 satisfying it; count the pairs with a nonpositive freely, and the pairs with a
+    positive by summing over a.
+- id: amc12b-2013-15
+  source: amc12
+  label: AMC 12B 2013 · Problem 15
+  where: https://live.poshenloh.com/past-contests/amc12/2013B/problem/15
+  kind: answer
+  answer: B
+  tracks: [number-theory]
+  level: 3
+  rating: 1334
+  loh:
+    rating: 1950
+    read: '2026-12-16'
+  techniques: [extremal-choice, p-adic-valuation]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2013_AMC_12B_Problems/Problem_15
+  hints:
+  - Factor 2013 into primes. Which factorial is the smallest one that can contain the largest of those primes?
+  - To keep a1 as small as possible, a1 must be that largest prime. Then ask which primes that are not factors of 2013 appear
+    inside a1!, and what in the denominator has to cancel them.
+  - a1! contains a prime just below a1 that 2013 does not have, so some denominator factorial must contain it, forcing b1
+    to be at least that prime; the smallest choice works and minimises the sum. Then compute the difference a1-b1.
+- id: amc12b-2013-17
+  source: amc12
+  label: AMC 12B 2013 · Problem 17
+  where: https://live.poshenloh.com/past-contests/amc12/2013B/problem/17
+  kind: answer
+  answer: D
+  tracks: [algebra]
+  level: 3
+  rating: 1336
+  loh:
+    rating: 1960
+    read: '2026-12-16'
+  techniques: [cauchy-schwarz-engel]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2013_AMC_12B_Problems/Problem_17
+  hints:
+  - Treat c as fixed. What do the first two conditions tell you about the sum and the sum of squares of a and b alone?
+  - For real numbers a and b, (a+b)^2 is at most 2(a^2+b^2), a Cauchy-Schwarz (or QM-AM) fact. Use it to turn the conditions
+    into a restriction on which values of c can occur.
+  - Substituting a+b=2-c and a^2+b^2=12-c^2 gives (2-c)^2 <= 2(12-c^2), i.e. 3c^2-4c-20 <= 0. The extreme values of c are
+    the roots of that quadratic, and equality is attainable there, so subtract the roots.
+- id: amc12b-2013-19
+  source: amc12
+  label: AMC 12B 2013 · Problem 19
+  where: https://live.poshenloh.com/past-contests/amc12/2013B/problem/19
+  kind: answer
+  answer: B
+  tracks: [geometry]
+  level: 3
+  rating: 1375
+  loh:
+    rating: 2220
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2013_AMC_12B_Problems/Problem_19
+  hints:
+  - Use the 13-14-15 triangle to find AD, BD and DC, then use similar triangles to get DE and AE. What does AF perpendicular
+    to BF say about where F lies?
+  - F lies on the circle with diameter AB, and that circle also passes through D because AD is perpendicular to BC. Use
+    the cyclic quadrilateral to relate angle AFE to angle ABC.
+  - In cyclic ABDF, angle AFE equals angle ABC. In right triangle AEF (right angle at E), EF=AE/tan(B), where tan(B)=AD/BD.
+    Then DF=DE-EF; add numerator and denominator of the reduced fraction.
+- id: amc12a-2014-7
+  source: amc12
+  label: AMC 12A 2014 · Problem 7
+  where: https://live.poshenloh.com/past-contests/amc12/2014A/problem/7
+  kind: answer
+  answer: A
+  tracks: [geometry, algebra]
+  level: 2
+  rating: 1108
+  loh:
+    rating: 1340
+    read: '2026-12-16'
+  techniques: [factoring-and-quadratics]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2014_AMC_12A_Problems/Problem_7
+  hints:
+  - Rewrite the radicals as powers of 3 so the ratio is easy to see.
+  - Express each term as $3^{p}$ and find the common ratio from consecutive exponents.
+  - Multiply the last given term by the ratio by adding exponents.
+- id: amc12a-2014-21
+  source: amc12
+  label: AMC 12A 2014 · Problem 21
+  where: https://live.poshenloh.com/past-contests/amc12/2014A/problem/21
+  kind: answer
+  answer: A
+  tracks: [algebra]
+  level: 4
+  rating: 1394
+  loh:
+    rating: 2170
+    read: '2026-12-16'
+  techniques: [telescoping]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2014_AMC_12A_Problems/Problem_21
+  hints:
+  - Split $x$ into integer and fractional parts so that the inequality becomes one per integer.
+  - For each integer part $n$, solve $f(x)\le1$ for the fractional part using logarithms.
+  - Each interval has length $\log_{2014}\frac{n+1}{n}$; sum these over all $n$ and watch the sum collapse.
+- id: amc12b-2014-16
+  source: amc12
+  label: AMC 12B 2014 · Problem 16
+  where: https://live.poshenloh.com/past-contests/amc12/2014B/problem/16
+  kind: answer
+  answer: E
+  tracks: [algebra]
+  level: 3
+  rating: 1334
+  loh:
+    rating: 1950
+    read: '2026-12-16'
+  techniques: [interpolation]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2014_AMC_12B_Problems/Problem_16
+  hints:
+  - Write P(x)=Ax^3+Bx^2+Cx+D. When you add P(2) and P(-2), which terms cancel?
+  - The odd-degree terms cancel, so P(2)+P(-2)=8B+2D, and D=P(0). You only need to find B from the other two given values.
+  - Adding P(1) and P(-1) cancels the odd terms too and gives 2B+2D, which you know in terms of k. Solve for B, then substitute
+    B and D into 8B+2D.
+- id: amc12b-2014-18
+  source: amc12
+  label: AMC 12B 2014 · Problem 18
+  where: https://live.poshenloh.com/past-contests/amc12/2014B/problem/18
+  kind: answer
+  answer: B
+  tracks: [combinatorics]
+  level: 3
+  rating: 1375
+  loh:
+    rating: 2270
+    read: '2026-12-16'
+  techniques: [symmetry-and-transformations]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2014_AMC_12B_Problems/Problem_18
+  hints:
+  - The total of 1 through 5 is 15. If a block of consecutive numbers has sum n, what is true about the rest of the circle?
+  - The rest of the circle is also a consecutive block, with sum 15-n. So you only need to check n up to 7; the singletons
+    already give 1 through 5.
+  - Only 6 and 7 can fail. Up to rotation and reflection there are just 12 arrangements; a block of 4 has sum 15 minus one
+    number, so 6 or 7 can only come from blocks of 2 or 3 numbers. Check which arrangements miss 6 or 7 and count them.
+- id: amc12b-2014-20
+  source: amc12
+  label: AMC 12B 2014 · Problem 20
+  where: https://live.poshenloh.com/past-contests/amc12/2014B/problem/20
+  kind: answer
+  answer: B
+  tracks: [algebra]
+  level: 3
+  rating: 1368
+  loh:
+    rating: 2110
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2014_AMC_12B_Problems/Problem_20
+  hints:
+  - Combine the two logarithms into one. First, what range of x makes both logarithms defined?
+  - The sum of logs is the log of the product, so the inequality becomes a bound on (x-40)(60-x) compared with a power of
+    10, with 40 < x < 60.
+  - The product (x-40)(60-x) equals 100-(x-50)^2, so the required bound fails for exactly one value of x in the domain.
+    Count the integers strictly between 40 and 60 and remove that one.
+- id: amc12b-2014-21
+  source: amc12
+  label: AMC 12B 2014 · Problem 21
+  where: https://live.poshenloh.com/past-contests/amc12/2014B/problem/21
+  kind: answer
+  answer: C
+  tracks: [geometry]
+  level: 4
+  rating: 1471
+  loh:
+    rating: 2350
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2014_AMC_12B_Problems/Problem_21
+  hints:
+  - The tilted rectangle sits inside the unit square with three vertices on its sides, leaving four right triangles around
+    it. Compare those triangles with each other.
+  - The four triangles are similar, and the congruence of the two rectangles makes corresponding legs equal. Call x = BE
+    = HG and y = EJ = HD. Dropping the altitude from H to the bottom side, the pieces of the bottom side have lengths x,
+    y, x, y, so 2(x + y) = 1.
+  - Show that a vertex of the tilted rectangle is the midpoint of a side of the square. That makes one of the triangles
+    a 30-60-90 triangle, so you can chain the side lengths along the bottom edge to get the length asked for.
+- id: amc12b-2014-22
+  source: amc12
+  label: AMC 12B 2014 · Problem 22
+  where: https://live.poshenloh.com/past-contests/amc12/2014B/problem/22
+  kind: answer
+  answer: C
+  tracks: [combinatorics, geometry]
+  level: 4
+  rating: 1510
+  loh:
+    rating: 2440
+    read: '2026-12-16'
+  techniques: [recurrences, telescoping]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2014_AMC_12B_Problems/Problem_22
+  hints:
+  - Let P(N) be the probability of eventually escaping starting from pad N, and write down the relation between P(N) and
+    its two neighbours from the rules of the jump.
+  - Rearrange the relation so that it compares the difference P(N+1)-P(N) with the previous difference P(N)-P(N-1). That
+    gives each difference as a known multiple of the previous one.
+  - Chain these ratios to express every difference in terms of the first one. The differences must add up to the total change
+    from pad 0 (probability 0) to pad 10 (probability 1), which pins down the first difference, and that is the value for
+    the start pad.
+- id: amc12b-2014-23
+  source: amc12
+  label: AMC 12B 2014 · Problem 23
+  where: https://live.poshenloh.com/past-contests/amc12/2014B/problem/23
+  kind: answer
+  answer: C
+  tracks: [number-theory, combinatorics]
+  level: 5
+  rating: 1561
+  loh:
+    rating: 2560
+    read: '2026-12-16'
+  techniques: [residues-and-orders, telescoping]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2014_AMC_12B_Problems/Problem_23
+  hints:
+  - Work modulo the prime 2017 and compare the top number of the binomial with a small negative number.
+  - Since 2014 is congruent to -3 modulo 2017, expand the binomial coefficient as a falling product and reduce each factor.
+    The result should be a signed binomial coefficient with small entries.
+  - You should find that each term is congruent to (-1)^k times the binomial coefficient C(k+2, 2), a triangular number.
+    Group consecutive terms of the alternating sum in pairs, find the pattern of partial sums, and evaluate it for the last
+    index.
+- id: amc12a-2015-16
+  source: amc12
+  label: AMC 12A 2015 · Problem 16
+  where: https://live.poshenloh.com/past-contests/amc12/2015A/problem/16
+  kind: answer
+  answer: C
+  tracks: [geometry]
+  level: 3
+  rating: 1327
+  loh:
+    rating: 1920
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2015_AMC_12A_Problems/Problem_16
+  hints:
+  - Look at triangles ABC and ABD. What kind of triangles are they, and where do the altitudes from C and D to AB land?
+  - Both are 3-4-5 right triangles with common hypotenuse AB, so the feet of the altitudes from C and D coincide and the
+    two altitudes have equal length. Compare CD with these altitudes.
+  - Let T be the common foot, with CT=DT=12/5. Since CD^2=CT^2+DT^2, angle CTD is a right angle, so DT is perpendicular
+    to plane ABC. Use triangle ABC as the base and DT as the height in V=(1/3)(base)(height).
+- id: amc12a-2015-17
+  source: amc12
+  label: AMC 12A 2015 · Problem 17
+  where: https://live.poshenloh.com/past-contests/amc12/2015A/problem/17
+  kind: answer
+  answer: A
+  tracks: [combinatorics]
+  level: 3
+  rating: 1332
+  loh:
+    rating: 1940
+    read: '2026-12-16'
+  techniques: [double-counting]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2015_AMC_12A_Problems/Problem_17
+  hints:
+  - Each outcome is a stand/sit pattern around a circle of 8 seats. Count the patterns with no two adjacent standers, out
+    of 2^8.
+  - Split into cases by how many people stand. Be careful that seat 8 is adjacent to seat 1, and that standers must be separated
+    by seated people.
+  - For three standers, distribute the 5 seated people into the 3 gaps between consecutive standers with each gap at least
+    1, then rotate to the 8 seatings; each pattern is counted once per stander used as the starting point, so divide by
+    3. Handle the other cases similarly (0, 1, 2 and 4 standers) and add them.
+- id: amc12a-2015-18
+  source: amc12
+  label: AMC 12A 2015 · Problem 18
+  where: https://live.poshenloh.com/past-contests/amc12/2015A/problem/18
+  kind: answer
+  answer: C
+  tracks: [algebra]
+  level: 3
+  rating: 1305
+  loh:
+    rating: 1820
+    read: '2026-12-16'
+  techniques: [vieta]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2015_AMC_12A_Problems/Problem_18
+  hints:
+  - If the zeros are the integers r and s, what do their sum and product say about a?
+  - Vieta gives r+s=a and rs=2a, so rs=2(r+s). Rearrange so that one side factors as a product of two shifted integers.
+  - The relation rs-2r-2s=0 is equivalent to (r-2)(s-2)=4. List all integer factor pairs of 4, including negative ones,
+    recover r and s and then a=r+s, and add the distinct values of a.
+- id: amc12a-2015-21
+  source: amc12
+  label: AMC 12A 2015 · Problem 21
+  where: https://live.poshenloh.com/past-contests/amc12/2015A/problem/21
+  kind: answer
+  answer: D
+  tracks: [geometry]
+  level: 4
+  rating: 1394
+  loh:
+    rating: 2170
+    read: '2026-12-16'
+  techniques: [coordinates-and-vectors]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2015_AMC_12A_Problems/Problem_21
+  hints:
+  - Put the ellipse in standard form and find its foci. A circle through both foci has its center on the perpendicular bisector
+    of the segment joining them, so you can slide its center along one line.
+  - As the center moves out along that line, the number of intersection points with the ellipse changes. Find the smallest
+    circle (it is forced by the foci) and the moment the count drops from four, which happens when the circle passes through
+    an end of the minor axis.
+  - The smallest radius is half the distance between the foci. For the largest, take the circle through both foci and a
+    vertex of the minor axis, and use a power-of-a-point or distance equation to find its radius. Note which end is included
+    in the interval and add the two radii.
+- id: amc12b-2015-4
+  source: amc12
+  label: AMC 12B 2015 · Problem 4
+  where: https://live.poshenloh.com/past-contests/amc12/2015B/problem/4
+  kind: answer
+  answer: B
+  tracks: [combinatorics, algebra]
+  level: 1
+  rating: 1050
+  loh:
+    rating: 1040
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2015_AMC_12B_Problems/Problem_4
+  hints:
+  - Use the one fixed position to chain the other clues, one at a time.
+  - Start from Marta's place and move through Jack, Todd, Rand using the stated gaps.
+  - Once you have Rand's place, add the six-place gap to find who sits where; check against the others.
+- id: amc12b-2015-5
+  source: amc12
+  label: AMC 12B 2015 · Problem 5
+  where: https://live.poshenloh.com/past-contests/amc12/2015B/problem/5
+  kind: answer
+  answer: B
+  tracks: [algebra]
+  level: 2
+  rating: 1094
+  loh:
+    rating: 1270
+    read: '2026-12-16'
+  techniques: [extremal-choice]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2015_AMC_12B_Problems/Problem_5
+  hints:
+  - The Sharks have one win so far; ask how they can gain wins fastest.
+  - Extra games help most if the Sharks win every one of them.
+  - Set the fraction $(1+N)/(3+N)$ at least $19/20$ and solve for the smallest whole $N$.
+- id: amc12b-2015-10
+  source: amc12
+  label: AMC 12B 2015 · Problem 10
+  where: https://live.poshenloh.com/past-contests/amc12/2015B/problem/10
+  kind: answer
+  answer: C
+  tracks: [combinatorics, geometry]
+  level: 2
+  rating: 1142
+  loh:
+    rating: 1520
+    read: '2026-12-16'
+  techniques: [casework-and-complement]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2015_AMC_12B_Problems/Problem_10
+  hints:
+  - Scalene means all three sides differ. First bound how large the longest side can be using the triangle inequality and
+    the perimeter limit.
+  - List triples a<b<c with a+b>c and a+b+c<15, organized by the largest side c.
+  - From that short list, remove any that satisfy a^2+b^2=c^2 and count what is left.
+- id: amc12b-2015-22
+  source: amc12
+  label: AMC 12B 2015 · Problem 22
+  where: https://live.poshenloh.com/past-contests/amc12/2015B/problem/22
+  kind: answer
+  answer: D
+  tracks: [combinatorics]
+  level: 4
+  rating: 1454
+  loh:
+    rating: 2310
+    read: '2026-12-16'
+  techniques: [casework-and-complement, symmetry-and-transformations]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2015_AMC_12B_Problems/Problem_22
+  hints:
+  - The allowed seats for each person are the three seats around the opposite chair, so relabel the chairs to make this
+    condition easier to read.
+  - In the relabeled picture, each person must stay or move one chair either way, so count rearrangements of a 6-cycle with
+    these moves.
+  - Count by how many stay put, noting the others must swap in adjacent pairs or rotate all around, and add the cases.
+- id: amc12a-2016-13
+  source: amc12
+  label: AMC 12A 2016 · Problem 13
+  where: https://live.poshenloh.com/past-contests/amc12/2016A/problem/13
+  kind: answer
+  answer: A
+  tracks: [combinatorics, algebra]
+  level: 3
+  rating: 1288
+  loh:
+    rating: 1740
+    read: '2026-12-16'
+  techniques: [counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2016_AMC_12A_Problems/Problem_13
+  hints:
+  - Fix the order of the green balls and see where the red ball can be inserted.
+  - With $k$ green balls to its left, the red ball fails only if $k$ is in a middle range, so count the bad gaps among $N+1$.
+  - Write $P(N)$ as 1 minus bad over total, solve the inequality for $N$, then take the least multiple of 5.
+- id: amc12a-2016-21
+  source: amc12
+  label: AMC 12A 2016 · Problem 21
+  where: https://live.poshenloh.com/past-contests/amc12/2016A/problem/21
+  kind: answer
+  answer: E
+  tracks: [geometry]
+  level: 4
+  rating: 1394
+  loh:
+    rating: 2170
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2016_AMC_12A_Problems/Problem_21
+  hints:
+  - The three equal sides cut off three equal arcs of the circle. Draw the radii to the vertices and look for isosceles
+    triangles and equal angles.
+  - Let the fourth side AD cross the radii OB and OC at E and F. Angle BAD equals half the arc BCD, which equals the central
+    angle AOB, so triangles OAB and ABE are similar.
+  - From that similarity, with OA = OB, you get AE = AB = 200, and symmetrically DF = CD = 200. Also E is the midpoint of
+    OB, so triangle OEF is similar to triangle OBC with ratio 1 to 2, so EF is half of BC. The fourth side is AE + EF +
+    FD.
+- id: amc12a-2016-24
+  source: amc12
+  label: AMC 12A 2016 · Problem 24
+  where: https://live.poshenloh.com/past-contests/amc12/2016A/problem/24
+  kind: answer
+  answer: B
+  tracks: [algebra]
+  level: 4
+  rating: 1484
+  loh:
+    rating: 2380
+    read: '2026-12-16'
+  techniques: [vieta, am-gm]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2016_AMC_12A_Problems/Problem_24
+  hints:
+  - Use Vieta's formulas to tie $a$ and $b$ to the roots.
+  - Show the roots must all be positive, then apply an inequality to $a$.
+  - AM-GM on the roots with product equal to the sum gives the smallest $a$ with equality at equal roots; then compute $b$.
+- id: amc12b-2016-7
+  source: amc12
+  label: AMC 12B 2016 · Problem 7
+  where: https://live.poshenloh.com/past-contests/amc12/2016B/problem/7
+  kind: answer
+  answer: D
+  tracks: [combinatorics]
+  level: 2
+  rating: 1127
+  loh:
+    rating: 1440
+    read: '2026-12-16'
+  techniques: [recurrences]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2016_AMC_12B_Problems/Problem_7
+  hints:
+  - Track which numbers remain after each pass instead of the removed ones.
+  - After one pass only evens remain; ask what the second pass leaves.
+  - Each pass keeps multiples of a higher power of 2; find the largest such power not exceeding the list length.
+- id: amc12b-2016-10
+  source: amc12
+  label: AMC 12B 2016 · Problem 10
+  where: https://live.poshenloh.com/past-contests/amc12/2016B/problem/10
+  kind: answer
+  answer: A
+  tracks: [geometry]
+  level: 2
+  rating: 1138
+  loh:
+    rating: 1500
+    read: '2026-12-16'
+  techniques: [factoring-and-quadratics]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2016_AMC_12B_Problems/Problem_10
+  hints:
+  - Look at the slopes of the four sides to identify the shape.
+  - The sides have slopes of $\pm1$, so it is a rectangle; compute its side lengths in terms of $a$ and $b$.
+  - The area is $2(a-b)(a+b)$, so $a^2-b^2=8$. Find the integer pair of squares differing by 8.
+- id: amc12b-2016-21
+  source: amc12
+  label: AMC 12B 2016 · Problem 21
+  where: https://live.poshenloh.com/past-contests/amc12/2016B/problem/21
+  kind: answer
+  answer: B
+  tracks: [algebra]
+  level: 4
+  rating: 1411
+  loh:
+    rating: 2210
+    read: '2026-12-16'
+  techniques: [telescoping, coordinates-and-vectors]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2016_AMC_12B_Problems/Problem_21
+  hints:
+  - Use coordinates and find $P_i$ as the intersection of a line with $y=x$.
+  - Derive a recurrence relating $DQ_{i+1}$ to $DQ_i$; it has a simple closed form.
+  - The area of each triangle is half of a product of consecutive reciprocals, which telescopes.
+- id: amc12b-2016-25
+  source: amc12
+  label: AMC 12B 2016 · Problem 25
+  where: https://live.poshenloh.com/past-contests/amc12/2016B/problem/25
+  kind: answer
+  answer: A
+  tracks: [number-theory, algebra]
+  level: 5
+  rating: 1600
+  loh:
+    rating: 2650
+    read: '2026-12-16'
+  techniques: [residues-and-orders, recurrences]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2016_AMC_12B_Problems/Problem_25
+  hints:
+  - Write each term as a power of 2 with exponent over 19, so integrality is a statement about exponents.
+  - Define the exponent sequence by a linear recurrence and find the partial sums.
+  - Pair adjacent terms to get powers of 2 and a closed form for the partial sums; find when 19 divides it using the order
+    of 4 mod 19.
+- id: amc12a-2017-17
+  source: amc12
+  label: AMC 12A 2017 · Problem 17
+  where: https://live.poshenloh.com/past-contests/amc12/2017A/problem/17
+  kind: answer
+  answer: D
+  tracks: [algebra]
+  level: 3
+  rating: 1325
+  loh:
+    rating: 1910
+    read: '2026-12-16'
+  techniques: [roots-of-unity]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2017_AMC_12A_Problems/Problem_17
+  hints:
+  - Look at which 24th roots of unity make $z^6$ real.
+  - Since $(z^6)^4=1$, real means $z^6=\pm1$, i.e. $z^{12}=1$.
+  - So the numbers are exactly the roots of $z^{12}=1$; count them.
+- id: amc12a-2017-22
+  source: amc12
+  label: AMC 12A 2017 · Problem 22
+  where: https://live.poshenloh.com/past-contests/amc12/2017A/problem/22
+  kind: answer
+  answer: E
+  tracks: [combinatorics, geometry]
+  level: 4
+  rating: 1437
+  loh:
+    rating: 2270
+    read: '2026-12-16'
+  techniques: [symmetry-and-transformations, recurrences]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2017_AMC_12A_Problems/Problem_22
+  hints:
+  - Think about the probability of finishing at a corner, from each interior starting point. Many starting points must give
+    the same value.
+  - 'By symmetry the 9 interior lattice points fall into three types: the center, the points beside the center, and the
+    points diagonal to the center. Let a variable stand for the chance of ending at a corner from each type, and write one
+    equation per type by conditioning on the first step.'
+  - 'Each equation lists the possible first moves: back into the interior types with the right multiplicities, onto a non-corner
+    boundary point (value 0) or onto a corner (value 1). Solve the three linear equations for the center value, reduce the
+    fraction, and answer the sum asked for.'
+- id: amc12a-2017-23
+  source: amc12
+  label: AMC 12A 2017 · Problem 23
+  where: https://live.poshenloh.com/past-contests/amc12/2017A/problem/23
+  kind: answer
+  answer: C
+  tracks: [algebra]
+  level: 4
+  rating: 1424
+  loh:
+    rating: 2240
+    read: '2026-12-16'
+  techniques: [vieta, polynomial-remainder]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2017_AMC_12A_Problems/Problem_23
+  hints:
+  - The quartic has the three roots of the cubic plus one more root. Give that fourth root a name.
+  - Apply Vieta's formulas to both polynomials. The coefficient of x in the quartic involves the triple products of its
+    four roots, which you can express using quantities already known from the cubic.
+  - Use the linear coefficient 100 to solve for the fourth root, then notice the quartic equals (x minus that root) times
+    the cubic. The remaining unknown in the cubic comes from the x^3 coefficient; evaluate the factorization at x = 1.
+- id: amc12b-2017-15
+  source: amc12
+  label: AMC 12B 2017 · Problem 15
+  where: https://live.poshenloh.com/past-contests/amc12/2017B/problem/15
+  kind: answer
+  answer: E
+  tracks: [geometry]
+  level: 3
+  rating: 1292
+  loh:
+    rating: 1760
+    read: '2026-12-16'
+  techniques: [symmetry-and-transformations]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2017_AMC_12B_Problems/Problem_15
+  hints:
+  - Split triangle A'B'C' into triangle ABC and three outer triangles. How are the three outer triangles related to each
+    other?
+  - Rotation by 120 degrees about the center maps the configuration to itself, so the three outer triangles are congruent.
+    Compute the area of one using the sine area formula, with the side length of ABC as s.
+  - Triangle A'AB' has sides AA'=3s and AB'=4s with included angle 120 degrees. Since sin 120 = sin 60, compare its area
+    with (1/2)s^2 sin 60 to find the multiple of [ABC]; multiply by 3 and add 1.
+- id: amc12b-2017-16
+  source: amc12
+  label: AMC 12B 2017 · Problem 16
+  where: https://live.poshenloh.com/past-contests/amc12/2017B/problem/16
+  kind: answer
+  answer: B
+  tracks: [number-theory]
+  level: 3
+  rating: 1266
+  loh:
+    rating: 1640
+    read: '2026-12-16'
+  techniques: [p-adic-valuation]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2017_AMC_12B_Problems/Problem_16
+  hints:
+  - A divisor of 21! is odd exactly when it contains no factor of 2. How are divisors of a number described using its prime
+    factorization?
+  - Divisors correspond to choosing an exponent for each prime independently, so the chance of an odd divisor depends only
+    on the exponent of 2 in 21!, not on the other primes.
+  - Find the exponent e of 2 in 21! with Legendre's formula (floor(21/2)+floor(21/4)+...). The 2-exponent of a random divisor
+    is equally likely to be any of 0,...,e, and odd means 0, so the probability is 1/(e+1).
+- id: amc12b-2017-17
+  source: amc12
+  label: AMC 12B 2017 · Problem 17
+  where: https://live.poshenloh.com/past-contests/amc12/2017B/problem/17
+  kind: answer
+  answer: D
+  tracks: [combinatorics]
+  level: 3
+  rating: 1301
+  loh:
+    rating: 1800
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2017_AMC_12B_Problems/Problem_17
+  hints:
+  - Compute each game's probability of winning separately. Which outcomes win Game A?
+  - For Game A, all three tosses match, so either all heads or all tails. For Game B, the pairs (toss 1, toss 2) and (toss
+    3, toss 4) are independent events, each of which wins with the same probability.
+  - P(A)=(2/3)^3+(1/3)^3 and P(B)=((2/3)^2+(1/3)^2)^2. Put both over the denominator 81 and compare them, then match the
+    difference to the choices.
+- id: amc12a-2018-12
+  source: amc12
+  label: AMC 12A 2018 · Problem 12
+  where: https://live.poshenloh.com/past-contests/amc12/2018A/problem/12
+  kind: answer
+  answer: C
+  tracks: [combinatorics]
+  level: 3
+  rating: 1301
+  loh:
+    rating: 1800
+    read: '2026-12-16'
+  techniques: [extremal-choice, pigeonhole-partial-sums]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2018_AMC_12A_Problems/Problem_12
+  hints:
+  - Group the numbers by divisibility chains so each chain can supply only one element.
+  - With six chains and six elements, every chain must contribute exactly one number.
+  - Large odd numbers are forced, which excludes a small element; test what remains to find the least possible element.
+- id: amc12a-2018-21
+  source: amc12
+  label: AMC 12A 2018 · Problem 21
+  where: https://live.poshenloh.com/past-contests/amc12/2018A/problem/21
+  kind: answer
+  answer: B
+  tracks: [algebra]
+  level: 4
+  rating: 1411
+  loh:
+    rating: 2210
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2018_AMC_12A_Problems/Problem_21
+  hints:
+  - Each polynomial is strictly increasing, so it has exactly one real root. Evaluate them at -1 and 0 to see roughly where
+    the roots lie.
+  - The roots of the first four polynomials lie in (-1, 0), where a larger odd power of x is closer to 0, so is larger.
+    Since each polynomial is increasing, evaluating a polynomial at another one's root tells you whose root is further right.
+  - 'Pairing the polynomials that differ only in one exponent shows that in each pair the one with the smaller exponent
+    has the larger root. That leaves one polynomial from the four to compare with the root -2018/2019 of the linear choice:
+    plug that number into it and look at the sign.'
+- id: amc12a-2018-25
+  source: amc12
+  label: AMC 12A 2018 · Problem 25
+  where: https://live.poshenloh.com/past-contests/amc12/2018A/problem/25
+  kind: answer
+  answer: D
+  tracks: [number-theory, geometry]
+  level: 5
+  rating: 1544
+  loh:
+    rating: 2520
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2018_AMC_12A_Problems/Problem_25
+  hints:
+  - Write each repdigit as a digit times (10^k - 1)/9, and remember the equation must hold for two different values of n.
+  - Cancel the common factor (10^n - 1)/9. The equation is then linear in 10^n, and having two different solutions forces
+    both its coefficients to vanish.
+  - This gives 9c = a^2 and 9b = 9c + a^2, so c = a^2/9 and b = 2a^2/9. Since the digits are nonzero and at most 9, a must
+    be a multiple of 3; try the allowed values of a from largest down and maximize a + b + c.
+- id: amc12b-2018-1
+  source: amc12
+  label: AMC 12B 2018 · Problem 1
+  where: https://live.poshenloh.com/past-contests/amc12/2018B/problem/1
+  kind: answer
+  answer: A
+  tracks: [geometry]
+  level: 1
+  rating: 1013
+  loh:
+    rating: 850
+    read: '2026-12-16'
+  techniques: [counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2018_AMC_12B_Problems/Problem_1
+  hints:
+  - Think about how many small pieces fit along each side of the pan.
+  - Either divide each pan side by the piece side and multiply, or divide the pan area by the piece area.
+  - Both dimensions are exact multiples of the piece side, so multiply the two quotients.
+- id: amc12b-2018-10
+  source: amc12
+  label: AMC 12B 2018 · Problem 10
+  where: https://live.poshenloh.com/past-contests/amc12/2018B/problem/10
+  kind: answer
+  answer: D
+  tracks: [algebra]
+  level: 2
+  rating: 1150
+  loh:
+    rating: 1680
+    read: '2026-12-16'
+  techniques: [pigeonhole-partial-sums]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2018_AMC_12B_Problems/Problem_10
+  hints:
+  - Think about how many copies each non-mode value may have, given the mode is unique.
+  - Remove the 10 mode entries; each other value appears at most 9 times, so divide the remaining count by 9, rounding up.
+  - Need $\lceil 2008/9\rceil$ other values, plus one for the mode; check the count can be achieved.
+- id: amc12b-2018-22
+  source: amc12
+  label: AMC 12B 2018 · Problem 22
+  where: https://live.poshenloh.com/past-contests/amc12/2018B/problem/22
+  kind: answer
+  answer: D
+  tracks: [algebra]
+  level: 4
+  rating: 1463
+  loh:
+    rating: 2330
+    read: '2026-12-16'
+  techniques: [counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2018_AMC_12B_Problems/Problem_22
+  hints:
+  - Substitute $x=-1$ and look at what the coefficients must satisfy.
+  - Rearrange the equation into the form where four digits-limited nonnegative quantities add to 9.
+  - Moving the negative terms across leaves four nonnegative integers with sum 9, each automatically at most 9. Count them
+    by stars and bars.
+- id: amc12a-2019-3
+  source: amc12
+  label: AMC 12A 2019 · Problem 3
+  where: https://live.poshenloh.com/past-contests/amc12/2019A/problem/3
+  kind: answer
+  answer: B
+  tracks: [combinatorics]
+  level: 1
+  rating: 1050
+  loh:
+    rating: 1040
+    read: '2026-12-16'
+  techniques: [pigeonhole-partial-sums, extremal-choice]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2019_AMC_12A_Problems/Problem_3
+  hints:
+  - 'Think of the worst luck: you want to keep drawing without hitting 15 of any color.'
+  - Take as many balls as possible of each color while staying at most 14; colors with fewer than 15 balls are taken whole.
+  - Add the worst-case counts per color, using each color's total if it is under 15 and 14 otherwise, then one more ball
+    forces it.
+- id: amc12a-2019-21
+  source: amc12
+  label: AMC 12A 2019 · Problem 21
+  where: https://live.poshenloh.com/past-contests/amc12/2019A/problem/21
+  kind: answer
+  answer: C
+  tracks: [algebra]
+  level: 4
+  rating: 1390
+  loh:
+    rating: 2160
+    read: '2026-12-16'
+  techniques: [roots-of-unity, residues-and-orders]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2019_AMC_12A_Problems/Problem_21
+  hints:
+  - Write z in polar form. What happens to its angle when you raise it to a power, and how soon do the powers start repeating?
+  - z is a primitive eighth root of unity, so only each exponent k^2 modulo 8 matters. Work out which residues the squares
+    of 1 through 12 take, and how many times each residue occurs.
+  - Odd k give exponent congruent to 1, k congruent to 2 mod 4 give 4, and multiples of 4 give 0 (mod 8). So the first sum
+    collapses to a small combination of z and real numbers, and since |z|=1 the second sum is the complex conjugate of the
+    first; the product is the squared modulus of the first sum.
+- id: amc12a-2019-22
+  source: amc12
+  label: AMC 12A 2019 · Problem 22
+  where: https://live.poshenloh.com/past-contests/amc12/2019A/problem/22
+  kind: answer
+  answer: E
+  tracks: [geometry]
+  level: 4
+  rating: 1454
+  loh:
+    rating: 2310
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2019_AMC_12A_Problems/Problem_22
+  hints:
+  - Draw the perpendicular from O to line BC (it lands at the tangency point) and the altitude from A to BC. Look at the
+    two right triangles these make together with P.
+  - The two right triangles share the vertical angle at P, so they are similar. Put the side length s as the unknown and
+    use BP:CP = 3:1 to express the distance from P to the midpoint of BC in terms of s.
+  - With M the midpoint of BC, PM = s/4 and AM = s*sqrt(3)/2, so AP = s*sqrt(13)/4. Similarity of the triangles gives (AM
+    + 17)/20 = AM/AP; solve for s, write it as m/sqrt(n) - p/sqrt(q), and add the four numbers.
+- id: amc12a-2019-24
+  source: amc12
+  label: AMC 12A 2019 · Problem 24
+  where: https://live.poshenloh.com/past-contests/amc12/2019A/problem/24
+  kind: answer
+  answer: D
+  tracks: [number-theory]
+  level: 4
+  rating: 1441
+  loh:
+    rating: 2280
+    read: '2026-12-16'
+  techniques: [p-adic-valuation, double-counting]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2019_AMC_12A_Problems/Problem_24
+  hints:
+  - Do not compute the expression. Ask instead for which n a prime power in the denominator can fail to be covered by the
+    numerator.
+  - Rewrite the expression as ((n^2)!/(n!)^(n+1)) * (n!/n^2). The first factor is always an integer (it counts ways to split
+    n^2 objects into n unordered groups of size n), so the question becomes when n^2 divides n!.
+  - n^2 divides n! exactly when n divides (n-1)!, and this fails only for primes and for n = 4. Check with Legendre's formula
+    that the original expression really fails to be an integer in those cases, then count the primes up to 50 and subtract
+    those and 4 from 50.
+- id: amc12a-2019-25
+  source: amc12
+  label: AMC 12A 2019 · Problem 25
+  where: https://live.poshenloh.com/past-contests/amc12/2019A/problem/25
+  kind: answer
+  answer: E
+  tracks: [geometry, algebra]
+  level: 5
+  rating: 1544
+  loh:
+    rating: 2520
+    read: '2026-12-16'
+  techniques: [recurrences]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2019_AMC_12A_Problems/Problem_25
+  hints:
+  - Follow a single angle of the triangle through one step of the construction. The feet of two altitudes lie on a circle
+    with a convenient diameter.
+  - Use the cyclic quadrilaterals to show the angle at A_1 equals 180 degrees minus twice the angle at A_0, and the same
+    for the other two angles. Find the fixed point of x -> 180 - 2x and see how the distance from it evolves.
+  - Each angle's deviation from 60 degrees is multiplied by -2 at every step. So after n steps the angles are 60 plus or
+    minus 0.001*2^n degrees (and 60); find the least n for which that deviation exceeds 30.
+- id: amc12b-2019-4
+  source: amc12
+  label: AMC 12B 2019 · Problem 4
+  where: https://live.poshenloh.com/past-contests/amc12/2019B/problem/4
+  kind: answer
+  answer: C
+  tracks: [number-theory, algebra]
+  level: 2
+  rating: 1081
+  loh:
+    rating: 1200
+    read: '2026-12-16'
+  techniques: [factoring-and-quadratics]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2019_AMC_12B_Problems/Problem_4
+  hints:
+  - Factor out the common factorial from the left side.
+  - Write $(n+2)!$ and $(n+1)!$ in terms of $n!$, then divide through by $n!$.
+  - You get $(n+1)+(n+2)(n+1)=440$, which simplifies to a perfect-square equation; solve for $n$, then add its digits.
+- id: amc12b-2019-25
+  source: amc12
+  label: AMC 12B 2019 · Problem 25
+  where: https://live.poshenloh.com/past-contests/amc12/2019B/problem/25
+  kind: answer
+  answer: C
+  tracks: [geometry]
+  level: 5
+  rating: 1527
+  loh:
+    rating: 2480
+    read: '2026-12-16'
+  techniques: [coordinates-and-vectors, extremal-choice]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2019_AMC_12B_Problems/Problem_25
+  hints:
+  - The distance between the centroids of two triangles sharing an edge is one third of the distance between their remaining
+    vertices.
+  - So the centroid triangle is similar to a triangle on three of the vertices, forcing triangle ABD to be equilateral.
+  - Write BD^2 with the law of cosines in terms of angle BCD, then express the quadrilateral's area as a sum and maximize
+    over that angle.
+- id: amc12a-2020-11
+  source: amc12
+  label: AMC 12A 2020 · Problem 11
+  where: https://live.poshenloh.com/past-contests/amc12/2020A/problem/11
+  kind: answer
+  answer: B
+  tracks: [geometry, algebra]
+  level: 3
+  rating: 1299
+  loh:
+    rating: 1790
+    read: '2026-12-16'
+  techniques: [symmetry-and-transformations]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2020_AMC_12A_Problems/Problem_11
+  hints:
+  - Use the symmetry of the grid about its diagonals.
+  - Points on a diagonal are equally likely to end on either kind of side; set up values at the first jump.
+  - Average over the four first-jump points, using the symmetry and one remaining unknown.
+- id: amc12a-2020-15
+  source: amc12
+  label: AMC 12A 2020 · Problem 15
+  where: https://live.poshenloh.com/past-contests/amc12/2020A/problem/15
+  kind: answer
+  answer: D
+  tracks: [algebra]
+  level: 3
+  rating: 1277
+  loh:
+    rating: 1690
+    read: '2026-12-16'
+  techniques: [complex-numbers-in-geometry, factoring-and-quadratics]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2020_AMC_12A_Problems/Problem_15
+  hints:
+  - Find both sets of roots explicitly; each cubic should factor.
+  - The first is a difference of cubes, the second factors by grouping; plot the roots in the plane.
+  - Roots of A lie on a circle of radius 2 and B includes the far real point 8; compute the distance from 8 to a nonreal
+    point of A.
+- id: amc12a-2020-25
+  source: amc12
+  label: AMC 12A 2020 · Problem 25
+  where: https://live.poshenloh.com/past-contests/amc12/2020A/problem/25
+  kind: answer
+  answer: C
+  tracks: [algebra]
+  level: 5
+  rating: 1544
+  loh:
+    rating: 2520
+    read: '2026-12-16'
+  techniques: [factoring-and-quadratics]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2020_AMC_12A_Problems/Problem_25
+  hints:
+  - Split $x$ into integer part $n$ and fractional part, then express the equation in a single variable.
+  - For each $n$ the equation is quadratic in $x$ with a root of the form constant times $n$; find the roots' sum in terms
+    of $a$.
+  - The positive solutions are multiples of one fixed value and run over a limited range of $n$; solve for the value of
+    $a$ making the total 420.
+- id: amc12b-2020-6
+  source: amc12
+  label: AMC 12B 2020 · Problem 6
+  where: https://live.poshenloh.com/past-contests/amc12/2020B/problem/6
+  kind: answer
+  answer: D
+  tracks: [number-theory]
+  level: 2
+  rating: 1094
+  loh:
+    rating: 1270
+    read: '2026-12-16'
+  techniques: [factoring-and-quadratics]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2020_AMC_12B_Problems/Problem_6
+  hints:
+  - Express the larger factorials in terms of the smallest one in the expression.
+  - Factor $(n+1)!$ out of the numerator, simplify the bracket, then divide by $n!$.
+  - The result is a square of a simple expression in $n$; check it against the choices.
+- id: amc12b-2020-24
+  source: amc12
+  label: AMC 12B 2020 · Problem 24
+  where: https://live.poshenloh.com/past-contests/amc12/2020B/problem/24
+  kind: answer
+  answer: A
+  tracks: [number-theory, combinatorics]
+  level: 4
+  rating: 1399
+  loh:
+    rating: 2180
+    read: '2026-12-16'
+  techniques: [counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2020_AMC_12B_Problems/Problem_24
+  hints:
+  - An ordered factorization of $96$ is a way to split its prime factors in a row into consecutive groups.
+  - Arrange the five 2s and one 3 in a row and put dividers between groups, making sure each factorization is counted once.
+  - Fix the position of the 3 with the convention that it leads its group; count divider choices for each of the six positions
+    of the 3 and add.
+- id: amc12b-2020-25
+  source: amc12
+  label: AMC 12B 2020 · Problem 25
+  where: https://live.poshenloh.com/past-contests/amc12/2020B/problem/25
+  kind: answer
+  answer: B
+  tracks: [algebra]
+  level: 5
+  rating: 1553
+  loh:
+    rating: 2540
+    read: '2026-12-16'
+  techniques: [coordinates-and-vectors]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2020_AMC_12B_Problems/Problem_25
+  hints:
+  - Rewrite the trigonometric inequality in terms of $\sin$ and $\cos$ of different angles.
+  - The inequality reduces to a simple region in the unit square.
+  - Compute the area inside the region within $0\le x\le a$, divide by $a$, and maximise over $a$.
+- id: amc12a-2021-2
+  source: amc12
+  label: AMC 12A 2021 · Problem 2
+  where: https://live.poshenloh.com/past-contests/amc12/2021A/problem/2
+  kind: answer
+  answer: D
+  tracks: [algebra]
+  level: 2
+  rating: 1081
+  loh:
+    rating: 1200
+    read: '2026-12-16'
+  techniques: [casework-and-complement]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2021_AMC_12A_Problems/Problem_2
+  hints:
+  - A square root is never negative, which immediately restricts the right-hand side.
+  - Square both sides to get a clean condition, then remember squaring can add solutions.
+  - Squaring gives ab=0, but the original requires a+b to be nonnegative as well; the answer needs both conditions.
+- id: amc12a-2021-15
+  source: amc12
+  label: AMC 12A 2021 · Problem 15
+  where: https://live.poshenloh.com/past-contests/amc12/2021A/problem/15
+  kind: answer
+  answer: D
+  tracks: [combinatorics]
+  level: 3
+  rating: 1358
+  loh:
+    rating: 2060
+    read: '2026-12-16'
+  techniques: [roots-of-unity, counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2021_AMC_12A_Problems/Problem_15
+  hints:
+  - Rewrite the difference condition as a statement about remainders mod 4 of the counts.
+  - Group choices by the common remainder of tenors and basses mod 4, and use sums of binomial coefficients over those residue
+    classes.
+  - Multiply the two counts for each remainder and add, subtract one for the empty group, then reduce mod 100.
+- id: amc12a-2021-25
+  source: amc12
+  label: AMC 12A 2021 · Problem 25
+  where: https://live.poshenloh.com/past-contests/amc12/2021A/problem/25
+  kind: answer
+  answer: E
+  tracks: [number-theory]
+  level: 5
+  rating: 1583
+  loh:
+    rating: 2610
+    read: '2026-12-16'
+  techniques: [divisibility-and-primes, extremal-choice]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2021_AMC_12A_Problems/Problem_25
+  hints:
+  - $d(n)/\sqrt[3]{n}$ is multiplicative, so maximize prime by prime.
+  - Each prime $p$ with exponent $e$ contributes $(e+1)/p^{e/3}$; find when raising $e$ helps.
+  - Raising $e\to e+1$ helps when $p<((e+2)/(e+1))^3$; use this to find the exponents for $2,3,5,7$ and larger primes, build
+    $N$, and add digits.
+- id: amc12b-2021-1
+  source: amc12
+  label: AMC 12B 2021 · Problem 1
+  where: https://live.poshenloh.com/past-contests/amc12/2021B/problem/1
+  kind: answer
+  answer: D
+  tracks: [number-theory, algebra]
+  level: 1
+  rating: 1000
+  loh:
+    rating: 720
+    read: '2026-12-16'
+  techniques: [counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2021_AMC_12B_Problems/Problem_1
+  hints:
+  - Everything depends on locating $3\pi$ between two consecutive integers.
+  - Use a simple bound for $\pi$ to place $3\pi$, then list which integers have absolute value below it.
+  - Since $3\pi$ is just under 10, the integers run symmetrically from a negative bound to the positive one; count them,
+    remembering 0.
+- id: amc12b-2021-5
+  source: amc12
+  label: AMC 12B 2021 · Problem 5
+  where: https://live.poshenloh.com/past-contests/amc12/2021B/problem/5
+  kind: answer
+  answer: D
+  tracks: [geometry]
+  level: 2
+  rating: 1096
+  loh:
+    rating: 1280
+    read: '2026-12-16'
+  techniques: [working-backward, symmetry-and-transformations]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2021_AMC_12B_Problems/Problem_5
+  hints:
+  - Undo the two transformations in reverse order, starting from the final point.
+  - Reflection is its own inverse; then undo the quarter turn about $(1,5)$ by turning the opposite way.
+  - Shift so $(1,5)$ is the origin, rotate, shift back to get $P$, then subtract coordinates.
+- id: amc12b-2021-15
+  source: amc12
+  label: AMC 12B 2021 · Problem 15
+  where: https://live.poshenloh.com/past-contests/amc12/2021B/problem/15
+  kind: answer
+  answer: D
+  tracks: [geometry]
+  level: 3
+  rating: 1327
+  loh:
+    rating: 1920
+    read: '2026-12-16'
+  techniques: [similar-triangles-pythagoras]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2021_AMC_12B_Problems/Problem_15
+  hints:
+  - Look for rhombuses and isosceles triangles made of the equilateral pieces.
+  - Triangles with a vertex common to segments of length 2 combine into rhombuses; use diagonals to get lengths and areas.
+  - Split the pentagon into three triangles; use the equal diagonals and Pythagoras on the middle isosceles one, then add
+    and read off the radicands.
+- id: amc12b-2021-18
+  source: amc12
+  label: AMC 12B 2021 · Problem 18
+  where: https://live.poshenloh.com/past-contests/amc12/2021B/problem/18
+  kind: answer
+  answer: A
+  tracks: [algebra]
+  level: 3
+  rating: 1332
+  loh:
+    rating: 1940
+    read: '2026-12-16'
+  techniques: [complex-numbers-in-geometry, factoring-and-quadratics]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2021_AMC_12B_Problems/Problem_18
+  hints:
+  - Rewrite everything in terms of $|z|^2$ and $z+\bar z$.
+  - Expand $|z+2|^2$ and $|z^2+1|^2$ in those two quantities and bring all terms to one side.
+  - The equation becomes a sum of two squares equal to zero, giving both quantities; then rewrite $6/z$ using $|z|^2$.
+- id: amc12b-2021-21
+  source: amc12
+  label: AMC 12B 2021 · Problem 21
+  where: https://live.poshenloh.com/past-contests/amc12/2021B/problem/21
+  kind: answer
+  answer: D
+  tracks: [algebra]
+  level: 4
+  rating: 1433
+  loh:
+    rating: 2260
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2021_AMC_12B_Problems/Problem_21
+  hints:
+  - Take logarithms to compare the two sides in a simpler form.
+  - Compare a logarithm curve with an exponential; they can meet only so many times.
+  - One solution is easy to see; use values at test points and continuity to locate the other and bound the sum.
+- id: amc12a-2022-19
+  source: amc12
+  label: AMC 12A 2022 · Problem 19
+  where: https://live.poshenloh.com/past-contests/amc12/2022A/problem/19
+  kind: answer
+  answer: D
+  tracks: [combinatorics]
+  level: 3
+  rating: 1310
+  loh:
+    rating: 1840
+    read: '2026-12-16'
+  techniques: [counting-principles, casework-and-complement]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2022_AMC_12A_Problems/Problem_19
+  hints:
+  - Exactly two passes means the cards picked on the first pass are 1, 2, ..., n in left-to-right order, and the rest follow
+    in order.
+  - Choose which n positions hold the cards 1..n; the other cards then must sit in increasing order in the remaining spots.
+  - Count with binomial coefficients over n, remove the case where the first pass already takes everything, and sum using
+    the binomial theorem.
+- id: amc12a-2022-24
+  source: amc12
+  label: AMC 12A 2022 · Problem 24
+  where: https://live.poshenloh.com/past-contests/amc12/2022A/problem/24
+  kind: answer
+  answer: E
+  tracks: [combinatorics]
+  level: 4
+  rating: 1484
+  loh:
+    rating: 2380
+    read: '2026-12-16'
+  techniques: [bijections]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2022_AMC_12A_Problems/Problem_24
+  hints:
+  - 'Try small versions first: count strings of length 1, 2, 3 over digits 0 to n-1 with the analogous condition, and look
+    at the numbers you get.'
+  - The digits are already 0 to 4. Add the automatically true requirement j = 5 (at least five digits below 5) and allow
+    strings over the six digits 0 to 5 satisfying j = 1 to 5; the j = 5 requirement forces every digit below 5, so the count
+    is unchanged. Now think of the string as parking preferences of cars on a circle of spots, where the condition says
+    the cars park with a particular spot left empty; cyclically shifting all entries is a natural bijection.
+  - Over all strings of length n with n+1 allowed digits, adding 1 mod n+1 to every entry splits them into orbits of size
+    n+1, and exactly one string in each orbit satisfies the condition. So the count is the total number of strings divided
+    by n+1; apply it with n = 5.
+- id: amc12b-2022-2
+  source: amc12
+  label: AMC 12B 2022 · Problem 2
+  where: https://live.poshenloh.com/past-contests/amc12/2022B/problem/2
+  kind: answer
+  answer: D
+  tracks: [geometry]
+  level: 1
+  rating: 1031
+  loh:
+    rating: 940
+    read: '2026-12-16'
+  techniques: [similar-triangles-pythagoras]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2022_AMC_12B_Problems/Problem_2
+  hints:
+  - A rhombus has equal sides, so the segment lengths on $AD$ give you a side length straight away.
+  - Use the right triangle with the perpendicular from $B$ to find the height $BP$ via Pythagoras.
+  - Area of a rhombus (a parallelogram) is base times height, with base the side length and height $BP$.
+- id: amc12b-2022-11
+  source: amc12
+  label: AMC 12B 2022 · Problem 11
+  where: https://live.poshenloh.com/past-contests/amc12/2022B/problem/11
+  kind: answer
+  answer: E
+  tracks: [algebra]
+  level: 3
+  rating: 1251
+  loh:
+    rating: 1570
+    read: '2026-12-16'
+  techniques: [roots-of-unity]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2022_AMC_12B_Problems/Problem_11
+  hints:
+  - Recognise the two bases as special complex numbers and find their sum and product.
+  - They are the roots of a quadratic that divides $x^3-1$.
+  - So each base has order 3; since 2022 is a multiple of 3, each term is 1.
+- id: amc12b-2022-17
+  source: amc12
+  label: AMC 12B 2022 · Problem 17
+  where: https://live.poshenloh.com/past-contests/amc12/2022B/problem/17
+  kind: answer
+  answer: D
+  tracks: [combinatorics]
+  level: 3
+  rating: 1310
+  loh:
+    rating: 1840
+    read: '2026-12-16'
+  techniques: [counting-principles, casework-and-complement]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2022_AMC_12B_Problems/Problem_17
+  hints:
+  - The row and column with sum 4 are forced to be all ones, which simplifies things.
+  - Count the arrangements of row sums and the position of the full column, then handle the leftover smaller grid.
+  - After removing the full column the rest is forced except two rows. Multiply $4!$, the column choices and the number
+    of ways for those rows.
+- id: amc12a-2023-1
+  source: amc12
+  label: AMC 12A 2023 · Problem 1
+  where: https://live.poshenloh.com/past-contests/amc12/2023A/problem/1
+  kind: answer
+  answer: E
+  tracks: [geometry, algebra]
+  level: 1
+  rating: 1021
+  loh:
+    rating: 890
+    read: '2026-12-16'
+  techniques: [counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2023_AMC_12A_Problems/Problem_1
+  hints:
+  - Because they ride toward each other, their gap shrinks at a combined rate.
+  - Add the speeds, then divide the distance by that to get the time until they meet.
+  - Multiply Alicia's speed by that meeting time to get her distance from her own city.
+- id: amc12a-2023-23
+  source: amc12
+  label: AMC 12A 2023 · Problem 23
+  where: https://live.poshenloh.com/past-contests/amc12/2023A/problem/23
+  kind: answer
+  answer: B
+  tracks: [algebra]
+  level: 4
+  rating: 1484
+  loh:
+    rating: 2380
+    read: '2026-12-16'
+  techniques: [am-gm]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2023_AMC_12A_Problems/Problem_23
+  hints:
+  - Compare each factor on the left with a simple lower bound.
+  - Apply AM-GM to each of the three factors, looking for the terms that give $2a$, $b$ and $ab$.
+  - The product of the bounds is exactly the right side, so equality must hold in every factor; solve for $a$ and $b$.
+- id: amc12b-2023-5
+  source: amc12
+  label: AMC 12B 2023 · Problem 5
+  where: https://live.poshenloh.com/past-contests/amc12/2023B/problem/5
+  kind: answer
+  answer: C
+  tracks: [combinatorics]
+  level: 2
+  rating: 1131
+  loh:
+    rating: 1460
+    read: '2026-12-16'
+  techniques: [extremal-choice, invariants-and-colouring]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2023_AMC_12B_Problems/Problem_5
+  hints:
+  - Find a set of placements that no single guess can cover twice.
+  - Choose disjoint dominoes to show how many guesses are needed at minimum, then find a strategy that matches.
+  - 'Think of a checkerboard coloring: every domino covers both colors, so guessing all squares of one color works.'
+- id: amc12b-2023-22
+  source: amc12
+  label: AMC 12B 2023 · Problem 22
+  where: https://live.poshenloh.com/past-contests/amc12/2023B/problem/22
+  kind: answer
+  answer: E
+  tracks: [algebra]
+  level: 3
+  rating: 1330
+  loh:
+    rating: 2020
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2023_AMC_12B_Problems/Problem_22
+  hints:
+  - Plug in simple values, such as a = b = 0 and then a = b, to learn about f(0) and f(2a).
+  - f(0) must be 0 or 1. The value 0 forces f to be identically 0, and when f(0) = 1 the equation with a = b reads f(2a)
+    = 2 f(a)^2 - 1.
+  - So in the nonzero case f(x) >= -1 for every x (take x = 2a and use that a square is nonnegative). Use a = 1/2 to bound
+    f(1) below, then see which listed value breaks the bound; the others can be realised by constants or by cos or cosh
+    type functions.
+- id: amc12b-2023-23
+  source: amc12
+  label: AMC 12B 2023 · Problem 23
+  where: https://live.poshenloh.com/past-contests/amc12/2023B/problem/23
+  kind: answer
+  answer: A
+  tracks: [number-theory, combinatorics]
+  level: 4
+  rating: 1437
+  loh:
+    rating: 2270
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2023_AMC_12B_Problems/Problem_23
+  hints:
+  - Every product of dice values has the form 2^h * 3^i * 5^j. The problem is to count how many distinct exponent triples
+    n dice can reach.
+  - Fix how many dice show a 5 (that is j) and how many show a 3 or a 6 (that is i). The remaining dice show 1, 2 or 4,
+    and each 6 adds a factor of 2. Find the largest attainable h for that pair and argue every smaller value of h is attainable
+    too.
+  - For each pair with i + j <= n, h takes all values from 0 to 2n - i - 2j, so the number of products is the sum of (2n
+    + 1 - i - 2j) over such pairs. Evaluate this sum as a polynomial in n and set it equal to 936, or test the answer choices
+    in it.
+- id: amc12b-2025-3
+  source: amc12
+  label: AMC 12B 2025 · Problem 3
+  where: https://live.poshenloh.com/past-contests/amc12/2025B/problem/3
+  kind: answer
+  answer: D
+  tracks: [algebra]
+  level: 1
+  rating: 1067
+  loh:
+    rating: 1130
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12B_Problems/Problem_3
+  hints:
+  - Multiplying four linear factors is easier if you pair them wisely.
+  - Multiply the first two together and the last two together, using $i^2=-1$.
+  - You get two complex numbers like $-1-i$ and $5-5i$; multiply them and collect real and imaginary parts.
+- id: amc12b-2025-8
+  source: amc12
+  label: AMC 12B 2025 · Problem 8
+  where: https://live.poshenloh.com/past-contests/amc12/2025B/problem/8
+  kind: answer
+  answer: C
+  tracks: [algebra]
+  level: 2
+  rating: 1127
+  loh:
+    rating: 1440
+    read: '2026-12-16'
+  techniques: [vieta]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12B_Problems/Problem_8
+  hints:
+  - The coefficients are integers, so the conjugate $4-\sqrt5$ is also a root.
+  - Find the third root with the sum of roots from the $x^2$ coefficient, then use the other Vieta relations.
+  - Roots $4\pm\sqrt5$ have sum 8 and product 11; the third root is $5-8$. Compute $a$ as the pairwise sum and $b$ as minus
+    the product.
+- id: amc12b-2025-10
+  source: amc12
+  label: AMC 12B 2025 · Problem 10
+  where: https://live.poshenloh.com/past-contests/amc12/2025B/problem/10
+  kind: answer
+  answer: A
+  tracks: [geometry]
+  level: 2
+  rating: 1150
+  loh:
+    rating: 1620
+    read: '2026-12-16'
+  techniques: [coordinates-and-vectors]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12B_Problems/Problem_10
+  hints:
+  - Put the triangle on coordinates so the altitude and median become lines.
+  - Place the right angle at the origin with legs along axes; write the altitude and median as lines and intersect them.
+  - Find the intersection and its distances along the altitude, then compare the shorter piece to the full altitude.
+- id: amc12b-2025-17
+  source: amc12
+  label: AMC 12B 2025 · Problem 17
+  where: https://live.poshenloh.com/past-contests/amc12/2025B/problem/17
+  kind: answer
+  answer: C
+  tracks: [combinatorics]
+  level: 3
+  rating: 1353
+  loh:
+    rating: 2040
+    read: '2026-12-16'
+  techniques: [casework-and-complement]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12B_Problems/Problem_17
+  hints:
+  - 'The conditions form a cycle: red needs blue, blue needs yellow, yellow needs red.'
+  - Use the symmetry of the grid and fix the center color to cut cases.
+  - Split into cases by the middle cell and the pattern among side squares, and count configurations up to symmetry.
+- id: amc12b-2025-18
+  source: amc12
+  label: AMC 12B 2025 · Problem 18
+  where: https://live.poshenloh.com/past-contests/amc12/2025B/problem/18
+  kind: answer
+  answer: D
+  tracks: [combinatorics, geometry]
+  level: 3
+  rating: 1295
+  loh:
+    rating: 1770
+    read: '2026-12-16'
+  techniques: [linearity-of-expectation]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12B_Problems/Problem_18
+  hints:
+  - Condition on the first game's result.
+  - After the first game, you wait for the opposite result; the waiting time of an event with probability $p$ averages $1/p$.
+  - 'Combine: $1+\frac13\cdot(\text{wait for a loss})+\frac23\cdot(\text{wait for a win})$.'
+- id: amc12b-2025-21
+  source: amc12
+  label: AMC 12B 2025 · Problem 21
+  where: https://live.poshenloh.com/past-contests/amc12/2025B/problem/21
+  kind: answer
+  answer: C
+  tracks: [geometry]
+  level: 4
+  rating: 1394
+  loh:
+    rating: 2170
+    read: '2026-12-16'
+  techniques: [modular-arithmetic, factoring-and-quadratics]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12B_Problems/Problem_21
+  hints:
+  - Equal area with the same two sides means the included angles are supplementary.
+  - The law of cosines gives the two third sides squared as 145 plus and minus the same term, so their squares add to a
+    constant.
+  - Their squares sum to 290; parity forces both odd, and exactly one pair of odd squares in the allowed range sums to 290;
+    add those sides.
+- id: amc12b-2025-22
+  source: amc12
+  label: AMC 12B 2025 · Problem 22
+  where: https://live.poshenloh.com/past-contests/amc12/2025B/problem/22
+  kind: answer
+  answer: C
+  tracks: [algebra]
+  level: 4
+  rating: 1437
+  loh:
+    rating: 2270
+    read: '2026-12-16'
+  techniques: [complex-numbers-in-geometry]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12B_Problems/Problem_22
+  hints:
+  - Factor $z$ out of all three vertices.
+  - The triangle is a fixed triangle scaled by $|z|$, so area scales with $|z|^2$.
+  - Maximize $|z|$ over the circle $|4z-2|=1$ and compute the fixed triangle's area.
+- id: amc12b-2025-24
+  source: amc12
+  label: AMC 12B 2025 · Problem 24
+  where: https://live.poshenloh.com/past-contests/amc12/2025B/problem/24
+  kind: answer
+  answer: D
+  tracks: [combinatorics, geometry]
+  level: 5
+  rating: 1544
+  loh:
+    rating: 2520
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12B_Problems/Problem_24
+  hints:
+  - Bound where the log can be inside $[-1,1]$.
+  - Count intersections on each half-period of the sine, noting the log is slow-moving.
+  - Count over $(1/20,1)$ and $(1,20)$ separately, taking care at the endpoints and at $x=1$.
+- id: amc12a-2026-8
+  source: amc12
+  label: AMC 12A 2026 · Problem 8
+  where: https://live.poshenloh.com/past-contests/amc12/2026A/problem/8
+  kind: answer
+  answer: C
+  tracks: [algebra]
+  level: 2
+  rating: 1112
+  loh:
+    rating: 1360
+    read: '2026-12-16'
+  techniques: [extremal-choice]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2026_AMC_12A_Problems/Problem_8
+  hints:
+  - Turn the school's flawed procedure into one equation in the two attendance counts.
+  - Let x and y be the numbers who attended each exam; the average of the two rates equals 60%.
+  - Clear denominators to get a linear relation between x and y; then x+y is smallest when x takes its largest allowed value.
+- id: amc12a-2026-18
+  source: amc12
+  label: AMC 12A 2026 · Problem 18
+  where: https://live.poshenloh.com/past-contests/amc12/2026A/problem/18
+  kind: answer
+  answer: D
+  tracks: [geometry]
+  level: 3
+  rating: 1268
+  loh:
+    rating: 1650
+    read: '2026-12-16'
+  techniques: [coordinates-and-vectors, similar-triangles-pythagoras]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2026_AMC_12A_Problems/Problem_18
+  hints:
+  - For each plane, the circle radius, the sphere radius and the distance from $O$ to that plane form a right triangle.
+  - Use the three perpendicular planes as coordinate planes through $P$ at the origin; the distances from $O$ are its coordinates.
+  - The three squared distances to the planes sum to $OP^2$; compute each from $81$ minus the circle radius squared, add,
+    take the root.
+- id: amc12b-2026-6
+  source: amc12
+  label: AMC 12B 2026 · Problem 6
+  where: https://live.poshenloh.com/past-contests/amc12/2026B/problem/6
+  kind: answer
+  answer: B
+  tracks: [algebra]
+  level: 2
+  rating: 1138
+  loh:
+    rating: 1500
+    read: '2026-12-16'
+  techniques: [telescoping]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2026_AMC_12B_Problems/Problem_6
+  hints:
+  - Each denominator is a product of two numbers differing by a constant.
+  - Write each term as a difference of two simple fractions, with a factor correcting for the gap.
+  - Most terms cancel, leaving the first and last pieces; evaluate the sum and see which hundredth it lies in.
+- id: amc12b-2026-10
+  source: amc12
+  label: AMC 12B 2026 · Problem 10
+  where: https://live.poshenloh.com/past-contests/amc12/2026B/problem/10
+  kind: answer
+  answer: B
+  tracks: [geometry]
+  level: 2
+  rating: 1150
+  loh:
+    rating: 1800
+    read: '2026-12-16'
+  techniques: [coordinates-and-vectors]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2026_AMC_12B_Problems/Problem_10
+  hints:
+  - Place $D$ and the circle's center on a coordinate line so that distances from them are easy to write.
+  - From the given lengths find the radius and the center's position relative to $D$, then write two distance equations
+    for $C$.
+  - Subtract the two circle equations to get the $x$-coordinate of $C$, find $|y|$, and use $|y|$ as the height over the
+    diameter.
+- id: amc12b-2026-19
+  source: amc12
+  label: AMC 12B 2026 · Problem 19
+  where: https://live.poshenloh.com/past-contests/amc12/2026B/problem/19
+  kind: answer
+  answer: C
+  tracks: [algebra]
+  level: 3
+  rating: 1375
+  loh:
+    rating: 2250
+    read: '2026-12-16'
+  techniques: [invariants-and-colouring, monotone-bounded-sequences]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2026_AMC_12B_Problems/Problem_19
+  hints:
+  - Find a quantity that stays the same at every step of the averaging rule.
+  - A weighted sum of the three most recent terms is preserved, with weights 1, 2, 3.
+  - The sequence converges to that invariant divided by 6; compute it for each start and compare.
+- id: amc12b-2026-25
+  source: amc12
+  label: AMC 12B 2026 · Problem 25
+  where: https://live.poshenloh.com/past-contests/amc12/2026B/problem/25
+  kind: answer
+  answer: D
+  tracks: [number-theory, combinatorics]
+  level: 5
+  rating: 1600
+  loh:
+    rating: 2790
+    read: '2026-12-16'
+  techniques: [recurrences, divisibility-and-primes]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2026_AMC_12B_Problems/Problem_25
+  hints:
+  - Any tower for a power of 2 must end in a power of 2 at the base.
+  - 'Count towers recursively: the base is $2^e$ and the rest of the tower is another tower of value $d$ with $ed=m$.'
+  - This gives $F(m)=1+\sum_{d\mid m,d\ge2}f(d)$; compute $F(j)$ for $j\le13$ and sum, adding 1.
+- id: amc12a-2024-1
+  source: amc12
+  label: AMC 12A 2024 · Problem 1
+  where: https://live.poshenloh.com/past-contests/amc12/2024A/problem/1
+  kind: answer
+  answer: A
+  tracks: [algebra]
+  level: 1
+  rating: 1015
+  loh:
+    rating: 860
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_12A_Problems/Problem_1
+  exam: true
+- id: amc12a-2024-2
+  source: amc12
+  label: AMC 12A 2024 · Problem 2
+  where: https://live.poshenloh.com/past-contests/amc12/2024A/problem/2
+  kind: answer
+  answer: B
+  tracks: [algebra]
+  level: 1
+  rating: 1040
+  loh:
+    rating: 990
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_12A_Problems/Problem_2
+  exam: true
+- id: amc12a-2024-3
+  source: amc12
+  label: AMC 12A 2024 · Problem 3
+  where: https://live.poshenloh.com/past-contests/amc12/2024A/problem/3
+  kind: answer
+  answer: B
+  tracks: [algebra]
+  level: 1
+  rating: 1065
+  loh:
+    rating: 1120
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_12A_Problems/Problem_3
+  exam: true
+- id: amc12a-2024-4
+  source: amc12
+  label: AMC 12A 2024 · Problem 4
+  where: https://live.poshenloh.com/past-contests/amc12/2024A/problem/4
+  kind: answer
+  answer: D
+  tracks: [number-theory]
+  level: 1
+  rating: 1073
+  loh:
+    rating: 1160
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_12A_Problems/Problem_4
+  exam: true
+- id: amc12a-2024-5
+  source: amc12
+  label: AMC 12A 2024 · Problem 5
+  where: https://live.poshenloh.com/past-contests/amc12/2024A/problem/5
+  kind: answer
+  answer: D
+  tracks: [algebra]
+  level: 2
+  rating: 1087
+  loh:
+    rating: 1230
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_12A_Problems/Problem_5
+  exam: true
+- id: amc12a-2024-6
+  source: amc12
+  label: AMC 12A 2024 · Problem 6
+  where: https://live.poshenloh.com/past-contests/amc12/2024A/problem/6
+  kind: answer
+  answer: B
+  tracks: [combinatorics, algebra]
+  level: 2
+  rating: 1096
+  loh:
+    rating: 1280
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_12A_Problems/Problem_6
+  exam: true
+- id: amc12a-2024-7
+  source: amc12
+  label: AMC 12A 2024 · Problem 7
+  where: https://live.poshenloh.com/past-contests/amc12/2024A/problem/7
+  kind: answer
+  answer: D
+  tracks: [geometry]
+  level: 2
+  rating: 1125
+  loh:
+    rating: 1430
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_12A_Problems/Problem_7
+  exam: true
+- id: amc12a-2024-8
+  source: amc12
+  label: AMC 12A 2024 · Problem 8
+  where: https://live.poshenloh.com/past-contests/amc12/2024A/problem/8
+  kind: answer
+  answer: A
+  tracks: [geometry, algebra]
+  level: 2
+  rating: 1135
+  loh:
+    rating: 1480
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_12A_Problems/Problem_8
+  exam: true
+- id: amc12a-2024-9
+  source: amc12
+  label: AMC 12A 2024 · Problem 9
+  where: https://live.poshenloh.com/past-contests/amc12/2024A/problem/9
+  kind: answer
+  answer: E
+  tracks: [number-theory, algebra]
+  level: 2
+  rating: 1150
+  loh:
+    rating: 1560
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_12A_Problems/Problem_9
+  exam: true
+- id: amc12a-2024-10
+  source: amc12
+  label: AMC 12A 2024 · Problem 10
+  where: https://live.poshenloh.com/past-contests/amc12/2024A/problem/10
+  kind: answer
+  answer: C
+  tracks: [geometry]
+  level: 2
+  rating: 1150
+  loh:
+    rating: 1570
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_12A_Problems/Problem_10
+  exam: true
+- id: amc12a-2024-11
+  source: amc12
+  label: AMC 12A 2024 · Problem 11
+  where: https://live.poshenloh.com/past-contests/amc12/2024A/problem/11
+  kind: answer
+  answer: D
+  tracks: [number-theory]
+  level: 3
+  rating: 1288
+  loh:
+    rating: 1740
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_12A_Problems/Problem_11
+  exam: true
+- id: amc12a-2024-12
+  source: amc12
+  label: AMC 12A 2024 · Problem 12
+  where: https://live.poshenloh.com/past-contests/amc12/2024A/problem/12
+  kind: answer
+  answer: E
+  tracks: [number-theory, geometry]
+  level: 3
+  rating: 1295
+  loh:
+    rating: 1770
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_12A_Problems/Problem_12
+  exam: true
+- id: amc12a-2024-13
+  source: amc12
+  label: AMC 12A 2024 · Problem 13
+  where: https://live.poshenloh.com/past-contests/amc12/2024A/problem/13
+  kind: answer
+  answer: D
+  tracks: [geometry, algebra]
+  level: 3
+  rating: 1271
+  loh:
+    rating: 1660
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_12A_Problems/Problem_13
+  exam: true
+- id: amc12a-2024-14
+  source: amc12
+  label: AMC 12A 2024 · Problem 14
+  where: https://live.poshenloh.com/past-contests/amc12/2024A/problem/14
+  kind: answer
+  answer: C
+  tracks: [algebra]
+  level: 3
+  rating: 1316
+  loh:
+    rating: 1870
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_12A_Problems/Problem_14
+  exam: true
+- id: amc12a-2024-15
+  source: amc12
+  label: AMC 12A 2024 · Problem 15
+  where: https://live.poshenloh.com/past-contests/amc12/2024A/problem/15
+  kind: answer
+  answer: D
+  tracks: [algebra]
+  level: 3
+  rating: 1282
+  loh:
+    rating: 1710
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_12A_Problems/Problem_15
+  exam: true
+- id: amc12a-2024-16
+  source: amc12
+  label: AMC 12A 2024 · Problem 16
+  where: https://live.poshenloh.com/past-contests/amc12/2024A/problem/16
+  kind: answer
+  answer: C
+  tracks: [combinatorics]
+  level: 3
+  rating: 1305
+  loh:
+    rating: 1820
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_12A_Problems/Problem_16
+  exam: true
+- id: amc12a-2024-17
+  source: amc12
+  label: AMC 12A 2024 · Problem 17
+  where: https://live.poshenloh.com/past-contests/amc12/2024A/problem/17
+  kind: answer
+  answer: D
+  tracks: [algebra]
+  level: 3
+  rating: 1362
+  loh:
+    rating: 2080
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_12A_Problems/Problem_17
+  exam: true
+- id: amc12a-2024-18
+  source: amc12
+  label: AMC 12A 2024 · Problem 18
+  where: https://live.poshenloh.com/past-contests/amc12/2024A/problem/18
+  kind: answer
+  answer: A
+  tracks: [geometry]
+  level: 3
+  rating: 1347
+  loh:
+    rating: 2010
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_12A_Problems/Problem_18
+  exam: true
+- id: amc12a-2024-19
+  source: amc12
+  label: AMC 12A 2024 · Problem 19
+  where: https://live.poshenloh.com/past-contests/amc12/2024A/problem/19
+  kind: answer
+  answer: D
+  tracks: [geometry]
+  level: 3
+  rating: 1329
+  loh:
+    rating: 1930
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_12A_Problems/Problem_19
+  exam: true
+- id: amc12a-2024-20
+  source: amc12
+  label: AMC 12A 2024 · Problem 20
+  where: https://live.poshenloh.com/past-contests/amc12/2024A/problem/20
+  kind: answer
+  answer: D
+  tracks: [combinatorics]
+  level: 3
+  rating: 1366
+  loh:
+    rating: 2100
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_12A_Problems/Problem_20
+  exam: true
+- id: amc12a-2024-21
+  source: amc12
+  label: AMC 12A 2024 · Problem 21
+  where: https://live.poshenloh.com/past-contests/amc12/2024A/problem/21
+  kind: answer
+  answer: B
+  tracks: [algebra]
+  level: 4
+  rating: 1377
+  loh:
+    rating: 2130
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_12A_Problems/Problem_21
+  exam: true
+- id: amc12a-2024-22
+  source: amc12
+  label: AMC 12A 2024 · Problem 22
+  where: https://live.poshenloh.com/past-contests/amc12/2024A/problem/22
+  kind: answer
+  answer: C
+  tracks: [combinatorics]
+  level: 5
+  rating: 1527
+  loh:
+    rating: 2480
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_12A_Problems/Problem_22
+  exam: true
+- id: amc12a-2024-23
+  source: amc12
+  label: AMC 12A 2024 · Problem 23
+  where: https://live.poshenloh.com/past-contests/amc12/2024A/problem/23
+  kind: answer
+  answer: B
+  tracks: [geometry, algebra]
+  level: 4
+  rating: 1480
+  loh:
+    rating: 2370
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_12A_Problems/Problem_23
+  exam: true
+- id: amc12a-2024-24
+  source: amc12
+  label: AMC 12A 2024 · Problem 24
+  where: https://live.poshenloh.com/past-contests/amc12/2024A/problem/24
+  kind: answer
+  answer: D
+  tracks: [geometry]
+  level: 5
+  rating: 1544
+  loh:
+    rating: 2520
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_12A_Problems/Problem_24
+  exam: true
+- id: amc12a-2024-25
+  source: amc12
+  label: AMC 12A 2024 · Problem 25
+  where: https://live.poshenloh.com/past-contests/amc12/2024A/problem/25
+  kind: answer
+  answer: B
+  tracks: [combinatorics, algebra]
+  level: 5
+  rating: 1600
+  loh:
+    rating: 2720
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_12A_Problems/Problem_25
+  exam: true
+- id: amc12b-2024-1
+  source: amc12
+  label: AMC 12B 2024 · Problem 1
+  where: https://live.poshenloh.com/past-contests/amc12/2024B/problem/1
+  kind: answer
+  answer: B
+  tracks: [number-theory, combinatorics]
+  level: 1
+  rating: 1019
+  loh:
+    rating: 880
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_12B_Problems/Problem_1
+  exam: true
+- id: amc12b-2024-2
+  source: amc12
+  label: AMC 12B 2024 · Problem 2
+  where: https://live.poshenloh.com/past-contests/amc12/2024B/problem/2
+  kind: answer
+  answer: B
+  tracks: [number-theory]
+  level: 1
+  rating: 1042
+  loh:
+    rating: 1000
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_12B_Problems/Problem_2
+  exam: true
+- id: amc12b-2024-3
+  source: amc12
+  label: AMC 12B 2024 · Problem 3
+  where: https://live.poshenloh.com/past-contests/amc12/2024B/problem/3
+  kind: answer
+  answer: E
+  tracks: [number-theory, algebra]
+  level: 1
+  rating: 1060
+  loh:
+    rating: 1090
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_12B_Problems/Problem_3
+  exam: true
+- id: amc12b-2024-4
+  source: amc12
+  label: AMC 12B 2024 · Problem 4
+  where: https://live.poshenloh.com/past-contests/amc12/2024B/problem/4
+  kind: answer
+  answer: D
+  tracks: [number-theory]
+  level: 2
+  rating: 1081
+  loh:
+    rating: 1200
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_12B_Problems/Problem_4
+  exam: true
+- id: amc12b-2024-5
+  source: amc12
+  label: AMC 12B 2024 · Problem 5
+  where: https://live.poshenloh.com/past-contests/amc12/2024B/problem/5
+  kind: answer
+  answer: B
+  tracks: [algebra]
+  level: 2
+  rating: 1100
+  loh:
     rating: 1300
-    techniques: [coordinates-and-vectors]
-    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2015_AMC_12A_Problems/Problem_21
-    hints:
-      - Put the ellipse in standard form and find its foci. A circle through both foci has its center on the perpendicular
-        bisector of the segment joining them, so you can slide its center along one line.
-      - As the center moves out along that line, the number of intersection points with the ellipse changes. Find
-        the smallest circle (it is forced by the foci) and the moment the count drops from four, which happens when
-        the circle passes through an end of the minor axis.
-      - The smallest radius is half the distance between the foci. For the largest, take the circle through both
-        foci and a vertex of the minor axis, and use a power-of-a-point or distance equation to find its radius.
-        Note which end is included in the interval and add the two radii.
-  - id: amc12b-2014-21
-    source: amc12
-    label: AMC 12B 2014
-    where: https://artofproblemsolving.com/wiki/index.php/2014_AMC_12B_Problems#Problem_21
-    kind: answer
-    answer: C
-    tracks: [geometry]
-    level: 3
-    rating: 1300
-    techniques: []
-    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2014_AMC_12B_Problems/Problem_21
-    hints:
-      - The tilted rectangle sits inside the unit square with three vertices on its sides, leaving four right triangles
-        around it. Compare those triangles with each other.
-      - The four triangles are similar, and the congruence of the two rectangles makes corresponding legs equal.
-        Call x = BE = HG and y = EJ = HD. Dropping the altitude from H to the bottom side, the pieces of the bottom
-        side have lengths x, y, x, y, so 2(x + y) = 1.
-      - Show that a vertex of the tilted rectangle is the midpoint of a side of the square. That makes one of the
-        triangles a 30-60-90 triangle, so you can chain the side lengths along the bottom edge to get the length
-        asked for.
-  - id: amc12a-2016-21
-    source: amc12
-    label: AMC 12A 2016
-    where: https://artofproblemsolving.com/wiki/index.php/2016_AMC_12A_Problems#Problem_21
-    kind: answer
-    answer: E
-    tracks: [geometry]
-    level: 3
-    rating: 1300
-    techniques: []
-    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2016_AMC_12A_Problems/Problem_21
-    hints:
-      - The three equal sides cut off three equal arcs of the circle. Draw the radii to the vertices and look for
-        isosceles triangles and equal angles.
-      - Let the fourth side AD cross the radii OB and OC at E and F. Angle BAD equals half the arc BCD, which equals
-        the central angle AOB, so triangles OAB and ABE are similar.
-      - From that similarity, with OA = OB, you get AE = AB = 200, and symmetrically DF = CD = 200. Also E is the
-        midpoint of OB, so triangle OEF is similar to triangle OBC with ratio 1 to 2, so EF is half of BC. The fourth
-        side is AE + EF + FD.
-  - id: amc12a-2019-21
-    source: amc12
-    label: 'AMC 12A 2019 #21'
-    where: https://artofproblemsolving.com/wiki/index.php/2019_AMC_12A_Problems#Problem_21
-    kind: answer
-    answer: C
-    tracks: [algebra]
-    level: 3
-    rating: 1300
-    techniques: [roots-of-unity, residues-and-orders]
-    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2019_AMC_12A_Problems/Problem_21
-    hints:
-      - Write z in polar form. What happens to its angle when you raise it to a power, and how soon do the powers
-        start repeating?
-      - z is a primitive eighth root of unity, so only each exponent k^2 modulo 8 matters. Work out which residues
-        the squares of 1 through 12 take, and how many times each residue occurs.
-      - Odd k give exponent congruent to 1, k congruent to 2 mod 4 give 4, and multiples of 4 give 0 (mod 8). So
-        the first sum collapses to a small combination of z and real numbers, and since |z|=1 the second sum is
-        the complex conjugate of the first; the product is the squared modulus of the first sum.
-  - id: amc12a-2019-22
-    source: amc12
-    label: 'AMC 12A 2019 #22'
-    where: https://artofproblemsolving.com/wiki/index.php/2019_AMC_12A_Problems#Problem_22
-    kind: answer
-    answer: E
-    tracks: [geometry]
-    level: 3
-    rating: 1375
-    techniques: []
-    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2019_AMC_12A_Problems/Problem_22
-    hints:
-      - Draw the perpendicular from O to line BC (it lands at the tangency point) and the altitude from A to BC.
-        Look at the two right triangles these make together with P.
-      - The two right triangles share the vertical angle at P, so they are similar. Put the side length s as the
-        unknown and use BP:CP = 3:1 to express the distance from P to the midpoint of BC in terms of s.
-      - With M the midpoint of BC, PM = s/4 and AM = s*sqrt(3)/2, so AP = s*sqrt(13)/4. Similarity of the triangles
-        gives (AM + 17)/20 = AM/AP; solve for s, write it as m/sqrt(n) - p/sqrt(q), and add the four numbers.
-  - id: amc12a-2019-24
-    source: amc12
-    label: 'AMC 12A 2019 #24'
-    where: https://artofproblemsolving.com/wiki/index.php/2019_AMC_12A_Problems#Problem_24
-    kind: answer
-    answer: D
-    tracks: [number-theory]
-    level: 4
-    rating: 1525
-    techniques: [p-adic-valuation, double-counting]
-    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2019_AMC_12A_Problems/Problem_24
-    hints:
-      - Do not compute the expression. Ask instead for which n a prime power in the denominator can fail to be covered
-        by the numerator.
-      - Rewrite the expression as ((n^2)!/(n!)^(n+1)) * (n!/n^2). The first factor is always an integer (it counts
-        ways to split n^2 objects into n unordered groups of size n), so the question becomes when n^2 divides n!.
-      - n^2 divides n! exactly when n divides (n-1)!, and this fails only for primes and for n = 4. Check with Legendre's
-        formula that the original expression really fails to be an integer in those cases, then count the primes
-        up to 50 and subtract those and 4 from 50.
-  - id: amc12a-2019-25
-    source: amc12
-    label: 'AMC 12A 2019 #25'
-    where: https://artofproblemsolving.com/wiki/index.php/2019_AMC_12A_Problems#Problem_25
-    kind: answer
-    answer: E
-    tracks: [geometry]
-    level: 5
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_12B_Problems/Problem_5
+  exam: true
+- id: amc12b-2024-6
+  source: amc12
+  label: AMC 12B 2024 · Problem 6
+  where: https://live.poshenloh.com/past-contests/amc12/2024B/problem/6
+  kind: answer
+  answer: B
+  tracks: [number-theory, algebra]
+  level: 2
+  rating: 1113
+  loh:
+    rating: 1370
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_12B_Problems/Problem_6
+  exam: true
+- id: amc12b-2024-7
+  source: amc12
+  label: AMC 12B 2024 · Problem 7
+  where: https://live.poshenloh.com/past-contests/amc12/2024B/problem/7
+  kind: answer
+  answer: C
+  tracks: [geometry]
+  level: 2
+  rating: 1131
+  loh:
+    rating: 1460
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_12B_Problems/Problem_7
+  exam: true
+- id: amc12b-2024-8
+  source: amc12
+  label: AMC 12B 2024 · Problem 8
+  where: https://live.poshenloh.com/past-contests/amc12/2024B/problem/8
+  kind: answer
+  answer: C
+  tracks: [algebra]
+  level: 2
+  rating: 1131
+  loh:
+    rating: 1460
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_12B_Problems/Problem_8
+  exam: true
+- id: amc12b-2024-9
+  source: amc12
+  label: AMC 12B 2024 · Problem 9
+  where: https://live.poshenloh.com/past-contests/amc12/2024B/problem/9
+  kind: answer
+  answer: B
+  tracks: [combinatorics, geometry]
+  level: 2
+  rating: 1150
+  loh:
     rating: 1600
-    techniques: [recurrences]
-    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2019_AMC_12A_Problems/Problem_25
-    hints:
-      - Follow a single angle of the triangle through one step of the construction. The feet of two altitudes lie
-        on a circle with a convenient diameter.
-      - Use the cyclic quadrilaterals to show the angle at A_1 equals 180 degrees minus twice the angle at A_0,
-        and the same for the other two angles. Find the fixed point of x -> 180 - 2x and see how the distance from
-        it evolves.
-      - Each angle's deviation from 60 degrees is multiplied by -2 at every step. So after n steps the angles are
-        60 plus or minus 0.001*2^n degrees (and 60); find the least n for which that deviation exceeds 30.
-  - id: amc12a-2018-21
-    source: amc12
-    label: 'AMC 12A 2018 #21'
-    where: https://artofproblemsolving.com/wiki/index.php/2018_AMC_12A_Problems#Problem_21
-    kind: answer
-    answer: B
-    tracks: [algebra]
-    level: 3
-    rating: 1300
-    techniques: []
-    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2018_AMC_12A_Problems/Problem_21
-    hints:
-      - Each polynomial is strictly increasing, so it has exactly one real root. Evaluate them at -1 and 0 to see
-        roughly where the roots lie.
-      - The roots of the first four polynomials lie in (-1, 0), where a larger odd power of x is closer to 0, so
-        is larger. Since each polynomial is increasing, evaluating a polynomial at another one's root tells you
-        whose root is further right.
-      - 'Pairing the polynomials that differ only in one exponent shows that in each pair the one with the smaller
-        exponent has the larger root. That leaves one polynomial from the four to compare with the root -2018/2019
-        of the linear choice: plug that number into it and look at the sign.'
-  - id: amc12a-2018-25
-    source: amc12
-    label: 'AMC 12A 2018 #25'
-    where: https://artofproblemsolving.com/wiki/index.php/2018_AMC_12A_Problems#Problem_25
-    kind: answer
-    answer: D
-    tracks: [number-theory]
-    level: 5
-    rating: 1600
-    techniques: []
-    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2018_AMC_12A_Problems/Problem_25
-    hints:
-      - Write each repdigit as a digit times (10^k - 1)/9, and remember the equation must hold for two different
-        values of n.
-      - Cancel the common factor (10^n - 1)/9. The equation is then linear in 10^n, and having two different solutions
-        forces both its coefficients to vanish.
-      - This gives 9c = a^2 and 9b = 9c + a^2, so c = a^2/9 and b = 2a^2/9. Since the digits are nonzero and at
-        most 9, a must be a multiple of 3; try the allowed values of a from largest down and maximize a + b + c.
-  - id: amc12a-2022-24
-    source: amc12
-    label: 'AMC 12A 2022 #24'
-    where: https://artofproblemsolving.com/wiki/index.php/2022_AMC_12A_Problems#Problem_24
-    kind: answer
-    answer: E
-    tracks: [combinatorics]
-    level: 4
-    rating: 1525
-    techniques: [bijections]
-    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2022_AMC_12A_Problems/Problem_24
-    hints:
-      - 'Try small versions first: count strings of length 1, 2, 3 over digits 0 to n-1 with the analogous condition,
-        and look at the numbers you get.'
-      - The digits are already 0 to 4. Add the automatically true requirement j = 5 (at least five digits below
-        5) and allow strings over the six digits 0 to 5 satisfying j = 1 to 5; the j = 5 requirement forces every
-        digit below 5, so the count is unchanged. Now think of the string as parking preferences of cars on a circle
-        of spots, where the condition says the cars park with a particular spot left empty; cyclically shifting
-        all entries is a natural bijection.
-      - Over all strings of length n with n+1 allowed digits, adding 1 mod n+1 to every entry splits them into orbits
-        of size n+1, and exactly one string in each orbit satisfies the condition. So the count is the total number
-        of strings divided by n+1; apply it with n = 5.
-  - id: amc12b-2023-22
-    source: amc12
-    label: 'AMC 12B 2023 #22'
-    where: https://artofproblemsolving.com/wiki/index.php/2023_AMC_12B_Problems#Problem_22
-    kind: answer
-    answer: E
-    tracks: [algebra]
-    level: 3
-    rating: 1375
-    techniques: []
-    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2023_AMC_12B_Problems/Problem_22
-    hints:
-      - Plug in simple values, such as a = b = 0 and then a = b, to learn about f(0) and f(2a).
-      - f(0) must be 0 or 1. The value 0 forces f to be identically 0, and when f(0) = 1 the equation with a = b
-        reads f(2a) = 2 f(a)^2 - 1.
-      - So in the nonzero case f(x) >= -1 for every x (take x = 2a and use that a square is nonnegative). Use a
-        = 1/2 to bound f(1) below, then see which listed value breaks the bound; the others can be realised by constants
-        or by cos or cosh type functions.
-  - id: amc12b-2023-23
-    source: amc12
-    label: 'AMC 12B 2023 #23'
-    where: https://artofproblemsolving.com/wiki/index.php/2023_AMC_12B_Problems#Problem_23
-    kind: answer
-    answer: A
-    tracks: [combinatorics]
-    level: 4
-    rating: 1450
-    techniques: []
-    solutionUrl: https://artofproblemsolving.com/wiki/index.php/2023_AMC_12B_Problems/Problem_23
-    hints:
-      - Every product of dice values has the form 2^h * 3^i * 5^j. The problem is to count how many distinct exponent
-        triples n dice can reach.
-      - Fix how many dice show a 5 (that is j) and how many show a 3 or a 6 (that is i). The remaining dice show
-        1, 2 or 4, and each 6 adds a factor of 2. Find the largest attainable h for that pair and argue every smaller
-        value of h is attainable too.
-      - For each pair with i + j <= n, h takes all values from 0 to 2n - i - 2j, so the number of products is the
-        sum of (2n + 1 - i - 2j) over such pairs. Evaluate this sum as a polynomial in n and set it equal to 936,
-        or test the answer choices in it.
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_12B_Problems/Problem_9
+  exam: true
+- id: amc12b-2024-10
+  source: amc12
+  label: AMC 12B 2024 · Problem 10
+  where: https://live.poshenloh.com/past-contests/amc12/2024B/problem/10
+  kind: answer
+  answer: C
+  tracks: [algebra]
+  level: 2
+  rating: 1150
+  loh:
+    rating: 1660
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_12B_Problems/Problem_10
+  exam: true
+- id: amc12b-2024-11
+  source: amc12
+  label: AMC 12B 2024 · Problem 11
+  where: https://live.poshenloh.com/past-contests/amc12/2024B/problem/11
+  kind: answer
+  answer: E
+  tracks: [geometry]
+  level: 3
+  rating: 1260
+  loh:
+    rating: 1610
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_12B_Problems/Problem_11
+  exam: true
+- id: amc12b-2024-12
+  source: amc12
+  label: AMC 12B 2024 · Problem 12
+  where: https://live.poshenloh.com/past-contests/amc12/2024B/problem/12
+  kind: answer
+  answer: D
+  tracks: [algebra]
+  level: 3
+  rating: 1273
+  loh:
+    rating: 1670
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_12B_Problems/Problem_12
+  exam: true
+- id: amc12b-2024-13
+  source: amc12
+  label: AMC 12B 2024 · Problem 13
+  where: https://live.poshenloh.com/past-contests/amc12/2024B/problem/13
+  kind: answer
+  answer: C
+  tracks: [algebra]
+  level: 3
+  rating: 1266
+  loh:
+    rating: 1640
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_12B_Problems/Problem_13
+  exam: true
+- id: amc12b-2024-14
+  source: amc12
+  label: AMC 12B 2024 · Problem 14
+  where: https://live.poshenloh.com/past-contests/amc12/2024B/problem/14
+  kind: answer
+  answer: B
+  tracks: [number-theory, combinatorics]
+  level: 3
+  rating: 1301
+  loh:
+    rating: 1800
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_12B_Problems/Problem_14
+  exam: true
+- id: amc12b-2024-15
+  source: amc12
+  label: AMC 12B 2024 · Problem 15
+  where: https://live.poshenloh.com/past-contests/amc12/2024B/problem/15
+  kind: answer
+  answer: B
+  tracks: [geometry, algebra]
+  level: 3
+  rating: 1301
+  loh:
+    rating: 1800
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_12B_Problems/Problem_15
+  exam: true
+- id: amc12b-2024-16
+  source: amc12
+  label: AMC 12B 2024 · Problem 16
+  where: https://live.poshenloh.com/past-contests/amc12/2024B/problem/16
+  kind: answer
+  answer: A
+  tracks: [combinatorics]
+  level: 3
+  rating: 1342
+  loh:
+    rating: 1990
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_12B_Problems/Problem_16
+  exam: true
+- id: amc12b-2024-17
+  source: amc12
+  label: AMC 12B 2024 · Problem 17
+  where: https://live.poshenloh.com/past-contests/amc12/2024B/problem/17
+  kind: answer
+  answer: C
+  tracks: [combinatorics]
+  level: 3
+  rating: 1325
+  loh:
+    rating: 1910
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_12B_Problems/Problem_17
+  exam: true
+- id: amc12b-2024-18
+  source: amc12
+  label: AMC 12B 2024 · Problem 18
+  where: https://live.poshenloh.com/past-contests/amc12/2024B/problem/18
+  kind: answer
+  answer: B
+  tracks: [algebra]
+  level: 3
+  rating: 1366
+  loh:
+    rating: 2100
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_12B_Problems/Problem_18
+  exam: true
+- id: amc12b-2024-19
+  source: amc12
+  label: AMC 12B 2024 · Problem 19
+  where: https://live.poshenloh.com/past-contests/amc12/2024B/problem/19
+  kind: answer
+  answer: B
+  tracks: [geometry]
+  level: 3
+  rating: 1353
+  loh:
+    rating: 2040
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_12B_Problems/Problem_19
+  exam: true
+- id: amc12b-2024-20
+  source: amc12
+  label: AMC 12B 2024 · Problem 20
+  where: https://live.poshenloh.com/past-contests/amc12/2024B/problem/20
+  kind: answer
+  answer: C
+  tracks: [geometry]
+  level: 3
+  rating: 1368
+  loh:
+    rating: 2110
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_12B_Problems/Problem_20
+  exam: true
+- id: amc12b-2024-21
+  source: amc12
+  label: AMC 12B 2024 · Problem 21
+  where: https://live.poshenloh.com/past-contests/amc12/2024B/problem/21
+  kind: answer
+  answer: C
+  tracks: [geometry]
+  level: 4
+  rating: 1377
+  loh:
+    rating: 2130
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_12B_Problems/Problem_21
+  exam: true
+- id: amc12b-2024-22
+  source: amc12
+  label: AMC 12B 2024 · Problem 22
+  where: https://live.poshenloh.com/past-contests/amc12/2024B/problem/22
+  kind: answer
+  answer: C
+  tracks: [geometry]
+  level: 4
+  rating: 1420
+  loh:
+    rating: 2230
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_12B_Problems/Problem_22
+  exam: true
+- id: amc12b-2024-23
+  source: amc12
+  label: AMC 12B 2024 · Problem 23
+  where: https://live.poshenloh.com/past-contests/amc12/2024B/problem/23
+  kind: answer
+  answer: B
+  tracks: [geometry]
+  level: 4
+  rating: 1450
+  loh:
+    rating: 2300
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_12B_Problems/Problem_23
+  exam: true
+- id: amc12b-2024-24
+  source: amc12
+  label: AMC 12B 2024 · Problem 24
+  where: https://live.poshenloh.com/past-contests/amc12/2024B/problem/24
+  kind: answer
+  answer: B
+  tracks: [geometry]
+  level: 4
+  rating: 1497
+  loh:
+    rating: 2410
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_12B_Problems/Problem_24
+  exam: true
+- id: amc12b-2024-25
+  source: amc12
+  label: AMC 12B 2024 · Problem 25
+  where: https://live.poshenloh.com/past-contests/amc12/2024B/problem/25
+  kind: answer
+  answer: A
+  tracks: [combinatorics]
+  level: 5
+  rating: 1540
+  loh:
+    rating: 2510
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_12B_Problems/Problem_25
+  exam: true
+- id: amc12a-2025-1
+  source: amc12
+  label: AMC 12A 2025 · Problem 1
+  where: https://live.poshenloh.com/past-contests/amc12/2025A/problem/1
+  kind: answer
+  answer: E
+  tracks: [geometry, algebra]
+  level: 1
+  rating: 1019
+  loh:
+    rating: 880
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12A_Problems/Problem_1
+  exam: true
+- id: amc12a-2025-2
+  source: amc12
+  label: AMC 12A 2025 · Problem 2
+  where: https://live.poshenloh.com/past-contests/amc12/2025A/problem/2
+  kind: answer
+  answer: B
+  tracks: [algebra]
+  level: 1
+  rating: 1042
+  loh:
+    rating: 1000
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12A_Problems/Problem_2
+  exam: true
+- id: amc12a-2025-3
+  source: amc12
+  label: AMC 12A 2025 · Problem 3
+  where: https://live.poshenloh.com/past-contests/amc12/2025A/problem/3
+  kind: answer
+  answer: A
+  tracks: [algebra]
+  level: 1
+  rating: 1069
+  loh:
+    rating: 1140
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12A_Problems/Problem_3
+  exam: true
+- id: amc12a-2025-4
+  source: amc12
+  label: AMC 12A 2025 · Problem 4
+  where: https://live.poshenloh.com/past-contests/amc12/2025A/problem/4
+  kind: answer
+  answer: B
+  tracks: [combinatorics]
+  level: 2
+  rating: 1096
+  loh:
+    rating: 1280
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12A_Problems/Problem_4
+  exam: true
+- id: amc12a-2025-5
+  source: amc12
+  label: AMC 12A 2025 · Problem 5
+  where: https://live.poshenloh.com/past-contests/amc12/2025A/problem/5
+  kind: answer
+  answer: D
+  tracks: [geometry]
+  level: 2
+  rating: 1123
+  loh:
+    rating: 1420
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12A_Problems/Problem_5
+  exam: true
+- id: amc12a-2025-6
+  source: amc12
+  label: AMC 12A 2025 · Problem 6
+  where: https://live.poshenloh.com/past-contests/amc12/2025A/problem/6
+  kind: answer
+  answer: B
+  tracks: [combinatorics]
+  level: 2
+  rating: 1135
+  loh:
+    rating: 1480
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12A_Problems/Problem_6
+  exam: true
+- id: amc12a-2025-7
+  source: amc12
+  label: AMC 12A 2025 · Problem 7
+  where: https://live.poshenloh.com/past-contests/amc12/2025A/problem/7
+  kind: answer
+  answer: C
+  tracks: [algebra]
+  level: 2
+  rating: 1115
+  loh:
+    rating: 1380
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12A_Problems/Problem_7
+  exam: true
+- id: amc12a-2025-8
+  source: amc12
+  label: AMC 12A 2025 · Problem 8
+  where: https://live.poshenloh.com/past-contests/amc12/2025A/problem/8
+  kind: answer
+  answer: E
+  tracks: [geometry]
+  level: 2
+  rating: 1127
+  loh:
+    rating: 1440
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12A_Problems/Problem_8
+  exam: true
+- id: amc12a-2025-9
+  source: amc12
+  label: AMC 12A 2025 · Problem 9
+  where: https://live.poshenloh.com/past-contests/amc12/2025A/problem/9
+  kind: answer
+  answer: E
+  tracks: [algebra]
+  level: 2
+  rating: 1138
+  loh:
+    rating: 1500
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12A_Problems/Problem_9
+  exam: true
+- id: amc12a-2025-10
+  source: amc12
+  label: AMC 12A 2025 · Problem 10
+  where: https://live.poshenloh.com/past-contests/amc12/2025A/problem/10
+  kind: answer
+  answer: B
+  tracks: [geometry, algebra]
+  level: 2
+  rating: 1144
+  loh:
+    rating: 1530
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12A_Problems/Problem_10
+  exam: true
+- id: amc12a-2025-11
+  source: amc12
+  label: AMC 12A 2025 · Problem 11
+  where: https://live.poshenloh.com/past-contests/amc12/2025A/problem/11
+  kind: answer
+  answer: A
+  tracks: [geometry]
+  level: 3
+  rating: 1251
+  loh:
+    rating: 1570
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12A_Problems/Problem_11
+  exam: true
+- id: amc12a-2025-12
+  source: amc12
+  label: AMC 12A 2025 · Problem 12
+  where: https://live.poshenloh.com/past-contests/amc12/2025A/problem/12
+  kind: answer
+  answer: B
+  tracks: [algebra]
+  level: 3
+  rating: 1288
+  loh:
+    rating: 1740
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12A_Problems/Problem_12
+  exam: true
+- id: amc12a-2025-13
+  source: amc12
+  label: AMC 12A 2025 · Problem 13
+  where: https://live.poshenloh.com/past-contests/amc12/2025A/problem/13
+  kind: answer
+  answer: D
+  tracks: [combinatorics]
+  level: 3
+  rating: 1271
+  loh:
+    rating: 1660
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12A_Problems/Problem_13
+  exam: true
+- id: amc12a-2025-14
+  source: amc12
+  label: AMC 12A 2025 · Problem 14
+  where: https://live.poshenloh.com/past-contests/amc12/2025A/problem/14
+  kind: answer
+  answer: D
+  tracks: [geometry]
+  level: 3
+  rating: 1286
+  loh:
+    rating: 1730
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12A_Problems/Problem_14
+  exam: true
+- id: amc12a-2025-15
+  source: amc12
+  label: AMC 12A 2025 · Problem 15
+  where: https://live.poshenloh.com/past-contests/amc12/2025A/problem/15
+  kind: answer
+  answer: C
+  tracks: [algebra]
+  level: 3
+  rating: 1336
+  loh:
+    rating: 1960
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12A_Problems/Problem_15
+  exam: true
+- id: amc12a-2025-16
+  source: amc12
+  label: AMC 12A 2025 · Problem 16
+  where: https://live.poshenloh.com/past-contests/amc12/2025A/problem/16
+  kind: answer
+  answer: D
+  tracks: [geometry]
+  level: 3
+  rating: 1358
+  loh:
+    rating: 2060
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12A_Problems/Problem_16
+  exam: true
+- id: amc12a-2025-17
+  source: amc12
+  label: AMC 12A 2025 · Problem 17
+  where: https://live.poshenloh.com/past-contests/amc12/2025A/problem/17
+  kind: answer
+  answer: A
+  tracks: [algebra]
+  level: 3
+  rating: 1329
+  loh:
+    rating: 1930
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12A_Problems/Problem_17
+  exam: true
+- id: amc12a-2025-18
+  source: amc12
+  label: AMC 12A 2025 · Problem 18
+  where: https://live.poshenloh.com/past-contests/amc12/2025A/problem/18
+  kind: answer
+  answer: C
+  tracks: [combinatorics, geometry]
+  level: 3
+  rating: 1345
+  loh:
+    rating: 2000
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12A_Problems/Problem_18
+  exam: true
+- id: amc12a-2025-19
+  source: amc12
+  label: AMC 12A 2025 · Problem 19
+  where: https://live.poshenloh.com/past-contests/amc12/2025A/problem/19
+  kind: answer
+  answer: E
+  tracks: [geometry, algebra]
+  level: 3
+  rating: 1349
+  loh:
+    rating: 2020
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12A_Problems/Problem_19
+  exam: true
+- id: amc12a-2025-20
+  source: amc12
+  label: AMC 12A 2025 · Problem 20
+  where: https://live.poshenloh.com/past-contests/amc12/2025A/problem/20
+  kind: answer
+  answer: C
+  tracks: [geometry]
+  level: 3
+  rating: 1368
+  loh:
+    rating: 2110
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12A_Problems/Problem_20
+  exam: true
+- id: amc12a-2025-21
+  source: amc12
+  label: AMC 12A 2025 · Problem 21
+  where: https://live.poshenloh.com/past-contests/amc12/2025A/problem/21
+  kind: answer
+  answer: A
+  tracks: [algebra]
+  level: 4
+  rating: 1377
+  loh:
+    rating: 2130
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12A_Problems/Problem_21
+  exam: true
+- id: amc12a-2025-22
+  source: amc12
+  label: AMC 12A 2025 · Problem 22
+  where: https://live.poshenloh.com/past-contests/amc12/2025A/problem/22
+  kind: answer
+  answer: E
+  tracks: [geometry]
+  level: 4
+  rating: 1437
+  loh:
+    rating: 2270
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12A_Problems/Problem_22
+  exam: true
+- id: amc12a-2025-23
+  source: amc12
+  label: AMC 12A 2025 · Problem 23
+  where: https://live.poshenloh.com/past-contests/amc12/2025A/problem/23
+  kind: answer
+  answer: C
+  tracks: [combinatorics]
+  level: 4
+  rating: 1476
+  loh:
+    rating: 2360
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12A_Problems/Problem_23
+  exam: true
+- id: amc12a-2025-24
+  source: amc12
+  label: AMC 12A 2025 · Problem 24
+  where: https://live.poshenloh.com/past-contests/amc12/2025A/problem/24
+  kind: answer
+  answer: C
+  tracks: [geometry]
+  level: 4
+  rating: 1497
+  loh:
+    rating: 2410
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12A_Problems/Problem_24
+  exam: true
+- id: amc12a-2025-25
+  source: amc12
+  label: AMC 12A 2025 · Problem 25
+  where: https://live.poshenloh.com/past-contests/amc12/2025A/problem/25
+  kind: answer
+  answer: E
+  tracks: [algebra]
+  level: 5
+  rating: 1553
+  loh:
+    rating: 2540
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_12A_Problems/Problem_25
+  exam: true

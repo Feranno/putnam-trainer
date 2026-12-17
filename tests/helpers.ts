@@ -134,8 +134,8 @@ export class Log {
     return this;
   }
   /** Four completed proofs graded 8: the gate that L7 and the weekly session wait for. */
-  openProofGate(): this {
-    for (const p of ["own-proof-01", "own-proof-02", "own-proof-03", "own-proof-04"]) this.attempt(p, { selfGrade: 8, minutes: 20 });
+  openProofGate(proofs: readonly string[] = ["own-proof-01", "own-proof-02", "own-proof-03", "own-proof-04"]): this {
+    for (const p of proofs) this.attempt(p, { selfGrade: 8, minutes: 20 });
     return this;
   }
   journal(attemptId: string, memoryTag: string, firstMove = "Try small cases"): this {
@@ -149,3 +149,6 @@ export class Log {
     return replay(this.events, content());
   }
 }
+
+/** Four written proofs of the shipped content below level 7, one per core track, for tests that mount the shipped catalog. */
+export const SHIPPED_GATE_PROOFS = ["chen-otis-22", "lerma-train-3-24", "chen-otis-96", "zhao-pop-06"] as const;

@@ -1,0 +1,731 @@
+# Problems from Lerma's Putnam training problems (Northwestern): label, link and hints only; the statements live in the linked PDF.
+# rating is the prior placed from the AoPS difficulty I gave the problem inside its handout's range (easy sets of a handout low, hard sets high).
+# Solutions are linked where the handout has them. Hints are original.
+source: lerma
+problems:
+- id: lerma-train-calc-8-1
+  source: lerma
+  label: Lerma Putnam Training Problems 2023, 8.1 (Calculus), p. 13
+  where: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  kind: proof
+  tracks: [analysis]
+  level: 5
+  rating: 1600
+  techniques: []
+  solutionUrl: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  hints:
+  - Set u equal to the square root of x-1 and see whether the two radicands become recognisable.
+  - Since x equals u squared plus 1, each radicand is a perfect square of a simple expression in u; remember that the square
+    root of t squared is |t|.
+  - The function becomes |u+1| plus |u-1|; find for which u the sign inside the second absolute value does not change, which
+    gives the interval and the constant.
+- id: lerma-train-calc-8-2
+  source: lerma
+  label: Lerma Putnam Training Problems 2023, 8.2 (Calculus), p. 14
+  where: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  kind: answer
+  answer: '2'
+  tracks: [analysis]
+  level: 5
+  rating: 1600
+  techniques: [monotone-bounded-sequences]
+  solutionUrl: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  hints:
+  - Read the expression as the limit of the sequence defined by a_1 = sqrt 2 and a_{n+1} = sqrt(2 + a_n).
+  - Use induction to show the terms increase and never exceed a fixed bound, so the limit exists.
+  - The limit L satisfies L = sqrt(2+L); solve this equation and discard the root that cannot be a limit of positive numbers.
+- id: lerma-train-calc-8-5
+  source: lerma
+  label: Lerma Putnam Training Problems 2023, 8.5 (Calculus), p. 14
+  where: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  kind: proof
+  tracks: [analysis]
+  level: 5
+  rating: 1600
+  techniques: []
+  solutionUrl: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  hints:
+  - Factor 1/n out of every term of the sum and look at what each term becomes.
+  - Each term has the form (1/n) times 1/(1+j/n) with j running from 0 to n-1.
+  - That is a Riemann sum for a continuous function on [0,1]; evaluate the integral and justify that the sum converges to
+    it.
+- id: lerma-train-calc-8-10
+  source: lerma
+  label: Lerma Putnam Training Problems 2023, 8.10 (Calculus), p. 14
+  where: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  kind: proof
+  tracks: [analysis]
+  level: 5
+  rating: 1675
+  techniques: [telescoping]
+  solutionUrl: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  hints:
+  - Define g(x) = f(x+1/1999) - f(x) on the interval [0, 1998/1999] and think about the intermediate value theorem.
+  - If g never vanishes, it has one constant sign on its whole domain; consider the 1999 values of g at the points k/1999.
+  - Add g(k/1999) for k = 0,...,1998; the sum telescopes to f(1)-f(0)=0, which is impossible for a constant sign, so g has
+    a zero.
+- id: lerma-train-tele-10-1
+  source: lerma
+  label: Lerma Putnam Training Problems 2023, 10.1 (Telescoping), p. 15
+  where: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  kind: answer
+  answer: '9'
+  tracks: [analysis]
+  level: 5
+  rating: 1600
+  techniques: [telescoping]
+  solutionUrl: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  hints:
+  - Each term has a sum of two square roots in the denominator; find a way to get rid of it.
+  - Multiply numerator and denominator by the conjugate; for consecutive integers the new denominator is very simple.
+  - Every term turns into a difference of two consecutive square roots, so the whole sum collapses to the difference of
+    the last and first square roots.
+- id: lerma-train-tele-10-3
+  source: lerma
+  label: Lerma Putnam Training Problems 2023, 10.3 (Telescoping), p. 16
+  where: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  kind: proof
+  tracks: [analysis]
+  level: 5
+  rating: 1600
+  techniques: [telescoping]
+  solutionUrl: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  hints:
+  - Compute the sum for N = 1, 2, 3 and compare the values with factorials.
+  - The values 1, 5, 23 are each one less than a factorial; guess the closed form.
+  - Write n times n! as the difference of two consecutive factorials, so that the sum telescopes.
+- id: lerma-train-calc-8-11
+  source: lerma
+  label: Lerma Putnam Training Problems 2023, 8.11 (Calculus), p. 14
+  where: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  kind: proof
+  tracks: [analysis]
+  level: 5
+  rating: 1675
+  techniques: []
+  solutionUrl: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  hints:
+  - Both sides are even functions equal to 1 at x = 0; compare their power series in x.
+  - The coefficient of x^(2k) is 1/(2k)! on the left and c^k/k! on the right.
+  - Compare (2k)! with 2^k k! to see that termwise comparison works for c above a threshold, and look at the x^2 coefficient
+    to see why smaller c fails.
+- id: lerma-train-calc-8-6
+  source: lerma
+  label: Lerma Putnam Training Problems 2023, 8.6 (Calculus), p. 14
+  where: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  kind: proof
+  tracks: [analysis]
+  level: 5
+  rating: 1675
+  techniques: []
+  solutionUrl: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  hints:
+  - Take the natural logarithm so the product becomes a sum.
+  - After the logarithm you have (1/n) times a sum of ln(1+k/n) for k = 1..n.
+  - That is a Riemann sum for an integral on [0,1]; integrate by parts and then exponentiate.
+- id: lerma-train-calc-8-12
+  source: lerma
+  label: Lerma Putnam Training Problems 2023, 8.12 (Calculus), p. 14
+  where: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  kind: proof
+  tracks: [analysis]
+  level: 5
+  rating: 1675
+  techniques: []
+  solutionUrl: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  hints:
+  - Suppose both series converged and think about what that says about their sum.
+  - Look at the individual terms a_n + 1/(n^2 a_n) and bound them below using AM-GM.
+  - Each such term is at least 2/n, and the harmonic series diverges, so no such sequence exists.
+- id: lerma-train-calc-8-13
+  source: lerma
+  label: Lerma Putnam Training Problems 2023, 8.13 (Calculus), p. 14
+  where: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  kind: proof
+  tracks: [analysis]
+  level: 6
+  rating: 1750
+  techniques: []
+  solutionUrl: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  hints:
+  - 'Take logarithms: you need m ln 2 - n ln 3 to approximate any real number.'
+  - Show that ln 2 / ln 3 is irrational, so multiples of it are dense modulo 1.
+  - Use density of the fractional parts to get m ln 2 - n ln 3 close to any target, then handle the requirement m, n >=
+    0 by taking multiples large enough.
+- id: lerma-train-tele-10-7
+  source: lerma
+  label: Lerma Putnam Training Problems 2023, 10.7 (Telescoping), p. 16
+  where: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  kind: proof
+  tracks: [analysis]
+  level: 6
+  rating: 1750
+  techniques: [telescoping]
+  solutionUrl: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  hints:
+  - Check n = 0 and n = 1 to see which factors cancel.
+  - Factor a^4 + 4 into two quadratics with the Sophie Germain trick.
+  - After factoring, part of each term cancels against the neighbouring term, leaving only the end factors.
+- id: lerma-train-2-2
+  source: lerma
+  label: Lerma, Putnam Training Problems 2023, exercise 2.2, PDF p. 2
+  where: https://putnam.math.northwestern.edu/training_problems-2023.pdf#page=2
+  kind: proof
+  tracks: [algebra]
+  level: 3
+  rating: 1375
+  techniques: [am-gm]
+  ladderOnly: true
+  solutionUrl: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  hints:
+  - Compare the product 1*2*...*n with something built from the average of the numbers 1,...,n.
+  - The arithmetic mean of 1,2,...,n has a clean closed form; apply a mean inequality to these n numbers.
+  - AM-GM gives (n!)^(1/n) at most (n+1)/2; check that equality is impossible for n at least 2 so the inequality is strict.
+- id: lerma-train-3-1
+  source: lerma
+  label: Lerma, Putnam Training Problems 2023, exercise 3.1, PDF p. 5
+  where: https://putnam.math.northwestern.edu/training_problems-2023.pdf#page=5
+  kind: proof
+  tracks: [number-theory]
+  level: 3
+  rating: 1300
+  techniques: [extremal-choice]
+  ladderOnly: true
+  solutionUrl: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  hints:
+  - Suppose p<q are consecutive primes whose sum is twice a prime r, and locate r relative to p and q.
+  - Express r as the average of p and q, so r lies strictly between them.
+  - A prime strictly between two consecutive primes cannot exist, so no such r; check p and q are distinct.
+- id: lerma-train-9-9
+  source: lerma
+  label: Lerma, Putnam Training Problems 2023, exercise 9.9, PDF p. 15
+  where: https://putnam.math.northwestern.edu/training_problems-2023.pdf#page=15
+  kind: proof
+  tracks: [combinatorics]
+  level: 3
+  rating: 1375
+  techniques: [pigeonhole-partial-sums]
+  ladderOnly: true
+  solutionUrl: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  hints:
+  - Sort the five integers by remainder modulo 3 and think about how many remainder classes there are.
+  - Either all three remainder classes occur, or at most two classes hold all five numbers.
+  - If all classes occur take one of each (remainders 0+1+2); otherwise one class has at least three members, whose sum
+    is 0 mod 3.
+- id: lerma-train-4-9
+  source: lerma
+  label: Lerma, Putnam Training Problems 2023, exercise 4.9, PDF p. 9
+  where: https://putnam.math.northwestern.edu/training_problems-2023.pdf#page=9
+  kind: proof
+  tracks: [algebra, number-theory]
+  level: 4
+  rating: 1525
+  techniques: [polynomial-remainder]
+  ladderOnly: true
+  solutionUrl: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  hints:
+  - Suppose the cubic minus one factors as p(x)q(x) over the integers and evaluate p and q at a, b and c.
+  - At each of a, b, c the product p*q equals -1, so the two values there are 1 and -1 in some order, and p+q vanishes at
+    all three points.
+  - p+q has degree below 3 yet three roots, so p=-q; then the cubic equals -p^2, which is impossible by the leading coefficient.
+- id: lerma-train-3-24
+  source: lerma
+  label: Lerma, Putnam Training Problems 2023, exercise 3.24, PDF p. 7
+  where: https://putnam.math.northwestern.edu/training_problems-2023.pdf#page=7
+  kind: proof
+  tracks: [number-theory]
+  level: 4
+  rating: 1525
+  techniques: [residues-and-orders]
+  ladderOnly: true
+  solutionUrl: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  hints:
+  - Write 2n+1=a^2 and 3n+1=b^2 and look at both equations modulo 8; note a and b are odd.
+  - An odd square is 1 mod 8, which restricts n modulo 4 from the first equation and modulo 8 from the second.
+  - Then check n modulo 5 case by case (squares are 0, 1, 4 mod 5) to force 5 | n; combine 8 and 5.
+- id: lerma-train-9-2
+  source: lerma
+  label: Lerma, Putnam Training Problems 2023, exercise 9.2, PDF p. 15
+  where: https://putnam.math.northwestern.edu/training_problems-2023.pdf#page=15
+  kind: proof
+  tracks: [combinatorics]
+  level: 4
+  rating: 1450
+  techniques: [pigeonhole-partial-sums]
+  ladderOnly: true
+  solutionUrl: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  hints:
+  - Split {1,...,2n} into n groups so that any two numbers in the same group are related by divisibility.
+  - Put each odd number m together with the numbers m*2, m*4, ... that stay at most 2n.
+  - There are exactly n odd numbers, hence n groups; n+1 chosen numbers put two in one group, and in a group the smaller
+    divides the larger.
+- id: lerma-train-3-33
+  source: lerma
+  label: Lerma, Putnam Training Problems 2023, exercise 3.33, PDF p. 7
+  where: https://putnam.math.northwestern.edu/training_problems-2023.pdf#page=7
+  kind: proof
+  tracks: [number-theory]
+  level: 5
+  rating: 1600
+  techniques: [residues-and-orders]
+  ladderOnly: true
+  solutionUrl: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  hints:
+  - Assume some n>1 divides 2^n-1 and look at the smallest prime p dividing n.
+  - Then 2^n is 1 mod p, so the order of 2 mod p divides n, and by Fermat it also divides p-1.
+  - The order divides gcd(n,p-1)=1 because p is the least prime factor of n; so 2 is 1 mod p, which is absurd.
+- id: lerma-train-4-12
+  source: lerma
+  label: Lerma, Putnam Training Problems 2023, exercise 4.12, PDF p. 9
+  where: https://putnam.math.northwestern.edu/training_problems-2023.pdf#page=9
+  kind: proof
+  tracks: [algebra]
+  level: 4
+  rating: 1450
+  techniques: [interpolation, polynomial-remainder]
+  ladderOnly: true
+  solutionUrl: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  hints:
+  - Substitute small values of x into the identity to read off f at several consecutive integers.
+  - Chain the identity x f(x-1)=(x+1) f(x) to propagate zero values forward.
+  - f has infinitely many roots, so it must be the zero polynomial.
+- id: lerma-train-4-2
+  source: lerma
+  label: Lerma, Putnam Training Problems 2023, exercise 4.2, PDF p. 8
+  where: https://putnam.math.northwestern.edu/training_problems-2023.pdf#page=8
+  kind: proof
+  tracks: [algebra, number-theory]
+  level: 4
+  rating: 1525
+  techniques: [interpolation, polynomial-remainder]
+  ladderOnly: true
+  solutionUrl: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  hints:
+  - 'Shift the polynomial so that three prescribed values become roots: consider p(x)+1.'
+  - Use the factor theorem to write p(x)+1 as (x-a)(x-b)(x-c) times an integer polynomial q(x).
+  - If p had an integer root d, the product of three distinct integers and q(d) equals 1, which is impossible.
+- id: lerma-train-4-6
+  source: lerma
+  label: Lerma, Putnam Training Problems 2023, exercise 4.6, PDF p. 8
+  where: https://putnam.math.northwestern.edu/training_problems-2023.pdf#page=8
+  kind: proof
+  tracks: [algebra]
+  level: 5
+  rating: 1600
+  techniques: [interpolation]
+  ladderOnly: true
+  solutionUrl: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  hints:
+  - Consider the polynomial p(x)-p(-x) and ask for its degree.
+  - It has degree at most n-1 yet vanishes at the n points x=1,...,n.
+  - A degree-below-n polynomial with n roots is zero, so p is even and only even powers occur.
+- id: lerma-train-4-4
+  source: lerma
+  label: Lerma, Putnam Training Problems 2023, exercise 4.4, PDF p. 8
+  where: https://putnam.math.northwestern.edu/training_problems-2023.pdf#page=8
+  kind: proof
+  tracks: [algebra]
+  level: 5
+  rating: 1675
+  techniques: [interpolation, polynomial-remainder]
+  ladderOnly: true
+  solutionUrl: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  hints:
+  - Create a polynomial with known roots by combining x*P with a simple term, so it vanishes at 0,1,...,n.
+  - 'Use the factor theorem: Q(x)=(x+1)P(x)-x equals a constant times x(x-1)...(x-n).'
+  - Find the constant by evaluating at x=-1, then evaluate at x=n+1 to read off P(n+1).
+- id: lerma-train-4-21
+  source: lerma
+  label: Lerma, Putnam Training Problems 2023, exercise 4.21, PDF p. 9
+  where: https://putnam.math.northwestern.edu/training_problems-2023.pdf#page=9
+  kind: proof
+  tracks: [algebra]
+  level: 6
+  rating: 1750
+  techniques: [interpolation]
+  ladderOnly: true
+  solutionUrl: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  hints:
+  - Try to prove P(x)=x holds for infinitely many x, which would force the identity.
+  - Start from P(0)=0 and use P(x^2+1)=P(x)^2+1 to build a sequence of inputs where P equals its input.
+  - The sequence 0,1,2,5,26,... gives infinitely many agreements, so P(x)-x has infinitely many roots and vanishes.
+- id: lerma-train-14-4
+  source: lerma
+  label: Lerma, Putnam Training Problems 2023, exercise 14.4, PDF p. 18
+  where: https://putnam.math.northwestern.edu/training_problems-2023.pdf#page=18
+  kind: proof
+  tracks: [number-theory, combinatorics]
+  level: 4
+  rating: 1525
+  techniques: [descent, extremal-choice]
+  ladderOnly: true
+  solutionUrl: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  hints:
+  - Since all entries are positive integers, one of them is the smallest value n; look at a square holding it.
+  - Its four neighbours average to n yet each is at least n, so what must each neighbour equal?
+  - 'Spread outward: every square equals n, so the grid is constant.'
+- id: lerma-train-3-35
+  source: lerma
+  label: Lerma, Putnam Training Problems 2023, exercise 3.35, PDF p. 8
+  where: https://putnam.math.northwestern.edu/training_problems-2023.pdf#page=8
+  kind: proof
+  tracks: [number-theory]
+  level: 6
+  rating: 1825
+  techniques: [descent, vieta]
+  ladderOnly: true
+  solutionUrl: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  hints:
+  - Fix k=(a^2+b^2)/(ab+1) and view a quadratic in a with b fixed; its second root is also an integer.
+  - Among all counterexamples pick one with b minimal and a>=b; flip a to the other root.
+  - The new pair has a smaller entry, contradicting minimality, unless the process reaches a zero entry, which forces k
+    to be a square.
+- id: lerma-train-2-8
+  source: lerma
+  label: Lerma, Putnam Training Problems 2023, exercise 2.8, PDF p. 3
+  where: https://putnam.math.northwestern.edu/training_problems-2023.pdf#page=3
+  kind: proof
+  tracks: [algebra]
+  level: 4
+  rating: 1525
+  techniques: [cauchy-schwarz-engel]
+  ladderOnly: true
+  solutionUrl: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  hints:
+  - Guess the minimum from the symmetric point x=y=z=1.
+  - 'Treat the sum as an Engel/Cauchy-Schwarz shape: squares of x over y+z, paired with the vector (y+z) weights.'
+  - Cauchy-Schwarz gives the sum at least (x+y+z)/2, and AM-GM with xyz=1 gives x+y+z at least 3.
+- id: lerma-train-2-1
+  source: lerma
+  label: Lerma, Putnam Training Problems 2023, exercise 2.1, PDF p. 2
+  where: https://putnam.math.northwestern.edu/training_problems-2023.pdf#page=2
+  kind: proof
+  tracks: [algebra]
+  level: 4
+  rating: 1450
+  techniques: [am-gm]
+  ladderOnly: true
+  solutionUrl: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  hints:
+  - Look at each bracket separately and find a lower bound for it in terms of the product a*b*c.
+  - Apply AM-GM to the three terms in each factor.
+  - Multiply the two lower bounds to get 9 a^2 b^2 c^2.
+- id: lerma-train-2-32
+  source: lerma
+  label: Lerma, Putnam Training Problems 2023, exercise 2.32, PDF p. 5
+  where: https://putnam.math.northwestern.edu/training_problems-2023.pdf#page=5
+  kind: proof
+  tracks: [algebra]
+  level: 5
+  rating: 1600
+  techniques: [am-gm]
+  ladderOnly: true
+  solutionUrl: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  hints:
+  - Compare an average of (a,b) with an average of (a,b,c) and a geometric mean of each.
+  - Apply AM-GM to the triple (sqrt(ab), sqrt(ab), c).
+  - Rearrange to get the inequality; equality needs a=b=c.
+- id: lerma-train-2-33
+  source: lerma
+  label: Lerma, Putnam Training Problems 2023, exercise 2.33, PDF p. 5
+  where: https://putnam.math.northwestern.edu/training_problems-2023.pdf#page=5
+  kind: proof
+  tracks: [algebra]
+  level: 5
+  rating: 1675
+  techniques: [am-gm]
+  ladderOnly: true
+  solutionUrl: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  hints:
+  - Show b_n>=0 by AM-GM on a_1,...,a_n, and then compare b_{n+1} with b_n.
+  - In the difference b_{n+1}-b_n, the terms involve the geometric mean of n+1 numbers versus n numbers.
+  - Apply AM-GM to n copies of the n-term geometric mean together with a_{n+1}, giving the monotonicity.
+- id: lerma-train-6-2
+  source: lerma
+  label: Lerma, Putnam Training Problems 2023, exercise 6.2, PDF p. 12
+  where: https://putnam.math.northwestern.edu/training_problems-2023.pdf#page=12
+  kind: proof
+  tracks: [combinatorics]
+  level: 4
+  rating: 1450
+  techniques: [generating-functions]
+  ladderOnly: true
+  solutionUrl: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  hints:
+  - Identify the left side with a coefficient in the product of two binomial expansions.
+  - Expand (1+x)^n(1+x)^n=(1+x)^{2n} and compare coefficients of x^n.
+  - Use symmetry C(n,k)=C(n,n-k) to read off the sum of squares.
+- id: lerma-train-6-1
+  source: lerma
+  label: Lerma, Putnam Training Problems 2023, exercise 6.1, PDF p. 12
+  where: https://putnam.math.northwestern.edu/training_problems-2023.pdf#page=12
+  kind: proof
+  tracks: [combinatorics]
+  level: 4
+  rating: 1525
+  techniques: [generating-functions]
+  ladderOnly: true
+  solutionUrl: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  hints:
+  - Start from the binomial theorem for (1+x)^n and look for an operation producing a factor k.
+  - Differentiate with respect to x.
+  - Evaluate the differentiated identity at x=1.
+- id: lerma-train-6-6
+  source: lerma
+  label: Lerma, Putnam Training Problems 2023, exercise 6.6, PDF p. 12
+  where: https://putnam.math.northwestern.edu/training_problems-2023.pdf#page=12
+  kind: answer
+  answer: '2997'
+  tracks: [combinatorics]
+  level: 5
+  rating: 1600
+  techniques: [generating-functions]
+  solutionUrl: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  hints:
+  - Encode each digit position by 1+x+...+x^9 and target the coefficient of x^10 in the sixth power.
+  - Simplify (1-x^10)^6/(1-x)^6 and expand using binomial series.
+  - Compute the coefficient of x^10 and correct for the digit cap of 9.
+- id: lerma-train-6-5
+  source: lerma
+  label: Lerma, Putnam Training Problems 2023, exercise 6.5, PDF p. 12
+  where: https://putnam.math.northwestern.edu/training_problems-2023.pdf#page=12
+  kind: proof
+  tracks: [combinatorics]
+  level: 5
+  rating: 1675
+  techniques: [generating-functions, recurrences]
+  ladderOnly: true
+  solutionUrl: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  hints:
+  - Form the generating function whose coefficient of x^n counts solutions of 2a+5b=n.
+  - It factors as 1/((1-x^2)(1-x^5)).
+  - Clear denominators to relate coefficients and read off the recurrence.
+- id: lerma-train-6-7
+  source: lerma
+  label: Lerma, Putnam Training Problems 2023, exercise 6.7, PDF p. 12
+  where: https://putnam.math.northwestern.edu/training_problems-2023.pdf#page=12
+  kind: proof
+  tracks: [combinatorics, algebra]
+  level: 6
+  rating: 1750
+  techniques: [generating-functions, roots-of-unity]
+  ladderOnly: true
+  solutionUrl: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  hints:
+  - Pack the sequence into the polynomial P(x)=a_1+a_2 x+...+a_50 x^49.
+  - For a prime p, being p-balanced says the sums over residue classes mod p are equal, so P vanishes at every primitive
+    p-th root of unity.
+  - 'Count distinct roots: 2+4+6+10+12+16=50 exceeds degree 49, so P is the zero polynomial.'
+- id: lerma-train-9-5
+  source: lerma
+  label: Lerma, Putnam Training Problems 2023, exercise 9.5, PDF p. 15
+  where: https://putnam.math.northwestern.edu/training_problems-2023.pdf#page=15
+  kind: proof
+  tracks: [combinatorics]
+  level: 4
+  rating: 1450
+  techniques: [pigeonhole-partial-sums]
+  ladderOnly: true
+  solutionUrl: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  hints:
+  - Count the cumulative number of games after each of the 30 days.
+  - Add 14 to each cumulative total to get a second list of 30 numbers.
+  - All 60 numbers lie in 1..59, so two coincide; one from each list gives a block of days with exactly 14 games.
+- id: lerma-train-9-7
+  source: lerma
+  label: Lerma, Putnam Training Problems 2023, exercise 9.7, PDF p. 15
+  where: https://putnam.math.northwestern.edu/training_problems-2023.pdf#page=15
+  kind: proof
+  tracks: [combinatorics]
+  level: 4
+  rating: 1525
+  techniques: [pigeonhole-partial-sums]
+  ladderOnly: true
+  solutionUrl: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  hints:
+  - Count the nonempty subsets of a ten-element set and the possible subset sums.
+  - Sums of at most ten two-digit numbers cannot exceed about 900, while there are 1023 nonempty subsets.
+  - Two subsets share a sum; remove the common elements to make the subsets disjoint.
+- id: lerma-train-9-8
+  source: lerma
+  label: Lerma, Putnam Training Problems 2023, exercise 9.8, PDF p. 15
+  where: https://putnam.math.northwestern.edu/training_problems-2023.pdf#page=15
+  kind: proof
+  tracks: [combinatorics, analysis]
+  level: 5
+  rating: 1600
+  techniques: [pigeonhole-partial-sums]
+  ladderOnly: true
+  solutionUrl: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  hints:
+  - Write y_i=tan(x_i) to turn the expression into a tangent of a difference.
+  - Split the interval of angles into equal-length boxes.
+  - Seven angles in six boxes put two within pi/6 of each other, and tan of that difference is at most 1/sqrt(3).
+- id: lerma-train-3-13
+  source: lerma
+  label: Lerma, Putnam Training Problems 2023, exercise 3.13, PDF p. 6
+  where: https://putnam.math.northwestern.edu/training_problems-2023.pdf#page=6
+  kind: proof
+  tracks: [number-theory, combinatorics]
+  level: 5
+  rating: 1675
+  techniques: [pigeonhole-partial-sums, residues-and-orders]
+  ladderOnly: true
+  solutionUrl: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  hints:
+  - Consider the pairs (F_n, F_{n+1}) modulo N=10^(10^10).
+  - There are finitely many pairs, so two coincide.
+  - Running the recurrence backwards makes the sequence purely periodic, and F_0=0 recurs, giving a multiple of N.
+- id: lerma-train-3-26
+  source: lerma
+  label: Lerma, Putnam Training Problems 2023, exercise 3.26, PDF p. 7
+  where: https://putnam.math.northwestern.edu/training_problems-2023.pdf#page=7
+  kind: answer
+  answer: '8'
+  tracks: [number-theory, combinatorics]
+  level: 4
+  rating: 1450
+  techniques: [p-adic-valuation]
+  solutionUrl: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  hints:
+  - C(100,k) is odd exactly when its power of 2 is zero; use Legendre's formula for v_2 of factorials.
+  - In binary, 100=1100100; a carry-free addition condition decides which k work.
+  - 'Count the allowed binary digit patterns for k: choose each of the three 1-positions of 100 freely.'
+- id: lerma-train-3-7
+  source: lerma
+  label: Lerma, Putnam Training Problems 2023, exercise 3.7, PDF p. 6
+  where: https://putnam.math.northwestern.edu/training_problems-2023.pdf#page=6
+  kind: proof
+  tracks: [number-theory]
+  level: 4
+  rating: 1525
+  techniques: [p-adic-valuation]
+  ladderOnly: true
+  solutionUrl: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  hints:
+  - Multiply the harmonic sum by n! so that each term becomes an integer, and compare 2-adic valuations of the pieces.
+  - Let 2^i be the largest power of 2 up to n; among the terms, only k=2^i has the smallest valuation.
+  - That single term makes the total have valuation v_2(n!)-i, less than v_2(n!), contradicting that n! times the sum is
+    a multiple of n!.
+- id: lerma-train-1-7
+  source: lerma
+  label: Lerma, Putnam Training Problems 2023, exercise 1.7, PDF p. 1
+  where: https://putnam.math.northwestern.edu/training_problems-2023.pdf#page=1
+  kind: proof
+  tracks: [combinatorics, geometry]
+  level: 4
+  rating: 1450
+  techniques: [induction-minimal-counterexample]
+  ladderOnly: true
+  solutionUrl: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  hints:
+  - Induct on the number of lines; assume a valid 2-colouring exists for n lines.
+  - Add the next line and decide how to recolour the regions.
+  - Flip all colours on one side of the new line; adjacent regions across it differ.
+- id: lerma-train-1-9
+  source: lerma
+  label: Lerma, Putnam Training Problems 2023, exercise 1.9, PDF p. 1
+  where: https://putnam.math.northwestern.edu/training_problems-2023.pdf#page=1
+  kind: proof
+  tracks: [number-theory]
+  level: 4
+  rating: 1525
+  techniques: [induction-minimal-counterexample]
+  ladderOnly: true
+  solutionUrl: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  hints:
+  - 'Use strong induction: show the base cases 44,...,48 can be formed.'
+  - For larger n, subtract a 5-cent stamp.
+  - Reduce n to n-5 which is representable by the induction hypothesis.
+- id: lerma-train-1-14
+  source: lerma
+  label: Lerma, Putnam Training Problems 2023, exercise 1.14, PDF p. 2
+  where: https://putnam.math.northwestern.edu/training_problems-2023.pdf#page=2
+  kind: proof
+  tracks: [number-theory]
+  level: 5
+  rating: 1600
+  techniques: [induction-minimal-counterexample]
+  ladderOnly: true
+  solutionUrl: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  hints:
+  - Suppose only m Ulam numbers existed and ask whether the sum of the two largest has a unique representation.
+  - That sum is a candidate for the next Ulam number, so the set of candidates is nonempty.
+  - Take the least candidate by well-ordering; it is a new Ulam number, which contradicts finiteness.
+- id: lerma-train-1-10
+  source: lerma
+  label: Lerma, Putnam Training Problems 2023, exercise 1.10, PDF p. 1
+  where: https://putnam.math.northwestern.edu/training_problems-2023.pdf#page=1
+  kind: proof
+  tracks: [combinatorics, geometry]
+  level: 5
+  rating: 1600
+  techniques: [induction-minimal-counterexample]
+  ladderOnly: true
+  solutionUrl: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  hints:
+  - Induct on n for 2^n by 2^n boards.
+  - Split the larger board into four 2^(n-1) squares; only one contains the missing cell.
+  - Place an L-tromino at the centre so that the other three quadrants each get one covered corner.
+- id: lerma-train-1-12
+  source: lerma
+  label: Lerma, Putnam Training Problems 2023, exercise 1.12, PDF p. 2
+  where: https://putnam.math.northwestern.edu/training_problems-2023.pdf#page=2
+  kind: proof
+  tracks: [number-theory]
+  level: 5
+  rating: 1675
+  techniques: [induction-minimal-counterexample, recurrences]
+  ladderOnly: true
+  solutionUrl: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  hints:
+  - Start from the pair 8,9 and look for a rule turning one pair of consecutive square-fulls into another.
+  - Given consecutive square-full n and n+1, consider the number 4n(n+1) and its successor.
+  - Check that 4n(n+1) is square-full because both factors are, and that 4n(n+1)+1 is a perfect square; then iterate.
+- id: lerma-train-1-11
+  source: lerma
+  label: Lerma, Putnam Training Problems 2023, exercise 1.11, PDF p. 2
+  where: https://putnam.math.northwestern.edu/training_problems-2023.pdf#page=2
+  kind: proof
+  tracks: [combinatorics]
+  level: 6
+  rating: 1750
+  techniques: [induction-minimal-counterexample]
+  ladderOnly: true
+  solutionUrl: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  hints:
+  - 'Look at the rightmost pile: chips are only ever removed from it, never added.'
+  - Between two moves that touch the rightmost pile, the other piles play the same game with one pile fewer.
+  - 'Induct on the number of piles: the rightmost pile is touched finitely often, and each stretch between touches is finite
+    by hypothesis.'
+- id: lerma-train-13-7
+  source: lerma
+  label: Lerma, Putnam Training Problems 2023, exercise 13.7, PDF p. 17
+  where: https://putnam.math.northwestern.edu/training_problems-2023.pdf#page=17
+  kind: answer
+  answer: '3'
+  tracks: [combinatorics]
+  level: 4
+  rating: 1450
+  techniques: [linearity-of-expectation]
+  solutionUrl: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  hints:
+  - Each rod breaks at two random points; consider the three pieces separately.
+  - By symmetry the three piece lengths have the same expected value.
+  - The expected values add to the rod length, 9 inches, so the blue-dot piece averages 3 inches.
+- id: lerma-poly-4-17
+  source: lerma
+  label: Lerma Putnam Training Problems 2023, 4.17 (Polynomials), p. 9
+  where: https://putnam.math.northwestern.edu/training_problems-2023.pdf#page=9
+  kind: proof
+  tracks: [analysis]
+  level: 5
+  rating: 1600
+  techniques: [mean-value-theorem]
+  solutionUrl: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  hints:
+  - 'Compare f with f+f'' as x tends to plus and minus infinity: what does f+f''>0 force on the degree and leading coefficient
+    of f? Then suppose f takes a value at most 0 somewhere.'
+  - A zero of f cannot be double, since f' would vanish there too. So if f dips to a nonpositive value, f has two consecutive
+    zeros with f negative strictly between them.
+  - 'Apply Rolle''s theorem on that gap: some interior point has f''=0 while f<0, so f+f''<0 there, contradicting the hypothesis.'

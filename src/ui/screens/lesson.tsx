@@ -30,12 +30,10 @@ export function LessonScreen({ techniqueId }: { techniqueId: string }) {
         </section>
         <section class="panel">
           <span class="eyebrow">2 · A worked example</span>
-          {t.example ? (
-            <>
-              <p><Md text={t.example.problem} /></p>
-              <p><Md text={t.example.solution} /></p>
-            </>
-          ) : <p class="muted">This technique has no worked example in the content yet. Read its sources below, then go on to the problems.</p>}
+          <ul>
+            <li>Read: <SafeLink url={t.teach.url}>{t.teach.title}</SafeLink></li>
+            <li>Worked example: <SafeLink url={t.example.url}>{t.example.title}</SafeLink></li>
+          </ul>
           {t.sources.length > 0 ? <ul>{t.sources.map((s) => <li key={s.title}><SafeLink url={s.url}>{s.title}</SafeLink></li>)}</ul> : null}
         </section>
         <section class="panel">

@@ -1,0 +1,588 @@
+# Problems from Evan Chen's OTIS Excerpts and handouts: label, link and hints only; the statements live in the linked PDF.
+# rating is the prior placed from the AoPS difficulty I gave the problem inside its handout's range (easy sets of a handout low, hard sets high).
+# Solutions are linked where the handout has them. Hints are original.
+source: chen
+problems:
+- id: chen-otis-22
+  source: chen
+  label: Evan Chen, OTIS Excerpts, Problem 22 (Canada 2002), PDF p. 49
+  where: https://web.evanchen.cc/textbooks/OTIS-Excerpts.pdf#page=49
+  kind: proof
+  tracks: [algebra]
+  level: 4
+  rating: 1525
+  techniques: [am-gm]
+  ladderOnly: true
+  solutionUrl: https://web.evanchen.cc/textbooks/OTIS-Excerpts.pdf
+  hints:
+  - 'Clear denominators: multiplying by abc turns the claim into a polynomial inequality of degree four.'
+  - The goal is a^4+b^4+c^4 at least abc(a+b+c); look for a weighted average of fourth powers dominating a^2*b*c.
+  - Use AM-GM on 2a^4, b^4 and c^4 (four terms) to get a^2*b*c, add the three cyclic versions and divide by abc.
+- id: chen-otis-96
+  source: chen
+  label: Evan Chen, OTIS Excerpts, Problem 96, PDF p. 148
+  where: https://web.evanchen.cc/textbooks/OTIS-Excerpts.pdf#page=148
+  kind: proof
+  tracks: [combinatorics]
+  level: 5
+  rating: 1600
+  techniques: [extremal-choice]
+  ladderOnly: true
+  solutionUrl: https://web.evanchen.cc/textbooks/OTIS-Excerpts.pdf
+  hints:
+  - Begin with any split of the vertices into two groups and count the edges that cross between them.
+  - If some vertex has more than half its neighbours on its own side, ask how the crossing count changes when you move it.
+  - Moving such a vertex strictly raises the number of crossing edges, which is bounded, so a maximal split has the property.
+- id: chen-otis-92
+  source: chen
+  label: Evan Chen, OTIS Excerpts, Problem 92, PDF p. 146
+  where: https://web.evanchen.cc/textbooks/OTIS-Excerpts.pdf#page=146
+  kind: proof
+  tracks: [combinatorics]
+  level: 5
+  rating: 1675
+  techniques: [extremal-choice]
+  ladderOnly: true
+  solutionUrl: https://web.evanchen.cc/textbooks/OTIS-Excerpts.pdf
+  hints:
+  - Choose points greedily, never adding one that creates three collinear chosen points, until no more can be added.
+  - Every unchosen point must lie on a line through two chosen points; count how many points one such line can hold.
+  - 'No line has four points, so each pair of chosen points accounts for at most one other point: 4951-n at most C(n,2),
+    giving n at least 100.'
+- id: chen-otis-24
+  source: chen
+  label: Evan Chen, OTIS Excerpts, Problem 24 (IMO 2000), PDF p. 49
+  where: https://web.evanchen.cc/textbooks/OTIS-Excerpts.pdf#page=49
+  kind: proof
+  tracks: [algebra]
+  level: 6
+  rating: 1750
+  techniques: [am-gm]
+  ladderOnly: true
+  solutionUrl: https://web.evanchen.cc/textbooks/OTIS-Excerpts.pdf
+  hints:
+  - Remove the cyclic constraint by setting a=x/y, b=y/z, c=z/x with x,y,z positive.
+  - The statement becomes (-x+y+z)(x-y+z)(x+y-z) at most xyz, a symmetric polynomial inequality.
+  - At most one factor can be negative (then done); if all are nonnegative, bound each pair product by AM-GM on the three
+    factors.
+- id: chen-otis-155
+  source: chen
+  label: Evan Chen, OTIS Excerpts, Problem 155 (IMO 1990), PDF p. 219
+  where: https://web.evanchen.cc/textbooks/OTIS-Excerpts.pdf#page=219
+  kind: proof
+  tracks: [number-theory]
+  level: 6
+  rating: 1750
+  techniques: [residues-and-orders, p-adic-valuation]
+  ladderOnly: true
+  solutionUrl: https://web.evanchen.cc/textbooks/OTIS-Excerpts.pdf
+  hints:
+  - Look at the smallest prime p dividing n and the congruence 2^n = -1 mod p; first show n is odd.
+  - The order of 2 mod p divides 2n and p-1; since gcd(n,p-1)=1 by minimality of p, the order is at most 2, which forces
+    p=3.
+  - Compare v_3(2^n+1)=1+v_3(n) with v_3(n^2)=2v_3(n) to cap the exponent, then show no other prime divides n.
+- id: chen-ineq-ex-2-4
+  source: chen
+  label: Evan Chen, A Brief Introduction to Olympiad Inequalities, Example 2.4, PDF p. 5
+  where: https://web.evanchen.cc/handouts/Ineq/en.pdf#page=5
+  kind: proof
+  tracks: [algebra]
+  level: 4
+  rating: 1525
+  techniques: [smoothing]
+  ladderOnly: true
+  solutionUrl: https://web.evanchen.cc/handouts/Ineq/en.pdf
+  hints:
+  - 'Compare the triples (a,b,c), the pairwise averages, and the all-equal triple: same total but different spread.'
+  - Order a>=b>=c and check the partial-sum conditions showing one triple majorizes the next, step by step.
+  - Apply Karamata (repeated pair-averaging) to the convex function 1/x on each of the two comparisons.
+- id: chen-ineq-ex-2-5
+  source: chen
+  label: Evan Chen, A Brief Introduction to Olympiad Inequalities, Example 2.5, PDF p. 5
+  where: https://web.evanchen.cc/handouts/Ineq/en.pdf#page=5
+  kind: proof
+  tracks: [algebra, geometry]
+  level: 5
+  rating: 1600
+  techniques: [smoothing]
+  ladderOnly: true
+  solutionUrl: https://web.evanchen.cc/handouts/Ineq/en.pdf
+  hints:
+  - 'Compare the triple of quantities a+b-c, c+a-b, b+c-a with the sides (a,b,c): the totals agree but the spread differs.'
+  - With a>=b>=c show that (a,b,c) majorizes the shifted triple.
+  - The square root is concave, so Karamata (majorization) reverses the inequality in the right direction; this is the claim.
+- id: chen-ineq-ex-2-3
+  source: chen
+  label: Evan Chen, A Brief Introduction to Olympiad Inequalities, Example 2.3, PDF p. 4
+  where: https://web.evanchen.cc/handouts/Ineq/en.pdf#page=4
+  kind: proof
+  tracks: [algebra]
+  level: 5
+  rating: 1675
+  techniques: [smoothing]
+  ladderOnly: true
+  solutionUrl: https://web.evanchen.cc/handouts/Ineq/en.pdf
+  hints:
+  - The constraint a+b+c=1/a+1/b+1/c is awkward; first make the inequality homogeneous and then normalise a+b+c.
+  - After normalising, the claim is a sum f(a)+f(b)+f(c) of one-variable expressions being nonnegative.
+  - Show f is convex on the allowed interval, then equalising the variables (Jensen) minimises the sum at a=b=c.
+- id: chen-ineq-ex-2-10
+  source: chen
+  label: Evan Chen, A Brief Introduction to Olympiad Inequalities, Example 2.10, PDF p. 7
+  where: https://web.evanchen.cc/handouts/Ineq/en.pdf#page=7
+  kind: proof
+  tracks: [algebra]
+  level: 6
+  rating: 1750
+  techniques: [smoothing]
+  ladderOnly: true
+  solutionUrl: https://web.evanchen.cc/handouts/Ineq/en.pdf
+  hints:
+  - Replace each x_i by y_i=1998/(1998+x_i) so that the constraint becomes a plain sum y_1+...+y_n=1.
+  - Taking logs, the target becomes a sum f(y_i) with f(y)=ln(1/y-1); inspect its second derivative.
+  - f has exactly one inflection point, so at an extremum n-1 of the y_i coincide; reduce to a one-variable check.
+- id: chen-ineq-ex-2-9
+  source: chen
+  label: Evan Chen, A Brief Introduction to Olympiad Inequalities, Example 2.9, PDF p. 6
+  where: https://web.evanchen.cc/handouts/Ineq/en.pdf#page=6
+  kind: proof
+  tracks: [algebra]
+  level: 6
+  rating: 1825
+  techniques: [smoothing]
+  ladderOnly: true
+  solutionUrl: https://web.evanchen.cc/handouts/Ineq/en.pdf
+  hints:
+  - Introduce variables that sum to zero (log-type substitutions of bc/a^2 etc.) so the sum becomes f(x)+f(y)+f(z).
+  - Compute f'' to see that f has a single inflection point.
+  - At an extremum two of the three variables then agree; analyse the resulting one-parameter family for both bounds.
+- id: chen-otis-101
+  source: chen
+  label: Evan Chen, OTIS Excerpts, Problem 101 (USA TST 2018), PDF p. 148
+  where: https://web.evanchen.cc/textbooks/OTIS-Excerpts.pdf#page=148
+  kind: proof
+  tracks: [combinatorics, algebra]
+  level: 7
+  rating: 1900
+  techniques: [smoothing, double-counting]
+  ladderOnly: true
+  solutionUrl: https://web.evanchen.cc/textbooks/OTIS-Excerpts.pdf
+  hints:
+  - Model entrees as vertices and mathematicians as edges; the cost of an edge is the smaller of its endpoint degrees.
+  - Order vertices by degree and charge each edge to its later endpoint to get an upper bound as a weighted sum of degrees.
+  - 'Maximise that weighted sum under the total-degree constraint by smoothing: shift unit amounts between near-equal terms
+    while it helps, leaving a rigid extremal shape.'
+- id: chen-otis-127
+  source: chen
+  label: Evan Chen, OTIS Excerpts, Problem 127 (USAMO 2002), PDF p. 193
+  where: https://web.evanchen.cc/textbooks/OTIS-Excerpts.pdf#page=193
+  kind: proof
+  tracks: [algebra, analysis]
+  level: 7
+  rating: 1900
+  techniques: [interpolation]
+  ladderOnly: true
+  solutionUrl: https://web.evanchen.cc/textbooks/OTIS-Excerpts.pdf
+  hints:
+  - Write the target polynomial f as the average of two polynomials g and h, which means choosing g=2f-h, so only one of
+    them is free.
+  - Pick values at 1,...,n that alternate in sign and are huge in absolute value, with a_k+b_k=2f(k).
+  - Interpolate monic polynomials through the chosen values; sign changes give n real roots (intermediate value theorem).
+- id: chen-otis-132
+  source: chen
+  label: Evan Chen, OTIS Excerpts, Problem 132, PDF p. 203
+  where: https://web.evanchen.cc/textbooks/OTIS-Excerpts.pdf#page=203
+  kind: proof
+  tracks: [number-theory]
+  level: 5
+  rating: 1600
+  techniques: [descent, residues-and-orders]
+  ladderOnly: true
+  solutionUrl: https://web.evanchen.cc/textbooks/OTIS-Excerpts.pdf
+  hints:
+  - Assume n>1 works and look at the smallest prime p dividing n.
+  - Order of 2 modulo p divides n and p-1, so it divides gcd(n,p-1).
+  - Minimality of p makes that gcd equal to 1, giving 2 congruent to 1 mod p, a contradiction.
+- id: chen-otis-133
+  source: chen
+  label: Evan Chen, OTIS Excerpts, Problem 133, PDF p. 204
+  where: https://web.evanchen.cc/textbooks/OTIS-Excerpts.pdf#page=204
+  kind: proof
+  tracks: [number-theory]
+  level: 5
+  rating: 1675
+  techniques: [descent, residues-and-orders]
+  ladderOnly: true
+  solutionUrl: https://web.evanchen.cc/textbooks/OTIS-Excerpts.pdf
+  hints:
+  - Pick a modulus where 11th powers take few values; a prime that is 1 mod 11 works.
+  - Check which residues of a,b,c can satisfy the equation modulo that prime; only all zero survives.
+  - Then a,b,c are all multiples of the prime, and dividing by it gives a smaller solution, so an infinite descent leaves
+    only (0,0,0).
+- id: chen-otis-163
+  source: chen
+  label: Evan Chen, OTIS Excerpts, Problem 163 (USA TST 2009), PDF p. 231
+  where: https://web.evanchen.cc/textbooks/OTIS-Excerpts.pdf#page=231
+  kind: proof
+  tracks: [number-theory]
+  level: 7
+  rating: 1900
+  techniques: [descent, vieta]
+  ladderOnly: true
+  solutionUrl: https://web.evanchen.cc/textbooks/OTIS-Excerpts.pdf
+  hints:
+  - Rewrite the divisibility as mn-1 | (m+n-1)^2, which is symmetric in m and n, and write (m+n-1)^2=k(mn-1).
+  - 'Fix k and view it as a quadratic in m: m^2-(n(k-2)+2)m+(n-1)^2+k=0, so a second integer root exists.'
+  - Flip (m,n) to a smaller pair repeatedly; at a minimal pair bound k, which leaves only k=3 and k=4 and the explicit families.
+- id: chen-otis-165
+  source: chen
+  label: Evan Chen, OTIS Excerpts, Problem 165 (ISL 2017), PDF p. 231
+  where: https://web.evanchen.cc/textbooks/OTIS-Excerpts.pdf#page=231
+  kind: proof
+  tracks: [number-theory]
+  level: 7
+  rating: 1900
+  techniques: [descent, vieta]
+  ladderOnly: true
+  solutionUrl: https://web.evanchen.cc/textbooks/OTIS-Excerpts.pdf
+  hints:
+  - Rule out n=1 and n=2 by arithmetic on the numerators and denominators; the answer is n=3, so the work is a construction.
+  - Take triples proportional to (1,x,y) scaled to have integer sum; integrality of the reciprocal sum reduces to (1+y)/x+(1+x)/y
+    being an integer.
+  - Set that value to 3 to get x^2+y^2+x+y=3xy, a Vieta-jumping equation; start from (2,2) and flip to generate infinitely
+    many solutions.
+- id: chen-otis-example-15
+  source: chen
+  label: Evan Chen, OTIS Excerpts, Example 15 (Nesbitt's inequality), PDF p. 42
+  where: https://web.evanchen.cc/textbooks/OTIS-Excerpts.pdf#page=42
+  kind: proof
+  tracks: [algebra]
+  level: 4
+  rating: 1450
+  techniques: [cauchy-schwarz-engel]
+  ladderOnly: true
+  solutionUrl: https://web.evanchen.cc/textbooks/OTIS-Excerpts.pdf
+  hints:
+  - 'Think of the sum of fractions a/(b+c) as an Engel-form expression: numerators squared over denominators.'
+  - Write each term as a^2 over a(b+c) so the numerators are perfect squares.
+  - Apply Engel/Titu to get (a+b+c)^2 over the sum of a(b+c), then compare with 3/2 by expanding.
+- id: chen-ineq-ex-3-6
+  source: chen
+  label: Evan Chen, A Brief Introduction to Olympiad Inequalities, Example 3.6, PDF p. 9
+  where: https://web.evanchen.cc/handouts/Ineq/en.pdf#page=9
+  kind: proof
+  tracks: [algebra]
+  level: 5
+  rating: 1675
+  techniques: [cauchy-schwarz-engel]
+  ladderOnly: true
+  solutionUrl: https://web.evanchen.cc/handouts/Ineq/en.pdf
+  hints:
+  - Each fraction has a^3 over 5a+b, so rewrite it as a^4 over a(5a+b) and use Titu's form.
+  - Titu bounds the sum below by (a^2+b^2+c^2)^2 over the sum of a(5a+b) = 5a^2+ab.
+  - Show the denominator is at most 6(a^2+b^2+c^2) via ab<= (a^2+b^2)/2, and repeat for the other sum.
+- id: chen-otis-25
+  source: chen
+  label: Evan Chen, OTIS Excerpts, Problem 25 (ELMO 2003), PDF p. 49
+  where: https://web.evanchen.cc/textbooks/OTIS-Excerpts.pdf#page=49
+  kind: proof
+  tracks: [algebra]
+  level: 6
+  rating: 1750
+  techniques: [cauchy-schwarz-engel]
+  ladderOnly: true
+  solutionUrl: https://web.evanchen.cc/textbooks/OTIS-Excerpts.pdf
+  hints:
+  - Let S be the sum of 1/(x+1) and note that (x-1)/(x+1) sums to 3-2S.
+  - Apply Cauchy-Schwarz to the pair of sequences with terms 1/(x^2-1) and (x-1)/(x+1).
+  - The given condition makes the first sum 1, so 3-2S >= S^2, hence S <= 1.
+- id: chen-ineq-ex-3-7
+  source: chen
+  label: Evan Chen, A Brief Introduction to Olympiad Inequalities, Example 3.7, PDF p. 9
+  where: https://web.evanchen.cc/handouts/Ineq/en.pdf#page=9
+  kind: proof
+  tracks: [algebra]
+  level: 6
+  rating: 1825
+  techniques: [cauchy-schwarz-engel]
+  ladderOnly: true
+  solutionUrl: https://web.evanchen.cc/handouts/Ineq/en.pdf
+  hints:
+  - With abc=1, the denominator a^5(b+2c)^2 hides a square; apply Holder to three copies of the sum.
+  - Choose the pairing so that the left side collapses to a polynomial in a,b,c and the fractions disappear.
+  - What remains is 3(ab+bc+ca)^2-type bound; finish with AM-GM using abc=1.
+- id: chen-otis-19
+  source: chen
+  label: Evan Chen, OTIS Excerpts, Problem 19 (IMO 2001), PDF p. 47
+  where: https://web.evanchen.cc/textbooks/OTIS-Excerpts.pdf#page=47
+  kind: proof
+  tracks: [algebra]
+  level: 7
+  rating: 1900
+  techniques: [cauchy-schwarz-engel, am-gm]
+  ladderOnly: true
+  solutionUrl: https://web.evanchen.cc/textbooks/OTIS-Excerpts.pdf
+  hints:
+  - Each term has a square root of a^2+8bc; Holder (generalised Cauchy-Schwarz) with three factors can remove it.
+  - Apply Holder to the sum of the fractions squared times the sum of a(a^2+8bc) to get at least (a+b+c)^3.
+  - Reduce to (a+b+c)^3 >= a^3+b^3+c^3+24abc, which is AM-GM.
+- id: chen-ineq-ex-1-7
+  source: chen
+  label: Evan Chen, A Brief Introduction to Olympiad Inequalities, Example 1.7, PDF p. 3
+  where: https://web.evanchen.cc/handouts/Ineq/en.pdf#page=3
+  kind: proof
+  tracks: [algebra]
+  level: 4
+  rating: 1525
+  techniques: [am-gm]
+  ladderOnly: true
+  solutionUrl: https://web.evanchen.cc/handouts/Ineq/en.pdf
+  hints:
+  - The condition abc=1 makes both sides non-homogeneous; rewrite so both have degree two.
+  - Multiply a+b+c by (abc)^(1/3)=1 to match degrees.
+  - Then AM-GM (or Muirhead) on the resulting degree-2 monomials gives the inequality.
+- id: chen-otis-18
+  source: chen
+  label: Evan Chen, OTIS Excerpts, Problem 18, PDF p. 47
+  where: https://web.evanchen.cc/textbooks/OTIS-Excerpts.pdf#page=47
+  kind: proof
+  tracks: [algebra]
+  level: 6
+  rating: 1750
+  techniques: [am-gm]
+  ladderOnly: true
+  solutionUrl: https://web.evanchen.cc/textbooks/OTIS-Excerpts.pdf
+  hints:
+  - Homogenise abcd=1 so that every term has the same degree.
+  - Look for weights w,x,y,z summing to 1 such that w*a^4b+x*b^4c+y*c^4d+z*d^4a is at least a single variable via AM-GM.
+  - The weights solve a small linear system (4w+z=2 and cyclic); apply weighted AM-GM to each variable and add.
+- id: chen-otis-31
+  source: chen
+  label: Evan Chen, OTIS Excerpts, Problem 31 (ELMO 2013), PDF p. 50
+  where: https://web.evanchen.cc/textbooks/OTIS-Excerpts.pdf#page=50
+  kind: proof
+  tracks: [algebra]
+  level: 6
+  rating: 1825
+  techniques: [am-gm]
+  ladderOnly: true
+  solutionUrl: https://web.evanchen.cc/textbooks/OTIS-Excerpts.pdf
+  hints:
+  - Rewrite the hypothesis as a sum of ratios a/(a+b+c) with weights summing to 1 involving sqrt(a)/(a+b+c) terms.
+  - Apply weighted AM-GM to a/(...) terms so the product a^a b^b c^c appears.
+  - Rearrange the inequality to isolate a^a b^b c^c at least 1.
+- id: chen-otis-183
+  source: chen
+  label: Evan Chen, OTIS Excerpts, Problem 183 (TSTST 2018), PDF p. 255
+  where: https://web.evanchen.cc/textbooks/OTIS-Excerpts.pdf#page=255
+  kind: proof
+  tracks: [combinatorics, number-theory]
+  level: 7
+  rating: 1900
+  techniques: [generating-functions, roots-of-unity]
+  ladderOnly: true
+  solutionUrl: https://web.evanchen.cc/textbooks/OTIS-Excerpts.pdf
+  hints:
+  - Let R(x) and B(x) be generating polynomials for the red and blue elements of S.
+  - A roots-of-unity filter over 100th roots of unity counts n-tuples summing to 0 mod 100 with exactly k red coordinates.
+  - 'Subtract odd from even counts: the difference reduces to evaluating (B-R)^n at 1 and a nonnegative count of all-blue
+    tuples.'
+- id: chen-otis-85
+  source: chen
+  label: Evan Chen, OTIS Excerpts, Problem 85 (Russia 1996), PDF p. 133
+  where: https://web.evanchen.cc/textbooks/OTIS-Excerpts.pdf#page=133
+  kind: proof
+  tracks: [combinatorics]
+  level: 6
+  rating: 1750
+  techniques: [pigeonhole-partial-sums, double-counting]
+  ladderOnly: true
+  solutionUrl: https://web.evanchen.cc/textbooks/OTIS-Excerpts.pdf
+  hints:
+  - For each delegate count the committees containing them; the total over delegates is 16000*80.
+  - The average delegate is on 800 committees; summing C(n_i,2) over delegates is minimised by equal n_i (convexity).
+  - Divide the minimum count of (delegate, pair of committees) by the number of pairs of committees; the average exceeds
+    3, so some pair shares at least 4.
+- id: chen-otis-97
+  source: chen
+  label: Evan Chen, OTIS Excerpts, Problem 97 (IMO 2003), PDF p. 148
+  where: https://web.evanchen.cc/textbooks/OTIS-Excerpts.pdf#page=148
+  kind: proof
+  tracks: [combinatorics, number-theory]
+  level: 6
+  rating: 1825
+  techniques: [pigeonhole-partial-sums]
+  ladderOnly: true
+  solutionUrl: https://web.evanchen.cc/textbooks/OTIS-Excerpts.pdf
+  hints:
+  - Let D be the set of differences of two elements of A; it has at most 101*100 nonzero values.
+  - Choose t_1,...,t_100 one at a time so that no difference t_j - t_i lies in D.
+  - Each new choice has at most 99*10100 forbidden values, which is below the 10^6 candidates, so a choice always exists.
+- id: chen-otis-149
+  source: chen
+  label: Evan Chen, OTIS Excerpts, Problem 149, PDF p. 219
+  where: https://web.evanchen.cc/textbooks/OTIS-Excerpts.pdf#page=219
+  kind: proof
+  tracks: [number-theory]
+  level: 5
+  rating: 1600
+  techniques: [p-adic-valuation]
+  ladderOnly: true
+  solutionUrl: https://web.evanchen.cc/textbooks/OTIS-Excerpts.pdf
+  hints:
+  - Factor (p-1)^p+1 using the sum-of-odd-powers identity (for odd p) to see a factor of p.
+  - Lifting the exponent gives v_p((p-1)^p+1)=2 for odd p, so a power of p must equal p^2.
+  - Compare (p-1)^p+1 with p^2 by size to leave only a couple of primes to check, and handle p=2 separately.
+- id: chen-otis-152
+  source: chen
+  label: Evan Chen, OTIS Excerpts, Problem 152, PDF p. 219
+  where: https://web.evanchen.cc/textbooks/OTIS-Excerpts.pdf#page=219
+  kind: proof
+  tracks: [number-theory]
+  level: 5
+  rating: 1675
+  techniques: [p-adic-valuation]
+  ladderOnly: true
+  solutionUrl: https://web.evanchen.cc/textbooks/OTIS-Excerpts.pdf
+  hints:
+  - Fix a prime p and let x,y,z be its exponents in a,b,c; the three fractions have exponents x-y, y-z, z-x summing to 0.
+  - If the smallest exponent among the three were negative and attained once, the total would not be an integer, so it is
+    attained at least twice.
+  - Then two of the differences agree, which forces x+y+z to be a multiple of 3; if none is negative all three are 0.
+- id: chen-otis-150
+  source: chen
+  label: Evan Chen, OTIS Excerpts, Problem 150, PDF p. 219
+  where: https://web.evanchen.cc/textbooks/OTIS-Excerpts.pdf#page=219
+  kind: proof
+  tracks: [number-theory]
+  level: 6
+  rating: 1750
+  techniques: [p-adic-valuation]
+  ladderOnly: true
+  solutionUrl: https://web.evanchen.cc/textbooks/OTIS-Excerpts.pdf
+  hints:
+  - Factor 1991=11*181; note 1990 is -1 and 1992 is +1 modulo 1991, so each term is a lifting-the-exponent situation.
+  - For p=11 and p=181 compute the p-adic valuations of the two summands separately with LTE.
+  - The two valuations differ, so the sum has the smaller one; the answer is the same for both primes.
+- id: chen-otis-153
+  source: chen
+  label: Evan Chen, OTIS Excerpts, Problem 153 (USAMO 2016), PDF p. 219
+  where: https://web.evanchen.cc/textbooks/OTIS-Excerpts.pdf#page=219
+  kind: proof
+  tracks: [number-theory]
+  level: 6
+  rating: 1825
+  techniques: [p-adic-valuation]
+  ladderOnly: true
+  solutionUrl: https://web.evanchen.cc/textbooks/OTIS-Excerpts.pdf
+  hints:
+  - Show it suffices to compare p-adic valuations of numerator and denominator for each prime p.
+  - Use Legendre's formula to express each valuation as a sum of floor functions.
+  - The needed inequality between the two floor sums follows from floor(x)+floor(y) <= floor(x+y) applied termwise.
+- id: chen-otis-81
+  source: chen
+  label: Evan Chen, OTIS Excerpts, Problem 81 (HMMT 2013), PDF p. 133
+  where: https://web.evanchen.cc/textbooks/OTIS-Excerpts.pdf#page=133
+  kind: proof
+  tracks: [combinatorics]
+  level: 4
+  rating: 1525
+  techniques: [linearity-of-expectation]
+  ladderOnly: true
+  solutionUrl: https://web.evanchen.cc/textbooks/OTIS-Excerpts.pdf
+  hints:
+  - Write the number of distinct values as a sum of indicator variables, one per possible value.
+  - The probability that a given value is never drawn is (2012/2013)^2013.
+  - Linearity of expectation gives 2013(1-(2012/2013)^2013); the indicators need not be independent.
+- id: chen-expected-6-1
+  source: chen
+  label: Evan Chen, Expected Uses of Probability, Problem 6.1, PDF p. 14
+  where: https://web.evanchen.cc/handouts/ProbabilisticMethod/ProbabilisticMethod.pdf#page=14
+  kind: proof
+  tracks: [combinatorics]
+  level: 5
+  rating: 1600
+  techniques: [linearity-of-expectation]
+  ladderOnly: true
+  solutionUrl: https://web.evanchen.cc/handouts/ProbabilisticMethod/ProbabilisticMethod.pdf
+  hints:
+  - Pick two contestants at random and count the problems that both failed.
+  - For a fixed problem, the probability both failed is at most (80/200)^2.
+  - Expected number of problems both failed is at most 6*(2/5)^2 below 1, so some pair misses none.
+- id: chen-expected-3-6
+  source: chen
+  label: Evan Chen, Expected Uses of Probability, Problem 3.6, PDF p. 8
+  where: https://web.evanchen.cc/handouts/ProbabilisticMethod/ProbabilisticMethod.pdf#page=8
+  kind: proof
+  tracks: [combinatorics, algebra]
+  level: 5
+  rating: 1675
+  techniques: [linearity-of-expectation]
+  ladderOnly: true
+  solutionUrl: https://web.evanchen.cc/handouts/ProbabilisticMethod/ProbabilisticMethod.pdf
+  hints:
+  - Order the numbers by a uniformly random permutation and consider the cyclic sum of adjacent products.
+  - By symmetry each pair of distinct entries has the same expected product; use sum zero.
+  - The expected value is negative, so some ordering gives a negative sum.
+- id: chen-expected-6-5
+  source: chen
+  label: Evan Chen, Expected Uses of Probability, Problem 6.5, PDF p. 15
+  where: https://web.evanchen.cc/handouts/ProbabilisticMethod/ProbabilisticMethod.pdf#page=15
+  kind: proof
+  tracks: [combinatorics]
+  level: 6
+  rating: 1750
+  techniques: [linearity-of-expectation]
+  ladderOnly: true
+  solutionUrl: https://web.evanchen.cc/handouts/ProbabilisticMethod/ProbabilisticMethod.pdf
+  hints:
+  - Order the vertices by a uniformly random permutation and keep a vertex that precedes all its neighbours.
+  - The kept set is independent, and v is kept with probability 1/(deg v+1).
+  - Linearity gives expected size equal to the sum, so some permutation achieves at least that.
+- id: chen-expected-6-13
+  source: chen
+  label: Evan Chen, Expected Uses of Probability, Problem 6.13, PDF p. 16
+  where: https://web.evanchen.cc/handouts/ProbabilisticMethod/ProbabilisticMethod.pdf#page=16
+  kind: proof
+  tracks: [number-theory, combinatorics]
+  level: 6
+  rating: 1825
+  techniques: [linearity-of-expectation]
+  ladderOnly: true
+  solutionUrl: https://web.evanchen.cc/handouts/ProbabilisticMethod/ProbabilisticMethod.pdf
+  hints:
+  - Embed the integers in Z_p for a prime p=3k+2 large enough, noting that the middle third of residues is sum-free.
+  - Multiply all elements by a uniformly random nonzero residue t and keep those landing in the middle third.
+  - Each element lands there with probability more than 1/3, so by linearity some t keeps at least n/3 elements.
+- id: chen-otis-64
+  source: chen
+  label: Evan Chen, OTIS Excerpts, Problem 64 (HMMT February 2016), PDF p. 112
+  where: https://web.evanchen.cc/textbooks/OTIS-Excerpts.pdf#page=112
+  kind: proof
+  tracks: [combinatorics]
+  level: 4
+  rating: 1525
+  techniques: [invariants-and-colouring]
+  ladderOnly: true
+  hints:
+  - Try n=3 and n=5 by hand to see which pairings exist, and notice the pairing rule only joins squares touching at a corner.
+  - Look for a black-and-white colouring in which diagonally adjacent squares always differ; colouring whole rows alternately
+    works, and then each pair has one square of each colour.
+  - 'Count black and white squares after removing the centre and four corners: the colours must be equal in number, which
+    pins n to very few values; then check those with an explicit pairing.'
+- id: chen-otis-65
+  source: chen
+  label: Evan Chen, OTIS Excerpts, Problem 65 (USAJMO 2019), PDF p. 113
+  where: https://web.evanchen.cc/textbooks/OTIS-Excerpts.pdf#page=113
+  kind: proof
+  tracks: [combinatorics]
+  level: 4
+  rating: 1450
+  techniques: [invariants-and-colouring]
+  ladderOnly: true
+  hints:
+  - Try a=b=1 and a=1, b=2 to see what a legal move does, and track which bowls are odd-numbered when a fruit moves.
+  - A move shifts one apple and one pear by one bowl each, and i-j even ties their parities. Follow the numbers of apples
+    and of pears sitting in odd-numbered bowls.
+  - Find a combination of those two counts that every move leaves unchanged and that differs between start and goal exactly
+    when ab is odd; for ab even, build the sequence by induction on a and b.

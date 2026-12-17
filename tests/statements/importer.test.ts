@@ -197,8 +197,10 @@ describe("the cache as the trainer uses it", () => {
     for (const id of Object.keys(cache.statements)) if (id !== "putnam-2019-a1") delete cache.statements[id];
     const content = bundledContent();
     const attached = withStatements(content, cache);
-    expect(attached.problems.find((p) => p.id === "putnam-2019-a1")?.statement).toBe("Find all $n$.");
-    expect(attached.problems.filter((p) => p.statement && p.id !== "putnam-2019-a1")).toEqual(content.problems.filter((p) => p.statement && p.id !== "putnam-2019-a1"));
+    // The committed content is link-only and its Problem type has no statement, so the cache's private text is read through a cast.
+    const statementOf = (p: object): string | undefined => (p as { statement?: string }).statement;
+    expect(statementOf(attached.problems.find((p) => p.id === "putnam-2019-a1") ?? {})).toBe("Find all $n$.");
+    expect(attached.problems.filter((p) => statementOf(p) && p.id !== "putnam-2019-a1")).toEqual([]);
     expect(withStatements(content, undefined)).toBe(content);
     expect(withStatements(content, emptyCache()).problems.every((p, i) => p === content.problems[i])).toBe(true);
   });

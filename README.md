@@ -8,9 +8,10 @@ app themed as the Konoha Field Manual, where four scenes are unlocked by milesto
 Two inputs, everything else derived:
 
 - **Content** (`content/`, YAML, versioned): `roadmap.yaml` (nine AoPS levels, 46 track-by-level nodes, eight absent, a 12-problem
-  `placement` set and the eight `weeks`), `techniques.yaml` (30 technique cards with `prerequisites`, one worked
-  `example` and a four-rung `ladder`), `problems/<source>.yaml` (one file per source: `own` practice, `amc12`, `aime`,
-  and `putnam`, a label and link for each archived problem with hints on the slot 1-2 problems of 2016-2025).
+  `placement` set and the eight `weeks`), `techniques.yaml` (36 technique cards with `prerequisites`, a `teach` link, an `example` link
+  and a four-rung `ladder`), `exams.yaml` (eleven exam papers) and `problems/<source>.yaml` (one file per source: `amc8`, `amc10`, `amc12`, `aime`,
+  `putnam`, and the handouts `lerma`, `loh26`, `zhao` and `chen`). A problem is a label, a link to its page, an answer key or a proof kind, three
+  original hints and a rating; it carries no statement.
   Validated with zod on load, including unknown or cyclic prerequisites and unknown placement problems.
 - **Attempt log** (`attempts.jsonl`, one JSON event per line, append-only, never in this repo).
 
@@ -128,10 +129,17 @@ ignored, not reported.
 
 ## Content sources
 
-AMC 12 and AIME problems are linked to the Art of Problem Solving wiki with their official answer; Putnam problems
-are linked to the Kedlaya archive. No contest statement is stored. Original `own` problems (free practice written
-for the techniques, and level 5-6 analysis and linear algebra bridge problems) carry their own statements, answers
-and hints. Worked examples and technique notes cite free sources only.
+No problem statement is stored; each problem links to where it lives for free.
+
+- AMC 8, 10, 12 and AIME: `where` is Po-Shen Loh's past-contest page (`live.poshenloh.com`), `solutionUrl` the Art of Problem Solving wiki page,
+  and the answer key is the official one. The prior comes from the AoPS difficulty range of the problem's number, placed inside the range by Loh's
+  per-problem rating with one linear map per section (`loh.rating` and `loh.read` record the input and the day it was read).
+- Putnam: `where` is Kedlaya's archive PDF of the year, `solutionUrl` its solutions PDF (from 1995), and `officialUrl` the MAA's own PDF for 2018-2025.
+  Slots 1-2, 3-4 and 5-6 sit at AoPS 7, 8 and 9, moved by half a point where half or more of the top scorers had full marks, or 2% or fewer.
+- Handouts (Lerma, Loh's 2026 seminar, Zhao, Chen): `where` is the handout PDF at the problem's page; proofs outside analysis and linear algebra are `ladderOnly`.
+- Technique cards link a page that teaches the idea and a page that works an example. `scripts/check-links.ts` opens every link once with a browser
+  user agent; run it by hand when content changes, since third-party sites can fail without any change here.
+- `exam: true` problems belong to the exam papers in `exams.yaml` and are never practice: three AMC 8, three AMC 12, three AIME and the 2012 and 2014 Putnams.
 
 ## Calls the spec left open
 
@@ -142,9 +150,9 @@ and hints. Worked examples and technique notes cite free sources only.
 - Placement: the highest level at which a placement problem was completed as a solve (finished as solved, and for a proof graded 6 or more) scoring 0.6 or more becomes that track's start node. A partial result is recorded but sets no node.
 - The week-8 then-versus-now milestone needs six week-1 problems successfully re-solved from week 8 on with a first-idea time on both attempts.
 - Level n's window for a problem's rating prior is 925+150(n-1) to 1075+150(n-1), for nine levels (AoPS 1-9); a level passes at its window top plus 5 solves. Load rejects a problem whose declared level's window does not hold its prior.
-- Even levels (2, 4, 6, 8) also need the Genin, Chunin, Jonin or Kage hat, earned only by a passed rank exam from `content/exams.yaml` (pass at 1075/1375/1675/1975 performance; eligible after passing L1/L3/L5 in 3 of 4 core tracks, L7 in 3 of 6; 7-day retake). Exam problems never enter practice, and exam attempts allow no hints. `exams.yaml` ships empty until the content build adds papers.
+- Even levels (2, 4, 6, 8) also need the Genin, Chunin, Jonin or Kage hat, earned only by a passed rank exam from `content/exams.yaml` (pass at 1075/1375/1675/1975 performance; eligible after passing L1/L3/L5 in 3 of 4 core tracks, L7 in 3 of 6; 7-day retake). Exam problems never enter practice, and exam attempts allow no hints.
 - Daily XP: `settings.dailyXpGoal` (20-120, default 45) is the day's budget; `xpOf` reports today and per-day XP, `courseOf` the whole-course progress and finish date, `focusOf` the level k focus at 50k(k+1) XP.
-- Statements are optional and never stored in the content files; the private cache described above holds them.
+- Statements are never stored in the content files, and the schema rejects a `statement` field; the private cache described above is a separate tool.
 - A written proof without a self-grade earns no rating or solve credit and is reported, but its re-solve and miss follow-ups still happen.
 - Analysis and linear algebra have no nodes at levels 1-4. Their level 5 node opens with any core level 5 node and lifts their rating to 1600 if it is lower.
 - From week 8 the weekly session waits until the proof gate is open (four proofs graded 8 or more) and a level 7 node is open and the plan says how many are missing; a session already started is resumed regardless.
@@ -152,14 +160,14 @@ and hints. Worked examples and technique notes cite free sources only.
 - Once a Putnam problem is unlocked, none of the unlocked ones falls in the stretch (35-50%) or frontier (55-75%) band for any track that unlocked it, and none has been tried, the plan adds one optional `putnam-intro` item for the easiest unlocked Putnam problem that has hints (untimed, hints allowed, outside the day's minutes); with no hinted candidate nothing is offered, and its reason says harder than usual below 35%, easier above 75%, otherwise outside the bands.
 - The weekly session is one recorded packet of six problems from one old Putnam half. The plan keeps the session listed, in any week or weekday, until its packet is finished: it lists the problems with no finished session-mode attempt begun inside the session (learn-mode and placement attempts of the same problem do not count), and a finish action once all six are done; a packet id or finish is recorded once.
 - The page uses the file server by default; if it is down the page shows an error and keeps trying the file, never switching progress to another store. The browser store is opt-in (`?store=browser` or `VITE_PROGRESS_STORE=browser`).
-- Weeks 1-8 content: contest practice for levels 1-6 comes from AMC 12 and AIME problems (statements are linked, never stored; `where` is the problem page and `solutionUrl` the solution page); own problems fill the analysis and linear algebra bridge and the technique ladders, and an own problem marked `ladderOnly` is never offered by the frontier, a quiz or a placement probe. Putnam problems stay out of quizzes and placement probes until the proof gate is open, and while two Putnam picks fit equally in weeks 1-8 the hinted one wins.
+- Weeks 1-8 content: contest practice for levels 1-6 comes from AMC 8, 10, 12 and AIME problems (linked, never stored); handout problems fill the analysis and linear algebra bridge and the technique ladders, and a problem marked `ladderOnly` is never offered by the frontier or a placement probe, so a written proof outside the bridge reaches the learner through a lesson or the proof route, not in week 1. Putnam problems stay out of quizzes and placement probes until the proof gate is open, and while two Putnam picks fit equally in weeks 1-8 the hinted one wins.
 - Proof route: from week 3, while the gate is closed, the plan adds one mandatory `proof-gate` item per day, the next written proof below level 7 in an open node (unattempted first, then by rating), so the gate opens without lowering its 8-of-10 grade. `content/references.yaml` holds Prof. Omar's exercise index and the AoPS Volume 2 chapter map as links only; no plan reads it.
 - Engine tests read `tests/fixtures/engine-content/` (a small explicit catalog), never the shipped content; `tests/weeks.test.ts` and `tests/journey-weeks.test.ts` read the shipped content.
 - Only the roadmap, techniques, references and `content/problems/*.yaml` are bundled; `content/private/` is never built into the page.
 
 ## Technique graph (PUT-5 K1-K6)
 
-- `techniques.yaml` entries take `prerequisites: [ids]` (default none) and an optional `example: {problem, solution}`. Load fails on an unknown id, a self-reference or a cycle.
+- `techniques.yaml` entries take `prerequisites: [ids]` (default none) and an required `teach` and `example` links (`{title, url}`). Load fails on an unknown id, a self-reference or a cycle.
 - `State.skills[id]` is `locked | ready | learning | mastered`. Two successful attempts in a row on problems using a technique master it once its prerequisites are mastered. It is `ready` only while its prerequisites are mastered and the node of its level (on its first track) is unlocked or passed; otherwise it is `locked`. Mastery creates the technique's recall card (first asked tomorrow). An attempt reviews that card (score 0.8+ Good, 0.6+ Hard, else Again) and credits each prerequisite `score x 0.5^depth`; a prerequisite card due within 7 days of a successful use at depth 1 is pushed to day 7.
 - The planner orders recall, quiz, prerequisite gap (the weakest prerequisite after a knowledge miss), technique reviews (5 at most, 15 minutes, mixed across tracks), one lesson (a technique with `ladder.apply` problems, not a sibling of one taught that day), then the existing items. Frontier and stretch problems never use a locked technique. New kinds: `lesson`, `skill-review`, `quiz`; frontier and stretch items may carry an `alternate`.
 - Placement: a solved placement problem masters its techniques and their prerequisites (first review after 7 and 14 days). After a miss, `nextPlacementProblem` picks a problem from the nearest unmastered prerequisite; attempts on it in placement mode count.

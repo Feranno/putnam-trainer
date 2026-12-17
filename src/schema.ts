@@ -36,12 +36,17 @@ export const problemSchema = z
     techniques: z.array(id).default([]),
     hints: z.tuple([z.string().min(1), z.string().min(1), z.string().min(1)]).optional(),
     solutionUrl: z.url().optional(),
-    statement: z.string().min(1).optional(),
+    /** The official PDF of the paper, a second link beside `where` for Putnam 2018-2025. */
+    officialUrl: z.url().optional(),
+    /** Po-Shen Loh's rating of the problem and the day it was read; the prior is placed inside the AoPS range by it. */
+    loh: z.object({ rating: z.number(), read: z.iso.date() }).optional(),
     /** On an exam paper: never offered as practice, placement, a lesson or a quiz problem. */
     exam: z.boolean().optional(),
     /** Practice that belongs to its technique's lessons and reviews and is never picked as the daily frontier or stretch. */
     ladderOnly: z.boolean().optional(),
   })
+  // Strict, so a statement field is an error: the trainer links to a problem and never stores its text.
+  .strict()
   .refine((p) => p.rating !== undefined || p.difficulty !== undefined, {
     message: "give a rating prior or an AoPS difficulty to derive it from",
   })
@@ -55,6 +60,8 @@ export const problemFileSchema = z.object({
   source: sourceSchema,
   problems: z.array(problemSchema),
 });
+
+const linkSchema = z.object({ title: z.string().min(1), url: z.url() });
 
 export const techniqueSchema = z.object({
   id,
@@ -71,8 +78,9 @@ export const techniqueSchema = z.object({
   prerequisites: z.array(id).default([]),
   /** The level this technique is taught at; it is ready once its node (first track, this level) is open. */
   level: levelSchema,
-  /** A worked example from free sources, shown in the lesson. */
-  example: z.object({ problem: z.string().min(1), solution: z.string().min(1) }).optional(),
+  /** A page that teaches the idea, and a page that works an example with it; both are links, never copied text. */
+  teach: linkSchema,
+  example: linkSchema,
   sources: z.array(z.object({ title: z.string().min(1), url: z.url().optional() })).default([]),
 });
 export type Technique = z.output<typeof techniqueSchema>;

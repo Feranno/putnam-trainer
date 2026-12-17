@@ -1,0 +1,486 @@
+# Problems from Yufei Zhao's MIT 18.A34 and olympiad handouts: label, link and hints only; the statements live in the linked PDF.
+# rating is the prior placed from the AoPS difficulty I gave the problem inside its handout's range (easy sets of a handout low, hard sets high).
+# Solutions are linked where the handout has them. Hints are original.
+source: zhao
+problems:
+- id: zhao-a34-analysis-05
+  source: zhao
+  label: Zhao MIT 18.A34, Analysis Problems, Exercises, problem 5, p. 1
+  where: https://yufeizhao.com/a34/analysis.pdf
+  kind: proof
+  tracks: [analysis]
+  level: 5
+  rating: 1675
+  techniques: []
+  hints:
+  - Rewrite I(f) - J(f) as one integral of an expression in x and f(x).
+  - For each fixed x, the integrand is a quadratic in the value f(x); maximize it pointwise.
+  - Complete the square in f(x) to find the pointwise maximizer, check it is continuous, and integrate.
+- id: zhao-a34-linalg-03
+  source: zhao
+  label: Zhao MIT 18.A34, Problems on Linear Algebra, problem 3, p. 1
+  where: https://yufeizhao.com/a34/linalg.pdf
+  kind: proof
+  tracks: [linear-algebra]
+  level: 5
+  rating: 1675
+  techniques: [rank-and-determinant]
+  hints:
+  - The three expressions are cofactors of a matrix built from x, y, z.
+  - Take the circulant matrix whose rows are cyclic shifts of (x, y, z) and compute its adjugate.
+  - Use M adj(M) = det(M) I together with det(adj M) = det(M)^2 to eliminate det(M) and solve for x, y, z.
+- id: zhao-a34-linalg-11
+  source: zhao
+  label: Zhao MIT 18.A34, Problems on Linear Algebra, problem 11, p. 2
+  where: https://yufeizhao.com/a34/linalg.pdf
+  kind: proof
+  tracks: [linear-algebra]
+  level: 5
+  rating: 1675
+  techniques: [rank-and-determinant]
+  hints:
+  - Write cos as the real part of a complex exponential to factor A.
+  - A = Re(u u^T) with u_j = exp(2 pi i j / n), so A has rank at most 2.
+  - Apply det(I + U V^T) = det(I_2 + V^T U) and evaluate the 2 by 2 matrix of root-of-unity sums, treating small n separately.
+- id: zhao-a34-linalg-16
+  source: zhao
+  label: Zhao MIT 18.A34, Problems on Linear Algebra, problem 16, p. 2
+  where: https://yufeizhao.com/a34/linalg.pdf
+  kind: proof
+  tracks: [linear-algebra]
+  level: 5
+  rating: 1675
+  techniques: []
+  hints:
+  - A positive definite matrix B has a positive definite square root C with B = C^2.
+  - Conjugate AB by C so that it becomes something familiar.
+  - C (AB) C^{-1} = C A C, which is real symmetric, so its eigenvalues are real, and similar matrices share eigenvalues.
+- id: zhao-a34-linalg-25
+  source: zhao
+  label: Zhao MIT 18.A34, Problems on Linear Algebra, problem 25, p. 3
+  where: https://yufeizhao.com/a34/linalg.pdf
+  kind: proof
+  tracks: [linear-algebra]
+  level: 5
+  rating: 1600
+  techniques: [rank-and-determinant]
+  hints:
+  - Expand det(xI - A(n+1)) along the first row.
+  - The first-row expansion has two nonzero terms; expand the second minor along its first column.
+  - Identify the resulting minors as V_n and V_{n-1}.
+- id: zhao-a34-linalg-26
+  source: zhao
+  label: Zhao MIT 18.A34, Problems on Linear Algebra, problem 26, p. 3
+  where: https://yufeizhao.com/a34/linalg.pdf
+  kind: proof
+  tracks: [linear-algebra]
+  level: 5
+  rating: 1675
+  techniques: []
+  hints:
+  - Both sides satisfy the same three-term recurrence; check the starting values V_0 and V_1.
+  - The trigonometric identity sin((n+2)t) + sin(nt) = 2 cos t sin((n+1)t) gives the recurrence for the right side.
+  - Zeros of sin((n+1)t)/sin t at t = j pi/(n+1) give n distinct roots of a degree-n polynomial, hence all eigenvalues.
+- id: zhao-a34-linalg-01
+  source: zhao
+  label: Zhao MIT 18.A34, Problems on Linear Algebra, problem 1, p. 1
+  where: https://yufeizhao.com/a34/linalg.pdf
+  kind: proof
+  tracks: [linear-algebra]
+  level: 6
+  rating: 1750
+  techniques: [rank-and-determinant]
+  hints:
+  - M is skew-symmetric of odd size; what does that say about its rank?
+  - M is circulant, so its eigenvalues are sums of powers of a root of unity.
+  - Each nonzero-index eigenvalue is a multiple of a sum of sines; evaluate it in closed form and show it is nonzero, leaving
+    rank 2n.
+- id: zhao-a34-linalg-05
+  source: zhao
+  label: Zhao MIT 18.A34, Problems on Linear Algebra, problem 5, p. 1
+  where: https://yufeizhao.com/a34/linalg.pdf
+  kind: proof
+  tracks: [linear-algebra]
+  level: 6
+  rating: 1750
+  techniques: []
+  hints:
+  - Assemble the four blocks into a 2n by 2n matrix and express the hypotheses as one matrix identity.
+  - With J = [[0, I],[-I, 0]], the hypotheses say M J M^T = J.
+  - Deduce M^T J M = J (M is invertible), then read off the blocks to get A^T D - C^T B = I.
+- id: zhao-a34-linalg-06
+  source: zhao
+  label: Zhao MIT 18.A34, Problems on Linear Algebra, problem 6, p. 1
+  where: https://yufeizhao.com/a34/linalg.pdf
+  kind: proof
+  tracks: [linear-algebra]
+  level: 6
+  rating: 1750
+  techniques: [rank-and-determinant, coordinates-and-vectors]
+  hints:
+  - Consider the matrices x_i x_i^T inside the vector space of symmetric n by n matrices.
+  - Their Gram matrix under the trace inner product has entries <x_i,x_j>^2.
+  - That Gram matrix equals (1 - alpha^2) I + alpha^2 J, which is positive definite, so the N matrices are independent in
+    a space of dimension n(n+1)/2.
+- id: zhao-a34-linalg-07
+  source: zhao
+  label: Zhao MIT 18.A34, Problems on Linear Algebra, problem 7, p. 1
+  where: https://yufeizhao.com/a34/linalg.pdf
+  kind: proof
+  tracks: [linear-algebra]
+  level: 6
+  rating: 1750
+  techniques: [rank-and-determinant]
+  hints:
+  - Write the matrix as a diagonal matrix plus a rank-one all-ones matrix.
+  - Use the matrix determinant lemma det(D + u u^T) = det D (1 + u^T D^{-1} u).
+  - This gives D_n = n! times a simple sum; decide whether D_n / n! stays bounded.
+- id: zhao-a34-linalg-10
+  source: zhao
+  label: Zhao MIT 18.A34, Problems on Linear Algebra, problem 10, p. 2
+  where: https://yufeizhao.com/a34/linalg.pdf
+  kind: proof
+  tracks: [linear-algebra]
+  level: 6
+  rating: 1750
+  techniques: [rank-and-determinant]
+  hints:
+  - Compute the 2 by 2 case and guess a product formula.
+  - Treat the determinant as a rational function of the x_i and y_j, and find its zeros and poles.
+  - Fix the constant by comparing leading terms, then specialise x_i = i, y_j = 1 - j to get 1/(i+j-1) and use cofactors
+    to show the inverse is an integer matrix.
+- id: zhao-a34-linalg-14
+  source: zhao
+  label: Zhao MIT 18.A34, Problems on Linear Algebra, problem 14, p. 2
+  where: https://yufeizhao.com/a34/linalg.pdf
+  kind: proof
+  tracks: [linear-algebra]
+  level: 6
+  rating: 1750
+  techniques: []
+  hints:
+  - Write the system as x' = A x with a matrix of positive entries and consider left eigenvectors.
+  - Perron-Frobenius gives an eigenvalue r > 0 with a positive left eigenvector v.
+  - Then v . x satisfies (v . x)' = r (v . x), so it is a multiple of e^{rt}; decay forces the multiple to be 0, giving
+    a linear relation among the x_i.
+- id: zhao-a34-linalg-23
+  source: zhao
+  label: Zhao MIT 18.A34, Problems on Linear Algebra, problem 23, p. 3
+  where: https://yufeizhao.com/a34/linalg.pdf
+  kind: proof
+  tracks: [linear-algebra]
+  level: 6
+  rating: 1750
+  techniques: [rank-and-determinant]
+  hints:
+  - The all-ones vector lies in both the kernel and the cokernel of A.
+  - The cofactors form adj(A), and A adj(A) = adj(A) A = det(A) I = 0.
+  - If rank A = n - 1, adj(A) has rank 1 with every row and column proportional to the ones vector, so all its entries are
+    equal; if rank is smaller all cofactors vanish.
+- id: zhao-a34-linalg-29
+  source: zhao
+  label: Zhao MIT 18.A34, Problems on Linear Algebra, problem 29, p. 4
+  where: https://yufeizhao.com/a34/linalg.pdf
+  kind: proof
+  tracks: [linear-algebra, analysis]
+  level: 6
+  rating: 1750
+  techniques: []
+  hints:
+  - Look for an integral representation of 1/(i+j)^2.
+  - 1/(i+j)^2 = integral over t from 0 to infinity of t e^{-(i+j)t} dt.
+  - Then x^T A x = integral of t (sum x_i e^{-it})^2 dt, positive for x not zero; part (b) is the continuous analogue.
+- id: zhao-a34-linalg-30
+  source: zhao
+  label: Zhao MIT 18.A34, Problems on Linear Algebra, problem 30, p. 4
+  where: https://yufeizhao.com/a34/linalg.pdf
+  kind: proof
+  tracks: [linear-algebra]
+  level: 6
+  rating: 1750
+  techniques: []
+  hints:
+  - Compute the eigenvalues of A_1 and A_2 and look for a pattern.
+  - Conjugating [[A, I],[I, A]] by [[I, I],[I, -I]] makes it block diagonal.
+  - So the spectrum of A_{n+1} is the spectrum of A_n shifted by +1 together with the spectrum of A_n shifted by -1; induct
+    to count multiplicities.
+- id: zhao-a34-linalg-08
+  source: zhao
+  label: Zhao MIT 18.A34, Problems on Linear Algebra, problem 8, p. 1
+  where: https://yufeizhao.com/a34/linalg.pdf
+  kind: proof
+  tracks: [linear-algebra]
+  level: 6
+  rating: 1825
+  techniques: []
+  hints:
+  - 'Work in F_p[x,y,z]: the map u -> u^p is additive and fixes F_p.'
+  - Hence the determinant vanishes whenever a x + b y + c z = 0 for a, b, c in F_p, so each such linear form divides it.
+  - 'Compare degrees: the determinant has degree 1 + p + p^2, which equals the number of distinct linear forms up to scalar.'
+- id: zhao-pop-01
+  source: zhao
+  label: Yufei Zhao, Power of a Point (Trinity Training 2011), practice problem 1, PDF p. 3
+  where: https://yufeizhao.com/olympiad/power_of_a_point.pdf#page=3
+  kind: proof
+  tracks: [geometry]
+  level: 3
+  rating: 1375
+  techniques: []
+  ladderOnly: true
+  solutionUrl: https://yufeizhao.com/olympiad/power_of_a_point_sol.pdf
+  hints:
+  - Let the line through the two intersection points of the circles meet the common tangent segment AB at a point M, and
+    ask what M has in common with each circle.
+  - Write the tangent-length relation from M to the first circle and then to the second; both equal the same product of
+    distances along the shared chord line.
+  - 'Equate the two powers of M: MA squared equals MB squared, so M is the midpoint of AB.'
+- id: zhao-pop-05
+  source: zhao
+  label: Yufei Zhao, Power of a Point (Trinity Training 2011), practice problem 5, PDF p. 4
+  where: https://yufeizhao.com/olympiad/power_of_a_point.pdf#page=4
+  kind: proof
+  tracks: [geometry]
+  level: 4
+  rating: 1525
+  techniques: []
+  ladderOnly: true
+  solutionUrl: https://yufeizhao.com/olympiad/power_of_a_point_sol.pdf
+  hints:
+  - Let the two lines (through B perpendicular to AC, and through C perpendicular to AB) meet at the orthocenter H, and
+    note which feet of altitudes lie on the two circles.
+  - H lies on both chords PQ and RS, so compute HP*HQ and HR*HS as powers of H with respect to the two diameter circles.
+  - 'Key step: the power of H is HC*HF in one circle and HB*HE in the other (F, E feet of altitudes); show these agree,
+    then use the converse of power of a point.'
+- id: zhao-pop-06
+  source: zhao
+  label: Yufei Zhao, Power of a Point (Trinity Training 2011), practice problem 6, PDF p. 4
+  where: https://yufeizhao.com/olympiad/power_of_a_point.pdf#page=4
+  kind: proof
+  tracks: [geometry]
+  level: 5
+  rating: 1600
+  techniques: []
+  ladderOnly: true
+  solutionUrl: https://yufeizhao.com/olympiad/power_of_a_point_sol.pdf
+  hints:
+  - Extend AI to meet the circumcircle again at M and compute the power of I with respect to the circumcircle in two ways.
+  - One way gives R^2 minus OI^2 (up to sign); the other gives the product IA*IM.
+  - 'Key step: show IM equals MB (incenter-excenter lemma) and use the law of sines for MB and IA=r/sin(A/2) so that IA*IM=2Rr.'
+- id: zhao-pop-09
+  source: zhao
+  label: Yufei Zhao, Power of a Point (Trinity Training 2011), practice problem 9, PDF p. 4
+  where: https://yufeizhao.com/olympiad/power_of_a_point.pdf#page=4
+  kind: proof
+  tracks: [geometry]
+  level: 6
+  rating: 1750
+  techniques: []
+  ladderOnly: true
+  solutionUrl: https://yufeizhao.com/olympiad/power_of_a_point_sol.pdf
+  hints:
+  - P lies on XY, the radical axis of the two circles, so P has equal power with respect to both; write that power with
+    the chords through P.
+  - This shows B, C, M, N lie on a circle; use right angles AM perpendicular to CP and DN perpendicular to BP.
+  - 'Key step: let Q be where AM meets XY and compare the power of Q (QM*QA=QX*QY) with QN*QD to show Q is also on DN.'
+- id: zhao-analysis-22
+  source: zhao
+  label: Zhao MIT 18.A34, Analysis Problems, problem 22, PDF p. 3
+  where: https://yufeizhao.com/a34/analysis.pdf#page=3
+  kind: proof
+  tracks: [analysis]
+  level: 5
+  rating: 1675
+  techniques: [mean-value-theorem]
+  hints:
+  - Set g=f+f'. Check that (e^x f(x))' = e^x g(x), so f(x) is the quotient of e^x f(x) by e^x, both of which are large when
+    x is large.
+  - Since g tends to 0, over a long interval [a,x] the growth of e^x f is controlled by a small multiple of the growth of
+    e^x. Compare the two increments directly.
+  - Apply the Cauchy mean value theorem (or L'Hopital) to the pair e^x f and e^x to get f->0; then f'=g-f gives f'->0 immediately.
+- id: zhao-analysis-23
+  source: zhao
+  label: Zhao MIT 18.A34, Analysis Problems, problem 23, PDF p. 3
+  where: https://yufeizhao.com/a34/analysis.pdf#page=3
+  kind: proof
+  tracks: [analysis]
+  level: 6
+  rating: 1750
+  techniques: [mean-value-theorem]
+  hints:
+  - Fix x and a step h>0. Expand f(x+h) and f(x-h) about x to second order, using the Lagrange form of the remainder so
+    that only the bound on f'' is needed.
+  - 'Subtract the two expansions: 2h f''(x) is then trapped by 2a (from |f|<=a) plus b h^2 (from the remainders), giving
+    |f''(x)| <= a/h + bh/2 for every h>0.'
+  - Minimise a/h + bh/2 over h to get the upper bound for c; then glue parabolic arcs to build an f that nearly attains
+    it, showing it is best possible.
+- id: zhao-ineq-14
+  source: zhao
+  label: Zhao MIT 18.A34, Inequalities, problem 14, PDF p. 2
+  where: https://yufeizhao.com/a34/ineq.pdf#page=2
+  kind: proof
+  tracks: [analysis]
+  level: 5
+  rating: 1675
+  techniques: [mean-value-theorem]
+  hints:
+  - The operator f''-5f'+6f factors as (D-3)(D-2)f. Put u=f'-2f and rewrite the hypothesis as the one-step inequality u'-3u>=0.
+  - 'Multiply by e^{-3x}: (e^{-3x}u)'' >= 0, so e^{-3x}u is nondecreasing. A nonnegative derivative gives monotonicity by
+    the mean value theorem; read off a lower bound on u.'
+  - Repeat on e^{-2x} f, whose derivative is e^{-2x}u, bounded below using the previous step; monotonicity again after integrating
+    from 0 gives the stated bound.
+- id: zhao-polynomials-10
+  source: zhao
+  label: Zhao MIT 18.A34, Polynomials, problem 10, PDF p. 2
+  where: https://yufeizhao.com/a34/polynomials.pdf#page=2
+  kind: proof
+  tracks: [analysis]
+  level: 6
+  rating: 1825
+  techniques: [mean-value-theorem]
+  hints:
+  - The polynomial p has n distinct real roots, so p' has degree n-1. Ask what Rolle's theorem says about the roots of p'
+    relative to the gaps between consecutive roots of p.
+  - Rolle gives a root of p' in each of the n-1 gaps, and there are no others, so the roots of p' are exactly the midpoints
+    (r_i+r_{i+1})/2, all simple.
+  - Compare Vieta sums (roots, then sums of squares) for p and for p' to turn the midpoint condition into equations on the
+    r_i, then solve for which n and which spacings can occur.
+- id: zhao-tiling-07
+  source: zhao
+  label: 'Yufei Zhao, Tiling: Coloring and Weights (MOP 2007), problem 7, PDF p. 4'
+  where: https://yufeizhao.com/olympiad/tiling.pdf#page=4
+  kind: proof
+  tracks: [combinatorics]
+  level: 3
+  rating: 1375
+  techniques: [invariants-and-colouring]
+  ladderOnly: true
+  hints:
+  - The 4x11 board has 44 squares, so a tiling needs 11 L-tetrominoes, an odd number of pieces. Look for a quantity every
+    piece changes by an odd amount.
+  - Colour the columns alternately black and white and count how many black squares a single L-tetromino can cover, in every
+    orientation.
+  - Each L-tetromino covers an odd number of black squares, so 11 of them cover an odd total; compare with the number of
+    black squares in the striped board.
+- id: zhao-tiling-15
+  source: zhao
+  label: 'Yufei Zhao, Tiling: Coloring and Weights (MOP 2007), problem 15 (USAMO 1998), PDF p. 5'
+  where: https://yufeizhao.com/olympiad/tiling.pdf#page=5
+  kind: proof
+  tracks: [combinatorics]
+  level: 4
+  rating: 1525
+  techniques: [invariants-and-colouring]
+  ladderOnly: true
+  hints:
+  - Treat the board as a grid of colours and ask where a click can change whether two neighbouring squares have the same
+    colour.
+  - 'Restrict attention to the outer ring of boundary squares: count the neighbouring pairs there that differ, initially
+    and in a single-coloured board.'
+  - A click changes the differ/agree status of at most four boundary pairs; this count gives a lower bound on clicks almost
+    equal to the answer, and a corner check sharpens it.
+- id: zhao-tiling-01
+  source: zhao
+  label: 'Yufei Zhao, Tiling: Coloring and Weights (MOP 2007), problem 1, PDF p. 4'
+  where: https://yufeizhao.com/olympiad/tiling.pdf#page=4
+  kind: proof
+  tracks: [combinatorics]
+  level: 3
+  rating: 1300
+  techniques: [graph-encoding]
+  ladderOnly: true
+  hints:
+  - 'Turn the board into a graph: squares are vertices and two are joined when a knight move links them. A closed tour is
+    a cycle through all the vertices.'
+  - Colour the squares like a chessboard and see what colour a knight move leads to; the graph is bipartite, so any cycle
+    alternates between the two classes.
+  - A closed tour on 25 squares would be an alternating cycle with an odd number of vertices; count the two colour classes
+    of the 5x5 board to get the contradiction.
+- id: zhao-sumint-10
+  source: zhao
+  label: Zhao MIT 18.A34, Problems on Sums and Integrals, problem 10, PDF p. 1
+  where: https://yufeizhao.com/a34/sum_integrals.pdf#page=1
+  kind: proof
+  tracks: [analysis]
+  level: 6
+  rating: 1720
+  techniques: []
+  hints:
+  - Expand x^{-x} = exp(-x ln x) as a power series in (-x ln x) and integrate term by term over [0,1]; all terms are nonnegative,
+    so swapping sum and integral is justified.
+  - You need the integral of x^n (-ln x)^n over [0,1]. Substitute x = e^{-t} to turn it into a Gamma-type integral in t.
+  - The substitution gives n!/(n+1)^{n+1}, which cancels the 1/n! from the series. Reindex m = n+1 to get the sum of m^{-m}.
+- id: zhao-sumint-13
+  source: zhao
+  label: Zhao MIT 18.A34, Problems on Sums and Integrals, problem 13, PDF p. 2
+  where: https://yufeizhao.com/a34/sum_integrals.pdf#page=2
+  kind: proof
+  tracks: [analysis]
+  level: 6
+  rating: 1750
+  techniques: []
+  hints:
+  - Write g = ln f >= 0. The hypothesis says g(x)+g(2x)+...+g(nx) <= C + 2019 ln n, which is tiny compared with n.
+  - Fix t > 0 and put x = t/n. The left side is a Riemann sum for n times the integral of g over [0,t] (g is continuous),
+    up to a vanishing error.
+  - 'Divide by n and let n grow: the integral of g over [0,t] is at most 0, yet g >= 0 and g is continuous. Conclude g vanishes
+    on (0,infinity), then handle x <= 0 using the same argument.'
+- id: zhao-sumint-16
+  source: zhao
+  label: Zhao MIT 18.A34, Problems on Sums and Integrals, problem 16, PDF p. 2
+  where: https://yufeizhao.com/a34/sum_integrals.pdf#page=2
+  kind: proof
+  tracks: [analysis]
+  level: 6
+  rating: 1780
+  techniques: []
+  hints:
+  - Take logarithms. Using C(n,k) = n!/(k!(n-k)!) and the symmetry k <-> n-k, the log of the product is (n+1) ln n! - 2
+    sum_{k<=n} ln k!.
+  - Let A_n = sum_{k<=n} ln k!. You need A_n/(n(n+1)) controlled in the form (n+1) ln n!/(n(n+1)) - 2A_n/(n(n+1)); both
+    pieces diverge, so only their difference matters.
+  - Apply the Stolz-Cesaro theorem to the difference, or use Stirling's ln n! = n ln n - n + O(ln n) and a Riemann-sum comparison
+    for A_n. The limit of the log is 1/2.
+- id: zhao-sumint-28
+  source: zhao
+  label: Zhao MIT 18.A34, Problems on Sums and Integrals, problem 28, PDF p. 4
+  where: https://yufeizhao.com/a34/sum_integrals.pdf#page=4
+  kind: proof
+  tracks: [analysis]
+  level: 6
+  rating: 1795
+  techniques: []
+  hints:
+  - 'Check the claim first for f(theta) = e^{i k theta} with k nonzero: the averages are geometric sums bounded by 2/|1
+    - e^{i k theta_0}|, and this is where irrationality is used.'
+  - By linearity the claim holds for every trigonometric polynomial, since the constant term gives the integral and every
+    other frequency averages to 0.
+  - Continuous 2pi-periodic functions are uniform limits of trigonometric polynomials (Fejer or Weierstrass). Finish with
+    an epsilon/3 argument comparing f with an approximating polynomial.
+- id: zhao-sumint-07
+  source: zhao
+  label: Zhao MIT 18.A34, Problems on Sums and Integrals, problem 7, PDF p. 1
+  where: https://yufeizhao.com/a34/sum_integrals.pdf#page=1
+  kind: proof
+  tracks: [analysis]
+  level: 6
+  rating: 1690
+  techniques: []
+  hints:
+  - Rewrite x/(e^x - 1) = x e^{-x}/(1 - e^{-x}) and expand the geometric series in e^{-x} for x > 0.
+  - 'Integrate term by term: each term is x e^{-nx}. All terms are nonnegative, so the interchange of sum and integral is
+    allowed.'
+  - Each integral equals 1/n^2, giving the sum of 1/n^2 over n >= 1, which is the Basel sum.
+- id: zhao-sumint-06
+  source: zhao
+  label: Zhao MIT 18.A34, Problems on Sums and Integrals, problem 6, PDF p. 1
+  where: https://yufeizhao.com/a34/sum_integrals.pdf#page=1
+  kind: proof
+  tracks: [analysis]
+  level: 6
+  rating: 1690
+  techniques: []
+  hints:
+  - Near x = 0, log(1-x)/x is bounded, and near x = 1 the log singularity is integrable, so the improper integral exists.
+  - Expand log(1-x) = -(x + x^2/2 + x^3/3 + ...) and divide by x. Every term has the same sign, so you may integrate term
+    by term.
+  - The n-th term integrates to -1/n^2. Sum over n and use the value of the Basel sum.

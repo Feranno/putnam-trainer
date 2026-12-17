@@ -1,0 +1,1947 @@
+# AMC 8 problems: label, link and official answer key only; the statements are MAA copyright and live at each problem's page.
+# where is Po-Shen Loh's page for the problem; solutionUrl is the AoPS Wiki page. rating is the prior: AoPS section range for the problem's number,
+# placed inside it by one linear map of Loh's rating (loh.rating, read on loh.read) that spans the section's 5th to 95th percentile. Hints are original.
+# Problems marked exam: true are the exam papers in exams.yaml and are never practice.
+source: amc8
+problems:
+- id: amc8-2002-1
+  source: amc8
+  label: AMC 8 2002 · Problem 1
+  where: https://live.poshenloh.com/past-contests/amc8/2002/problem/1
+  kind: answer
+  answer: D
+  tracks: [combinatorics, algebra]
+  level: 1
+  rating: 1000
+  loh:
+    rating: 370
+    read: '2026-12-16'
+  techniques: [counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2002_AMC_8_Problems/Problem_1
+  hints:
+  - 'Count the intersections pairwise: each line with the circle, and the lines with each other.'
+  - A line meets a circle in at most 2 points, and two distinct lines meet in at most 1 point.
+  - Add the maxima for the two line-circle pairs and the line-line pair, and check this can all happen at once with a picture.
+- id: amc8-2002-2
+  source: amc8
+  label: AMC 8 2002 · Problem 2
+  where: https://live.poshenloh.com/past-contests/amc8/2002/problem/2
+  kind: answer
+  answer: A
+  tracks: [number-theory]
+  level: 1
+  rating: 1022
+  loh:
+    rating: 610
+    read: '2026-12-16'
+  techniques: [casework-and-complement, parity]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2002_AMC_8_Problems/Problem_2
+  hints:
+  - Think about how many $5 bills could possibly be used, and what is left for the $2 bills.
+  - Try each number of fives from 0 upward and ask whether the remainder is a whole number of $2 bills.
+  - The leftover must be even, which restricts the count of fives to odd values; check which of those fit under the total.
+- id: amc8-2003-1
+  source: amc8
+  label: AMC 8 2003 · Problem 1
+  where: https://live.poshenloh.com/past-contests/amc8/2003/problem/1
+  kind: answer
+  answer: E
+  tracks: [geometry]
+  level: 1
+  rating: 1000
+  loh:
+    rating: 370
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2003_AMC_8_Problems/Problem_1
+  hints:
+  - 'Recall the standard counts for a cube: edges, corners (vertices), faces.'
+  - A cube has 12 edges, 8 vertices and 6 faces.
+  - Add the three counts $12+8+6$.
+- id: amc8-2003-2
+  source: amc8
+  label: AMC 8 2003 · Problem 2
+  where: https://live.poshenloh.com/past-contests/amc8/2003/problem/2
+  kind: answer
+  answer: C
+  tracks: [number-theory]
+  level: 1
+  rating: 1008
+  loh:
+    rating: 450
+    read: '2026-12-16'
+  techniques: [divisibility-and-primes]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2003_AMC_8_Problems/Problem_2
+  hints:
+  - The smallest prime factor any number can have is a very particular small prime.
+  - Ask which of the listed numbers is divisible by that smallest prime.
+  - Check the parity of each choice; the one that is divisible by the smallest prime has the smallest possible prime factor.
+- id: amc8-2004-5
+  source: amc8
+  label: AMC 8 2004 · Problem 5
+  where: https://live.poshenloh.com/past-contests/amc8/2004/problem/5
+  kind: answer
+  answer: D
+  tracks: [combinatorics]
+  level: 1
+  rating: 1034
+  loh:
+    rating: 730
+    read: '2026-12-16'
+  techniques: [counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2004_AMC_8_Problems/Problem_5
+  hints:
+  - Instead of tracking the bracket, track what happens to the number of teams after each game.
+  - Each game eliminates exactly one team, and the tournament ends when one team remains.
+  - To go from 16 teams to 1 you must eliminate a certain number of teams, one per game; that number is the game count.
+- id: amc8-2004-8
+  source: amc8
+  label: AMC 8 2004 · Problem 8
+  where: https://live.poshenloh.com/past-contests/amc8/2004/problem/8
+  kind: answer
+  answer: B
+  tracks: [number-theory, combinatorics]
+  level: 1
+  rating: 1052
+  loh:
+    rating: 930
+    read: '2026-12-16'
+  techniques: [counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2004_AMC_8_Problems/Problem_8
+  hints:
+  - The tens digit determines the units digit once the digit sum is fixed.
+  - List the possible tens digits, noting the tens digit cannot be 0 and the units digit cannot be negative.
+  - Tens digits from 1 up to the largest that keeps the units digit non-negative each give one number; count them.
+- id: amc8-2005-1
+  source: amc8
+  label: AMC 8 2005 · Problem 1
+  where: https://live.poshenloh.com/past-contests/amc8/2005/problem/1
+  kind: answer
+  answer: B
+  tracks: [algebra]
+  level: 1
+  rating: 1000
+  loh:
+    rating: 370
+    read: '2026-12-16'
+  techniques: [working-backward]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2005_AMC_8_Problems/Problem_1
+  hints:
+  - Undo Connie's mistake first, to recover the number she started with.
+  - Her number times 2 gave 60, so divide to find the number.
+  - Then apply the operation she should have used to that number.
+- id: amc8-2005-14
+  source: amc8
+  label: AMC 8 2005 · Problem 14
+  where: https://live.poshenloh.com/past-contests/amc8/2005/problem/14
+  kind: answer
+  answer: B
+  tracks: [combinatorics]
+  level: 2
+  rating: 1079
+  loh:
+    rating: 1220
+    read: '2026-12-16'
+  techniques: [double-counting]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2005_AMC_8_Problems/Problem_14
+  hints:
+  - Count the games from one team's point of view.
+  - Add games within its own division (played twice) and against the other division.
+  - Multiply by the number of teams, then halve since each game was counted from both sides.
+- id: amc8-2005-16
+  source: amc8
+  label: AMC 8 2005 · Problem 16
+  where: https://live.poshenloh.com/past-contests/amc8/2005/problem/16
+  kind: answer
+  answer: D
+  tracks: [combinatorics]
+  level: 2
+  rating: 1081
+  loh:
+    rating: 1230
+    read: '2026-12-16'
+  techniques: [pigeonhole-partial-sums]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2005_AMC_8_Problems/Problem_16
+  hints:
+  - 'Think about the worst case: the longest run of draws with no colour reaching five.'
+  - The unluckiest draw has four socks of each colour.
+  - That is $3\cdot4$ socks with no five of a kind, so one more sock is forced to complete five of some colour.
+- id: amc8-2006-2
+  source: amc8
+  label: AMC 8 2006 · Problem 2
+  where: https://live.poshenloh.com/past-contests/amc8/2006/problem/2
+  kind: answer
+  answer: C
+  tracks: [combinatorics]
+  level: 1
+  rating: 1000
+  loh:
+    rating: 370
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2006_AMC_8_Problems/Problem_2
+  hints:
+  - Read which kinds of answers actually earn points.
+  - Incorrect and blank answers earn nothing, so only one of the three counts matters.
+  - Read off the count that earns points; the other two numbers are distractors.
+- id: amc8-2006-4
+  source: amc8
+  label: AMC 8 2006 · Problem 4
+  where: https://live.poshenloh.com/past-contests/amc8/2006/problem/4
+  kind: answer
+  answer: B
+  tracks: [geometry, algebra]
+  level: 1
+  rating: 1027
+  loh:
+    rating: 660
+    read: '2026-12-16'
+  techniques: [counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2006_AMC_8_Problems/Problem_4
+  hints:
+  - Only the net turn matters, and full revolutions bring the spinner back to where it was.
+  - Combine the two moves into one net rotation, treating counterclockwise as the opposite sign of clockwise.
+  - Net turn is a fractional number of revolutions; each quarter turn moves one compass direction, starting from west.
+- id: amc8-2007-1
+  source: amc8
+  label: AMC 8 2007 · Problem 1
+  where: https://live.poshenloh.com/past-contests/amc8/2007/problem/1
+  kind: answer
+  answer: D
+  tracks: [algebra]
+  level: 1
+  rating: 1018
+  loh:
+    rating: 560
+    read: '2026-12-16'
+  techniques: [counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2007_AMC_8_Problems/Problem_1
+  hints:
+  - 'Think in totals rather than weekly figures: an average over six weeks fixes the total number of hours.'
+  - Find the total hours needed over six weeks.
+  - Add up the five weeks already done and subtract that from the required total.
+- id: amc8-2008-3
+  source: amc8
+  label: AMC 8 2008 · Problem 3
+  where: https://live.poshenloh.com/past-contests/amc8/2008/problem/3
+  kind: answer
+  answer: A
+  tracks: [number-theory, algebra]
+  level: 1
+  rating: 1018
+  loh:
+    rating: 560
+    read: '2026-12-16'
+  techniques: [modular-arithmetic]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2008_AMC_8_Problems/Problem_3
+  hints:
+  - Dates a week apart fall on the same weekday, so shift the 13th back by sevens.
+  - Move from the 13th back to the 6th, then count back the remaining days to the 1st.
+  - The 6th is a Friday; the 1st is 5 days earlier, so count 5 weekdays backward from Friday.
+- id: amc8-2008-6
+  source: amc8
+  label: AMC 8 2008 · Problem 6
+  where: https://live.poshenloh.com/past-contests/amc8/2008/problem/6
+  kind: answer
+  answer: D
+  tracks: [geometry, algebra]
+  level: 1
+  rating: 1050
+  loh:
+    rating: 900
+    read: '2026-12-16'
+  techniques: [counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2008_AMC_8_Problems/Problem_6
+  hints:
+  - Cut the figure into the smallest equal squares so that shaded and unshaded can be counted.
+  - Subdivide the large central shaded square into unit squares matching the grid, then count shaded and unshaded units.
+  - Write the shaded and unshaded counts as a ratio and reduce to lowest terms.
+- id: amc8-2008-13
+  source: amc8
+  label: AMC 8 2008 · Problem 13
+  where: https://live.poshenloh.com/past-contests/amc8/2008/problem/13
+  kind: answer
+  answer: C
+  tracks: [combinatorics]
+  level: 1
+  rating: 1038
+  loh:
+    rating: 1060
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2008_AMC_8_Problems/Problem_13
+  hints:
+  - Consider how many times each box's weight appears in the three pair-weights.
+  - Each box lies in exactly two of the three pairs, so adding the pair-weights counts every box twice.
+  - Add the three given weights, then halve that total.
+- id: amc8-2009-3
+  source: amc8
+  label: AMC 8 2009 · Problem 3
+  where: https://live.poshenloh.com/past-contests/amc8/2009/problem/3
+  kind: answer
+  answer: C
+  tracks: [combinatorics, algebra]
+  level: 1
+  rating: 1018
+  loh:
+    rating: 560
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2009_AMC_8_Problems/Problem_3
+  hints:
+  - Read a clean point off the graph that shows distance after a given time.
+  - The graph gives a distance after 15 minutes; speed is constant, so the distance is proportional to time.
+  - Half an hour is a simple multiple of the time you read from the graph, so scale the distance by the same multiple.
+- id: amc8-2009-5
+  source: amc8
+  label: AMC 8 2009 · Problem 5
+  where: https://live.poshenloh.com/past-contests/amc8/2009/problem/5
+  kind: answer
+  answer: D
+  tracks: [algebra]
+  level: 1
+  rating: 1038
+  loh:
+    rating: 770
+    read: '2026-12-16'
+  techniques: [recurrences]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2009_AMC_8_Problems/Problem_5
+  hints:
+  - Each new term depends only on the three before it.
+  - Write the terms out one at a time, keeping the latest three in view.
+  - Continue the pattern 6, 11, 20, ... until you have reached position eight.
+- id: amc8-2009-13
+  source: amc8
+  label: AMC 8 2009 · Problem 13
+  where: https://live.poshenloh.com/past-contests/amc8/2009/problem/13
+  kind: answer
+  answer: B
+  tracks: [number-theory, combinatorics]
+  level: 1
+  rating: 1038
+  loh:
+    rating: 930
+    read: '2026-12-16'
+  techniques: [counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2009_AMC_8_Problems/Problem_13
+  hints:
+  - A number is divisible by 5 based on its last digit alone, so focus on that digit.
+  - The numbers are arrangements of the three digits; count how many arrangements there are and how many end in 5.
+  - There are 6 arrangements and 2 end in 5, so reduce that fraction.
+- id: amc8-2010-1
+  source: amc8
+  label: AMC 8 2010 · Problem 1
+  where: https://live.poshenloh.com/past-contests/amc8/2010/problem/1
+  kind: answer
+  answer: C
+  tracks: [combinatorics]
+  level: 1
+  rating: 1000
+  loh:
+    rating: 370
+    read: '2026-12-16'
+  techniques: [counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2010_AMC_8_Problems/Problem_1
+  hints:
+  - The classes are separate groups of students, so nothing is double counted.
+  - Combine the three class counts.
+  - Add the three numbers directly.
+- id: amc8-2010-3
+  source: amc8
+  label: AMC 8 2010 · Problem 3
+  where: https://live.poshenloh.com/past-contests/amc8/2010/problem/3
+  kind: answer
+  answer: C
+  tracks: [combinatorics, algebra]
+  level: 1
+  rating: 1039
+  loh:
+    rating: 790
+    read: '2026-12-16'
+  techniques: [counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2010_AMC_8_Problems/Problem_3
+  hints:
+  - Read the largest and smallest values from the graph; the question compares those two.
+  - '''Percent more than'' measures the difference against the lower value, not the higher one.'
+  - Take highest minus lowest, divide by the lowest, and multiply by 100.
+- id: amc8-2011-4
+  source: amc8
+  label: AMC 8 2011 · Problem 4
+  where: https://live.poshenloh.com/past-contests/amc8/2011/problem/4
+  kind: answer
+  answer: C
+  tracks: [algebra]
+  level: 1
+  rating: 1033
+  loh:
+    rating: 720
+    read: '2026-12-16'
+  techniques: [counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2011_AMC_8_Problems/Problem_4
+  hints:
+  - Put the data in order first, since the median and mode are easiest to read from a sorted list.
+  - 'Compute all three statistics: find the middle value, the most frequent value, and the total divided by 9.'
+  - Sorted data give median 2 and mode 3, and the total is 15 over 9 outings, a bit under 2. Order the three.
+- id: amc8-2011-6
+  source: amc8
+  label: AMC 8 2011 · Problem 6
+  where: https://live.poshenloh.com/past-contests/amc8/2011/problem/6
+  kind: answer
+  answer: D
+  tracks: [combinatorics]
+  level: 1
+  rating: 1047
+  loh:
+    rating: 870
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2011_AMC_8_Problems/Problem_6
+  hints:
+  - Everyone owns a car or a motorcycle, so each adult falls in exactly one of a few groups.
+  - Car owners without a motorcycle are exactly the adults who own no motorcycle.
+  - 'Count adults without a motorcycle: subtract the motorcycle owners from the total number of adults.'
+- id: amc8-2011-12
+  source: amc8
+  label: AMC 8 2011 · Problem 12
+  where: https://live.poshenloh.com/past-contests/amc8/2011/problem/12
+  kind: answer
+  answer: B
+  tracks: [combinatorics]
+  level: 1
+  rating: 1055
+  loh:
+    rating: 960
+    read: '2026-12-16'
+  techniques: [counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2011_AMC_8_Problems/Problem_12
+  hints:
+  - Fix where Angie sits; by symmetry that loses nothing.
+  - Then Carlos is equally likely to take any of the remaining seats.
+  - Count how many of those remaining seats are directly across from Angie and divide by the number of remaining seats.
+- id: amc8-2012-6
+  source: amc8
+  label: AMC 8 2012 · Problem 6
+  where: https://live.poshenloh.com/past-contests/amc8/2012/problem/6
+  kind: answer
+  answer: E
+  tracks: [geometry]
+  level: 1
+  rating: 1042
+  loh:
+    rating: 820
+    read: '2026-12-16'
+  techniques: [counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2012_AMC_8_Problems/Problem_6
+  hints:
+  - The border is the region between two rectangles.
+  - Find the outer rectangle's size by adding the border width to both ends of each side.
+  - Subtract the photograph's area from the outer rectangle's area.
+- id: amc8-2013-7
+  source: amc8
+  label: AMC 8 2013 · Problem 7
+  where: https://live.poshenloh.com/past-contests/amc8/2013/problem/7
+  kind: answer
+  answer: C
+  tracks: [algebra]
+  level: 1
+  rating: 1050
+  loh:
+    rating: 900
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2013_AMC_8_Problems/Problem_7
+  hints:
+  - Treat the train as moving at a steady rate of cars per second.
+  - Convert the crossing time to seconds, then use a proportion with the observed rate.
+  - Compute 6 over 10 times 165, which gives a number just below one of the choices; pick the closest.
+- id: amc8-2014-7
+  source: amc8
+  label: AMC 8 2014 · Problem 7
+  where: https://live.poshenloh.com/past-contests/amc8/2014/problem/7
+  kind: answer
+  answer: B
+  tracks: [algebra]
+  level: 1
+  rating: 1038
+  loh:
+    rating: 770
+    read: '2026-12-16'
+  techniques: [factoring-and-quadratics]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2014_AMC_8_Problems/Problem_7
+  hints:
+  - Set up one unknown for the boys and express the girls through it.
+  - Let the number of boys be $x$, so girls are $x$ plus the extra; the total gives an equation.
+  - Solve for $x$, form the girls-to-boys ratio and reduce it by the common factor.
+- id: amc8-2014-12
+  source: amc8
+  label: AMC 8 2014 · Problem 12
+  where: https://live.poshenloh.com/past-contests/amc8/2014/problem/12
+  kind: answer
+  answer: B
+  tracks: [combinatorics]
+  level: 1
+  rating: 1053
+  loh:
+    rating: 940
+    read: '2026-12-16'
+  techniques: [counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2014_AMC_8_Problems/Problem_12
+  hints:
+  - Count all equally likely ways to match, then how many of them are fully correct.
+  - The total number of matchings is the number of ways to assign three baby photos to three celebrities, one each.
+  - Multiply the remaining choices for the first, second and third celebrity; exactly one matching is right, so form that
+    fraction.
+- id: amc8-2015-7
+  source: amc8
+  label: AMC 8 2015 · Problem 7
+  where: https://live.poshenloh.com/past-contests/amc8/2015/problem/7
+  kind: answer
+  answer: E
+  tracks: [number-theory, combinatorics]
+  level: 1
+  rating: 1055
+  loh:
+    rating: 960
+    read: '2026-12-16'
+  techniques: [casework-and-complement]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2015_AMC_8_Problems/Problem_7
+  hints:
+  - Counting the even products directly is messy; consider the opposite event.
+  - The product is odd only when both chips are odd, so find that probability and subtract from 1.
+  - Each box has two odd chips out of three. Square that probability for an odd product and take the complement.
+- id: amc8-2016-8
+  source: amc8
+  label: AMC 8 2016 · Problem 8
+  where: https://live.poshenloh.com/past-contests/amc8/2016/problem/8
+  kind: answer
+  answer: C
+  tracks: [algebra]
+  level: 1
+  rating: 1050
+  loh:
+    rating: 900
+    read: '2026-12-16'
+  techniques: [telescoping]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2016_AMC_8_Problems/Problem_8
+  hints:
+  - Look at how the terms pair up, rather than adding left to right.
+  - Group consecutive terms as (even number minus the next smaller even number) and see what each pair equals.
+  - Each pair has the same value; count the pairs by seeing how many even numbers lie between 2 and 100 and halving, then
+    multiply.
+- id: amc8-2016-15
+  source: amc8
+  label: AMC 8 2016 · Problem 15
+  where: https://live.poshenloh.com/past-contests/amc8/2016/problem/15
+  kind: answer
+  answer: C
+  tracks: [algebra]
+  level: 2
+  rating: 1102
+  loh:
+    rating: 1310
+    read: '2026-12-16'
+  techniques: [factoring-and-quadratics, p-adic-valuation]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2016_AMC_8_Problems/Problem_15
+  hints:
+  - Think of a factoring that splits the expression into pieces you can read the powers of 2 from.
+  - Apply difference of squares twice or once with $13^2$ and $11^2$ as the squares.
+  - Evaluate the factors, pull out the 2-power from each, and make sure the leftover cofactor is odd.
+- id: amc8-2017-2
+  source: amc8
+  label: AMC 8 2017 · Problem 2
+  where: https://live.poshenloh.com/past-contests/amc8/2017/problem/2
+  kind: answer
+  answer: E
+  tracks: [combinatorics, algebra]
+  level: 1
+  rating: 1008
+  loh:
+    rating: 450
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2017_AMC_8_Problems/Problem_2
+  hints:
+  - Brenda's votes are a known share of the total.
+  - Read Brenda's percentage from the chart and work out what 1% or 10% of the total must be.
+  - Scale that up to 100% of the votes.
+- id: amc8-2017-5
+  source: amc8
+  label: AMC 8 2017 · Problem 5
+  where: https://live.poshenloh.com/past-contests/amc8/2017/problem/5
+  kind: answer
+  answer: B
+  tracks: [number-theory]
+  level: 1
+  rating: 1038
+  loh:
+    rating: 770
+    read: '2026-12-16'
+  techniques: [divisibility-and-primes]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2017_AMC_8_Problems/Problem_5
+  hints:
+  - Don't multiply everything out; look for cancellation with the sum in the denominator.
+  - Compute the denominator and factor it into small primes, then cancel those factors against the numerator's factors.
+  - The denominator is 36, which equals 2 times 3 times 6; cancel those from the numerator and multiply what remains.
+- id: amc8-2018-2
+  source: amc8
+  label: AMC 8 2018 · Problem 2
+  where: https://live.poshenloh.com/past-contests/amc8/2018/problem/2
+  kind: answer
+  answer: D
+  tracks: [algebra]
+  level: 1
+  rating: 1027
+  loh:
+    rating: 660
+    read: '2026-12-16'
+  techniques: [telescoping]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2018_AMC_8_Problems/Problem_2
+  hints:
+  - Rewrite each factor as a single fraction.
+  - Each factor has the form of a number over the one before it; write them all in a row.
+  - Numerators and denominators cancel in a chain, leaving only the last numerator over the first denominator.
+- id: amc8-2018-7
+  source: amc8
+  label: AMC 8 2018 · Problem 7
+  where: https://live.poshenloh.com/past-contests/amc8/2018/problem/7
+  kind: answer
+  answer: B
+  tracks: [number-theory]
+  level: 1
+  rating: 1055
+  loh:
+    rating: 960
+    read: '2026-12-16'
+  techniques: [modular-arithmetic]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2018_AMC_8_Problems/Problem_7
+  hints:
+  - A number is divisible by 9 exactly when its digit sum is, which pins down the unknown digit.
+  - Use the digit-sum rule for 9 to find the missing digit, then think about which part of a number decides divisibility
+    by 8.
+  - Only the last three digits matter mod 8, since 1000 is a multiple of 8. Divide that three-digit number by 8.
+- id: amc8-2018-19
+  source: amc8
+  label: AMC 8 2018 · Problem 19
+  where: https://live.poshenloh.com/past-contests/amc8/2018/problem/19
+  kind: answer
+  answer: C
+  tracks: [number-theory, combinatorics]
+  level: 2
+  rating: 1102
+  loh:
+    rating: 1310
+    read: '2026-12-16'
+  techniques: [parity, counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2018_AMC_8_Problems/Problem_19
+  hints:
+  - Work from the top of the pyramid downward.
+  - If a cell is plus, the two cells below it match; if minus, they differ.
+  - After picking the left cell of a row, the whole row is forced; count the independent choices at the three lower levels.
+- id: amc8-2018-21
+  source: amc8
+  label: AMC 8 2018 · Problem 21
+  where: https://live.poshenloh.com/past-contests/amc8/2018/problem/21
+  kind: answer
+  answer: E
+  tracks: [number-theory]
+  level: 2
+  rating: 1148
+  loh:
+    rating: 1490
+    read: '2026-12-16'
+  techniques: [modular-arithmetic]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2018_AMC_8_Problems/Problem_21
+  hints:
+  - Compare each remainder with its modulus.
+  - Each remainder is the divisor minus 4, so $x+4$ is divisible by 6, 9 and 11.
+  - So $x+4$ is a multiple of lcm(6,9,11); count multiples that put $x$ in the three-digit range.
+- id: amc8-2019-1
+  source: amc8
+  label: AMC 8 2019 · Problem 1
+  where: https://live.poshenloh.com/past-contests/amc8/2019/problem/1
+  kind: answer
+  answer: D
+  tracks: [algebra]
+  level: 1
+  rating: 1008
+  loh:
+    rating: 450
+    read: '2026-12-16'
+  techniques: [casework-and-complement]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2019_AMC_8_Problems/Problem_1
+  hints:
+  - Buy as many of the expensive item as possible first; the leftover money goes to the cheap one.
+  - Find how many whole sandwiches fit in the budget and how much they cost.
+  - Compute the money left, spend all of it on drinks at $1 each, and add the two item counts.
+- id: amc8-2019-2
+  source: amc8
+  label: AMC 8 2019 · Problem 2
+  where: https://live.poshenloh.com/past-contests/amc8/2019/problem/2
+  kind: answer
+  answer: E
+  tracks: [geometry]
+  level: 1
+  rating: 1027
+  loh:
+    rating: 660
+    read: '2026-12-16'
+  techniques: [counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2019_AMC_8_Problems/Problem_2
+  hints:
+  - Compare the long side and the short side of the small rectangles using how they line up in the picture.
+  - Use the arrangement to see the long side equals two short sides, then read off the big rectangle's two dimensions.
+  - The long side is 10. The big rectangle has one side equal to a long side and the other a long plus a short side; multiply
+    them.
+- id: amc8-2019-17
+  source: amc8
+  label: AMC 8 2019 · Problem 17
+  where: https://live.poshenloh.com/past-contests/amc8/2019/problem/17
+  kind: answer
+  answer: B
+  tracks: [algebra]
+  level: 2
+  rating: 1102
+  loh:
+    rating: 1310
+    read: '2026-12-16'
+  techniques: [telescoping]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2019_AMC_8_Problems/Problem_17
+  hints:
+  - Each factor has a pattern; try regrouping the numerators and denominators differently.
+  - Pair the numerators and denominators so that adjacent factors are ratios of neighbouring integers.
+  - Everything in the middle cancels; read off what remains at the two ends.
+- id: amc8-2020-10
+  source: amc8
+  label: AMC 8 2020 · Problem 10
+  where: https://live.poshenloh.com/past-contests/amc8/2020/problem/10
+  kind: answer
+  answer: C
+  tracks: [combinatorics]
+  level: 1
+  rating: 1055
+  loh:
+    rating: 960
+    read: '2026-12-16'
+  techniques: [casework-and-complement]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2020_AMC_8_Problems/Problem_10
+  hints:
+  - Counting the forbidden arrangements may be easier than counting the allowed ones.
+  - Count arrangements where Steelie and Tiger are next to each other by gluing them into one block, then subtract from
+    all arrangements.
+  - Glued block gives $3!\cdot2$ arrangements out of $4!$ total; subtract.
+- id: amc8-2020-15
+  source: amc8
+  label: AMC 8 2020 · Problem 15
+  where: https://live.poshenloh.com/past-contests/amc8/2020/problem/15
+  kind: answer
+  answer: C
+  tracks: [algebra]
+  level: 1
+  rating: 1038
+  loh:
+    rating: 960
+    read: '2026-12-16'
+  techniques: [factoring-and-quadratics]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2020_AMC_8_Problems/Problem_15
+  hints:
+  - Turn the sentence into an equation relating $x$ and $y$.
+  - Write both percentages as decimals and solve for $y$ in terms of $x$.
+  - The coefficient you get on $x$, written as a percentage, answers the question.
+- id: amc8-2022-5
+  source: amc8
+  label: AMC 8 2022 · Problem 5
+  where: https://live.poshenloh.com/past-contests/amc8/2022/problem/5
+  kind: answer
+  answer: C
+  tracks: [algebra]
+  level: 1
+  rating: 1033
+  loh:
+    rating: 720
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2022_AMC_8_Problems/Problem_5
+  hints:
+  - Work out each present age from the five-years-ago clues.
+  - Bella's age and the kitten's age are determined by the clues; subtract them from the total to get Anna's age.
+  - Bella is 11 and the kitten is 5, so Anna's age is 30 minus those; then take the difference with Bella's age.
+- id: amc8-2026-2
+  source: amc8
+  label: AMC 8 2026 · Problem 2
+  where: https://live.poshenloh.com/past-contests/amc8/2026/problem/2
+  kind: answer
+  answer: C
+  tracks: [combinatorics]
+  level: 1
+  rating: 1027
+  loh:
+    rating: 660
+    read: '2026-12-16'
+  techniques: [counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2026_AMC_8_Problems/Problem_2
+  hints:
+  - Instead of adding 35 cells one by one, count how many cells hold each value.
+  - 'Count the entries of each value: 3s, 2s, and 1s (the rest of the array).'
+  - Subtract the 3s and 2s from the total number of cells to get the 1s, then compute the weighted sum.
+- id: amc8-2026-6
+  source: amc8
+  label: AMC 8 2026 · Problem 6
+  where: https://live.poshenloh.com/past-contests/amc8/2026/problem/6
+  kind: answer
+  answer: E
+  tracks: [geometry, algebra]
+  level: 1
+  rating: 1050
+  loh:
+    rating: 900
+    read: '2026-12-16'
+  techniques: [casework-and-complement]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2026_AMC_8_Problems/Problem_6
+  hints:
+  - Instead of the reachable strip, find the unreachable inner rectangle and subtract it.
+  - Staying 1 meter away from every edge shortens each dimension of the inner rectangle by 2 meters.
+  - Find the inner rectangle's area, subtract it from the whole field's area, and write the reachable part over the whole.
+- id: amc8-2026-22
+  source: amc8
+  label: AMC 8 2026 · Problem 22
+  where: https://live.poshenloh.com/past-contests/amc8/2026/problem/22
+  kind: answer
+  answer: A
+  tracks: [combinatorics, algebra]
+  level: 2
+  rating: 1204
+  loh:
+    rating: 1710
+    read: '2026-12-16'
+  techniques: [pigeonhole-partial-sums, extremal-choice]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2026_AMC_8_Problems/Problem_22
+  hints:
+  - Ask how few small numbers are needed to push a median down.
+  - A group with a low median needs several of its numbers to be small.
+  - For the median of medians to be small, three groups need low medians; count how many small numbers that forces, then
+    build an example.
+- id: amc8-2023-1
+  source: amc8
+  label: AMC 8 2023 · Problem 1
+  where: https://live.poshenloh.com/past-contests/amc8/2023/problem/1
+  kind: answer
+  answer: D
+  tracks: [algebra]
+  level: 1
+  rating: 1000
+  loh:
+    rating: 370
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2023_AMC_8_Problems/Problem_1
+  exam: true
+- id: amc8-2023-2
+  source: amc8
+  label: AMC 8 2023 · Problem 2
+  where: https://live.poshenloh.com/past-contests/amc8/2023/problem/2
+  kind: answer
+  answer: E
+  tracks: [geometry]
+  level: 1
+  rating: 1027
+  loh:
+    rating: 660
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2023_AMC_8_Problems/Problem_2
+  exam: true
+- id: amc8-2023-3
+  source: amc8
+  label: AMC 8 2023 · Problem 3
+  where: https://live.poshenloh.com/past-contests/amc8/2023/problem/3
+  kind: answer
+  answer: B
+  tracks: [algebra]
+  level: 1
+  rating: 1008
+  loh:
+    rating: 450
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2023_AMC_8_Problems/Problem_3
+  exam: true
+- id: amc8-2023-4
+  source: amc8
+  label: AMC 8 2023 · Problem 4
+  where: https://live.poshenloh.com/past-contests/amc8/2023/problem/4
+  kind: answer
+  answer: D
+  tracks: [number-theory, combinatorics]
+  level: 1
+  rating: 1055
+  loh:
+    rating: 960
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2023_AMC_8_Problems/Problem_4
+  exam: true
+- id: amc8-2023-5
+  source: amc8
+  label: AMC 8 2023 · Problem 5
+  where: https://live.poshenloh.com/past-contests/amc8/2023/problem/5
+  kind: answer
+  answer: B
+  tracks: [algebra]
+  level: 1
+  rating: 1033
+  loh:
+    rating: 720
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2023_AMC_8_Problems/Problem_5
+  exam: true
+- id: amc8-2023-6
+  source: amc8
+  label: AMC 8 2023 · Problem 6
+  where: https://live.poshenloh.com/past-contests/amc8/2023/problem/6
+  kind: answer
+  answer: C
+  tracks: [algebra]
+  level: 1
+  rating: 1050
+  loh:
+    rating: 900
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2023_AMC_8_Problems/Problem_6
+  exam: true
+- id: amc8-2023-7
+  source: amc8
+  label: AMC 8 2023 · Problem 7
+  where: https://live.poshenloh.com/past-contests/amc8/2023/problem/7
+  kind: answer
+  answer: B
+  tracks: [geometry, algebra]
+  level: 1
+  rating: 1066
+  loh:
+    rating: 1070
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2023_AMC_8_Problems/Problem_7
+  exam: true
+- id: amc8-2023-8
+  source: amc8
+  label: AMC 8 2023 · Problem 8
+  where: https://live.poshenloh.com/past-contests/amc8/2023/problem/8
+  kind: answer
+  answer: A
+  tracks: [number-theory, combinatorics]
+  level: 1
+  rating: 1061
+  loh:
+    rating: 1020
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2023_AMC_8_Problems/Problem_8
+  exam: true
+- id: amc8-2023-9
+  source: amc8
+  label: AMC 8 2023 · Problem 9
+  where: https://live.poshenloh.com/past-contests/amc8/2023/problem/9
+  kind: answer
+  answer: B
+  tracks: [combinatorics]
+  level: 1
+  rating: 1061
+  loh:
+    rating: 1020
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2023_AMC_8_Problems/Problem_9
+  exam: true
+- id: amc8-2023-10
+  source: amc8
+  label: AMC 8 2023 · Problem 10
+  where: https://live.poshenloh.com/past-contests/amc8/2023/problem/10
+  kind: answer
+  answer: D
+  tracks: [algebra]
+  level: 1
+  rating: 1050
+  loh:
+    rating: 900
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2023_AMC_8_Problems/Problem_10
+  exam: true
+- id: amc8-2023-11
+  source: amc8
+  label: AMC 8 2023 · Problem 11
+  where: https://live.poshenloh.com/past-contests/amc8/2023/problem/11
+  kind: answer
+  answer: C
+  tracks: [geometry, algebra]
+  level: 1
+  rating: 1068
+  loh:
+    rating: 1100
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2023_AMC_8_Problems/Problem_11
+  exam: true
+- id: amc8-2023-12
+  source: amc8
+  label: AMC 8 2023 · Problem 12
+  where: https://live.poshenloh.com/past-contests/amc8/2023/problem/12
+  kind: answer
+  answer: B
+  tracks: [geometry]
+  level: 1
+  rating: 1075
+  loh:
+    rating: 1370
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2023_AMC_8_Problems/Problem_12
+  exam: true
+- id: amc8-2023-13
+  source: amc8
+  label: AMC 8 2023 · Problem 13
+  where: https://live.poshenloh.com/past-contests/amc8/2023/problem/13
+  kind: answer
+  answer: D
+  tracks: [algebra]
+  level: 2
+  rating: 1084
+  loh:
+    rating: 1240
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2023_AMC_8_Problems/Problem_13
+  exam: true
+- id: amc8-2023-14
+  source: amc8
+  label: AMC 8 2023 · Problem 14
+  where: https://live.poshenloh.com/past-contests/amc8/2023/problem/14
+  kind: answer
+  answer: E
+  tracks: [number-theory, algebra]
+  level: 2
+  rating: 1145
+  loh:
+    rating: 1480
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2023_AMC_8_Problems/Problem_14
+  exam: true
+- id: amc8-2023-15
+  source: amc8
+  label: AMC 8 2023 · Problem 15
+  where: https://live.poshenloh.com/past-contests/amc8/2023/problem/15
+  kind: answer
+  answer: B
+  tracks: [geometry, algebra]
+  level: 2
+  rating: 1127
+  loh:
+    rating: 1410
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2023_AMC_8_Problems/Problem_15
+  exam: true
+- id: amc8-2023-16
+  source: amc8
+  label: AMC 8 2023 · Problem 16
+  where: https://live.poshenloh.com/past-contests/amc8/2023/problem/16
+  kind: answer
+  answer: C
+  tracks: [number-theory, combinatorics]
+  level: 2
+  rating: 1161
+  loh:
+    rating: 1540
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2023_AMC_8_Problems/Problem_16
+  exam: true
+- id: amc8-2023-17
+  source: amc8
+  label: AMC 8 2023 · Problem 17
+  where: https://live.poshenloh.com/past-contests/amc8/2023/problem/17
+  kind: answer
+  answer: A
+  tracks: [geometry]
+  level: 2
+  rating: 1171
+  loh:
+    rating: 1580
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2023_AMC_8_Problems/Problem_17
+  exam: true
+- id: amc8-2023-18
+  source: amc8
+  label: AMC 8 2023 · Problem 18
+  where: https://live.poshenloh.com/past-contests/amc8/2023/problem/18
+  kind: answer
+  answer: D
+  tracks: [number-theory, algebra]
+  level: 2
+  rating: 1212
+  loh:
+    rating: 1740
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2023_AMC_8_Problems/Problem_18
+  exam: true
+- id: amc8-2023-19
+  source: amc8
+  label: AMC 8 2023 · Problem 19
+  where: https://live.poshenloh.com/past-contests/amc8/2023/problem/19
+  kind: answer
+  answer: C
+  tracks: [geometry]
+  level: 2
+  rating: 1127
+  loh:
+    rating: 1410
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2023_AMC_8_Problems/Problem_19
+  exam: true
+- id: amc8-2023-20
+  source: amc8
+  label: AMC 8 2023 · Problem 20
+  where: https://live.poshenloh.com/past-contests/amc8/2023/problem/20
+  kind: answer
+  answer: D
+  tracks: [algebra]
+  level: 2
+  rating: 1176
+  loh:
+    rating: 1600
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2023_AMC_8_Problems/Problem_20
+  exam: true
+- id: amc8-2023-21
+  source: amc8
+  label: AMC 8 2023 · Problem 21
+  where: https://live.poshenloh.com/past-contests/amc8/2023/problem/21
+  kind: answer
+  answer: C
+  tracks: [combinatorics]
+  level: 2
+  rating: 1199
+  loh:
+    rating: 1690
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2023_AMC_8_Problems/Problem_21
+  exam: true
+- id: amc8-2023-22
+  source: amc8
+  label: AMC 8 2023 · Problem 22
+  where: https://live.poshenloh.com/past-contests/amc8/2023/problem/22
+  kind: answer
+  answer: D
+  tracks: [number-theory, algebra]
+  level: 2
+  rating: 1225
+  loh:
+    rating: 1790
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2023_AMC_8_Problems/Problem_22
+  exam: true
+- id: amc8-2023-23
+  source: amc8
+  label: AMC 8 2023 · Problem 23
+  where: https://live.poshenloh.com/past-contests/amc8/2023/problem/23
+  kind: answer
+  answer: C
+  tracks: [combinatorics]
+  level: 2
+  rating: 1225
+  loh:
+    rating: 1840
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2023_AMC_8_Problems/Problem_23
+  exam: true
+- id: amc8-2023-24
+  source: amc8
+  label: AMC 8 2023 · Problem 24
+  where: https://live.poshenloh.com/past-contests/amc8/2023/problem/24
+  kind: answer
+  answer: A
+  tracks: [geometry]
+  level: 2
+  rating: 1225
+  loh:
+    rating: 1930
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2023_AMC_8_Problems/Problem_24
+  exam: true
+- id: amc8-2023-25
+  source: amc8
+  label: AMC 8 2023 · Problem 25
+  where: https://live.poshenloh.com/past-contests/amc8/2023/problem/25
+  kind: answer
+  answer: A
+  tracks: [number-theory, algebra]
+  level: 2
+  rating: 1225
+  loh:
+    rating: 1950
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2023_AMC_8_Problems/Problem_25
+  exam: true
+- id: amc8-2024-1
+  source: amc8
+  label: AMC 8 2024 · Problem 1
+  where: https://live.poshenloh.com/past-contests/amc8/2024/problem/1
+  kind: answer
+  answer: B
+  tracks: [number-theory]
+  level: 1
+  rating: 1000
+  loh:
+    rating: 370
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_8_Problems/Problem_1
+  exam: true
+- id: amc8-2024-2
+  source: amc8
+  label: AMC 8 2024 · Problem 2
+  where: https://live.poshenloh.com/past-contests/amc8/2024/problem/2
+  kind: answer
+  answer: C
+  tracks: [algebra]
+  level: 1
+  rating: 1008
+  loh:
+    rating: 450
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_8_Problems/Problem_2
+  exam: true
+- id: amc8-2024-3
+  source: amc8
+  label: AMC 8 2024 · Problem 3
+  where: https://live.poshenloh.com/past-contests/amc8/2024/problem/3
+  kind: answer
+  answer: E
+  tracks: [geometry]
+  level: 1
+  rating: 1033
+  loh:
+    rating: 720
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_8_Problems/Problem_3
+  exam: true
+- id: amc8-2024-4
+  source: amc8
+  label: AMC 8 2024 · Problem 4
+  where: https://live.poshenloh.com/past-contests/amc8/2024/problem/4
+  kind: answer
+  answer: E
+  tracks: [number-theory]
+  level: 1
+  rating: 1038
+  loh:
+    rating: 770
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_8_Problems/Problem_4
+  exam: true
+- id: amc8-2024-5
+  source: amc8
+  label: AMC 8 2024 · Problem 5
+  where: https://live.poshenloh.com/past-contests/amc8/2024/problem/5
+  kind: answer
+  answer: B
+  tracks: [combinatorics]
+  level: 1
+  rating: 1055
+  loh:
+    rating: 960
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_8_Problems/Problem_5
+  exam: true
+- id: amc8-2024-6
+  source: amc8
+  label: AMC 8 2024 · Problem 6
+  where: https://live.poshenloh.com/past-contests/amc8/2024/problem/6
+  kind: answer
+  answer: D
+  tracks: [geometry]
+  level: 1
+  rating: 1066
+  loh:
+    rating: 1070
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_8_Problems/Problem_6
+  exam: true
+- id: amc8-2024-7
+  source: amc8
+  label: AMC 8 2024 · Problem 7
+  where: https://live.poshenloh.com/past-contests/amc8/2024/problem/7
+  kind: answer
+  answer: E
+  tracks: [number-theory]
+  level: 1
+  rating: 1075
+  loh:
+    rating: 1310
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_8_Problems/Problem_7
+  exam: true
+- id: amc8-2024-8
+  source: amc8
+  label: AMC 8 2024 · Problem 8
+  where: https://live.poshenloh.com/past-contests/amc8/2024/problem/8
+  kind: answer
+  answer: D
+  tracks: [combinatorics]
+  level: 1
+  rating: 1062
+  loh:
+    rating: 1030
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_8_Problems/Problem_8
+  exam: true
+- id: amc8-2024-9
+  source: amc8
+  label: AMC 8 2024 · Problem 9
+  where: https://live.poshenloh.com/past-contests/amc8/2024/problem/9
+  kind: answer
+  answer: E
+  tracks: [number-theory, algebra]
+  level: 1
+  rating: 1047
+  loh:
+    rating: 870
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_8_Problems/Problem_9
+  exam: true
+- id: amc8-2024-10
+  source: amc8
+  label: AMC 8 2024 · Problem 10
+  where: https://live.poshenloh.com/past-contests/amc8/2024/problem/10
+  kind: answer
+  answer: B
+  tracks: [algebra]
+  level: 1
+  rating: 1055
+  loh:
+    rating: 960
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_8_Problems/Problem_10
+  exam: true
+- id: amc8-2024-11
+  source: amc8
+  label: AMC 8 2024 · Problem 11
+  where: https://live.poshenloh.com/past-contests/amc8/2024/problem/11
+  kind: answer
+  answer: D
+  tracks: [geometry]
+  level: 1
+  rating: 1055
+  loh:
+    rating: 960
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_8_Problems/Problem_11
+  exam: true
+- id: amc8-2024-12
+  source: amc8
+  label: AMC 8 2024 · Problem 12
+  where: https://live.poshenloh.com/past-contests/amc8/2024/problem/12
+  kind: answer
+  answer: E
+  tracks: [algebra]
+  level: 1
+  rating: 1057
+  loh:
+    rating: 980
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_8_Problems/Problem_12
+  exam: true
+- id: amc8-2024-13
+  source: amc8
+  label: AMC 8 2024 · Problem 13
+  where: https://live.poshenloh.com/past-contests/amc8/2024/problem/13
+  kind: answer
+  answer: B
+  tracks: [combinatorics]
+  level: 2
+  rating: 1102
+  loh:
+    rating: 1310
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_8_Problems/Problem_13
+  exam: true
+- id: amc8-2024-14
+  source: amc8
+  label: AMC 8 2024 · Problem 14
+  where: https://live.poshenloh.com/past-contests/amc8/2024/problem/14
+  kind: answer
+  answer: A
+  tracks: [combinatorics]
+  level: 2
+  rating: 1130
+  loh:
+    rating: 1420
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_8_Problems/Problem_14
+  exam: true
+- id: amc8-2024-15
+  source: amc8
+  label: AMC 8 2024 · Problem 15
+  where: https://live.poshenloh.com/past-contests/amc8/2024/problem/15
+  kind: answer
+  answer: C
+  tracks: [number-theory, algebra]
+  level: 2
+  rating: 1161
+  loh:
+    rating: 1540
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_8_Problems/Problem_15
+  exam: true
+- id: amc8-2024-16
+  source: amc8
+  label: AMC 8 2024 · Problem 16
+  where: https://live.poshenloh.com/past-contests/amc8/2024/problem/16
+  kind: answer
+  answer: D
+  tracks: [number-theory, algebra]
+  level: 2
+  rating: 1192
+  loh:
+    rating: 1660
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_8_Problems/Problem_16
+  exam: true
+- id: amc8-2024-17
+  source: amc8
+  label: AMC 8 2024 · Problem 17
+  where: https://live.poshenloh.com/past-contests/amc8/2024/problem/17
+  kind: answer
+  answer: E
+  tracks: [combinatorics]
+  level: 2
+  rating: 1127
+  loh:
+    rating: 1410
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_8_Problems/Problem_17
+  exam: true
+- id: amc8-2024-18
+  source: amc8
+  label: AMC 8 2024 · Problem 18
+  where: https://live.poshenloh.com/past-contests/amc8/2024/problem/18
+  kind: answer
+  answer: A
+  tracks: [algebra]
+  level: 2
+  rating: 1161
+  loh:
+    rating: 1540
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_8_Problems/Problem_18
+  exam: true
+- id: amc8-2024-19
+  source: amc8
+  label: AMC 8 2024 · Problem 19
+  where: https://live.poshenloh.com/past-contests/amc8/2024/problem/19
+  kind: answer
+  answer: C
+  tracks: [algebra]
+  level: 1
+  rating: 1066
+  loh:
+    rating: 1170
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_8_Problems/Problem_19
+  exam: true
+- id: amc8-2024-20
+  source: amc8
+  label: AMC 8 2024 · Problem 20
+  where: https://live.poshenloh.com/past-contests/amc8/2024/problem/20
+  kind: answer
+  answer: D
+  tracks: [geometry]
+  level: 2
+  rating: 1130
+  loh:
+    rating: 1420
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_8_Problems/Problem_20
+  exam: true
+- id: amc8-2024-21
+  source: amc8
+  label: AMC 8 2024 · Problem 21
+  where: https://live.poshenloh.com/past-contests/amc8/2024/problem/21
+  kind: answer
+  answer: E
+  tracks: [algebra]
+  level: 2
+  rating: 1109
+  loh:
+    rating: 1340
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_8_Problems/Problem_21
+  exam: true
+- id: amc8-2024-22
+  source: amc8
+  label: AMC 8 2024 · Problem 22
+  where: https://live.poshenloh.com/past-contests/amc8/2024/problem/22
+  kind: answer
+  answer: B
+  tracks: [algebra]
+  level: 2
+  rating: 1171
+  loh:
+    rating: 1580
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_8_Problems/Problem_22
+  exam: true
+- id: amc8-2024-23
+  source: amc8
+  label: AMC 8 2024 · Problem 23
+  where: https://live.poshenloh.com/past-contests/amc8/2024/problem/23
+  kind: answer
+  answer: C
+  tracks: [geometry]
+  level: 2
+  rating: 1225
+  loh:
+    rating: 1810
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_8_Problems/Problem_23
+  exam: true
+- id: amc8-2024-24
+  source: amc8
+  label: AMC 8 2024 · Problem 24
+  where: https://live.poshenloh.com/past-contests/amc8/2024/problem/24
+  kind: answer
+  answer: B
+  tracks: [geometry]
+  level: 2
+  rating: 1204
+  loh:
+    rating: 1710
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_8_Problems/Problem_24
+  exam: true
+- id: amc8-2024-25
+  source: amc8
+  label: AMC 8 2024 · Problem 25
+  where: https://live.poshenloh.com/past-contests/amc8/2024/problem/25
+  kind: answer
+  answer: C
+  tracks: [combinatorics]
+  level: 2
+  rating: 1225
+  loh:
+    rating: 1950
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_8_Problems/Problem_25
+  exam: true
+- id: amc8-2025-1
+  source: amc8
+  label: AMC 8 2025 · Problem 1
+  where: https://live.poshenloh.com/past-contests/amc8/2025/problem/1
+  kind: answer
+  answer: B
+  tracks: [geometry]
+  level: 1
+  rating: 1033
+  loh:
+    rating: 720
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_8_Problems/Problem_1
+  exam: true
+- id: amc8-2025-2
+  source: amc8
+  label: AMC 8 2025 · Problem 2
+  where: https://live.poshenloh.com/past-contests/amc8/2025/problem/2
+  kind: answer
+  answer: B
+  tracks: [number-theory]
+  level: 1
+  rating: 1008
+  loh:
+    rating: 450
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_8_Problems/Problem_2
+  exam: true
+- id: amc8-2025-3
+  source: amc8
+  label: AMC 8 2025 · Problem 3
+  where: https://live.poshenloh.com/past-contests/amc8/2025/problem/3
+  kind: answer
+  answer: C
+  tracks: [algebra]
+  level: 1
+  rating: 1027
+  loh:
+    rating: 660
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_8_Problems/Problem_3
+  exam: true
+- id: amc8-2025-4
+  source: amc8
+  label: AMC 8 2025 · Problem 4
+  where: https://live.poshenloh.com/past-contests/amc8/2025/problem/4
+  kind: answer
+  answer: B
+  tracks: [algebra]
+  level: 1
+  rating: 1033
+  loh:
+    rating: 720
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_8_Problems/Problem_4
+  exam: true
+- id: amc8-2025-5
+  source: amc8
+  label: AMC 8 2025 · Problem 5
+  where: https://live.poshenloh.com/past-contests/amc8/2025/problem/5
+  kind: answer
+  answer: C
+  tracks: [geometry, algebra]
+  level: 1
+  rating: 1055
+  loh:
+    rating: 960
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_8_Problems/Problem_5
+  exam: true
+- id: amc8-2025-6
+  source: amc8
+  label: AMC 8 2025 · Problem 6
+  where: https://live.poshenloh.com/past-contests/amc8/2025/problem/6
+  kind: answer
+  answer: C
+  tracks: [number-theory]
+  level: 1
+  rating: 1050
+  loh:
+    rating: 900
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_8_Problems/Problem_6
+  exam: true
+- id: amc8-2025-7
+  source: amc8
+  label: AMC 8 2025 · Problem 7
+  where: https://live.poshenloh.com/past-contests/amc8/2025/problem/7
+  kind: answer
+  answer: D
+  tracks: [combinatorics]
+  level: 1
+  rating: 1038
+  loh:
+    rating: 770
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_8_Problems/Problem_7
+  exam: true
+- id: amc8-2025-8
+  source: amc8
+  label: AMC 8 2025 · Problem 8
+  where: https://live.poshenloh.com/past-contests/amc8/2025/problem/8
+  kind: answer
+  answer: A
+  tracks: [geometry]
+  level: 1
+  rating: 1055
+  loh:
+    rating: 960
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_8_Problems/Problem_8
+  exam: true
+- id: amc8-2025-9
+  source: amc8
+  label: AMC 8 2025 · Problem 9
+  where: https://live.poshenloh.com/past-contests/amc8/2025/problem/9
+  kind: answer
+  answer: B
+  tracks: [algebra]
+  level: 1
+  rating: 1066
+  loh:
+    rating: 1070
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_8_Problems/Problem_9
+  exam: true
+- id: amc8-2025-10
+  source: amc8
+  label: AMC 8 2025 · Problem 10
+  where: https://live.poshenloh.com/past-contests/amc8/2025/problem/10
+  kind: answer
+  answer: D
+  tracks: [geometry]
+  level: 1
+  rating: 1075
+  loh:
+    rating: 1220
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_8_Problems/Problem_10
+  exam: true
+- id: amc8-2025-11
+  source: amc8
+  label: AMC 8 2025 · Problem 11
+  where: https://live.poshenloh.com/past-contests/amc8/2025/problem/11
+  kind: answer
+  answer: C
+  tracks: [combinatorics]
+  level: 1
+  rating: 1072
+  loh:
+    rating: 1140
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_8_Problems/Problem_11
+  exam: true
+- id: amc8-2025-12
+  source: amc8
+  label: AMC 8 2025 · Problem 12
+  where: https://live.poshenloh.com/past-contests/amc8/2025/problem/12
+  kind: answer
+  answer: C
+  tracks: [geometry]
+  level: 1
+  rating: 1075
+  loh:
+    rating: 1280
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_8_Problems/Problem_12
+  exam: true
+- id: amc8-2025-13
+  source: amc8
+  label: AMC 8 2025 · Problem 13
+  where: https://live.poshenloh.com/past-contests/amc8/2025/problem/13
+  kind: answer
+  answer: A
+  tracks: [number-theory, combinatorics]
+  level: 2
+  rating: 1079
+  loh:
+    rating: 1220
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_8_Problems/Problem_13
+  exam: true
+- id: amc8-2025-14
+  source: amc8
+  label: AMC 8 2025 · Problem 14
+  where: https://live.poshenloh.com/past-contests/amc8/2025/problem/14
+  kind: answer
+  answer: E
+  tracks: [algebra]
+  level: 1
+  rating: 1066
+  loh:
+    rating: 1170
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_8_Problems/Problem_14
+  exam: true
+- id: amc8-2025-15
+  source: amc8
+  label: AMC 8 2025 · Problem 15
+  where: https://live.poshenloh.com/past-contests/amc8/2025/problem/15
+  kind: answer
+  answer: C
+  tracks: [algebra]
+  level: 2
+  rating: 1145
+  loh:
+    rating: 1480
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_8_Problems/Problem_15
+  exam: true
+- id: amc8-2025-16
+  source: amc8
+  label: AMC 8 2025 · Problem 16
+  where: https://live.poshenloh.com/past-contests/amc8/2025/problem/16
+  kind: answer
+  answer: C
+  tracks: [combinatorics]
+  level: 2
+  rating: 1189
+  loh:
+    rating: 1650
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_8_Problems/Problem_16
+  exam: true
+- id: amc8-2025-17
+  source: amc8
+  label: AMC 8 2025 · Problem 17
+  where: https://live.poshenloh.com/past-contests/amc8/2025/problem/17
+  kind: answer
+  answer: D
+  tracks: [algebra]
+  level: 2
+  rating: 1109
+  loh:
+    rating: 1340
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_8_Problems/Problem_17
+  exam: true
+- id: amc8-2025-18
+  source: amc8
+  label: AMC 8 2025 · Problem 18
+  where: https://live.poshenloh.com/past-contests/amc8/2025/problem/18
+  kind: answer
+  answer: B
+  tracks: [geometry]
+  level: 2
+  rating: 1102
+  loh:
+    rating: 1310
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_8_Problems/Problem_18
+  exam: true
+- id: amc8-2025-19
+  source: amc8
+  label: AMC 8 2025 · Problem 19
+  where: https://live.poshenloh.com/past-contests/amc8/2025/problem/19
+  kind: answer
+  answer: D
+  tracks: [geometry, algebra]
+  level: 2
+  rating: 1189
+  loh:
+    rating: 1650
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_8_Problems/Problem_19
+  exam: true
+- id: amc8-2025-20
+  source: amc8
+  label: AMC 8 2025 · Problem 20
+  where: https://live.poshenloh.com/past-contests/amc8/2025/problem/20
+  kind: answer
+  answer: A
+  tracks: [algebra]
+  level: 2
+  rating: 1171
+  loh:
+    rating: 1580
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_8_Problems/Problem_20
+  exam: true
+- id: amc8-2025-21
+  source: amc8
+  label: AMC 8 2025 · Problem 21
+  where: https://live.poshenloh.com/past-contests/amc8/2025/problem/21
+  kind: answer
+  answer: A
+  tracks: [combinatorics]
+  level: 2
+  rating: 1225
+  loh:
+    rating: 1840
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_8_Problems/Problem_21
+  exam: true
+- id: amc8-2025-22
+  source: amc8
+  label: AMC 8 2025 · Problem 22
+  where: https://live.poshenloh.com/past-contests/amc8/2025/problem/22
+  kind: answer
+  answer: D
+  tracks: [number-theory, combinatorics]
+  level: 2
+  rating: 1204
+  loh:
+    rating: 1710
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_8_Problems/Problem_22
+  exam: true
+- id: amc8-2025-23
+  source: amc8
+  label: AMC 8 2025 · Problem 23
+  where: https://live.poshenloh.com/past-contests/amc8/2025/problem/23
+  kind: answer
+  answer: B
+  tracks: [number-theory, algebra]
+  level: 2
+  rating: 1220
+  loh:
+    rating: 1770
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_8_Problems/Problem_23
+  exam: true
+- id: amc8-2025-24
+  source: amc8
+  label: AMC 8 2025 · Problem 24
+  where: https://live.poshenloh.com/past-contests/amc8/2025/problem/24
+  kind: answer
+  answer: E
+  tracks: [geometry]
+  level: 2
+  rating: 1225
+  loh:
+    rating: 1840
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_8_Problems/Problem_24
+  exam: true
+- id: amc8-2025-25
+  source: amc8
+  label: AMC 8 2025 · Problem 25
+  where: https://live.poshenloh.com/past-contests/amc8/2025/problem/25
+  kind: answer
+  answer: B
+  tracks: [combinatorics]
+  level: 2
+  rating: 1225
+  loh:
+    rating: 1930
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_8_Problems/Problem_25
+  exam: true

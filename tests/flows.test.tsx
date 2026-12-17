@@ -24,7 +24,7 @@ const events = (): { type: string; [k: string]: unknown }[] => h!.store.events()
 function quizLog(): { text: string; ids: string[] } {
   const l = log();
   const ids = ["own-q-1", "own-q-2", "own-q-3", "own-q-4"];
-  ids.forEach((id, i) => l.addProblem({ id, label: `Quiz ${i + 1}`, tracks: ["algebra"], level: 1, rating: 1200, answer: "1", statement: "One.", techniques: ["am-gm"], hints: ["a", "b", "c"] }));
+  ids.forEach((id, i) => l.addProblem({ id, label: `Quiz ${i + 1}`, tracks: ["algebra"], level: 1, rating: 1200, answer: "1", techniques: ["am-gm"], hints: ["a", "b", "c"] }));
   // An older, still open attempt of the first quiz problem, begun before the quiz existed.
   l.add("attempt.started", { problemId: "own-q-1", mode: "learn" });
   l.add("packet.started", { packetId: "quiz-1", kind: "timed", problemIds: ids });
@@ -53,8 +53,8 @@ describe("resuming an attempt", () => {
 describe("forms belong to one attempt", () => {
   it("does not carry a typed answer from one attempt to another through browser history", async () => {
     const l = log();
-    l.addProblem({ id: "own-a-1", label: "A", tracks: ["algebra"], level: 1, rating: 1200, answer: "1", statement: "One." });
-    l.addProblem({ id: "own-a-2", label: "B", tracks: ["algebra"], level: 1, rating: 1200, answer: "2", statement: "Two." });
+    l.addProblem({ id: "own-a-1", label: "A", tracks: ["algebra"], level: 1, rating: 1200, answer: "1" });
+    l.addProblem({ id: "own-a-2", label: "B", tracks: ["algebra"], level: 1, rating: 1200, answer: "2" });
     const a = l.add("attempt.started", { problemId: "own-a-1", mode: "learn" });
     const b = l.add("attempt.started", { problemId: "own-a-2", mode: "learn" });
     h = await mount({ text: l.text(), hash: `#/problem/${a}` });
@@ -118,7 +118,7 @@ describe("a quiz is checked, hint-free and bounded by its time", () => {
 describe("a typed proof", () => {
   const open = (): { text: string; id: string } => {
     const l = log();
-    const id = l.add("attempt.started", { problemId: "own-proof-01", mode: "learn" });
+    const id = l.add("attempt.started", { problemId: "chen-otis-22", mode: "learn" });
     return { text: l.text(), id };
   };
 
@@ -145,7 +145,7 @@ describe("a typed proof", () => {
     expect(h.text()).toContain("Your saved proof");
     expect(h.text()).toContain("By induction");
     // A rewrite is a new attempt on the same problem; it compares against that proof.
-    const second = (await import("../src/ui/model.ts")).makeEvent("attempt.started", { problemId: "own-proof-01", mode: "learn" });
+    const second = (await import("../src/ui/model.ts")).makeEvent("attempt.started", { problemId: "chen-otis-22", mode: "learn" });
     await (await import("../src/ui/model.ts")).act([second]);
     await h.go(`#/problem/${second.id}`);
     expect(h.text()).toContain("Your proof from the earlier attempt on this problem");
@@ -373,7 +373,7 @@ describe("a weekly session", () => {
 describe("a proof draft belongs to its store", () => {
   it("is not shown when the same attempt id is opened against the other store's history", async () => {
     const l = log();
-    const id = l.add("attempt.started", { problemId: "own-proof-01", mode: "learn" });
+    const id = l.add("attempt.started", { problemId: "chen-otis-22", mode: "learn" });
     h = await mount({ text: l.text(), hash: `#/problem/${id}` });
     await h.type("Your proof", "Typed against the file store.");
     expect(Object.keys(localStorage).filter((k) => k.startsWith("putnam.draft.")).every((k) => k.startsWith("putnam.draft.file."))).toBe(true);
@@ -397,7 +397,7 @@ describe("the placement notation check", () => {
   const placed = (): string => {
     const l = log();
     const ids = ["own-p-1"];
-    l.addProblem({ id: "own-p-1", label: "Place 1", tracks: ["algebra"], level: 1, rating: 1200, answer: "1", statement: "One." });
+    l.addProblem({ id: "own-p-1", label: "Place 1", tracks: ["algebra"], level: 1, rating: 1200, answer: "1" });
     l.add("packet.started", { packetId: "placement-1", kind: "placement", problemIds: ids });
     return l.text();
   };
@@ -449,11 +449,11 @@ describe("progress through the current week", () => {
 describe("a triage packet on Today", () => {
   const packetLog = (): Log => {
     const l = new Log("2026-12-07", 19);
-    l.attempt("own-alg-02", { missType: "triage", outcome: "partial" });
+    l.attempt("amc8-2007-1", { missType: "triage", outcome: "partial" });
     l.day("2026-12-08", 9);
-    l.add("attempt.started", { problemId: "own-alg-01", mode: "learn" });
+    l.add("attempt.started", { problemId: "amc8-2005-1", mode: "learn" });
     l.tick(10);
-    l.add("packet.started", { packetId: "timed-2026-12-08", kind: "timed", problemIds: ["own-alg-01", "own-nt-01"] });
+    l.add("packet.started", { packetId: "timed-2026-12-08", kind: "timed", problemIds: ["amc8-2005-1", "amc8-2003-2"] });
     return l;
   };
 
@@ -461,9 +461,9 @@ describe("a triage packet on Today", () => {
     h = await mount({ text: packetLog().text(), now: "2026-12-08T09:20:00-08:00", hash: "#/today" });
     expect(h.text()).toContain("planned minutes");
     const card = [...h.root.querySelectorAll("li.task")].find((li) => li.textContent?.includes("Timed packet"))!;
-    expect([...card.querySelectorAll("ul.list li span")].map((s) => s.textContent)).toEqual([model.value!.loaded.state.catalog["own-alg-01"]!.label, model.value!.loaded.state.catalog["own-nt-01"]!.label]);
+    expect([...card.querySelectorAll("ul.list li span")].map((s) => s.textContent)).toEqual([model.value!.loaded.state.catalog["amc8-2005-1"]!.label, model.value!.loaded.state.catalog["amc8-2003-2"]!.label]);
     await h.click("Start", card);
-    expect(events().filter((e) => e.type === "attempt.started" && e.problemId === "own-alg-01")).toHaveLength(2);
+    expect(events().filter((e) => e.type === "attempt.started" && e.problemId === "amc8-2005-1")).toHaveLength(2);
     expect(location.hash).toMatch(/^#\/problem\//);
   });
 });
@@ -569,9 +569,9 @@ describe("a session's 45 minutes in replay", () => {
 describe("a triage packet's planned time", () => {
   it("closes Start once the planned minutes are spent but keeps Finish the packet", async () => {
     const l = new Log("2026-12-07", 19);
-    l.attempt("own-alg-02", { missType: "triage", outcome: "partial" });
+    l.attempt("amc8-2007-1", { missType: "triage", outcome: "partial" });
     l.day("2026-12-08", 9);
-    l.add("packet.started", { packetId: "timed-2026-12-08", kind: "timed", problemIds: ["own-alg-01", "own-nt-01"] });
+    l.add("packet.started", { packetId: "timed-2026-12-08", kind: "timed", problemIds: ["amc8-2005-1", "amc8-2003-2"] });
     h = await mount({ text: l.text(), now: "2026-12-08T13:00:00-08:00", hash: "#/today" });
     const card = [...h.root.querySelectorAll("li.task")].find((li) => li.textContent?.includes("Timed packet"))!;
     expect(card.textContent).toContain("The planned time is spent");
@@ -583,21 +583,21 @@ describe("a triage packet's planned time", () => {
 
   it("refuses a Start pressed on a screen rendered before the planned time ran out", async () => {
     const l = new Log("2026-12-07", 19);
-    l.attempt("own-alg-02", { missType: "triage", outcome: "partial" });
+    l.attempt("amc8-2007-1", { missType: "triage", outcome: "partial" });
     l.day("2026-12-08", 9);
-    l.add("packet.started", { packetId: "timed-2026-12-08", kind: "timed", problemIds: ["own-alg-01", "own-nt-01"] });
+    l.add("packet.started", { packetId: "timed-2026-12-08", kind: "timed", problemIds: ["amc8-2005-1", "amc8-2003-2"] });
     h = await mount({ text: l.text(), now: "2026-12-08T09:20:00-08:00", hash: "#/today" });
     advance(300);
     const card = [...h.root.querySelectorAll("li.task")].find((li) => li.textContent?.includes("Timed packet"))!;
     await h.click("Start", card);
-    expect(events().filter((e) => e.type === "attempt.started" && e.problemId === "own-alg-01")).toEqual([]);
+    expect(events().filter((e) => e.type === "attempt.started" && e.problemId === "amc8-2005-1")).toEqual([]);
   });
 
   it("stays reachable on the next day under its own id", async () => {
     const l = new Log("2026-12-07", 19);
-    l.attempt("own-alg-02", { missType: "triage", outcome: "partial" });
+    l.attempt("amc8-2007-1", { missType: "triage", outcome: "partial" });
     l.day("2026-12-08", 21);
-    l.add("packet.started", { packetId: "timed-2026-12-08", kind: "timed", problemIds: ["own-alg-01", "own-nt-01"] });
+    l.add("packet.started", { packetId: "timed-2026-12-08", kind: "timed", problemIds: ["amc8-2005-1", "amc8-2003-2"] });
     h = await mount({ text: l.text(), now: "2026-12-09T09:00:00-08:00", hash: "#/today" });
     expect(h.text()).toContain("Timed packet");
     await h.click("Finish the packet");
@@ -608,7 +608,7 @@ describe("a triage packet's planned time", () => {
 describe("a proof too large to store", () => {
   it("is held on this device, says so, and a shorter save then reaches the log; a pending version is not called saved", async () => {
     const l = log();
-    const id = l.add("attempt.started", { problemId: "own-proof-01", mode: "learn" });
+    const id = l.add("attempt.started", { problemId: "chen-otis-22", mode: "learn" });
     h = await mount({ text: l.text(), hash: `#/problem/${id}` });
     h.store.failAppend = true;
     await h.type("Your proof", "Short proof.");
@@ -638,7 +638,7 @@ describe("an oversized proof", () => {
   const big = "x".repeat(950_000);
   it("is never shown as saved or kept in the replayed history, stays editable after Finish and a reopen, and a shorter save then lands", async () => {
     const l = log();
-    const id = l.add("attempt.started", { problemId: "own-proof-01", mode: "learn" });
+    const id = l.add("attempt.started", { problemId: "chen-otis-22", mode: "learn" });
     h = await mount({ text: l.text(), hash: `#/problem/${id}` });
     await h.type("Your proof", big);
     await h.click(/^Save version/);
@@ -662,7 +662,7 @@ describe("an oversized proof", () => {
 
   it("is not limited in the browser store, which has no body limit", async () => {
     const l = log();
-    const id = l.add("attempt.started", { problemId: "own-proof-01", mode: "learn" });
+    const id = l.add("attempt.started", { problemId: "chen-otis-22", mode: "learn" });
     h = await mount({ text: l.text(), hash: `#/problem/${id}` });
     (h.store as unknown as { kind: string }).kind = "browser";
     await h.type("Your proof", big);
@@ -720,9 +720,9 @@ describe("a stale session control", () => {
 describe("a triage problem begun in time and finished late", () => {
   it("carries the packet to the problem screen and is not marked done on Today once the planned time has passed", async () => {
     const l = new Log("2026-12-07", 19);
-    l.attempt("own-alg-02", { missType: "triage", outcome: "partial" });
+    l.attempt("amc8-2007-1", { missType: "triage", outcome: "partial" });
     l.day("2026-12-08", 9);
-    l.add("packet.started", { packetId: "timed-2026-12-08", kind: "timed", problemIds: ["own-alg-01", "own-nt-01"] });
+    l.add("packet.started", { packetId: "timed-2026-12-08", kind: "timed", problemIds: ["amc8-2005-1", "amc8-2003-2"] });
     h = await mount({ text: l.text(), now: "2026-12-08T09:20:00-08:00", hash: "#/today" });
     const card = (): Element => [...h!.root.querySelectorAll("li.task")].find((li) => li.textContent?.includes("Timed packet"))!;
     await h.click("Start", card());
@@ -774,7 +774,7 @@ describe("an entry too large for the server", () => {
   const big = "x".repeat(950_000);
   it("keeps the journal form open with its text, writes nothing, and saves a shorter entry", async () => {
     const l = log();
-    const id = l.add("attempt.started", { problemId: "own-alg-01", mode: "learn" });
+    const id = l.add("attempt.started", { problemId: "amc8-2005-1", mode: "learn" });
     l.add("attempt.finished", { attemptId: id, outcome: "solved", minutes: 5 });
     h = await mount({ text: l.text(), hash: `#/journal/${id}` });
     await h.type("First move", big);
@@ -791,7 +791,7 @@ describe("an entry too large for the server", () => {
 
   it("keeps an attempt open when its finish line is too large, so the attempt is not lost", async () => {
     const l = log();
-    l.addProblem({ id: "own-sol-1", label: "With solution", tracks: ["algebra"], level: 1, rating: 1200, answer: "1", statement: "One.", techniques: ["am-gm"], solutionUrl: "https://example.org/s" });
+    l.addProblem({ id: "own-sol-1", label: "With solution", tracks: ["algebra"], level: 1, rating: 1200, answer: "1", techniques: ["am-gm"], solutionUrl: "https://example.org/s" });
     const id = l.add("attempt.started", { problemId: "own-sol-1", mode: "learn" });
     h = await mount({ text: l.text(), content: graphContent(), hash: `#/problem/${id}` });
     await h.click("I made partial progress");
@@ -824,9 +824,9 @@ describe("a quiz proof that was too large to store", () => {
 describe("a triage packet counts only its own work", () => {
   const packet = (): Log => {
     const l = new Log("2026-12-07", 19);
-    l.attempt("own-alg-02", { missType: "triage", outcome: "partial" });
+    l.attempt("amc8-2007-1", { missType: "triage", outcome: "partial" });
     l.day("2026-12-08", 9);
-    l.add("packet.started", { packetId: "timed-2026-12-08", kind: "timed", problemIds: ["own-alg-01", "own-nt-01"] });
+    l.add("packet.started", { packetId: "timed-2026-12-08", kind: "timed", problemIds: ["amc8-2005-1", "amc8-2003-2"] });
     return l;
   };
   const card = (): Element => [...h!.root.querySelectorAll("li.task")].find((li) => li.textContent?.includes("Timed packet"))!;
@@ -834,7 +834,7 @@ describe("a triage packet counts only its own work", () => {
 
   it("does not mark a packet problem done for ordinary practice begun from elsewhere in the same minutes", async () => {
     const l = packet();
-    const id = l.add("attempt.started", { problemId: "own-alg-01", mode: "learn" });
+    const id = l.add("attempt.started", { problemId: "amc8-2005-1", mode: "learn" });
     l.add("attempt.finished", { attemptId: id, outcome: "solved", minutes: 2 });
     h = await mount({ text: l.text(), now: "2026-12-08T09:20:00-08:00", hash: "#/today" });
     expect(marks()).toEqual([]);

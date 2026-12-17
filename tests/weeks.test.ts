@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { plan } from "../src/plan.ts";
 import { replay } from "../src/replay.ts";
-import { LEVEL_RATING_WINDOW, priorRating, TRACKS, type Track } from "../src/rules.ts";
+import { LEVEL_RATING_WINDOW, PROOF_GATE_GRADE, priorRating, TRACKS, type Track } from "../src/rules.ts";
 import { buildQuiz } from "../src/quiz.ts";
 import { nextPlacementProblem } from "../src/placement.ts";
-import { Log } from "./helpers.ts";
+import { Log, SHIPPED_GATE_PROOFS } from "./helpers.ts";
 import { bundledContent } from "../src/bundledContent.ts";
 
 // Source: the approved plan for the weeks 1-8 content (SCR-105) and the captain's choice on the kernel review
@@ -13,39 +13,67 @@ const shipped = bundledContent();
 const byId = new Map(shipped.problems.map((p) => [p.id, p]));
 const bySource = (s: string) => shipped.problems.filter((p) => p.source === s);
 
+// Source: PUT-23's approved plan, content part: "AMC 8/10/12 and AIME: where = https://live.poshenloh.com/past-contests/{contest}/{year}{A|B|I|II}/problem/{n};
+// solution = the AoPS Wiki problem page", and the AoPS section ranges for the priors, "AMC 8 1-12 at 1-1.5, 13-25 at 1.25-2.5; AMC 10 1-10 at 1-2,
+// 11-20 at 1.5-2.5, 21-25 at 2.5-4; AMC 12 1-10 at 1-2, 11-20 at 2.5-3.5, 21-25 at 3-5; AIME 1-5 at 1.5-3, 6-9 at 3-4.5, 10-12 at 4.5-5.5, 13-15 at 5.5-6.5".
+const SECTIONS: Record<string, [number, number, number, number][]> = {
+  amc8: [[1, 12, 1, 1.5], [13, 25, 1.25, 2.5]],
+  amc10: [[1, 10, 1, 2], [11, 20, 1.5, 2.5], [21, 25, 2.5, 4]],
+  amc12: [[1, 10, 1, 2], [11, 20, 2.5, 3.5], [21, 25, 3, 5]],
+  aime: [[1, 5, 1.5, 3], [6, 9, 3, 4.5], [10, 12, 4.5, 5.5], [13, 15, 5.5, 6.5]],
+};
+const CONTEST_URL = /^https:\/\/live\.poshenloh\.com\/past-contests\/(amc8|amc10|amc12|aime)\/(\d{4})(A|B|I|II)?\/problem\/(\d+)$/;
+const WIKI_URL = /^https:\/\/artofproblemsolving\.com\/wiki\/index\.php\/(\d{4})_(AMC_8|AMC_10[AB]|AMC_12[AB]|AIME_I{1,2})_Problems\/Problem_(\d+)$/;
+
+// A grade under the gate's keeps a quiz test from opening the gate by accident.
+// A proof earns no rating or solve credit without a self-grade, and the shipped handout problems are mostly proofs.
+const solving = (id: string, opts: Record<string, unknown>, grade = PROOF_GATE_GRADE) => (byId.get(id)?.kind === "proof" ? { ...opts, selfGrade: grade } : opts);
+
 describe("contest problems", () => {
-  it("ships about 30 AMC 12 and 50 AIME problems, each with an official key and three hints and no statement", () => {
-    expect(bySource("amc12")).toHaveLength(30);
-    expect(bySource("aime")).toHaveLength(50);
-    for (const p of [...bySource("amc12"), ...bySource("aime")]) {
-      expect(p.hints, p.id).toHaveLength(3);
-      expect(p.statement, p.id).toBeUndefined();
-      expect(p.where, p.id).toMatch(/^https:\/\/artofproblemsolving\.com\/wiki\/index\.php\/[^#]+_(AMC_12[AB]?|AIME_I{1,2})_Problems#Problem_\d+$/);
-      expect(p.solutionUrl, p.id).toMatch(/^https:\/\/artofproblemsolving\.com\/wiki\/index\.php\/[^#]+_(AMC_12[AB]?|AIME_I{1,2})_Problems\/Problem_\d+$/);
-      expect(p.solutionUrl, p.id).not.toBe(p.where);
+  const contests = ["amc8", "amc10", "amc12", "aime"] as const;
+  const contestProblems = contests.flatMap((c) => bySource(c));
+
+  it("links each problem to Loh's page and the AoPS Wiki solution of the same contest, year and number, with a key, three hints unless it is on an exam paper, and no statement", () => {
+    expect(contestProblems.length).toBeGreaterThan(400);
+    for (const p of contestProblems) {
+      const m = CONTEST_URL.exec(p.where);
+      expect(m, p.id).toBeTruthy();
+      const [, contest, year, half, n] = m as RegExpExecArray;
+      expect(contest, p.id).toBe(p.source);
+      const w = WIKI_URL.exec(p.solutionUrl ?? "");
+      expect(w, p.id).toBeTruthy();
+      expect([w?.[1], w?.[3]], p.id).toEqual([year, n]);
+      expect(p.label, p.id).toContain(`Problem ${n}`);
+      expect(p.where, p.id).not.toBe(p.solutionUrl);
+      expect(half === undefined, p.id).toBe(contest === "amc8");
+      expect(p.kind, p.id).toBe("answer");
       if (p.source === "aime") expect(p.answer, p.id).toMatch(/^(0|[1-9]\d{0,2})$/);
       else expect(p.answer, p.id).toMatch(/^[A-E]$/);
+      if (!p.exam) expect(p.hints, p.id).toHaveLength(3);
+      expect(Object.keys(p), p.id).not.toContain("statement");
     }
   });
 
-  // The plan's priors: AMC 12 #11-20 span 1150-1300, #21-25 span 1300-1600; AIME 1-5 span 1075-1300, 6-10 1375-1600, 11-15 1600-1825.
-  it("rates each problem by its contest position, as the plan's priors say", () => {
-    for (const p of bySource("amc12")) {
-      const n = Number(p.id.split("-").pop());
-      const [lo, hi, from, to] = n <= 20 ? [1150, 1300, 11, 20] : [1300, 1600, 21, 25];
-      expect(p.rating, p.id).toBeGreaterThanOrEqual(lo);
-      expect(p.rating, p.id).toBeLessThanOrEqual(hi);
-      expect(Math.abs(p.rating - (lo + ((n - from) * (hi - lo)) / (to - from))), p.id).toBeLessThanOrEqual(75 / 2 + 2.5);
+  it("places each problem inside its section's AoPS range by Loh's rating, and records that rating and its read date", () => {
+    for (const p of contestProblems) {
+      const n = Number(p.where.split("/").pop());
+      const [, , lo, hi] = (SECTIONS[p.source] as [number, number, number, number][]).find(([from, to]) => n >= from && n <= to) as [number, number, number, number];
+      expect(p.rating, p.id).toBeGreaterThanOrEqual(priorRating(lo));
+      expect(p.rating, p.id).toBeLessThanOrEqual(priorRating(hi));
+      expect(p.rating, p.id).toBeGreaterThan(LEVEL_RATING_WINDOW[p.level][0] - 1);
       expect(p.rating, p.id).toBeLessThanOrEqual(LEVEL_RATING_WINDOW[p.level][1]);
-      expect(p.rating, p.id).toBeGreaterThanOrEqual(LEVEL_RATING_WINDOW[p.level][0]);
+      expect(p.loh?.rating, p.id).toBeGreaterThan(0);
+      expect(p.loh?.read, p.id).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     }
-    for (const p of bySource("aime")) {
-      const n = Number(p.id.split("-").pop());
-      const [lo, hi] = n <= 5 ? [1075, 1300] : n <= 10 ? [1375, 1600] : [1600, 1825];
-      expect(p.rating, p.id).toBeGreaterThanOrEqual(lo);
-      expect(p.rating, p.id).toBeLessThanOrEqual(hi);
-      expect(p.rating, p.id).toBeGreaterThanOrEqual(LEVEL_RATING_WINDOW[p.level][0]);
-      expect(p.rating, p.id).toBeLessThanOrEqual(LEVEL_RATING_WINDOW[p.level][1]);
+  });
+
+  it("orders problems of one section by Loh's rating: a harder rating never gets a lower prior", () => {
+    for (const c of contests) {
+      const probs = bySource(c).filter((p) => p.loh);
+      for (const [from, to] of SECTIONS[c] as [number, number, number, number][]) {
+        const sec = probs.filter((p) => { const n = Number(p.where.split("/").pop()); return n >= from && n <= to; }).sort((a, b) => (a.loh?.rating ?? 0) - (b.loh?.rating ?? 0));
+        for (let i = 1; i < sec.length; i++) expect((sec[i] as typeof sec[0]).rating, `${c} ${from}-${to}`).toBeGreaterThanOrEqual((sec[i - 1] as typeof sec[0]).rating);
+      }
     }
   });
 });
@@ -60,26 +88,45 @@ describe("Putnam catalog", () => {
     for (const part of ["a", "b", "c", "d"]) for (let n = 1; n <= 3; n++) expected.push(`putnam-2026-${part}${n}`);
     expect(putnam.map((p) => p.id).sort()).toEqual(expected.sort());
     for (const p of putnam) {
-      expect(p.statement, p.id).toBeUndefined();
+      expect(Object.keys(p), p.id).not.toContain("statement");
       expect(p.where, p.id).toBe(`https://kskedlaya.org/putnam-archive/${p.id.split("-")[1]}.pdf`);
     }
   });
 
-  it("links solutions for 1995-2025 only, since the archive has none before or for 2026", () => {
+  // Source: "Putnam: where = Kedlaya's {Y}.pdf, solution {Y}s.pdf, the MAA official PDF as second link for 2018-2025"; the archive has solutions from 1995.
+  it("links Kedlaya's solutions from 1995 and the MAA's own PDF for 2018-2025 only", () => {
     for (const p of putnam) {
       const year = Number(p.id.split("-")[1]);
-      expect(p.solutionUrl === undefined, p.id).toBe(year < 1995 || year > 2025);
+      expect(p.solutionUrl, p.id).toBe(year < 1995 ? undefined : `https://kskedlaya.org/putnam-archive/${year}s.pdf`);
+      expect(p.officialUrl === undefined, p.id).toBe(year < 2018 || year > 2025);
+      if (p.officialUrl) expect(p.officialUrl, p.id).toMatch(/^https:\/\/maa\.org\/wp-content\/uploads\/.+\.pdf$/);
     }
   });
 
-  // Plan: slots 1-2 are 1900, 3-4 are 2050, 5-6 are 2200; from 2026 the slots 1, 2, 3 of each session are 1900, 2050, 2200.
-  it("rates by slot for both numberings", () => {
-    expect(byId.get("putnam-2019-a2")?.rating).toBe(1900);
-    expect(byId.get("putnam-2019-b4")?.rating).toBe(2050);
-    expect(byId.get("putnam-2019-a6")?.rating).toBe(2200);
-    expect(["a1", "b1", "c1", "d1"].map((s) => byId.get(`putnam-2026-${s}`)?.rating)).toEqual([1900, 1900, 1900, 1900]);
-    expect(["a2", "b2", "c2", "d2"].map((s) => byId.get(`putnam-2026-${s}`)?.rating)).toEqual([2050, 2050, 2050, 2050]);
-    expect(["a3", "b3", "c3", "d3"].map((s) => byId.get(`putnam-2026-${s}`)?.rating)).toEqual([2200, 2200, 2200, 2200]);
+  // Source: the plan's Putnam priors: AoPS 7, 8, 9 for slots 1-2, 3-4, 5-6, moved -0.5 when half or more of the top scorers scored 10 and +0.5 at 2% or less.
+  // The shares are Kedlaya's statistics pages (2019: top 414, A1 207 full marks, A2 290, A6 8; 2024: top 504, A1 449, A2 93, B4 95, A6 and B6 none).
+  it("rates by slot, moved a half point by the share of top scorers with full marks", () => {
+    const rating = (id: string) => byId.get(id)?.rating;
+    expect(rating("putnam-2019-a1")).toBe(1825);
+    expect(rating("putnam-2019-a2")).toBe(1825);
+    expect(rating("putnam-2019-b4")).toBe(2050);
+    expect(rating("putnam-2019-a6")).toBe(2275);
+    expect(rating("putnam-2024-a1")).toBe(1825);
+    expect(rating("putnam-2024-a2")).toBe(1900);
+    expect(rating("putnam-2024-b4")).toBe(2050);
+    expect(rating("putnam-2024-b6")).toBe(2275);
+    expect(["a1", "b1", "c1", "d1"].map((s) => rating(`putnam-2026-${s}`))).toEqual([1900, 1900, 1900, 1900]);
+    expect(["a2", "b2", "c2", "d2"].map((s) => rating(`putnam-2026-${s}`))).toEqual([2050, 2050, 2050, 2050]);
+    expect(["a3", "b3", "c3", "d3"].map((s) => rating(`putnam-2026-${s}`))).toEqual([2200, 2200, 2200, 2200]);
+  });
+
+  it("keeps each problem at its slot's level whatever the shift", () => {
+    for (const p of putnam) {
+      const [, y, slot] = p.id.split("-") as [string, string, string];
+      const n = Number(slot.slice(1));
+      const band = y === "2026" ? n : Math.ceil(n / 2);
+      expect(p.level, p.id).toBe(6 + band);
+    }
   });
 
   it("gives hints to the A1, A2, B1 and B2 problems of 2016-2025 and to no other", () => {
@@ -91,13 +138,15 @@ describe("Putnam catalog", () => {
 });
 
 describe("technique cards", () => {
-  it("each has a worked example, known prerequisites, and a ladder whose problems use the technique", () => {
-    expect(shipped.techniques).toHaveLength(30);
+  // Source: the plan's "each technique gets a level, a teaching link and a worked-example link; add L1-L2 basics": 30 cards plus six basics.
+  it("each has a teaching link and a worked-example link, known prerequisites, and a ladder whose problems use the technique", () => {
+    expect(shipped.techniques).toHaveLength(36);
     const ids = new Set(shipped.techniques.map((t) => t.id));
     for (const t of shipped.techniques) {
-      expect(t.example?.problem.length, t.id).toBeGreaterThan(20);
-      expect(t.example?.solution.length, t.id).toBeGreaterThan(60);
-      expect(t.sources.length, t.id).toBeGreaterThan(0);
+      for (const link of [t.teach, t.example]) {
+        expect(link.title.length, t.id).toBeGreaterThan(5);
+        expect(link.url, t.id).toMatch(/^https:\/\/\S+$/);
+      }
       for (const pre of t.prerequisites) expect(ids.has(pre), `${t.id} needs ${pre}`).toBe(true);
       for (const id of Object.values(t.ladder).flat()) expect(byId.get(id)?.techniques, `${t.id} ladder ${id}`).toContain(t.id);
     }
@@ -122,13 +171,6 @@ describe("technique cards", () => {
       const low = (ids: string[]) => Math.min(Infinity, ...ids.map((i) => byId.get(i)?.rating ?? Infinity));
       expect(top(t.ladder.apply), t.id).toBeLessThanOrEqual(low(t.ladder.choose));
       if (t.ladder.combine.length) expect(top(t.ladder.choose), t.id).toBeLessThanOrEqual(low(t.ladder.combine));
-    }
-  });
-
-  it("has an example with balanced math delimiters", () => {
-    for (const t of shipped.techniques) {
-      const text = `${t.example?.problem}\n${t.example?.solution}`.replaceAll("$$", "");
-      expect((text.match(/(?<!\\)\$/g) ?? []).length % 2, t.id).toBe(0);
     }
   });
 });
@@ -167,15 +209,21 @@ describe("free bridge practice", () => {
     }
   });
 
-  it("keeps ten or more own level 5-6 problems per bridge track outside the placement set", () => {
+  // Source: the plan's "analysis and linear algebra: 12 per level at L5-L6 from Lerma, Loh and Zhao".
+  it("keeps twelve or more handout problems per bridge track and level 5 or 6, ten of them outside the placement set", () => {
+    const handouts = ["lerma", "loh26", "zhao"];
     for (const t of bridge) {
-      const free = shipped.problems.filter((p) => p.source === "own" && (p.level === 5 || p.level === 6) && p.tracks.includes(t) && !placementIds.has(p.id));
-      expect(free.length, t).toBeGreaterThanOrEqual(10);
-      for (const p of free) {
-        expect(p.rating, p.id).toBeGreaterThanOrEqual(LEVEL_RATING_WINDOW[5][0]);
-        expect(p.statement, p.id).toBeTruthy();
-        expect(p.answer, p.id).toBeTruthy();
-        expect(p.hints, p.id).toHaveLength(3);
+      for (const level of [5, 6]) {
+        const all = shipped.problems.filter((p) => handouts.includes(p.source) && p.level === level && p.tracks.includes(t));
+        expect(all.length, `${t} L${level}`).toBeGreaterThanOrEqual(12);
+        // Placement uses two of them; ten stay free so the placement set cannot use up the practice that unlocks level 4.
+        const free = all.filter((p) => !placementIds.has(p.id));
+        expect(free.length, `${t} L${level} free`).toBeGreaterThanOrEqual(10);
+        for (const p of free) {
+          expect(p.rating, p.id).toBeGreaterThanOrEqual(LEVEL_RATING_WINDOW[level as 5 | 6][0]);
+          expect(p.hints, p.id).toHaveLength(3);
+          expect(p.where, p.id).toMatch(/^https:\/\//);
+        }
       }
     }
   });
@@ -184,7 +232,7 @@ describe("free bridge practice", () => {
   it.each(bridge)("a learner who solved the whole placement set still reaches a new %s solve and meets level 6's left-node rule", (track) => {
     const log = new Log();
     log.add("packet.started", { packetId: "pl", kind: "placement", problemIds: shipped.roadmap.placement });
-    for (const id of shipped.roadmap.placement) log.attempt(id, { mode: "placement", minutes: 12 });
+    for (const id of shipped.roadmap.placement) log.attempt(id, solving(id, { mode: "placement", minutes: 12 }));
     log.add("packet.finished", { packetId: "pl", minutes: 150 });
     const solved: string[] = [];
     let day = new Date("2026-12-14T12:00:00Z");
@@ -198,7 +246,8 @@ describe("free bridge practice", () => {
       // The lift to 1600 puts the 1625-1675 bridge problems at about a 40-50% chance, so they arrive as stretch items, not frontier,
       // and the planner rotates tracks: the learner follows every practice item it offers and counts the bridge ones.
       for (const x of today.items.filter((i) => (i.kind === "frontier" || i.kind === "stretch") && i.reason.code !== "proof-gate" && i.problemId)) {
-        log.attempt(x.problemId as string, { minutes: 12 });
+        const proof = byId.get(x.problemId as string)?.kind === "proof";
+        log.attempt(x.problemId as string, proof ? { minutes: 12, selfGrade: 8 } : { minutes: 12 });
         if (x.reason.track === track && solved.length < 3) solved.push(x.problemId as string);
       }
       day = new Date(day.getTime() + 86_400_000);
@@ -220,7 +269,7 @@ describe("free bridge practice", () => {
   it("starts the bridge ratings at the middle of level 5 after placement, so level 5 practice is in band", () => {
     const log = new Log();
     log.add("packet.started", { packetId: "pl", kind: "placement", problemIds: shipped.roadmap.placement });
-    for (const id of shipped.roadmap.placement) log.attempt(id, { mode: "placement", minutes: 12 });
+    for (const id of shipped.roadmap.placement) log.attempt(id, solving(id, { mode: "placement", minutes: 12 }));
     log.add("packet.finished", { packetId: "pl", minutes: 150 });
     const s = replay(log.events, shipped);
     for (const t of bridge) expect(s.ratings[t].rating).toBeGreaterThanOrEqual(priorRating(5));
@@ -253,8 +302,8 @@ describe("Putnam problems before the proof gate", () => {
     const id = "am-gm";
     const quizIds = (open: boolean): string[] => {
       const log = new Log();
-      for (const p of shipped.problems) if (p.source !== "putnam" && p.techniques.includes(id)) log.attempt(p.id, { minutes: 10, idea: 2 });
-      if (open) log.placeAt(9).openProofGate();
+      for (const p of shipped.problems) if (p.source !== "putnam" && p.techniques.includes(id)) log.attempt(p.id, solving(p.id, { minutes: 10, idea: 2 }, PROOF_GATE_GRADE - 1));
+      if (open) log.placeAt(9).openProofGate(SHIPPED_GATE_PROOFS);
       const s = replay(log.events, shipped);
       expect(s.skills[id]?.status).toBe("mastered");
       expect(s.proofGate.open).toBe(open);
@@ -281,5 +330,34 @@ describe("references", () => {
     for (const sec of refs?.omar.sections ?? []) expect(sec.exercises, `section ${sec.section}`).toBe(7);
     expect(refs?.aops2.chapters.length).toBeGreaterThan(10);
     for (const ch of refs?.aops2.chapters ?? []) expect(ch.levels.length, `chapter ${ch.chapter}`).toBe(2);
+  });
+});
+
+// Source: PUT-23's plan, "12+ problems per core track per level at L1-L6; 20 at L1 rated 965 or less" (Loh's rating) and "exam papers: 3 AMC 8,
+// 3 AMC 12, 3 AIME, 2 full Putnams from years not used in practice".
+describe("practice coverage", () => {
+  const practice = shipped.problems.filter((p) => !p.exam && p.source !== "putnam" && !p.ladderOnly);
+  const core = ["algebra", "number-theory", "combinatorics", "geometry"] as const;
+
+  it("offers twelve or more problems per core track and level 1-6", () => {
+    for (const t of core) for (let level = 1; level <= 6; level++) {
+      expect(practice.filter((p) => p.tracks[0] === t && p.level === level).length, `${t} L${level}`).toBeGreaterThanOrEqual(12);
+    }
+  });
+
+  it("offers twenty or more level 1 contest problems per core track that Loh rates 965 or lower", () => {
+    for (const t of core) {
+      expect(practice.filter((p) => p.tracks[0] === t && p.level === 1 && p.loh && p.loh.rating <= 965).length, t).toBeGreaterThanOrEqual(20);
+    }
+  });
+
+  it("holds the exam papers out of practice: three AMC 8, three AMC 12, three AIME and the 2012 and 2014 Putnams", () => {
+    const count = (c: string) => shipped.exams.filter((e) => e.contest === c).length;
+    expect([count("amc8"), count("amc12"), count("aime"), count("putnam")]).toEqual([3, 3, 3, 2]);
+    expect(shipped.exams.filter((e) => e.contest === "putnam").map((e) => e.id).sort()).toEqual(["putnam-2012", "putnam-2014"]);
+    const onPaper = new Set(shipped.exams.flatMap((e) => e.problemIds));
+    expect(onPaper.size).toBe(25 * 3 + 25 * 3 + 15 * 3 + 12 * 2);
+    for (const id of onPaper) expect(byId.get(id)?.exam, id).toBe(true);
+    expect(shipped.problems.filter((p) => p.exam).map((p) => p.id).sort()).toEqual([...onPaper].sort());
   });
 });

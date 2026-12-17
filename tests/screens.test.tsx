@@ -2,7 +2,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { mount, type Harness } from "./ui.ts";
 import { graphContent } from "./graphContent.ts";
-import { Log } from "./helpers.ts";
+import { Log, SHIPPED_GATE_PROOFS } from "./helpers.ts";
 
 // Intent (PUT-13 goal): the Naruto scenes are an achievement system with no new currency, leaderboard, streak or speed
 // points; each scene is worn only once its kernel milestone is reached; training settings are saved to the log.
@@ -17,8 +17,8 @@ const ROUTES = ["today", "journal/none", "lesson/am-gm", "graph", "map", "tricks
 
 describe("no streak, leaderboard, speed or currency anywhere", () => {
   it("shows none of those words on any screen, for a log with the proof gate open", async () => {
-    const log = new Log("2026-12-21", 18).openProofGate();
-    const real = log.add("attempt.started", { problemId: "own-alg-01", mode: "learn" });
+    const log = new Log("2026-12-21", 18).openProofGate(SHIPPED_GATE_PROOFS);
+    const real = log.add("attempt.started", { problemId: "amc8-2005-1", mode: "learn" });
     const ids = [1, 2, 3, 4, 5, 6].map((n) => `own-sw-${n}`);
     ids.forEach((id, i) => log.addProblem({ id, label: `Sweep ${i + 1}`, tracks: ["number-theory"], level: 4, rating: 1900, kind: "proof" }));
     log.add("packet.started", { packetId: "session-sw", kind: "session", problemIds: ids });
@@ -33,7 +33,7 @@ describe("no streak, leaderboard, speed or currency anywhere", () => {
 
 describe("the stages screen", () => {
   it("offers only the unlocked scenes and wears the one picked", async () => {
-    const log = new Log("2026-12-21", 18).openProofGate();
+    const log = new Log("2026-12-21", 18).openProofGate(SHIPPED_GATE_PROOFS);
     h = await mount({ text: log.text(), hash: "#/stages" });
     const cards = [...h.root.querySelectorAll("li.stage")].map((e) => e.getAttribute("aria-label"));
     expect(cards).toEqual([

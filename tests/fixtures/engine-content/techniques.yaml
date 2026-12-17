@@ -4,6 +4,8 @@ techniques:
   - id: invariants-and-colouring
     name: Invariants and colouring
     level: 1
+    teach: {title: "AoPS Wiki", url: "https://artofproblemsolving.com/wiki/"}
+    example: {title: "Kedlaya, Putnam solutions", url: "https://kskedlaya.org/putnam-archive/"}
     trigger: "Colour the board or find a quantity that never changes, then compare it at the start and the goal."
     tracks: [combinatorics, number-theory]
     ladder:
@@ -14,6 +16,8 @@ techniques:
   - id: extremal-choice
     name: Extremal choice
     level: 1
+    teach: {title: "AoPS Wiki", url: "https://artofproblemsolving.com/wiki/"}
+    example: {title: "Kedlaya, Putnam solutions", url: "https://kskedlaya.org/putnam-archive/"}
     trigger: "Pick the largest, smallest or closest object in the configuration and show it forces a contradiction or a structure."
     tracks: [combinatorics, algebra, geometry]
     ladder:
@@ -24,6 +28,8 @@ techniques:
   - id: pigeonhole-partial-sums
     name: Pigeonhole on partial sums
     level: 1
+    teach: {title: "AoPS Wiki", url: "https://artofproblemsolving.com/wiki/"}
+    example: {title: "Kedlaya, Putnam solutions", url: "https://kskedlaya.org/putnam-archive/"}
     trigger: "Form the partial sums of the sequence and compare their remainders to find a block with the property."
     tracks: [combinatorics, number-theory]
     ladder:
@@ -34,6 +40,8 @@ techniques:
   - id: induction-minimal-counterexample
     name: Induction and minimal counterexample
     level: 2
+    teach: {title: "AoPS Wiki", url: "https://artofproblemsolving.com/wiki/"}
+    example: {title: "Kedlaya, Putnam solutions", url: "https://kskedlaya.org/putnam-archive/"}
     trigger: "Strengthen the statement for induction, or take the smallest counterexample and shrink it."
     tracks: [algebra, number-theory, combinatorics]
     ladder:
@@ -44,6 +52,8 @@ techniques:
   - id: am-gm
     name: AM-GM
     level: 2
+    teach: {title: "AoPS Wiki", url: "https://artofproblemsolving.com/wiki/"}
+    example: {title: "Kedlaya, Putnam solutions", url: "https://kskedlaya.org/putnam-archive/"}
     trigger: "Bound a sum below by the product of its terms when the terms are positive and the equality case is symmetric."
     tracks: [algebra]
     ladder:
@@ -54,6 +64,8 @@ techniques:
   - id: cauchy-schwarz-engel
     name: Cauchy-Schwarz in Engel form
     level: 1
+    teach: {title: "AoPS Wiki", url: "https://artofproblemsolving.com/wiki/"}
+    example: {title: "Kedlaya, Putnam solutions", url: "https://kskedlaya.org/putnam-archive/"}
     trigger: "Rewrite a sum of fractions as squares over positives, then bound it below by the square of the total over the total."
     tracks: [algebra]
     ladder:
@@ -64,6 +76,8 @@ techniques:
   - id: smoothing
     name: Smoothing
     level: 1
+    teach: {title: "AoPS Wiki", url: "https://artofproblemsolving.com/wiki/"}
+    example: {title: "Kedlaya, Putnam solutions", url: "https://kskedlaya.org/putnam-archive/"}
     trigger: "Move two variables toward each other, show the expression improves, and conclude the extreme sits at equal values."
     tracks: [algebra, analysis]
     ladder:
@@ -74,6 +88,8 @@ techniques:
   - id: vieta
     name: Vieta's formulas
     level: 2
+    teach: {title: "AoPS Wiki", url: "https://artofproblemsolving.com/wiki/"}
+    example: {title: "Kedlaya, Putnam solutions", url: "https://kskedlaya.org/putnam-archive/"}
     trigger: "Replace the unknowns by roots of a polynomial and read their symmetric sums from its coefficients."
     tracks: [algebra]
     ladder:
@@ -84,6 +100,8 @@ techniques:
   - id: roots-of-unity
     name: Roots of unity
     level: 1
+    teach: {title: "AoPS Wiki", url: "https://artofproblemsolving.com/wiki/"}
+    example: {title: "Kedlaya, Putnam solutions", url: "https://kskedlaya.org/putnam-archive/"}
     trigger: "Sum over the roots of unity to filter terms by residue class or to factor x^n - 1."
     tracks: [algebra, combinatorics, number-theory]
     ladder:
@@ -94,6 +112,8 @@ techniques:
   - id: interpolation
     name: Interpolation
     level: 1
+    teach: {title: "AoPS Wiki", url: "https://artofproblemsolving.com/wiki/"}
+    example: {title: "Kedlaya, Putnam solutions", url: "https://kskedlaya.org/putnam-archive/"}
     trigger: "Fix a polynomial by its values at enough points, then compare it with a second polynomial that agrees there."
     tracks: [algebra]
     ladder:
@@ -104,6 +124,8 @@ techniques:
   - id: residues-and-orders
     name: Residues and orders
     level: 2
+    teach: {title: "AoPS Wiki", url: "https://artofproblemsolving.com/wiki/"}
+    example: {title: "Kedlaya, Putnam solutions", url: "https://kskedlaya.org/putnam-archive/"}
     trigger: "Pass to residues modulo a well-chosen number when a process repeats, then use the order of an element."
     tracks: [number-theory]
     ladder:
@@ -114,6 +136,8 @@ techniques:
   - id: p-adic-valuation
     name: p-adic valuation
     level: 5
+    teach: {title: "AoPS Wiki", url: "https://artofproblemsolving.com/wiki/"}
+    example: {title: "Kedlaya, Putnam solutions", url: "https://kskedlaya.org/putnam-archive/"}
     trigger: "Compare the power of each prime on both sides, or count it with Legendre's formula."
     tracks: [number-theory]
     ladder:
@@ -124,6 +148,8 @@ techniques:
   - id: descent
     name: Infinite descent
     level: 2
+    teach: {title: "AoPS Wiki", url: "https://artofproblemsolving.com/wiki/"}
+    example: {title: "Kedlaya, Putnam solutions", url: "https://kskedlaya.org/putnam-archive/"}
     trigger: "Assume a solution exists, build a smaller one from it, and contradict the minimum."
     tracks: [number-theory]
     ladder:
@@ -134,6 +160,8 @@ techniques:
   - id: double-counting
     name: Double counting
     level: 1
+    teach: {title: "AoPS Wiki", url: "https://artofproblemsolving.com/wiki/"}
+    example: {title: "Kedlaya, Putnam solutions", url: "https://kskedlaya.org/putnam-archive/"}
     trigger: "Count the same set of pairs in two ways and equate the totals."
     tracks: [combinatorics]
     ladder:
@@ -144,6 +172,8 @@ techniques:
   - id: bijections
     name: Bijections
     level: 5
+    teach: {title: "AoPS Wiki", url: "https://artofproblemsolving.com/wiki/"}
+    example: {title: "Kedlaya, Putnam solutions", url: "https://kskedlaya.org/putnam-archive/"}
     trigger: "Match the objects with a simpler family that is easy to count by an explicit reversible map."
     tracks: [combinatorics]
     ladder:
@@ -154,6 +184,8 @@ techniques:
   - id: inclusion-exclusion
     name: Inclusion-exclusion
     level: 1
+    teach: {title: "AoPS Wiki", url: "https://artofproblemsolving.com/wiki/"}
+    example: {title: "Kedlaya, Putnam solutions", url: "https://kskedlaya.org/putnam-archive/"}
     trigger: "Add the sizes of the single sets, subtract the overlaps, and alternate to count a union."
     tracks: [combinatorics, number-theory]
     ladder:
@@ -164,6 +196,8 @@ techniques:
   - id: generating-functions
     name: Generating functions
     level: 1
+    teach: {title: "AoPS Wiki", url: "https://artofproblemsolving.com/wiki/"}
+    example: {title: "Kedlaya, Putnam solutions", url: "https://kskedlaya.org/putnam-archive/"}
     trigger: "Encode the sequence as a power series and turn the counting rule into an equation for it."
     tracks: [combinatorics, algebra]
     ladder:
@@ -174,6 +208,8 @@ techniques:
   - id: recurrences
     name: Recurrences
     level: 3
+    teach: {title: "AoPS Wiki", url: "https://artofproblemsolving.com/wiki/"}
+    example: {title: "Kedlaya, Putnam solutions", url: "https://kskedlaya.org/putnam-archive/"}
     trigger: "Split the objects by their last step to write a recurrence, then solve or iterate it."
     tracks: [combinatorics, algebra]
     ladder:
@@ -184,6 +220,8 @@ techniques:
   - id: graph-encoding
     name: Graph encoding
     level: 1
+    teach: {title: "AoPS Wiki", url: "https://artofproblemsolving.com/wiki/"}
+    example: {title: "Kedlaya, Putnam solutions", url: "https://kskedlaya.org/putnam-archive/"}
     trigger: "Encode the situation as vertices and edges, then apply degree counts, connectivity or colouring."
     tracks: [combinatorics]
     ladder:
@@ -194,6 +232,8 @@ techniques:
   - id: coordinates-and-vectors
     name: Coordinates and vectors
     level: 1
+    teach: {title: "AoPS Wiki", url: "https://artofproblemsolving.com/wiki/"}
+    example: {title: "Kedlaya, Putnam solutions", url: "https://kskedlaya.org/putnam-archive/"}
     trigger: "Place the figure in coordinates or vectors so the conditions become equations you can compute."
     tracks: [geometry, linear-algebra]
     ladder:
@@ -204,6 +244,8 @@ techniques:
   - id: complex-numbers-in-geometry
     name: Complex numbers in geometry
     level: 1
+    teach: {title: "AoPS Wiki", url: "https://artofproblemsolving.com/wiki/"}
+    example: {title: "Kedlaya, Putnam solutions", url: "https://kskedlaya.org/putnam-archive/"}
     trigger: "Put the figure in the complex plane so rotations and cyclic conditions become algebra."
     tracks: [geometry, algebra]
     ladder:
@@ -214,6 +256,8 @@ techniques:
   - id: telescoping
     name: Telescoping
     level: 1
+    teach: {title: "AoPS Wiki", url: "https://artofproblemsolving.com/wiki/"}
+    example: {title: "Kedlaya, Putnam solutions", url: "https://kskedlaya.org/putnam-archive/"}
     trigger: "Rewrite each term as a difference of consecutive terms so the sum collapses."
     tracks: [algebra, analysis]
     ladder:
@@ -224,6 +268,8 @@ techniques:
   - id: monotone-bounded-sequences
     name: Monotone and bounded sequences
     level: 5
+    teach: {title: "AoPS Wiki", url: "https://artofproblemsolving.com/wiki/"}
+    example: {title: "Kedlaya, Putnam solutions", url: "https://kskedlaya.org/putnam-archive/"}
     trigger: "Show the sequence is monotone and bounded, then name its limit from the recurrence."
     tracks: [analysis]
     ladder:
@@ -234,6 +280,8 @@ techniques:
   - id: mean-value-theorem
     name: Mean value theorem
     level: 5
+    teach: {title: "AoPS Wiki", url: "https://artofproblemsolving.com/wiki/"}
+    example: {title: "Kedlaya, Putnam solutions", url: "https://kskedlaya.org/putnam-archive/"}
     trigger: "Apply Rolle's or the mean value theorem to an auxiliary function built from the data."
     tracks: [analysis]
     ladder:
@@ -244,6 +292,8 @@ techniques:
   - id: rank-and-determinant
     name: Rank and determinant tricks
     level: 5
+    teach: {title: "AoPS Wiki", url: "https://artofproblemsolving.com/wiki/"}
+    example: {title: "Kedlaya, Putnam solutions", url: "https://kskedlaya.org/putnam-archive/"}
     trigger: "Use rank, determinant or a nonzero kernel vector to turn a structural claim into a count of dimensions."
     tracks: [linear-algebra]
     ladder:
@@ -254,6 +304,8 @@ techniques:
   - id: working-backward
     name: Working backward
     level: 1
+    teach: {title: "AoPS Wiki", url: "https://artofproblemsolving.com/wiki/"}
+    example: {title: "Kedlaya, Putnam solutions", url: "https://kskedlaya.org/putnam-archive/"}
     trigger: "Start from the target, ask what it needs one step earlier, and chain the answers into a proof."
     tracks: [algebra, combinatorics, number-theory]
     ladder:
@@ -264,6 +316,8 @@ techniques:
   - id: parity
     name: Parity
     level: 1
+    teach: {title: "AoPS Wiki", url: "https://artofproblemsolving.com/wiki/"}
+    example: {title: "Kedlaya, Putnam solutions", url: "https://kskedlaya.org/putnam-archive/"}
     trigger: "Track evenness through the process to rule out an outcome or to split the cases."
     tracks: [combinatorics, number-theory]
     ladder:
@@ -274,6 +328,8 @@ techniques:
   - id: linearity-of-expectation
     name: Linearity of expectation
     level: 1
+    teach: {title: "AoPS Wiki", url: "https://artofproblemsolving.com/wiki/"}
+    example: {title: "Kedlaya, Putnam solutions", url: "https://kskedlaya.org/putnam-archive/"}
     trigger: "Write the count as a sum of indicator variables and add their expectations without independence."
     tracks: [combinatorics]
     ladder:
@@ -284,6 +340,8 @@ techniques:
   - id: symmetry-and-transformations
     name: Symmetry and transformations
     level: 1
+    teach: {title: "AoPS Wiki", url: "https://artofproblemsolving.com/wiki/"}
+    example: {title: "Kedlaya, Putnam solutions", url: "https://kskedlaya.org/putnam-archive/"}
     trigger: "Apply a reflection, rotation or relabelling that preserves the problem to cut the work in half."
     tracks: [geometry, combinatorics]
     ladder:
@@ -294,6 +352,8 @@ techniques:
   - id: polynomial-remainder
     name: Polynomial remainder
     level: 1
+    teach: {title: "AoPS Wiki", url: "https://artofproblemsolving.com/wiki/"}
+    example: {title: "Kedlaya, Putnam solutions", url: "https://kskedlaya.org/putnam-archive/"}
     trigger: "Divide by a linear or quadratic factor and read the remainder to get a condition on the coefficients."
     tracks: [algebra]
     ladder:

@@ -25,8 +25,9 @@ function eightWeeks(): { log: Log; seen: Seen[]; notes: string[]; end: ReturnTyp
   const notes: string[] = [];
   const log = new Log(START, 9);
   const state = () => replay(log.events, shipped);
+  // The placement proofs are written under time pressure and graded below the gate grade, so the gate still opens through the planner's proofs.
   log.add("packet.started", { packetId: "pl", kind: "placement", problemIds: shipped.roadmap.placement });
-  for (const id of shipped.roadmap.placement) log.attempt(id, { mode: "placement", minutes: 12, idea: 3 });
+  for (const id of shipped.roadmap.placement) log.attempt(id, { mode: "placement", minutes: 12, idea: 3, ...(byId.get(id)?.kind === "proof" ? { selfGrade: 6 } : {}) });
   log.add("packet.finished", { packetId: "pl", minutes: 150 });
   const seen: Seen[] = [];
   const solve = (id: string, mode: string): void => {
@@ -34,8 +35,8 @@ function eightWeeks(): { log: Log; seen: Seen[]; notes: string[]; end: ReturnTyp
     if (!p) throw new Error(`plan offered unknown problem ${id}`);
     const chance = expectedScore(state().ratings[p.tracks[0] ?? "algebra"].rating, p.rating);
     if (p.kind === "proof") {
-      // The easy gate proofs are written to the rubric; a Putnam proof is graded by the same chance.
-      const grade = p.source !== "putnam" ? 8 : chance >= 0.55 ? 8 : chance >= 0.35 ? 6 : 3;
+      // The easy gate proofs (level 4 and below) are written to the rubric; a harder proof, Putnam or analysis bridge, is graded by the chance.
+      const grade = p.source !== "putnam" && p.level <= 4 ? 8 : chance >= 0.55 ? 8 : chance >= 0.35 ? 6 : 3;
       log.attempt(id, { mode, minutes: p.source === "putnam" ? hintUnlockMinutes(p.level) + 10 : 20, idea: 3, selfGrade: grade, ...(p.source === "putnam" ? { hints: [[1, hintUnlockMinutes(p.level)]] as [number, number][] } : {}) });
     } else if (mode === "resolve") log.attempt(id, { mode, minutes: 10, idea: 2 });
     else if (chance >= 0.55) log.attempt(id, { mode, minutes: 12, idea: 3 });

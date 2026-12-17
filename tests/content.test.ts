@@ -28,7 +28,7 @@ const errorsOf = (f: Record<string, string>): string => {
   return "";
 };
 
-// Spec: "nine levels on the AoPS ladder, 46 nodes: 36 core plus analysis and linear algebra at L5-L9"; "about 30 technique cards".
+// Spec: "nine levels on the AoPS ladder, 46 nodes: 36 core plus analysis and linear algebra at L5-L9"; PUT-23: 30 technique cards plus L1-L2 basics, each with a teaching and a worked-example link.
 describe("the committed content", () => {
   const c = loadContent(files());
 
@@ -45,8 +45,8 @@ describe("the committed content", () => {
     expect(c.roadmap.levels.map((l) => [l.level, l.threshold])).toEqual([[1, 1075], [2, 1225], [3, 1375], [4, 1525], [5, 1675], [6, 1825], [7, 1975], [8, 2125], [9, 2275]]);
   });
 
-  it("has about thirty technique cards, each with a verb trigger and four ladder rungs", () => {
-    expect(c.techniques).toHaveLength(30);
+  it("has thirty-six technique cards, each with a verb trigger and four ladder rungs", () => {
+    expect(c.techniques).toHaveLength(36);
     for (const t of c.techniques) {
       expect(Object.keys(t.ladder).sort()).toEqual(["apply", "choose", "combine", "hidden"]);
       expect(t.trigger.endsWith(".")).toBe(true);
@@ -64,39 +64,40 @@ describe("the committed content", () => {
     expect(c.problems.filter((p) => p.hints).length).toBeGreaterThan(0);
   });
 
-  it("derives a rating from difficulty with the AoPS prior", () => {
-    expect(c.problems.find((p) => p.id === "own-alg-03")?.rating).toBe(1675); // difficulty 5.5
-    expect(c.problems.find((p) => p.id === "putnam-2019-a1")?.rating).toBe(1900); // difficulty 7
+  it("derives a rating from the AoPS prior: 1000 + 150 per difficulty point above 1", () => {
+    expect(c.problems.find((p) => p.id === "putnam-2019-a1")?.rating).toBe(1825); // difficulty 6.5
+    expect(c.problems.find((p) => p.id === "chen-otis-22")?.rating).toBe(1525);
   });
 
-  it("stores no Putnam statement text", () => {
-    expect(c.problems.filter((p) => p.source === "putnam" && p.statement)).toEqual([]);
+  // Source: PUT-23, "do not put problems on the page": a problem is a label and a link.
+  it("rejects a problem that carries a statement", () => {
+    expect(errorsOf(mutated("chen.yaml", "  kind: proof\n  tracks: [algebra]\n  level: 4", "  kind: proof\n  statement: Prove that a^4+b^4+c^4 >= abc(a+b+c).\n  tracks: [algebra]\n  level: 4"))).toMatch(/statement/);
   });
 });
 
 describe("content validation rejects, naming the problem", () => {
   it("duplicate problem ids across files", () => {
     const f = files();
-    f["/content/problems/dup.yaml"] = "source: own\nproblems:\n  - { id: own-alg-01, source: own, label: Again, where: x, kind: answer, tracks: [algebra], level: 1, rating: 1200 }\n";
-    expect(errorsOf(f)).toMatch(/duplicate problem id own-alg-01/);
+    f["/content/problems/dup.yaml"] = "source: chen\nproblems:\n  - { id: chen-otis-22, source: chen, label: Again, where: \"https://web.evanchen.cc/textbooks/OTIS-Excerpts.pdf\", kind: proof, tracks: [algebra], level: 4, rating: 1500, hints: [a, b, c] }\n";
+    expect(errorsOf(f)).toMatch(/duplicate problem id chen-otis-22/);
   });
 
   it("a rating outside its level's window", () => {
-    expect(errorsOf(mutated("own.yaml", "rating: 1350", "rating: 1700"))).toMatch(/own-alg-02: prior 1700 is outside level 3's window 1225-1375/);
+    expect(errorsOf(mutated("chen.yaml", /(id: chen-otis-22[\s\S]*?rating: )1525/, "$11700"))).toMatch(/chen-otis-22: prior 1700 is outside level 4's window 1375-1525/);
   });
 
   it("two hints where three are required", () => {
-    const f = mutated("own.yaml", "      - Multiply the three bounds and use abc = 1; check equality at a = b = c = 1.\n", "");
+    const f = mutated("chen.yaml", /(id: chen-otis-22[\s\S]*?)  - Use AM-GM on 2a\^4[^\n]*\n/, "$1");
     expect(errorsOf(f)).toMatch(/hints/);
   });
 
   it("a problem in a track that has no node at its level", () => {
-    expect(errorsOf(mutated("own.yaml", /(id: own-ana-01[\s\S]*?level: )5/, "$14"))).toMatch(/own-ana-01: analysis has no node at level 4/);
+    expect(errorsOf(mutated("zhao.yaml", /(id: zhao-a34-analysis-05[\s\S]*?level: )5/, "$14"))).toMatch(/zhao-a34-analysis-05: analysis has no node at level 4/);
   });
 
   it("an unknown technique on a problem and an unknown problem on a ladder", () => {
-    expect(errorsOf(mutated("own.yaml", /(id: own-am-gm-01[\s\S]*?techniques: \[)am-gm/, "$1am-gmm"))).toMatch(/unknown technique "am-gmm"/);
-    expect(errorsOf(mutated("techniques.yaml", "apply: [own-am-gm-01,", "apply: [own-am-gm-99,"))).toMatch(/ladder.apply names unknown problem own-am-gm-99/);
+    expect(errorsOf(mutated("chen.yaml", /(id: chen-otis-22[\s\S]*?techniques: \[)am-gm/, "$1am-gmm"))).toMatch(/unknown technique "am-gmm"/);
+    expect(errorsOf(mutated("techniques.yaml", "apply: [aime-2008-ii-3,", "apply: [aime-2008-ii-99,"))).toMatch(/ladder.apply names unknown problem aime-2008-ii-99/);
   });
 
   it("an id that does not match its source, and a file whose source differs from its problems", () => {
@@ -110,12 +111,12 @@ describe("content validation rejects, naming the problem", () => {
   });
 
   it("a problem with neither a rating nor a difficulty", () => {
-    expect(errorsOf(mutated("own.yaml", "    rating: 1350\n", ""))).toMatch(/rating prior or an AoPS difficulty/);
+    expect(errorsOf(mutated("chen.yaml", /(id: chen-otis-22[\s\S]*?)  rating: 1525\n/, "$1"))).toMatch(/rating prior or an AoPS difficulty/);
   });
 
   it("reports every problem together", () => {
-    const f = mutated("own.yaml", "rating: 1350", "rating: 1700");
-    f[key("techniques.yaml")] = (f[key("techniques.yaml")] ?? "").replace("apply: [own-am-gm-01,", "apply: [own-am-gm-99,");
+    const f = mutated("chen.yaml", /(id: chen-otis-22[\s\S]*?rating: )1525/, "$11700");
+    f[key("techniques.yaml")] = (f[key("techniques.yaml")] ?? "").replace("apply: [aime-2008-ii-3,", "apply: [aime-2008-ii-99,");
     expect(errorsOf(f).split("\n")).toHaveLength(2);
   });
 

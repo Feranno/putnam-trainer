@@ -1,0 +1,2008 @@
+# AMC 10 problems: label, link and official answer key only; the statements are MAA copyright and live at each problem's page.
+# where is Po-Shen Loh's page for the problem; solutionUrl is the AoPS Wiki page. rating is the prior: AoPS section range for the problem's number,
+# placed inside it by one linear map of Loh's rating (loh.rating, read on loh.read) that spans the section's 5th to 95th percentile. Hints are original.
+# Problems marked exam: true are the exam papers in exams.yaml and are never practice.
+source: amc10
+problems:
+- id: amc10a-2002-9
+  source: amc10
+  label: AMC 10A 2002 · Problem 9
+  where: https://live.poshenloh.com/past-contests/amc10/2002A/problem/9
+  kind: answer
+  answer: B
+  tracks: [algebra]
+  level: 2
+  rating: 1098
+  loh:
+    rating: 1170
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2002_AMC_10A_Problems/Problem_9
+  hints:
+  - The coefficients are all multiples of one number, hinting that the sum is wanted rather than each variable.
+  - Add the two equations, noticing that the multiples of A combine nicely.
+  - The sum becomes 1001 times (A+B+C) equal to a constant; divide to get A+B+C, then divide by 3 for the average.
+- id: amc10b-2002-4
+  source: amc10
+  label: AMC 10B 2002 · Problem 4
+  where: https://live.poshenloh.com/past-contests/amc10/2002B/problem/4
+  kind: answer
+  answer: D
+  tracks: [algebra]
+  level: 1
+  rating: 1052
+  loh:
+    rating: 940
+    read: '2026-12-16'
+  techniques: [factoring-and-quadratics]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2002_AMC_10B_Problems/Problem_4
+  hints:
+  - Two of the three pieces share a common factor; look for it before multiplying anything out.
+  - Factor $3x-2$ out of the first two terms and simplify what remains in the bracket.
+  - The bracket collapses to a constant, so the whole expression becomes linear in $x$; substitute $x=4$.
+- id: amc10a-2003-18
+  source: amc10
+  label: AMC 10A 2003 · Problem 18
+  where: https://live.poshenloh.com/past-contests/amc10/2003A/problem/18
+  kind: answer
+  answer: B
+  tracks: [algebra]
+  level: 2
+  rating: 1123
+  loh:
+    rating: 1440
+    read: '2026-12-16'
+  techniques: [vieta]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2003_AMC_10A_Problems/Problem_18
+  hints:
+  - Clear the fraction to get a polynomial equation, and relate reciprocals of roots to coefficients.
+  - Multiply through by $x$ to get a quadratic, then use the sum and product of roots.
+  - The sum of reciprocals is (sum of roots)/(product of roots); read both from the quadratic's coefficients.
+- id: amc10a-2003-22
+  source: amc10
+  label: AMC 10A 2003 · Problem 22
+  where: https://live.poshenloh.com/past-contests/amc10/2003A/problem/22
+  kind: answer
+  answer: B
+  tracks: [geometry, algebra]
+  level: 3
+  rating: 1279
+  loh:
+    rating: 1800
+    read: '2026-12-16'
+  techniques: [coordinates-and-vectors]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2003_AMC_10A_Problems/Problem_22
+  hints:
+  - Set up coordinates for the rectangle so the two lines can be written as equations.
+  - Write equations of lines $AH$ and $EC$ and find where they meet.
+  - The intersection has a large $y$-coordinate; the perpendicular distance to line $AD$ is that coordinate.
+- id: amc10b-2003-25
+  source: amc10
+  label: AMC 10B 2003 · Problem 25
+  where: https://live.poshenloh.com/past-contests/amc10/2003B/problem/25
+  kind: answer
+  answer: B
+  tracks: [number-theory]
+  level: 2
+  rating: 1225
+  loh:
+    rating: 1400
+    read: '2026-12-16'
+  techniques: [modular-arithmetic]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2003_AMC_10B_Problems/Problem_25
+  hints:
+  - The numbers form an arithmetic progression with common difference 100.
+  - Track remainders mod 3 as you step from one term to the next.
+  - Since 100 is 1 mod 3, remainders cycle through all three residues, so exactly one in every three terms is a multiple
+    of 3; count the terms.
+- id: amc10a-2004-7
+  source: amc10
+  label: AMC 10A 2004 · Problem 7
+  where: https://live.poshenloh.com/past-contests/amc10/2004A/problem/7
+  kind: answer
+  answer: C
+  tracks: [combinatorics, algebra]
+  level: 2
+  rating: 1084
+  loh:
+    rating: 1100
+    read: '2026-12-16'
+  techniques: [counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2004_AMC_10A_Problems/Problem_7
+  hints:
+  - The stack is made of layers, and each layer is a smaller rectangle than the one below.
+  - Work out how the dimensions shrink from layer to layer, and how many layers there are.
+  - 'Each layer loses one in both directions: the layers are $5\times8$, $4\times7$ and so on down to a single row. Add
+    the products.'
+- id: amc10b-2004-1
+  source: amc10
+  label: AMC 10B 2004 · Problem 1
+  where: https://live.poshenloh.com/past-contests/amc10/2004B/problem/1
+  kind: answer
+  answer: C
+  tracks: [number-theory, combinatorics]
+  level: 1
+  rating: 1018
+  loh:
+    rating: 770
+    read: '2026-12-16'
+  techniques: [counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2004_AMC_10B_Problems/Problem_1
+  hints:
+  - Be careful about how many rows are in a range when both endpoints are included.
+  - Count the reserved rows first by taking the difference of the endpoints and adjusting for inclusion, then multiply by
+    the seats per row.
+  - The number of rows is one more than the difference of the endpoints, so you need 33 times that count; just do the multiplication.
+- id: amc10b-2004-23
+  source: amc10
+  label: AMC 10B 2004 · Problem 23
+  where: https://live.poshenloh.com/past-contests/amc10/2004B/problem/23
+  kind: answer
+  answer: B
+  tracks: [combinatorics]
+  level: 3
+  rating: 1316
+  loh:
+    rating: 1940
+    read: '2026-12-16'
+  techniques: [casework-and-complement]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2004_AMC_10B_Problems/Problem_23
+  hints:
+  - Count colourings of the six faces, out of $2^6$.
+  - A colouring works if some pair of opposite faces can be the top and bottom, with the four sides one colour.
+  - 'Casework: all six same, exactly five same, or four of one colour with the other two opposite each other. Add and divide
+    by 64.'
+- id: amc10a-2005-10
+  source: amc10
+  label: AMC 10A 2005 · Problem 10
+  where: https://live.poshenloh.com/past-contests/amc10/2005A/problem/10
+  kind: answer
+  answer: A
+  tracks: [algebra]
+  level: 2
+  rating: 1140
+  loh:
+    rating: 1380
+    read: '2026-12-16'
+  techniques: [factoring-and-quadratics]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2005_AMC_10A_Problems/Problem_10
+  hints:
+  - A quadratic has exactly one solution when its two roots coincide.
+  - Combine the $x$ terms, then set the discriminant of the quadratic in $x$ to zero.
+  - This gives a quadratic-type equation in $a$ with two roots; you need their sum, which you can read from the equation
+    directly.
+- id: amc10b-2005-18
+  source: amc10
+  label: AMC 10B 2005 · Problem 18
+  where: https://live.poshenloh.com/past-contests/amc10/2005B/problem/18
+  kind: answer
+  answer: D
+  tracks: [combinatorics]
+  level: 2
+  rating: 1137
+  loh:
+    rating: 1510
+    read: '2026-12-16'
+  techniques: [counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2005_AMC_10B_Problems/Problem_18
+  hints:
+  - The digits must be increasing, so the order is forced once the set is chosen.
+  - Count the available digits and choose which seven of them to use.
+  - Choosing seven of eight is the same as choosing the one to leave out.
+- id: amc10a-2006-7
+  source: amc10
+  label: AMC 10A 2006 · Problem 7
+  where: https://live.poshenloh.com/past-contests/amc10/2006A/problem/7
+  kind: answer
+  answer: A
+  tracks: [geometry]
+  level: 2
+  rating: 1114
+  loh:
+    rating: 1250
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2006_AMC_10A_Problems/Problem_7
+  hints:
+  - Find the side of the square first from the area, then compare it with the rectangle's width.
+  - The rectangle is 18 wide and the square is narrower; the pieces slide along a staircase cut, so the width lost is tied
+    to $y$.
+  - The square's side is $\sqrt{144}=12$. The pieces' horizontal overlap changes the width from 18 to 12; read off $y$ from
+    that difference.
+- id: amc10a-2006-13
+  source: amc10
+  label: AMC 10A 2006 · Problem 13
+  where: https://live.poshenloh.com/past-contests/amc10/2006A/problem/13
+  kind: answer
+  answer: D
+  tracks: [combinatorics]
+  level: 2
+  rating: 1113
+  loh:
+    rating: 1390
+    read: '2026-12-16'
+  techniques: [counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2006_AMC_10A_Problems/Problem_13
+  hints:
+  - A fair game means the expected winnings balance the entry fee.
+  - 'Find the probability that you win at all: first roll even, second roll matches it.'
+  - Multiply those two probabilities and set that chance times the prize equal to the amount paid.
+- id: amc10a-2006-20
+  source: amc10
+  label: AMC 10A 2006 · Problem 20
+  where: https://live.poshenloh.com/past-contests/amc10/2006A/problem/20
+  kind: answer
+  answer: E
+  tracks: [number-theory, combinatorics]
+  level: 2
+  rating: 1137
+  loh:
+    rating: 1510
+    read: '2026-12-16'
+  techniques: [pigeonhole-partial-sums]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2006_AMC_10A_Problems/Problem_20
+  hints:
+  - A difference being a multiple of 5 is a statement about remainders mod 5.
+  - Sort the six chosen integers into classes by remainder on division by 5 and count the classes available.
+  - Compare six numbers with the number of remainder classes; what must happen to two of them, and how often does it occur?
+- id: amc10b-2006-4
+  source: amc10
+  label: AMC 10B 2006 · Problem 4
+  where: https://live.poshenloh.com/past-contests/amc10/2006B/problem/4
+  kind: answer
+  answer: D
+  tracks: [geometry]
+  level: 1
+  rating: 1052
+  loh:
+    rating: 940
+    read: '2026-12-16'
+  techniques: [counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2006_AMC_10B_Problems/Problem_4
+  hints:
+  - Both regions are built from circles sharing a centre, so the blue part is a difference of two disc areas.
+  - Radius is half the diameter; compute each disc area with $\pi r^2$, then subtract to get the ring.
+  - The big disc is nine times the small one in area, so the ring is the big disc minus the small one, in units of the small
+    disc.
+- id: amc10a-2007-17
+  source: amc10
+  label: AMC 10A 2007 · Problem 17
+  where: https://live.poshenloh.com/past-contests/amc10/2007A/problem/17
+  kind: answer
+  answer: D
+  tracks: [number-theory]
+  level: 2
+  rating: 1131
+  loh:
+    rating: 1480
+    read: '2026-12-16'
+  techniques: [divisibility-and-primes]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2007_AMC_10A_Problems/Problem_17
+  hints:
+  - Make $75m$ a perfect cube by looking at prime exponents.
+  - Factor 75 into primes and ask what each exponent must be raised to for a multiple of 3.
+  - Pick the smallest $m$ completing the cube, take the cube root for $n$, and then add.
+- id: amc10b-2007-1
+  source: amc10
+  label: AMC 10B 2007 · Problem 1
+  where: https://live.poshenloh.com/past-contests/amc10/2007B/problem/1
+  kind: answer
+  answer: E
+  tracks: [geometry]
+  level: 1
+  rating: 1026
+  loh:
+    rating: 810
+    read: '2026-12-16'
+  techniques: [counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2007_AMC_10B_Problems/Problem_1
+  hints:
+  - Only the four walls count, not floor or ceiling. Start with the wall area of a single room.
+  - 'The walls form a band around the floor: floor perimeter times height. Then remove the unpainted openings from that.'
+  - Compute perimeter times 8 for one room, subtract the doors and windows, then multiply by the number of rooms.
+- id: amc10b-2007-14
+  source: amc10
+  label: AMC 10B 2007 · Problem 14
+  where: https://live.poshenloh.com/past-contests/amc10/2007B/problem/14
+  kind: answer
+  answer: C
+  tracks: [algebra]
+  level: 2
+  rating: 1102
+  loh:
+    rating: 1330
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2007_AMC_10B_Problems/Problem_14
+  hints:
+  - The group size does not change when two leave and two arrive.
+  - Compare the girls' share before and after.
+  - The drop in percentage corresponds to two girls; find the total from that, then take the starting percentage.
+- id: amc10b-2007-22
+  source: amc10
+  label: AMC 10B 2007 · Problem 22
+  where: https://live.poshenloh.com/past-contests/amc10/2007B/problem/22
+  kind: answer
+  answer: B
+  tracks: [combinatorics]
+  level: 3
+  rating: 1273
+  loh:
+    rating: 1780
+    read: '2026-12-16'
+  techniques: [linearity-of-expectation]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2007_AMC_10B_Problems/Problem_22
+  hints:
+  - Compute the probability of each outcome for one chosen number, the 16 pairs being equally likely.
+  - Count pairs with zero, one, or two matches of the chosen number.
+  - Weight the payouts by those probabilities and add them up.
+- id: amc10a-2008-2
+  source: amc10
+  label: AMC 10A 2008 · Problem 2
+  where: https://live.poshenloh.com/past-contests/amc10/2008A/problem/2
+  kind: answer
+  answer: A
+  tracks: [geometry, algebra]
+  level: 1
+  rating: 1032
+  loh:
+    rating: 840
+    read: '2026-12-16'
+  techniques: [counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2008_AMC_10A_Problems/Problem_2
+  hints:
+  - Choose one unknown length, the square's side, and express every other length in terms of it.
+  - Turn the two ratios into the rectangle's width and then its length, both multiples of the square's side.
+  - The rectangle is $2s$ by $4s$ with $s$ the square's side. Compare the two areas as a fraction and convert it to a percent.
+- id: amc10b-2008-1
+  source: amc10
+  label: AMC 10B 2008 · Problem 1
+  where: https://live.poshenloh.com/past-contests/amc10/2008B/problem/1
+  kind: answer
+  answer: E
+  tracks: [combinatorics]
+  level: 1
+  rating: 1028
+  loh:
+    rating: 820
+    read: '2026-12-16'
+  techniques: [counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2008_AMC_10B_Problems/Problem_1
+  hints:
+  - 'Express the total using a single unknown: how many of the five baskets are worth 3 points?'
+  - If $k$ baskets are 3-pointers, the rest are 2-pointers, so write the total as a function of $k$ and let $k$ run over
+    its allowed values.
+  - The total simplifies to a constant plus $k$; check whether different $k$ give different totals and count the allowed
+    $k$ values.
+- id: amc10a-2009-8
+  source: amc10
+  label: AMC 10A 2009 · Problem 8
+  where: https://live.poshenloh.com/past-contests/amc10/2009A/problem/8
+  kind: answer
+  answer: B
+  tracks: [algebra]
+  level: 2
+  rating: 1076
+  loh:
+    rating: 1060
+    read: '2026-12-16'
+  techniques: [counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2009_AMC_10A_Problems/Problem_8
+  hints:
+  - The senior price is a known fraction of the full price, so you can work backward to the full price.
+  - A 25% discount leaves 3/4 of the price; find the full price, then the half-price child ticket.
+  - 'Add two tickets at each of the three prices: senior, full, child.'
+- id: amc10a-2009-15
+  source: amc10
+  label: AMC 10A 2009 · Problem 15
+  where: https://live.poshenloh.com/past-contests/amc10/2009A/problem/15
+  kind: answer
+  answer: E
+  tracks: [algebra]
+  level: 2
+  rating: 1138
+  loh:
+    rating: 1520
+    read: '2026-12-16'
+  techniques: [counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2009_AMC_10A_Problems/Problem_15
+  hints:
+  - Find how many diamonds lie on each new square-ring and look for a pattern in $n$.
+  - The outer square of $F_n$ has $n$ per side with shared corners, so the ring adds a count linear in $n$.
+  - Each ring adds $4(n-1)$ diamonds beyond the previous figure; add the rings from 2 to 20 plus the centre.
+- id: amc10b-2009-1
+  source: amc10
+  label: AMC 10B 2009 · Problem 1
+  where: https://live.poshenloh.com/past-contests/amc10/2009B/problem/1
+  kind: answer
+  answer: B
+  tracks: [number-theory]
+  level: 1
+  rating: 1018
+  loh:
+    rating: 770
+    read: '2026-12-16'
+  techniques: [modular-arithmetic]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2009_AMC_10B_Problems/Problem_1
+  hints:
+  - 'Think in cents: the weekly total must be a multiple of 100, and it is confined to a narrow range.'
+  - List the possible totals between all-muffin and all-bagel, and keep only the multiples of 100.
+  - Only one multiple of 100 is reachable; each swap from muffin to bagel adds a fixed amount, so divide the gap by it.
+- id: amc10a-2010-2
+  source: amc10
+  label: AMC 10A 2010 · Problem 2
+  where: https://live.poshenloh.com/past-contests/amc10/2010A/problem/2
+  kind: answer
+  answer: B
+  tracks: [geometry]
+  level: 1
+  rating: 1038
+  loh:
+    rating: 870
+    read: '2026-12-16'
+  techniques: [similar-triangles-pythagoras]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2010_AMC_10A_Problems/Problem_2
+  hints:
+  - Give the small squares a convenient side length, then express the big square's side in two ways.
+  - Since the large figure is a square made of four equal squares in a row plus a rectangle, the large side equals four
+    small sides.
+  - With small side 1, the large side is 4 and the rectangle's short side is the large side minus one small side; form the
+    ratio of 4 to that.
+- id: amc10a-2010-17
+  source: amc10
+  label: AMC 10A 2010 · Problem 17
+  where: https://live.poshenloh.com/past-contests/amc10/2010A/problem/17
+  kind: answer
+  answer: A
+  tracks: [geometry]
+  level: 2
+  rating: 1190
+  loh:
+    rating: 1790
+    read: '2026-12-16'
+  techniques: [inclusion-exclusion]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2010_AMC_10A_Problems/Problem_17
+  hints:
+  - Count what is removed rather than what is left, taking care not to double count.
+  - The three square tunnels all pass through the same middle region.
+  - Remove the central block once, plus the six end pieces where each tunnel pokes toward a face, then subtract from the
+    cube.
+- id: amc10a-2010-24
+  source: amc10
+  label: AMC 10A 2010 · Problem 24
+  where: https://live.poshenloh.com/past-contests/amc10/2010A/problem/24
+  kind: answer
+  answer: A
+  tracks: [number-theory]
+  level: 4
+  rating: 1437
+  loh:
+    rating: 2390
+    read: '2026-12-16'
+  techniques: [modular-arithmetic, p-adic-valuation]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2010_AMC_10A_Problems/Problem_24
+  hints:
+  - Remove factors of 10 by counting factors of 5.
+  - Compute the product of the remaining parts modulo 100 by combining mod 4 and mod 25.
+  - Count the factor of 5 total, then handle the product of numbers not divisible by 5 mod 25 in blocks of 25.
+- id: amc10b-2010-3
+  source: amc10
+  label: AMC 10B 2010 · Problem 3
+  where: https://live.poshenloh.com/past-contests/amc10/2010B/problem/3
+  kind: answer
+  answer: C
+  tracks: [combinatorics]
+  level: 1
+  rating: 1008
+  loh:
+    rating: 720
+    read: '2026-12-16'
+  techniques: [counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2010_AMC_10B_Problems/Problem_3
+  hints:
+  - 'Ask for the worst luck: how many socks can you hold with no two of the same colour?'
+  - Think of the colours as boxes and socks as objects; find the largest collection with no repeat.
+  - The unlucky collection has one sock per colour; check what the next sock must do.
+- id: amc10b-2010-25
+  source: amc10
+  label: AMC 10B 2010 · Problem 25
+  where: https://live.poshenloh.com/past-contests/amc10/2010B/problem/25
+  kind: answer
+  answer: B
+  tracks: [number-theory]
+  level: 4
+  rating: 1418
+  loh:
+    rating: 2320
+    read: '2026-12-16'
+  techniques: [polynomial-remainder, divisibility-and-primes]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2010_AMC_10B_Problems/Problem_25
+  hints:
+  - 'Consider the differences from $a$: the polynomial $P(x)-a$ has several known integer roots.'
+  - Factor $P(x)-a=(x-1)(x-3)(x-5)(x-7)Q(x)$ and plug in the even points.
+  - At $x=2,4,6,8$ the factor products must divide $-2a$ with integer $Q$; the lcm of those products bounds $a$ below.
+- id: amc10a-2011-4
+  source: amc10
+  label: AMC 10A 2011 · Problem 4
+  where: https://live.poshenloh.com/past-contests/amc10/2011A/problem/4
+  kind: answer
+  answer: A
+  tracks: [algebra]
+  level: 1
+  rating: 1018
+  loh:
+    rating: 770
+    read: '2026-12-16'
+  techniques: [telescoping]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2011_AMC_10A_Problems/Problem_4
+  hints:
+  - The two lists overlap in almost all of their terms. Compare them term by term before adding anything.
+  - 'Subtract the sums directly: every term present in both lists cancels, so look at which terms are not shared.'
+  - After the common terms cancel, only one term from the longer end and one from the shorter end remain; subtract those.
+- id: amc10a-2011-24
+  source: amc10
+  label: AMC 10A 2011 · Problem 24
+  where: https://live.poshenloh.com/past-contests/amc10/2011A/problem/24
+  kind: answer
+  answer: D
+  tracks: [geometry]
+  level: 4
+  rating: 1434
+  loh:
+    rating: 2380
+    read: '2026-12-16'
+  techniques: [coordinates-and-vectors, symmetry-and-transformations]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2011_AMC_10A_Problems/Problem_24
+  hints:
+  - Put the cube in coordinates centered at the origin; the two tetrahedra use alternating vertices.
+  - Describe each tetrahedron by four plane inequalities in $x,y,z$; the intersection is a symmetric solid.
+  - The intersection is a regular octahedron with vertices at the face centers; find its volume from one pyramid over a
+    square cross-section.
+- id: amc10b-2011-8
+  source: amc10
+  label: AMC 10B 2011 · Problem 8
+  where: https://live.poshenloh.com/past-contests/amc10/2011B/problem/8
+  kind: answer
+  answer: B
+  tracks: [combinatorics]
+  level: 1
+  rating: 1038
+  loh:
+    rating: 870
+    read: '2026-12-16'
+  techniques: [casework-and-complement]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2011_AMC_10B_Problems/Problem_8
+  hints:
+  - The rule is an 'if both A and B, then C' statement. Ask what you can say when C fails.
+  - 'Negate the conclusion and see which parts of the condition must fail: the contrapositive.'
+  - Not crowded means the pair 'warm and sunny' cannot both hold, so at least one of them fails. Find the choice saying
+    exactly that.
+- id: amc10b-2011-11
+  source: amc10
+  label: AMC 10B 2011 · Problem 11
+  where: https://live.poshenloh.com/past-contests/amc10/2011B/problem/11
+  kind: answer
+  answer: D
+  tracks: [combinatorics]
+  level: 1
+  rating: 1075
+  loh:
+    rating: 1070
+    read: '2026-12-16'
+  techniques: [pigeonhole-partial-sums]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2011_AMC_10B_Problems/Problem_11
+  hints:
+  - Think about the most even way to spread the people among the months, since the statement must hold in every case.
+  - 'Pigeonhole: if no month had many people, what is the largest total you could reach?'
+  - Four per month covers 48 people, so 52 forces someone beyond four; check a spread with at most five anywhere.
+- id: amc10b-2011-25
+  source: amc10
+  label: AMC 10B 2011 · Problem 25
+  where: https://live.poshenloh.com/past-contests/amc10/2011B/problem/25
+  kind: answer
+  answer: D
+  tracks: [geometry]
+  level: 4
+  rating: 1445
+  loh:
+    rating: 2420
+    read: '2026-12-16'
+  techniques: [recurrences, similar-triangles-pythagoras]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2011_AMC_10B_Problems/Problem_25
+  hints:
+  - Compute one step of the process in general terms and see what happens to the side lengths.
+  - Use equal tangent lengths from each vertex; the sides $s-1,s,s+1$ keep the same shape with $s$ halved.
+  - Find the last $n$ for which the triangle inequality still holds, then compute the perimeter $3s_n$ for that step.
+- id: amc10a-2012-9
+  source: amc10
+  label: AMC 10A 2012 · Problem 9
+  where: https://live.poshenloh.com/past-contests/amc10/2012A/problem/9
+  kind: answer
+  answer: D
+  tracks: [combinatorics]
+  level: 1
+  rating: 1056
+  loh:
+    rating: 960
+    read: '2026-12-16'
+  techniques: [counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2012_AMC_10A_Problems/Problem_9
+  hints:
+  - Each die has only three distinct faces, each showing up equally often, so first find which face pairs add to 7.
+  - Since one die is even and the other odd, list the (even, odd) pairs with sum 7 and give each pair its probability.
+  - Each face of either die has probability $1/3$, so a specific pair has probability $1/9$; multiply by the number of valid
+    pairs.
+- id: amc10b-2012-3
+  source: amc10
+  label: AMC 10B 2012 · Problem 3
+  where: https://live.poshenloh.com/past-contests/amc10/2012B/problem/3
+  kind: answer
+  answer: B
+  tracks: [geometry]
+  level: 1
+  rating: 1000
+  loh:
+    rating: 560
+    read: '2026-12-16'
+  techniques: [symmetry-and-transformations]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2012_AMC_10B_Problems/Problem_3
+  hints:
+  - The mirror line is horizontal, so one coordinate cannot change.
+  - Measure how far the point sits from the mirror line, vertically.
+  - 'The image is the same distance on the opposite side: the $x$ stays, and the new $y$ is the line''s height minus that
+    gap.'
+- id: amc10b-2012-4
+  source: amc10
+  label: AMC 10B 2012 · Problem 4
+  where: https://live.poshenloh.com/past-contests/amc10/2012B/problem/4
+  kind: answer
+  answer: A
+  tracks: [number-theory]
+  level: 1
+  rating: 1018
+  loh:
+    rating: 770
+    read: '2026-12-16'
+  techniques: [modular-arithmetic]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2012_AMC_10B_Problems/Problem_4
+  hints:
+  - Write each person's count in the form (multiple of 6) plus a remainder.
+  - Add the two expressions and collect all the multiples of 6 together.
+  - The remainders sum to a number bigger than 6, so move one full bag out of the remainder and see what is left.
+- id: amc10b-2012-15
+  source: amc10
+  label: AMC 10B 2012 · Problem 15
+  where: https://live.poshenloh.com/past-contests/amc10/2012B/problem/15
+  kind: answer
+  answer: D
+  tracks: [combinatorics]
+  level: 2
+  rating: 1142
+  loh:
+    rating: 1540
+    read: '2026-12-16'
+  techniques: [extremal-choice]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2012_AMC_10B_Problems/Problem_15
+  hints:
+  - Total wins equal total games, which limits how evenly wins can be spread.
+  - Six teams tying would need an integer share of the games; test whether that is possible, then try to achieve five.
+  - Make the sixth team lose every game, and let the other five beat the next two teams around a cycle, so each gets the
+    same count.
+- id: amc10b-2012-24
+  source: amc10
+  label: AMC 10B 2012 · Problem 24
+  where: https://live.poshenloh.com/past-contests/amc10/2012B/problem/24
+  kind: answer
+  answer: B
+  tracks: [combinatorics]
+  level: 3
+  rating: 1324
+  loh:
+    rating: 1970
+    read: '2026-12-16'
+  techniques: [casework-and-complement, counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2012_AMC_10B_Problems/Problem_24
+  hints:
+  - For each song, think of which subset of the three girls likes it; the conditions restrict the subsets used.
+  - Each song is liked by a pair, a single girl, or nobody, never all three. All three pairs must appear among the four
+    songs.
+  - 'Case on how many songs are ''pair'' songs: either all four, or exactly three with one leftover song with four options;
+    count each case.'
+- id: amc10a-2013-3
+  source: amc10
+  label: AMC 10A 2013 · Problem 3
+  where: https://live.poshenloh.com/past-contests/amc10/2013A/problem/3
+  kind: answer
+  answer: E
+  tracks: [geometry]
+  level: 1
+  rating: 1024
+  loh:
+    rating: 800
+    read: '2026-12-16'
+  techniques: [factoring-and-quadratics]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2013_AMC_10A_Problems/Problem_3
+  hints:
+  - Triangle ABE has a side of the square as one of its sides, and BE is perpendicular to it.
+  - Use area = half base times height with the base AB and the height BE.
+  - Set half of 10 times BE equal to 40; solving this single linear equation gives BE.
+- id: amc10a-2013-20
+  source: amc10
+  label: AMC 10A 2013 · Problem 20
+  where: https://live.poshenloh.com/past-contests/amc10/2013A/problem/20
+  kind: answer
+  answer: C
+  tracks: [geometry]
+  level: 2
+  rating: 1225
+  loh:
+    rating: 2060
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2013_AMC_10A_Problems/Problem_20
+  hints:
+  - 'Split the swept region by where each part of its boundary comes from: corner arcs and side positions.'
+  - The four corners trace arcs of radius $\sqrt2/2$; between them the boundary comes from the square's sides at their extreme
+    orientations, giving corner pieces.
+  - Add the sector area $\pi/4$ to the remaining pieces between the arcs (an octagon-type region minus overlap) to reach
+    the total.
+- id: amc10a-2013-24
+  source: amc10
+  label: AMC 10A 2013 · Problem 24
+  where: https://live.poshenloh.com/past-contests/amc10/2013A/problem/24
+  kind: answer
+  answer: E
+  tracks: [combinatorics]
+  level: 4
+  rating: 1437
+  loh:
+    rating: 2390
+    read: '2026-12-16'
+  techniques: [counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2013_AMC_10A_Problems/Problem_24
+  hints:
+  - Label the players A,B,C and X,Y,Z; each of Central's players has a six-round word using each opponent twice.
+  - Count words for A by a multinomial; then count words for B that never agree with A's word in any round.
+  - The number of choices for B does not depend on A's word, and then C's word is forced; multiply the two counts.
+- id: amc10b-2013-4
+  source: amc10
+  label: AMC 10B 2013 · Problem 4
+  where: https://live.poshenloh.com/past-contests/amc10/2013B/problem/4
+  kind: answer
+  answer: D
+  tracks: [number-theory]
+  level: 1
+  rating: 1046
+  loh:
+    rating: 910
+    read: '2026-12-16'
+  techniques: [counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2013_AMC_10B_Problems/Problem_4
+  hints:
+  - Compare how a number's position changes when you reverse the direction of counting.
+  - In the forward count the first number is 3; in the backward count it is 201. Find a formula relating a value to its
+    position.
+  - Going down from 201, the number $x$ sits at position $202-x$; plug in the number in question.
+- id: amc10b-2013-25
+  source: amc10
+  label: AMC 10B 2013 · Problem 25
+  where: https://live.poshenloh.com/past-contests/amc10/2013B/problem/25
+  kind: answer
+  answer: E
+  tracks: [number-theory]
+  level: 4
+  rating: 1450
+  loh:
+    rating: 2480
+    read: '2026-12-16'
+  techniques: [modular-arithmetic, casework-and-complement]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2013_AMC_10B_Problems/Problem_25
+  hints:
+  - 'Compare units digits first: $2N$ and the sum of the two representations'' last digits must agree mod 10.'
+  - That forces equal last digits in base 5 and base 6, so $N=30t+a_0$ with $a_0\le4$. Then find both tens digits in terms
+    of $t$.
+  - The base-5 tens digit is $t$ mod 5 and the base-6 one is $5t$ mod 6; compare their sum with the tens digit of $60t+2a_0$
+    and count valid $t$, $a_0$ with $N$ three-digit.
+- id: amc10a-2014-20
+  source: amc10
+  label: AMC 10A 2014 · Problem 20
+  where: https://live.poshenloh.com/past-contests/amc10/2014A/problem/20
+  kind: answer
+  answer: D
+  tracks: [number-theory]
+  level: 2
+  rating: 1165
+  loh:
+    rating: 1660
+    read: '2026-12-16'
+  techniques: [recurrences]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2014_AMC_10A_Problems/Problem_20
+  hints:
+  - Multiply a few small cases or do the long multiplication to see the digit pattern.
+  - Do column multiplication of 8 by the repeated 8s, tracking the carry, which stabilises quickly.
+  - The product is a leading digit, then a run of identical digits, then a short ending. Express the digit sum in terms
+    of $k$ and set it equal to 1000.
+- id: amc10b-2014-2
+  source: amc10
+  label: AMC 10B 2014 · Problem 2
+  where: https://live.poshenloh.com/past-contests/amc10/2014B/problem/2
+  kind: answer
+  answer: E
+  tracks: [algebra]
+  level: 1
+  rating: 1038
+  loh:
+    rating: 870
+    read: '2026-12-16'
+  techniques: [factoring-and-quadratics]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2014_AMC_10B_Problems/Problem_2
+  hints:
+  - 'Look at top and bottom separately: each is a sum of two identical terms.'
+  - Rewrite each sum as 2 times one power of 2, then cancel the common factor of 2 between the numerator and denominator.
+  - You are left with a quotient of two powers of 2; divide by subtracting exponents, taking care with the negative exponent.
+- id: amc10b-2014-13
+  source: amc10
+  label: AMC 10B 2014 · Problem 13
+  where: https://live.poshenloh.com/past-contests/amc10/2014B/problem/13
+  kind: answer
+  answer: B
+  tracks: [geometry]
+  level: 2
+  rating: 1131
+  loh:
+    rating: 1480
+    read: '2026-12-16'
+  techniques: [similar-triangles-pythagoras]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2014_AMC_10B_Problems/Problem_13
+  hints:
+  - Pick one side of the triangle as a base lined up with the hexagon grid, and measure the height from the opposite vertex.
+  - 'Use the horizontal and vertical structure of the hexagons: opposite vertices of a hexagon are 2 apart, and slanted
+    sides rise by $\sqrt3/2$.'
+  - Compute base and height from those pieces and apply half base times height.
+- id: amc10b-2014-25
+  source: amc10
+  label: AMC 10B 2014 · Problem 25
+  where: https://live.poshenloh.com/past-contests/amc10/2014B/problem/25
+  kind: answer
+  answer: C
+  tracks: [combinatorics, geometry]
+  level: 4
+  rating: 1450
+  loh:
+    rating: 2440
+    read: '2026-12-16'
+  techniques: [recurrences, symmetry-and-transformations]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2014_AMC_10B_Problems/Problem_25
+  hints:
+  - Let p_i be the escape probability from pad i and write an equation using the first jump.
+  - The first-jump equation relates p_{i-1}, p_i and p_{i+1}; rewrite it in terms of the differences p_i - p_{i-1}.
+  - Consecutive differences have a simple ratio, so all are multiples of the first; sum them and use p_5 = 1/2 by symmetry
+    to solve.
+- id: amc10a-2015-3
+  source: amc10
+  label: AMC 10A 2015 · Problem 3
+  where: https://live.poshenloh.com/past-contests/amc10/2015A/problem/3
+  kind: answer
+  answer: D
+  tracks: [combinatorics, algebra]
+  level: 1
+  rating: 1056
+  loh:
+    rating: 960
+    read: '2026-12-16'
+  techniques: [counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2015_AMC_10A_Problems/Problem_3
+  hints:
+  - Count how many toothpicks each new step adds to the staircase rather than recounting the whole figure.
+  - Find the toothpicks added going from 3 to 4 steps, then notice how that increment grows by a fixed amount.
+  - Each new step adds 2 more toothpicks than the previous one did. Add the increments for steps 4 and 5.
+- id: amc10b-2015-4
+  source: amc10
+  label: AMC 10B 2015 · Problem 4
+  where: https://live.poshenloh.com/past-contests/amc10/2015B/problem/4
+  kind: answer
+  answer: C
+  tracks: [algebra]
+  level: 1
+  rating: 1056
+  loh:
+    rating: 960
+    read: '2026-12-16'
+  techniques: [counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2015_AMC_10B_Problems/Problem_4
+  hints:
+  - Compare the three given fractions, then find Dan's share by what remains.
+  - Dan's share is $1$ minus the sum of the other three; use denominator 60 to make everything comparable.
+  - In sixtieths the shares are 12, 20, 15, and Dan's; place Dan's amount among them and read off the order.
+- id: amc10b-2015-18
+  source: amc10
+  label: AMC 10B 2015 · Problem 18
+  where: https://live.poshenloh.com/past-contests/amc10/2015B/problem/18
+  kind: answer
+  answer: D
+  tracks: [combinatorics]
+  level: 1
+  rating: 1075
+  loh:
+    rating: 1070
+    read: '2026-12-16'
+  techniques: [linearity-of-expectation]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2015_AMC_10B_Problems/Problem_18
+  hints:
+  - Look at one coin at a time instead of tracking how many coins remain.
+  - A coin ends on tails only if every toss it gets is tails; find that probability, then take its complement.
+  - Each coin ends heads with probability $1-(1/2)^3$. By linearity of expectation, multiply this by 64.
+- id: amc10b-2015-25
+  source: amc10
+  label: AMC 10B 2015 · Problem 25
+  where: https://live.poshenloh.com/past-contests/amc10/2015B/problem/25
+  kind: answer
+  answer: B
+  tracks: [number-theory, combinatorics]
+  level: 4
+  rating: 1380
+  loh:
+    rating: 2180
+    read: '2026-12-16'
+  techniques: [casework-and-complement, factoring-and-quadratics]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2015_AMC_10B_Problems/Problem_25
+  hints:
+  - Write the equality of volume and surface area, then divide by $abc$ to get a reciprocal equation.
+  - The equation becomes $\frac1a+\frac1b+\frac1c=\frac12$; bound $a$ using $a\le b\le c$.
+  - Test each small $a$, solving for $c$ in terms of $b$ and keeping only integer solutions with $c\ge b$; total the triples.
+- id: amc10a-2016-1
+  source: amc10
+  label: AMC 10A 2016 · Problem 1
+  where: https://live.poshenloh.com/past-contests/amc10/2016A/problem/1
+  kind: answer
+  answer: B
+  tracks: [number-theory, algebra]
+  level: 1
+  rating: 1012
+  loh:
+    rating: 740
+    read: '2026-12-16'
+  techniques: [factoring-and-quadratics]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2016_AMC_10A_Problems/Problem_1
+  hints:
+  - Both factorials in the numerator contain a common smaller factorial.
+  - Rewrite $11!$ and $10!$ in terms of $9!$ and factor it out so it cancels with the denominator.
+  - What is left is a small expression of the form $11\cdot10-10$; just evaluate it.
+- id: amc10a-2016-5
+  source: amc10
+  label: AMC 10A 2016 · Problem 5
+  where: https://live.poshenloh.com/past-contests/amc10/2016A/problem/5
+  kind: answer
+  answer: D
+  tracks: [geometry, algebra]
+  level: 1
+  rating: 1044
+  loh:
+    rating: 900
+    read: '2026-12-16'
+  techniques: [divisibility-and-primes]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2016_AMC_10A_Problems/Problem_5
+  hints:
+  - Name the three sides with one unknown, so the volume depends on one integer.
+  - Write the sides as s, 3s, 4s; the volume is a constant times a perfect cube of s.
+  - The volume is 12 times s cubed, so a candidate must be 12 times a cube; test which listed value divides by 12 into a
+    cube.
+- id: amc10a-2016-8
+  source: amc10
+  label: AMC 10A 2016 · Problem 8
+  where: https://live.poshenloh.com/past-contests/amc10/2016A/problem/8
+  kind: answer
+  answer: C
+  tracks: [algebra]
+  level: 2
+  rating: 1078
+  loh:
+    rating: 1070
+    read: '2026-12-16'
+  techniques: [working-backward]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2016_AMC_10A_Problems/Problem_8
+  hints:
+  - Fox ends with nothing, so reverse the process rather than guess a start.
+  - 'Undo each crossing: add the toll back first, then halve.'
+  - Repeat that reverse step three times from zero.
+- id: amc10b-2016-6
+  source: amc10
+  label: AMC 10B 2016 · Problem 6
+  where: https://live.poshenloh.com/past-contests/amc10/2016B/problem/6
+  kind: answer
+  answer: B
+  tracks: [number-theory]
+  level: 1
+  rating: 1056
+  loh:
+    rating: 960
+    read: '2026-12-16'
+  techniques: [casework-and-complement]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2016_AMC_10B_Problems/Problem_6
+  hints:
+  - The digit sum of a three-digit number is tiny only if the number itself is near a round value; first bound $S$ from
+    below.
+  - Use the smallest allowed hundreds digits and then the smallest remaining digits to see how small $S$ can be.
+  - Show $S$ is at least 339, so digit sums 1 to 3 are impossible; then hunt for an example attaining the next possible
+    digit sum with six different digits.
+- id: amc10b-2016-11
+  source: amc10
+  label: AMC 10B 2016 · Problem 11
+  where: https://live.poshenloh.com/past-contests/amc10/2016B/problem/11
+  kind: answer
+  answer: B
+  tracks: [geometry]
+  level: 2
+  rating: 1108
+  loh:
+    rating: 1360
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2016_AMC_10B_Problems/Problem_11
+  hints:
+  - Posts on the rectangle must be counted without double counting corners.
+  - Let the numbers of posts on the two sides be related, and write the total in those terms.
+  - Solve for the posts per side, convert to gaps (one fewer than posts), multiply by the spacing, then find the area.
+- id: amc10b-2016-23
+  source: amc10
+  label: AMC 10B 2016 · Problem 23
+  where: https://live.poshenloh.com/past-contests/amc10/2016B/problem/23
+  kind: answer
+  answer: C
+  tracks: [geometry]
+  level: 4
+  rating: 1412
+  loh:
+    rating: 2300
+    read: '2026-12-16'
+  techniques: [similar-triangles-pythagoras, symmetry-and-transformations]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2016_AMC_10B_Problems/Problem_23
+  hints:
+  - Use the hexagon's mirror symmetry through diagonal $FC$ to compare half-areas.
+  - The target hexagon's half is a trapezoid between parallel lines; extend sides to find lengths by similar triangles.
+  - With $ED=1$, $FC=2$ and equal spacing, compute the middle parallel's length by interpolating; then compare trapezoid
+    areas via heights and base sums.
+- id: amc10a-2017-1
+  source: amc10
+  label: AMC 10A 2017 · Problem 1
+  where: https://live.poshenloh.com/past-contests/amc10/2017A/problem/1
+  kind: answer
+  answer: C
+  tracks: [algebra]
+  level: 1
+  rating: 1000
+  loh:
+    rating: 560
+    read: '2026-12-16'
+  techniques: [counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2017_AMC_10A_Problems/Problem_1
+  hints:
+  - Read the nesting from the inside out; every layer applies the same operation to the previous result.
+  - 'Each layer means: double the current value, then add 1. Keep a running value starting with the innermost sum.'
+  - Apply double-and-add once per layer, six layers in all, listing each intermediate value; the last one is the result.
+- id: amc10a-2017-25
+  source: amc10
+  label: AMC 10A 2017 · Problem 25
+  where: https://live.poshenloh.com/past-contests/amc10/2017A/problem/25
+  kind: answer
+  answer: A
+  tracks: [number-theory, combinatorics]
+  level: 4
+  rating: 1434
+  loh:
+    rating: 2380
+    read: '2026-12-16'
+  techniques: [divisibility-and-primes, casework-and-complement]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2017_AMC_10A_Problems/Problem_25
+  hints:
+  - A multiple of 11 is a condition on the alternating digit sum, which depends only on which digit sits in the middle.
+  - For each three-digit multiple of 11, see which other numbers share its digits, and note when reversed endpoints give
+    the same multiset.
+  - Count the multiples of 11, then adjust for duplicates (repeated digits) and for zero digits, and count all rearrangements.
+- id: amc10b-2017-1
+  source: amc10
+  label: AMC 10B 2017 · Problem 1
+  where: https://live.poshenloh.com/past-contests/amc10/2017B/problem/1
+  kind: answer
+  answer: B
+  tracks: [number-theory]
+  level: 1
+  rating: 1056
+  loh:
+    rating: 960
+    read: '2026-12-16'
+  techniques: [working-backward]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2017_AMC_10B_Problems/Problem_1
+  hints:
+  - 'Undoing the operations is easier than guessing: start from the information about the reversed number.'
+  - 'Work backward: list the possible reversed values, undo the addition, then check divisibility by 3.'
+  - Reversing the five candidates and subtracting 11 gives five numbers; only some are multiples of 3, and one of those
+    gives a two-digit start.
+- id: amc10b-2017-2
+  source: amc10
+  label: AMC 10B 2017 · Problem 2
+  where: https://live.poshenloh.com/past-contests/amc10/2017B/problem/2
+  kind: answer
+  answer: C
+  tracks: [geometry, algebra]
+  level: 1
+  rating: 1038
+  loh:
+    rating: 870
+    read: '2026-12-16'
+  techniques: [counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2017_AMC_10B_Problems/Problem_2
+  hints:
+  - Split each lap into its two parts and use time = distance divided by speed for each.
+  - Total distance at each speed over five laps, then add the two times in seconds.
+  - You get a number of seconds from two fractions; convert it to minutes and seconds by dividing by 60.
+- id: amc10b-2017-13
+  source: amc10
+  label: AMC 10B 2017 · Problem 13
+  where: https://live.poshenloh.com/past-contests/amc10/2017B/problem/13
+  kind: answer
+  answer: C
+  tracks: [combinatorics, algebra]
+  level: 2
+  rating: 1092
+  loh:
+    rating: 1280
+    read: '2026-12-16'
+  techniques: [inclusion-exclusion]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2017_AMC_10B_Problems/Problem_13
+  hints:
+  - 'Count total enrollments in two ways: by classes and by number of classes per student.'
+  - Let $x,y,z$ be the students taking exactly 1, 2, 3 classes; write the equations from $x+y+z$ and $x+2y+3z$.
+  - 'Subtract $y+z=9$ and $x+y+z=20$ appropriately: from $x+2y+3z=32$ you get $y+2z$; compare with $y+z$ to isolate $z$.'
+- id: amc10a-2018-9
+  source: amc10
+  label: AMC 10A 2018 · Problem 9
+  where: https://live.poshenloh.com/past-contests/amc10/2018A/problem/9
+  kind: answer
+  answer: E
+  tracks: [geometry]
+  level: 2
+  rating: 1150
+  loh:
+    rating: 1430
+    read: '2026-12-16'
+  techniques: [similar-triangles-pythagoras]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2018_AMC_10A_Problems/Problem_9
+  hints:
+  - 'Similar figures: areas scale as the square of the ratio of corresponding lengths.'
+  - Find the area of the small triangle at the top by comparing its base with the base of a smallest triangle, in the picture.
+  - The trapezoid is the large triangle minus the top triangle; compute the top triangle's area using the square of the
+    length ratio.
+- id: amc10a-2018-17
+  source: amc10
+  label: AMC 10A 2018 · Problem 17
+  where: https://live.poshenloh.com/past-contests/amc10/2018A/problem/17
+  kind: answer
+  answer: C
+  tracks: [combinatorics]
+  level: 2
+  rating: 1192
+  loh:
+    rating: 1800
+    read: '2026-12-16'
+  techniques: [pigeonhole-partial-sums, extremal-choice]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2018_AMC_10A_Problems/Problem_17
+  hints:
+  - Divisibility conflicts suggest splitting the numbers into groups where any two are comparable.
+  - Make chains like 1,2,4,8 and 3,6,12; at most one number per chain can be chosen.
+  - Six elements force one per chain, so 7, 9, 11 are in; this rules out 3, then test whether small values can survive.
+- id: amc10a-2018-18
+  source: amc10
+  label: AMC 10A 2018 · Problem 18
+  where: https://live.poshenloh.com/past-contests/amc10/2018A/problem/18
+  kind: answer
+  answer: D
+  tracks: [number-theory, combinatorics]
+  level: 2
+  rating: 1177
+  loh:
+    rating: 1720
+    read: '2026-12-16'
+  techniques: [bijections]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2018_AMC_10A_Problems/Problem_18
+  hints:
+  - Each digit being $-1,0,1$ suggests shifting digits to ordinary base 3.
+  - Adding 1 to every digit maps each choice bijectively to a base-3 numeral, so every value in a symmetric consecutive
+    range occurs.
+  - Eight digits give $3^8$ values, symmetric about 0 (range $-3280$ to $3280$). Count the nonnegative ones, including 0.
+- id: amc10a-2018-20
+  source: amc10
+  label: AMC 10A 2018 · Problem 20
+  where: https://live.poshenloh.com/past-contests/amc10/2018A/problem/20
+  kind: answer
+  answer: B
+  tracks: [combinatorics]
+  level: 2
+  rating: 1208
+  loh:
+    rating: 1880
+    read: '2026-12-16'
+  techniques: [symmetry-and-transformations]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2018_AMC_10A_Problems/Problem_20
+  hints:
+  - Use the symmetries to group squares into classes that must share a colour.
+  - Find a small set of representative squares such that every square is carried to one of them by a symmetry.
+  - Count the classes, give each two colours, and remove the two colourings that are monochrome.
+- id: amc10a-2018-23
+  source: amc10
+  label: AMC 10A 2018 · Problem 23
+  where: https://live.poshenloh.com/past-contests/amc10/2018A/problem/23
+  kind: answer
+  answer: D
+  tracks: [geometry]
+  level: 3
+  rating: 1340
+  loh:
+    rating: 2030
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2018_AMC_10A_Problems/Problem_23
+  hints:
+  - Let the square have side $x$ and split the whole triangle into pieces around the square's far corner.
+  - Join that corner to the three vertices; the triangles on the legs have height $x$ and the one on the hypotenuse has
+    height 2.
+  - 'Their areas must sum to the field''s area 6: solve for $x$, then compute the fraction not covered by the square.'
+- id: amc10b-2018-1
+  source: amc10
+  label: AMC 10B 2018 · Problem 1
+  where: https://live.poshenloh.com/past-contests/amc10/2018B/problem/1
+  kind: answer
+  answer: A
+  tracks: [geometry]
+  level: 1
+  rating: 1034
+  loh:
+    rating: 850
+    read: '2026-12-16'
+  techniques: [counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2018_AMC_10B_Problems/Problem_1
+  hints:
+  - Compare how much surface the pan has with how much each piece uses.
+  - Find both areas and divide, or count how many pieces fit along each side.
+  - Along the sides you fit a certain number of pieces by 2 inches each way; multiply the two counts.
+- id: amc10b-2018-3
+  source: amc10
+  label: AMC 10B 2018 · Problem 3
+  where: https://live.poshenloh.com/past-contests/amc10/2018B/problem/3
+  kind: answer
+  answer: B
+  tracks: [combinatorics]
+  level: 1
+  rating: 1054
+  loh:
+    rating: 950
+    read: '2026-12-16'
+  techniques: [counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2018_AMC_10B_Problems/Problem_3
+  hints:
+  - Swapping the factors in a product, or swapping the two products, changes nothing. What really varies?
+  - Only the way the four digits are split into two pairs matters, so list the distinct pairings.
+  - There are three pairings, such as 1 with 2 against 3 with 4; compute the sums and check whether any two coincide.
+- id: amc10b-2018-14
+  source: amc10
+  label: AMC 10B 2018 · Problem 14
+  where: https://live.poshenloh.com/past-contests/amc10/2018B/problem/14
+  kind: answer
+  answer: D
+  tracks: [algebra]
+  level: 2
+  rating: 1169
+  loh:
+    rating: 1680
+    read: '2026-12-16'
+  techniques: [extremal-choice]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2018_AMC_10B_Problems/Problem_14
+  hints:
+  - Use the mode's count to bound how often every other value may appear.
+  - Remove the mode's copies; the remaining entries each use values appearing at most 9 times.
+  - Divide what is left by 9 and round up, then add one for the mode; check an arrangement achieves it.
+- id: amc10a-2019-2
+  source: amc10
+  label: AMC 10A 2019 · Problem 2
+  where: https://live.poshenloh.com/past-contests/amc10/2019A/problem/2
+  kind: answer
+  answer: A
+  tracks: [number-theory]
+  level: 1
+  rating: 1018
+  loh:
+    rating: 770
+    read: '2026-12-16'
+  techniques: [divisibility-and-primes]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2019_AMC_10A_Problems/Problem_2
+  hints:
+  - The last digits of a factorial depend only on how many factors of 2 and 5 it has.
+  - Count powers of 5 in both factorials; if both are multiples of a high enough power of 10, so is their difference.
+  - Each factorial has at least three 5s and three 2s, so each is a multiple of a power of 10 that covers the hundreds place.
+- id: amc10a-2019-17
+  source: amc10
+  label: AMC 10A 2019 · Problem 17
+  where: https://live.poshenloh.com/past-contests/amc10/2019A/problem/17
+  kind: answer
+  answer: D
+  tracks: [combinatorics]
+  level: 2
+  rating: 1131
+  loh:
+    rating: 1480
+    read: '2026-12-16'
+  techniques: [bijections, counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2019_AMC_10A_Problems/Problem_17
+  hints:
+  - One cube is left unused, which is awkward to count directly.
+  - Imagine the leftover cube is placed on top, so every tower becomes an arrangement of all nine cubes.
+  - Count arrangements of 9 cubes with repeated colors using a multinomial coefficient.
+- id: amc10b-2019-2
+  source: amc10
+  label: AMC 10B 2019 · Problem 2
+  where: https://live.poshenloh.com/past-contests/amc10/2019B/problem/2
+  kind: answer
+  answer: E
+  tracks: [number-theory]
+  level: 1
+  rating: 1050
+  loh:
+    rating: 930
+    read: '2026-12-16'
+  techniques: [casework-and-complement]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2019_AMC_10B_Problems/Problem_2
+  hints:
+  - A counterexample makes the 'if' part true while the 'then' part is false.
+  - So you want n not prime and also n-2 not prime. First discard the choices that are prime.
+  - For each remaining composite choice, check whether n-2 is prime; the choice where it is not prime is the counterexample.
+- id: amc10a-2020-2
+  source: amc10
+  label: AMC 10A 2020 · Problem 2
+  where: https://live.poshenloh.com/past-contests/amc10/2020A/problem/2
+  kind: answer
+  answer: C
+  tracks: [algebra]
+  level: 1
+  rating: 1000
+  loh:
+    rating: 560
+    read: '2026-12-16'
+  techniques: [counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2020_AMC_10A_Problems/Problem_2
+  hints:
+  - An average and a count tell you the total of all five numbers.
+  - Compute the total from the mean, then remove the three known numbers to isolate $a+b$.
+  - Subtract $3+5+7$ from the total of the five numbers to get $a+b$, then halve it for the average of the pair.
+- id: amc10a-2020-23
+  source: amc10
+  label: AMC 10A 2020 · Problem 23
+  where: https://live.poshenloh.com/past-contests/amc10/2020A/problem/23
+  kind: answer
+  answer: A
+  tracks: [geometry]
+  level: 3
+  rating: 1313
+  loh:
+    rating: 1930
+    read: '2026-12-16'
+  techniques: [symmetry-and-transformations, casework-and-complement]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2020_AMC_10A_Problems/Problem_23
+  hints:
+  - The triangle has three different side lengths, so only the identity position returns it.
+  - Reflections reverse orientation while rotations preserve it, so count reflections.
+  - Split into zero reflections (rotation angles summing to a multiple of 360) and two reflections (arrangements that cancel).
+- id: amc10a-2020-25
+  source: amc10
+  label: AMC 10A 2020 · Problem 25
+  where: https://live.poshenloh.com/past-contests/amc10/2020A/problem/25
+  kind: answer
+  answer: A
+  tracks: [combinatorics]
+  level: 4
+  rating: 1418
+  loh:
+    rating: 2320
+    read: '2026-12-16'
+  techniques: [casework-and-complement]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2020_AMC_10A_Problems/Problem_25
+  hints:
+  - Work out Jason's best strategy for each first roll, rather than trying to count all rolls at once.
+  - Compare the probability of winning after rerolling one, two, or three dice; this depends on which dice he can keep.
+  - Reroll exactly two when keeping the smallest die is best and no pair sums to 6 or less; count those initial rolls, then
+    divide by 216.
+- id: amc10b-2020-5
+  source: amc10
+  label: AMC 10B 2020 · Problem 5
+  where: https://live.poshenloh.com/past-contests/amc10/2020B/problem/5
+  kind: answer
+  answer: B
+  tracks: [combinatorics]
+  level: 1
+  rating: 1044
+  loh:
+    rating: 900
+    read: '2026-12-16'
+  techniques: [counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2020_AMC_10B_Problems/Problem_5
+  hints:
+  - 'Seven tiles in a row: if they were all different you would just count orderings, but equal colours make some orderings
+    identical.'
+  - Start from the number of orderings of seven distinct tiles and correct for the repeated colours.
+  - Divide $7!$ by the orderings within each group of identical tiles, namely the factorials for the greens and the yellows,
+    then evaluate.
+- id: amc10b-2020-7
+  source: amc10
+  label: AMC 10B 2020 · Problem 7
+  where: https://live.poshenloh.com/past-contests/amc10/2020B/problem/7
+  kind: answer
+  answer: A
+  tracks: [number-theory]
+  level: 1
+  rating: 1056
+  loh:
+    rating: 960
+    read: '2026-12-16'
+  techniques: [divisibility-and-primes]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2020_AMC_10B_Problems/Problem_7
+  hints:
+  - Being even and a multiple of 3 combines into a single divisibility condition.
+  - A perfect square divisible by 6 must have a root divisible by 2 and by 3, so write it as a square of a multiple of that
+    number.
+  - Find the largest multiplier whose square stays under the bound by comparing against nearby squares such as $40^2$ and
+    $50^2$.
+- id: amc10a-2021-5
+  source: amc10
+  label: AMC 10A 2021 · Problem 5
+  where: https://live.poshenloh.com/past-contests/amc10/2021A/problem/5
+  kind: answer
+  answer: B
+  tracks: [algebra]
+  level: 1
+  rating: 1044
+  loh:
+    rating: 900
+    read: '2026-12-16'
+  techniques: []
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2021_AMC_10A_Problems/Problem_5
+  hints:
+  - 'Means turn into totals: think about sums of scores instead of averages.'
+  - Find the total of all scores from the class mean, subtract the total of the special 12, and divide by the number remaining.
+  - The total is 8k, the 12 scores total 168, and k-12 scores remain, so the remaining mean is (8k-168) over (k-12); match
+    it to a choice.
+- id: amc10b-2021-5
+  source: amc10
+  label: AMC 10B 2021 · Problem 5
+  where: https://live.poshenloh.com/past-contests/amc10/2021B/problem/5
+  kind: answer
+  answer: B
+  tracks: [algebra]
+  level: 1
+  rating: 1044
+  loh:
+    rating: 900
+    read: '2026-12-16'
+  techniques: [casework-and-complement]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2021_AMC_10B_Problems/Problem_5
+  hints:
+  - Look at which pairs of single-digit numbers can multiply to each given product.
+  - List the single-digit factor pairs of 30 and of 24, then use the requirement that all four ages differ.
+  - Only one pair works for 30; of the pairs for 24, discard the one sharing an age with it, then add the four ages.
+- id: amc10b-2021-22
+  source: amc10
+  label: AMC 10B 2021 · Problem 22
+  where: https://live.poshenloh.com/past-contests/amc10/2021B/problem/22
+  kind: answer
+  answer: D
+  tracks: [combinatorics]
+  level: 3
+  rating: 1372
+  loh:
+    rating: 2150
+    read: '2026-12-16'
+  techniques: [inclusion-exclusion]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2021_AMC_10B_Problems/Problem_22
+  hints:
+  - Treat Ang's arrangement as fixed and relabel the boxes.
+  - A box has three matching colors exactly when Ben and Jasmin both match Ang there; count by inclusion-exclusion over
+    the matched boxes.
+  - Sum alternating terms with $\binom5k((5-k)!)^2$ over $(5!)^2$ and reduce the fraction.
+- id: amc10b-2021-24
+  source: amc10
+  label: AMC 10B 2021 · Problem 24
+  where: https://live.poshenloh.com/past-contests/amc10/2021B/problem/24
+  kind: answer
+  answer: B
+  tracks: [combinatorics]
+  level: 4
+  rating: 1437
+  loh:
+    rating: 2390
+    read: '2026-12-16'
+  techniques: [symmetry-and-transformations]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2021_AMC_10B_Problems/Problem_24
+  hints:
+  - 'Use symmetry or Grundy (nim) values: equal pairs of walls are a second-player win.'
+  - Compute the nim-values of walls of size 1 to 6 by listing the moves from each.
+  - Find the starting position whose walls combine (xor) to zero; in the intended answer this is the one where the values
+    cancel.
+- id: amc10a-2022-3
+  source: amc10
+  label: AMC 10A 2022 · Problem 3
+  where: https://live.poshenloh.com/past-contests/amc10/2022A/problem/3
+  kind: answer
+  answer: E
+  tracks: [algebra]
+  level: 1
+  rating: 1056
+  loh:
+    rating: 960
+    read: '2026-12-16'
+  techniques: [factoring-and-quadratics]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2022_AMC_10A_Problems/Problem_3
+  hints:
+  - Name one of the numbers with a variable and write the other two in terms of it.
+  - 'Use the third number as the base variable: the first is a multiple of it and the second is shifted from it by a fixed
+    amount.'
+  - Put these into the sum equation, solve the linear equation for the base, then compute the first and second numbers and
+    their gap.
+- id: amc10b-2022-9
+  source: amc10
+  label: AMC 10B 2022 · Problem 9
+  where: https://live.poshenloh.com/past-contests/amc10/2022B/problem/9
+  kind: answer
+  answer: D
+  tracks: [number-theory, algebra]
+  level: 2
+  rating: 1108
+  loh:
+    rating: 1220
+    read: '2026-12-16'
+  techniques: [telescoping]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2022_AMC_10B_Problems/Problem_9
+  hints:
+  - Look for a way to write a general term as a difference of two neighbors.
+  - Note $\frac{k}{(k+1)!}$ splits into $\frac{1}{k!}$ and $\frac{1}{(k+1)!}$ pieces.
+  - The sum then collapses to its first and last pieces; read off $a$ and $b$.
+- id: amc10b-2022-11
+  source: amc10
+  label: AMC 10B 2022 · Problem 11
+  where: https://live.poshenloh.com/past-contests/amc10/2022B/problem/11
+  kind: answer
+  answer: B
+  tracks: [combinatorics]
+  level: 1
+  rating: 1075
+  loh:
+    rating: 900
+    read: '2026-12-16'
+  techniques: [casework-and-complement]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2022_AMC_10B_Problems/Problem_11
+  hints:
+  - Rewrite the sentence as a ban on one particular combination of school size and sales.
+  - The statement says nothing can be bigger AND sell more. Look for the choice that forbids exactly that pair of properties.
+  - Watch for choices that also forbid equal sales or that talk about smaller schools; only one choice forbids precisely
+    'bigger and more sales'.
+- id: amc10b-2022-12
+  source: amc10
+  label: AMC 10B 2022 · Problem 12
+  where: https://live.poshenloh.com/past-contests/amc10/2022B/problem/12
+  kind: answer
+  answer: C
+  tracks: [combinatorics]
+  level: 1
+  rating: 1075
+  loh:
+    rating: 960
+    read: '2026-12-16'
+  techniques: [casework-and-complement]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2022_AMC_10B_Problems/Problem_12
+  hints:
+  - '''At least one 7'' is awkward to count directly; consider its opposite.'
+  - Find the chance of no 7 on a single roll, then use independence for $n$ rolls.
+  - Require $(5/6)^n<1/2$ and test successive $n$ until the power first drops below one half.
+- id: amc10a-2023-1
+  source: amc10
+  label: AMC 10A 2023 · Problem 1
+  where: https://live.poshenloh.com/past-contests/amc10/2023A/problem/1
+  kind: answer
+  answer: E
+  tracks: [geometry, algebra]
+  level: 1
+  rating: 1042
+  loh:
+    rating: 890
+    read: '2026-12-16'
+  techniques: [counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2023_AMC_10A_Problems/Problem_1
+  hints:
+  - Because they ride toward each other, their gap shrinks at a combined rate.
+  - Add the speeds, then divide the distance by that to get the time until they meet.
+  - Multiply Alicia's speed by that meeting time to get her distance from her own city.
+- id: amc10a-2023-18
+  source: amc10
+  label: AMC 10A 2023 · Problem 18
+  where: https://live.poshenloh.com/past-contests/amc10/2023A/problem/18
+  kind: answer
+  answer: D
+  tracks: [combinatorics]
+  level: 2
+  rating: 1165
+  loh:
+    rating: 1660
+    read: '2026-12-16'
+  techniques: [double-counting]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2023_AMC_10A_Problems/Problem_18
+  hints:
+  - Count edges first, then use Euler's formula to find the number of vertices.
+  - Twelve rhombi with four edges each, every edge shared, gives the edge count. Then $V-E+F=2$ gives $V$.
+  - 'With $a$ degree-3 and $b$ degree-4 vertices: $a+b=V$ and $3a+4b=2E$. Solve for $a$.'
+- id: amc10a-2023-23
+  source: amc10
+  label: AMC 10A 2023 · Problem 23
+  where: https://live.poshenloh.com/past-contests/amc10/2023A/problem/23
+  kind: answer
+  answer: C
+  tracks: [number-theory, algebra]
+  level: 4
+  rating: 1434
+  loh:
+    rating: 2380
+    read: '2026-12-16'
+  techniques: [factoring-and-quadratics, divisibility-and-primes]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2023_AMC_10A_Problems/Problem_23
+  hints:
+  - Complementary divisors differing by $d$ satisfy a quadratic in terms of $N$.
+  - Express $N$ plus a constant as a perfect square for each difference.
+  - Get two square conditions on $N$, combine them into a difference of squares, and factor the resulting constant to find
+    $N$.
+- id: amc10b-2023-19
+  source: amc10
+  label: AMC 10B 2023 · Problem 19
+  where: https://live.poshenloh.com/past-contests/amc10/2023B/problem/19
+  kind: answer
+  answer: B
+  tracks: [combinatorics, geometry]
+  level: 2
+  rating: 1225
+  loh:
+    rating: 1990
+    read: '2026-12-16'
+  techniques: [symmetry-and-transformations]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2023_AMC_10B_Problems/Problem_19
+  hints:
+  - The four directions are symmetric, so study just one direction.
+  - Take a hop to the east; it exits only if the start is within the hop distance of the right edge.
+  - In the (position, distance) rectangle, the bad region is a small triangle; compare its area to the rectangle's.
+- id: amc10b-2023-24
+  source: amc10
+  label: AMC 10B 2023 · Problem 24
+  where: https://live.poshenloh.com/past-contests/amc10/2023B/problem/24
+  kind: answer
+  answer: E
+  tracks: [geometry]
+  level: 4
+  rating: 1450
+  loh:
+    rating: 2470
+    read: '2026-12-16'
+  techniques: [coordinates-and-vectors]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2023_AMC_10B_Problems/Problem_24
+  hints:
+  - Fix one parameter and look at the shape that results; the others sweep it.
+  - For each $w$ the points form a rectangle that slides along a fixed direction as $w$ varies.
+  - The region is a rectangle swept by a segment; its perimeter is the rectangle's plus twice the sweep length.
+- id: amc10a-2024-3
+  source: amc10
+  label: AMC 10A 2024 · Problem 3
+  where: https://live.poshenloh.com/past-contests/amc10/2024A/problem/3
+  kind: answer
+  answer: B
+  tracks: [number-theory]
+  level: 1
+  rating: 1074
+  loh:
+    rating: 1050
+    read: '2026-12-16'
+  techniques: [parity]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_10A_Problems/Problem_3
+  hints:
+  - Think about whether the prime 2 can be among the five summands, using parity of the total.
+  - Without 2, use five odd primes; start with the five smallest and test the sum, then raise the total as little as possible.
+  - The smallest odd sum is composite; the next smallest possible total comes from swapping the largest prime for the next
+    one. Check it is prime, then add its digits.
+- id: amc10a-2024-13
+  source: amc10
+  label: AMC 10A 2024 · Problem 13
+  where: https://live.poshenloh.com/past-contests/amc10/2024A/problem/13
+  kind: answer
+  answer: C
+  tracks: [combinatorics, geometry]
+  level: 2
+  rating: 1135
+  loh:
+    rating: 1500
+    read: '2026-12-16'
+  techniques: [symmetry-and-transformations]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_10A_Problems/Problem_13
+  hints:
+  - There are six pairs; test each pair by tracking one general point $(x,y)$ through both orders.
+  - Combinations with the translation tend to fail because the shift moves, not stays, when another map acts first.
+  - Pairs that fix the origin and only scale or turn distances commute with the dilation; check the rest.
+- id: amc10a-2024-15
+  source: amc10
+  label: AMC 10A 2024 · Problem 15
+  where: https://live.poshenloh.com/past-contests/amc10/2024A/problem/15
+  kind: answer
+  answer: E
+  tracks: [number-theory, algebra]
+  level: 2
+  rating: 1146
+  loh:
+    rating: 1560
+    read: '2026-12-16'
+  techniques: [factoring-and-quadratics]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_10A_Problems/Problem_15
+  hints:
+  - Subtract the two squares to get an equation without M.
+  - Write the difference of squares as a product of two factors and note the factors have the same parity.
+  - The factors multiply to 2560 and both are even; the largest M comes from the most unbalanced even pair, which gives
+    the smaller root, then use last digits.
+- id: amc10a-2024-22
+  source: amc10
+  label: AMC 10A 2024 · Problem 22
+  where: https://live.poshenloh.com/past-contests/amc10/2024A/problem/22
+  kind: answer
+  answer: B
+  tracks: [geometry]
+  level: 3
+  rating: 1364
+  loh:
+    rating: 2120
+    read: '2026-12-16'
+  techniques: [similar-triangles-pythagoras]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_10A_Problems/Problem_22
+  hints:
+  - Look for the shared angles of $60^\circ$ and $120^\circ$ at the junctions of kites.
+  - Use the special right triangle sides to find the distances between $A$, $B$, $C$ via an isosceles triangle with $120^\circ$
+    apex.
+  - Find the side lengths of $\triangle ABC$ and compute its area; the figure has threefold symmetry.
+- id: amc10b-2024-1
+  source: amc10
+  label: AMC 10B 2024 · Problem 1
+  where: https://live.poshenloh.com/past-contests/amc10/2024B/problem/1
+  kind: answer
+  answer: B
+  tracks: [number-theory, combinatorics]
+  level: 1
+  rating: 1040
+  loh:
+    rating: 880
+    read: '2026-12-16'
+  techniques: [counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_10B_Problems/Problem_1
+  hints:
+  - Count the people on each side of the special person rather than adding the two positions.
+  - Someone in position 1013 from the left has 1012 people before them; from the right, count those after them similarly.
+  - Add the people on the left, the people on the right, and the person themself.
+- id: amc10b-2024-22
+  source: amc10
+  label: AMC 10B 2024 · Problem 22
+  where: https://live.poshenloh.com/past-contests/amc10/2024B/problem/22
+  kind: answer
+  answer: A
+  tracks: [combinatorics]
+  level: 3
+  rating: 1329
+  loh:
+    rating: 1990
+    read: '2026-12-16'
+  techniques: [p-adic-valuation, counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_10B_Problems/Problem_22
+  hints:
+  - Count the assignments as a ratio of factorials, then find the power of 3.
+  - Order the 16 people, take consecutive fours (chair, secretary, two others), and divide out ordering of committees and
+    of the two ordinary members.
+  - Count is $16!/(4!\,2^4)$. Use Legendre's formula for the power of 3 in $16!$ and subtract the one in $4!$.
+- id: amc10b-2024-23
+  source: amc10
+  label: AMC 10B 2024 · Problem 23
+  where: https://live.poshenloh.com/past-contests/amc10/2024B/problem/23
+  kind: answer
+  answer: B
+  tracks: [algebra]
+  level: 3
+  rating: 1359
+  loh:
+    rating: 2100
+    read: '2026-12-16'
+  techniques: [recurrences, telescoping]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2024_AMC_10B_Problems/Problem_23
+  hints:
+  - Look for a way to rewrite each term $F_{2k}/F_k$ as a simple sum of Fibonacci numbers.
+  - Use a Fibonacci splitting identity that gives $F_{2k}$ as $F_k$ times a combination of neighbours.
+  - That turns the sum into sums of Fibonacci terms, which collapse using $F_i=F_{i+2}-F_{i+1}$.
+- id: amc10a-2025-1
+  source: amc10
+  label: AMC 10A 2025 · Problem 1
+  where: https://live.poshenloh.com/past-contests/amc10/2025A/problem/1
+  kind: answer
+  answer: E
+  tracks: [geometry, algebra]
+  level: 1
+  rating: 1040
+  loh:
+    rating: 880
+    read: '2026-12-16'
+  techniques: [factoring-and-quadratics]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_10A_Problems/Problem_1
+  hints:
+  - Measure both riders' elapsed time from one common clock, noting who started later.
+  - Let $t$ be hours after the first start; write each rider's distance as speed times riding time.
+  - Distances are $8t$ and $12(t-1)$. Solve the equation for $t$, then convert back to a clock time.
+- id: amc10a-2025-25
+  source: amc10
+  label: AMC 10A 2025 · Problem 25
+  where: https://live.poshenloh.com/past-contests/amc10/2025A/problem/25
+  kind: answer
+  answer: A
+  tracks: [combinatorics, geometry]
+  level: 4
+  rating: 1450
+  loh:
+    rating: 2600
+    read: '2026-12-16'
+  techniques: [coordinates-and-vectors, symmetry-and-transformations]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_10A_Problems/Problem_25
+  hints:
+  - Put the square in coordinates with AB along the base; which of AP, BP, AB is shortest or longest depends on location.
+  - Draw the circle of radius 1 about A and the perpendicular bisector of AB; these cut the square into regions.
+  - Find the favorable area on each side of the bisector from a circular-sector area minus pieces, using the equilateral
+    triangle formed at the intersection.
+- id: amc10b-2025-11
+  source: amc10
+  label: AMC 10B 2025 · Problem 11
+  where: https://live.poshenloh.com/past-contests/amc10/2025B/problem/11
+  kind: answer
+  answer: B
+  tracks: [combinatorics]
+  level: 2
+  rating: 1152
+  loh:
+    rating: 1590
+    read: '2026-12-16'
+  techniques: [counting-principles, casework-and-complement]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_10B_Problems/Problem_11
+  hints:
+  - Fix Monday's matching and ask for Tuesday's assignments agreeing in exactly two places.
+  - Choose which two students repeat, then count rearrangements of the other four with nobody repeating.
+  - There are $\binom62$ ways to choose the pair and a derangement count for four items; divide by $6!$.
+- id: amc10b-2025-19
+  source: amc10
+  label: AMC 10B 2025 · Problem 19
+  where: https://live.poshenloh.com/past-contests/amc10/2025B/problem/19
+  kind: answer
+  answer: D
+  tracks: [geometry]
+  level: 2
+  rating: 1179
+  loh:
+    rating: 1730
+    read: '2026-12-16'
+  techniques: [similar-triangles-pythagoras]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_10B_Problems/Problem_19
+  hints:
+  - Extend the slanted sides until they meet; the container is a pyramid with its tip cut off.
+  - The squares at bottom, midline, top have sides 1, 2, 3, so the full pyramids below them have volume ratio $1:8:27$.
+  - Water up to the midline is $8-1$ units and the rest is $27-8$ units. Scale the time 35 minutes by the ratio of these
+    units.
+- id: amc10b-2025-20
+  source: amc10
+  label: AMC 10B 2025 · Problem 20
+  where: https://live.poshenloh.com/past-contests/amc10/2025B/problem/20
+  kind: answer
+  answer: A
+  tracks: [geometry]
+  level: 2
+  rating: 1217
+  loh:
+    rating: 1930
+    read: '2026-12-16'
+  techniques: [coordinates-and-vectors]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2025_AMC_10B_Problems/Problem_20
+  hints:
+  - Set coordinates with the square's centre as a reference and find the semicircles' radius first from tangency.
+  - Adjacent semicircle centres are twice the radius apart, which gives a quadratic for the radius.
+  - Then the small circle's radius is the centre-to-semicircle-centre distance minus the semicircle radius; double it and
+    match the form.
+- id: amc10a-2026-1
+  source: amc10
+  label: AMC 10A 2026 · Problem 1
+  where: https://live.poshenloh.com/past-contests/amc10/2026A/problem/1
+  kind: answer
+  answer: B
+  tracks: [algebra]
+  level: 1
+  rating: 1008
+  loh:
+    rating: 720
+    read: '2026-12-16'
+  techniques: [counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2026_AMC_10A_Problems/Problem_1
+  hints:
+  - Measure playing time with one record type as the unit, so the comparison becomes a count.
+  - Express the total LP playing time as an equivalent number of EP-length records.
+  - Convert the LP collection to its EP equivalent, then subtract the EPs she already owns.
+- id: amc10b-2026-5
+  source: amc10
+  label: AMC 10B 2026 · Problem 5
+  where: https://live.poshenloh.com/past-contests/amc10/2026B/problem/5
+  kind: answer
+  answer: B
+  tracks: [combinatorics]
+  level: 2
+  rating: 1150
+  loh:
+    rating: 1650
+    read: '2026-12-16'
+  techniques: [counting-principles]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2026_AMC_10B_Problems/Problem_5
+  hints:
+  - Count regions by the kinds of shape that appear in the picture.
+  - The segments form a central region, small corner regions, and regions hugging the circle.
+  - Match each kind of region to the 2026 points or arcs and total them.
+- id: amc10b-2026-12
+  source: amc10
+  label: AMC 10B 2026 · Problem 12
+  where: https://live.poshenloh.com/past-contests/amc10/2026B/problem/12
+  kind: answer
+  answer: D
+  tracks: [combinatorics]
+  level: 2
+  rating: 1187
+  loh:
+    rating: 1770
+    read: '2026-12-16'
+  techniques: [counting-principles, casework-and-complement]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2026_AMC_10B_Problems/Problem_12
+  hints:
+  - After the first head, the heads-minus-tails count starts at +1 and must never return to 0.
+  - Only the last five tosses are random. Count the sequences keeping the lead positive and divide by the number of all
+    outcomes of those tosses.
+  - Build up the number of valid sequences toss by toss for the possible lead values (never touching 0), total at the end,
+    divide by 2^5.
+- id: amc10b-2026-23
+  source: amc10
+  label: AMC 10B 2026 · Problem 23
+  where: https://live.poshenloh.com/past-contests/amc10/2026B/problem/23
+  kind: answer
+  answer: D
+  tracks: [combinatorics]
+  level: 3
+  rating: 1343
+  loh:
+    rating: 2040
+    read: '2026-12-16'
+  techniques: [linearity-of-expectation, casework-and-complement]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2026_AMC_10B_Problems/Problem_23
+  hints:
+  - 'Use linearity: the expected count is the sum over the six faces of each face''s chance.'
+  - Count one face's colorings with at least two blue vertices by complement.
+  - Subtract colorings with zero or one blue vertex from 81 and multiply that probability by 6.
+- id: amc10b-2026-25
+  source: amc10
+  label: AMC 10B 2026 · Problem 25
+  where: https://live.poshenloh.com/past-contests/amc10/2026B/problem/25
+  kind: answer
+  answer: A
+  tracks: [geometry]
+  level: 4
+  rating: 1447
+  loh:
+    rating: 2430
+    read: '2026-12-16'
+  techniques: [symmetry-and-transformations]
+  solutionUrl: https://artofproblemsolving.com/wiki/index.php/2026_AMC_10B_Problems/Problem_25
+  hints:
+  - Find the angle of the rectangle's diagonal and the rotation between cards.
+  - The 30-60-90 triangle gives a 30 degree turn per card and shows how many cards close the fan.
+  - Find the polygon's area by splitting it into repeated symmetric pieces and multiply by the number of cards.

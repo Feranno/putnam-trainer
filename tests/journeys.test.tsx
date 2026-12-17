@@ -23,7 +23,7 @@ const log = (): Log => new Log("2026-12-21", 18);
 /** A fixed-time attempt on a problem with hints, left open so a screen can continue it. */
 function withOpenAttempt(): { text: string; attemptId: string } {
   const l = log();
-  l.addProblem({ id: "own-j-1", label: "Journey problem", tracks: ["algebra"], level: 1, rating: 1200, answer: "42", statement: "Compute $6 \\cdot 7$.", hints: ["First hint", "Second hint", "Third hint"], techniques: [] });
+  l.addProblem({ id: "own-j-1", label: "Journey problem", tracks: ["algebra"], level: 1, rating: 1200, answer: "42", hints: ["First hint", "Second hint", "Third hint"], techniques: [] });
   const attemptId = l.add("attempt.started", { problemId: "own-j-1", mode: "learn" });
   return { text: l.text(), attemptId };
 }
@@ -32,7 +32,7 @@ describe("start, hint, finish and journal", () => {
   it("starts the first planned problem with exactly one attempt.started and opens it with its hints still locked", async () => {
     // A beginner starts at 1000 with level 1 open; the shipped catalog has no level-1 problem until its content build, so one is added.
     const l = log().settings({ experience: "none" });
-    l.addProblem({ id: "own-j-start", label: "First problem", tracks: ["algebra"], level: 1, rating: 950, answer: "1", statement: "One.", hints: ["a", "b", "c"], techniques: [] });
+    l.addProblem({ id: "own-j-start", label: "First problem", tracks: ["algebra"], level: 1, rating: 950, answer: "1", hints: ["a", "b", "c"], techniques: [] });
     h = await mount({ text: l.text(), hash: "#/today" });
     // Today starts whichever task the plan lists first; the attempt it opens is the one on screen.
     const item = model.value!.plan.items.find((i) => i.kind === "frontier")!;
@@ -89,7 +89,8 @@ describe("start, hint, finish and journal", () => {
 describe("a lesson", () => {
   it("masters a technique after two correct in a row, with the exact events", async () => {
     h = await mount({ text: log().placeAt(2).text(), content: graphContent(), hash: "#/lesson/am-gm" });
-    expect(h.text()).toContain("Show that");
+    expect(h.text()).toContain("Worked example:");
+    expect(h.root.querySelector('a[href^="https://kskedlaya.org/"]')).toBeTruthy();
     for (const [n, answer] of [["1", "2"], ["2", "4"]] as const) {
       await h.click(`Start practice problem ${n}`);
       await h.type("Answer", answer);
@@ -109,7 +110,7 @@ describe("a quiz", () => {
   it("records a miss as a review due the next day and lists the technique as missed", async () => {
     const l = log();
     const ids = ["own-q-1", "own-q-2", "own-q-3", "own-q-4"];
-    ids.forEach((id, i) => l.addProblem({ id, label: `Quiz ${i + 1}`, tracks: ["algebra"], level: 1, rating: 1200, answer: "1", statement: "One.", techniques: ["am-gm"] }));
+    ids.forEach((id, i) => l.addProblem({ id, label: `Quiz ${i + 1}`, tracks: ["algebra"], level: 1, rating: 1200, answer: "1", techniques: ["am-gm"] }));
     l.add("packet.started", { packetId: "quiz-1", kind: "timed", problemIds: ids });
     h = await mount({ text: l.text(), content: graphContent(), hash: "#/quiz/quiz-1", now: "2026-12-21T18:05:00-08:00" });
     for (let i = 0; i < 4; i++) {

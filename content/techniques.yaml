@@ -1,734 +1,835 @@
-# Technique cards. The trigger says what to notice; prerequisites name the techniques to learn first;
-# the example is a worked problem shown before practice; the ladder lists problems from direct use to hidden use.
-# Ladders are built from each problem's technique tags: apply and choose from the easier contest and own problems, combine from the harder ones, hidden from Putnam problems.
+# Technique cards. The trigger says what to notice; prerequisites name the techniques to learn first; teach is a page that teaches the
+# idea and example a page that works a problem with it (links only, no copied text). The ladder lists problems from direct use to hidden
+# use, built from each problem's technique tags: apply and choose from the easier contest and handout problems, combine from the harder
+# ones, hidden from Putnam problems. Level is where the technique is taught: it is ready once its node (first track, this level) is open.
 techniques:
-  - id: invariants-and-colouring
-    name: Invariants and colouring
-    level: 2
-    trigger: Colour the board or find a quantity that never changes, then compare it at the start and the goal.
-    tracks: [combinatorics, number-theory]
-    prerequisites: [parity]
-    example:
-      problem: Can an $8\times 8$ board with two opposite corner squares removed be covered exactly by $31$ dominoes,
-        each covering two adjacent squares?
-      solution: |-
-        Colour the board like a chessboard. Opposite corners have the same colour, so after removing them one colour has $30$ squares and the other $32$. Every domino covers one square of each colour, so $31$ dominoes cover $31$ of each colour. That is more than the $30$ squares of the scarcer colour, so no covering exists.
-
-        The colouring is the invariant: each move (placing a domino) changes the two colour counts by the same amount, so their difference can never reach the board's difference of $2$.
-    ladder:
-      apply:
-        - own-invariants-and-colouring-01
-        - own-invariants-and-colouring-02
-        - own-invariants-and-colouring-03
-      choose: [own-invariants-and-colouring-04, own-invariants-and-colouring-05]
-      combine: [own-invariants-and-colouring-06]
-      hidden: [putnam-2001-b1, putnam-2024-b2, putnam-1988-a4, putnam-2016-a4]
-    sources:
-      - title: Yufei Zhao, Tiling (olympiad handout)
-        url: https://yufeizhao.com/olympiad/tiling.pdf
-      - title: Lerma, Easy Putnam Problems (Northwestern)
-        url: https://putnam.math.northwestern.edu/easy_putnam_problems.pdf
-      - title: Evan Chen, OTIS Excerpts
-        url: https://web.evanchen.cc/excerpts.html
-  - id: extremal-choice
-    name: Extremal choice
-    level: 2
-    trigger: Pick the largest, smallest or closest object in the configuration and show it forces a contradiction
-      or a structure.
-    tracks: [combinatorics, algebra, geometry]
-    prerequisites: [induction-minimal-counterexample]
-    example:
-      problem: In a group of people every person has at least $k$ friends (friendship is mutual). Prove there is
-        a chain of $k+1$ people in which each is a friend of the next, with no person repeated.
-      solution: |-
-        Take a longest chain $v_0, v_1, \dots, v_m$ with no repeated person; it exists because the group is finite. Every friend of $v_0$ lies on this chain: a friend outside it could be put in front of $v_0$ to give a longer chain. So the $k$ or more friends of $v_0$ are among $v_1,\dots,v_m$, which forces $m \ge k$. The chain has $m+1 \ge k+1$ people.
-
-        Choosing the longest object turns an unknown structure into a statement about one end.
-    ladder:
-      apply: [own-extremal-choice-01, amc12b-2013-15, own-extremal-choice-02]
-      choose: [aime-2022-i-7, own-extremal-choice-03]
-      combine: [aime-2009-ii-12]
-      hidden: [putnam-1992-b1, putnam-2010-a1, putnam-2013-a2, putnam-2014-b2]
-    sources:
-      - title: Yufei Zhao, combinatorics handout (algcomb)
-        url: https://yufeizhao.com/olympiad/algcomb.pdf
-      - title: Lerma, Putnam Training Problems (Northwestern)
-        url: https://putnam.math.northwestern.edu/training_problems-2023.pdf
-      - title: MIT 18.A34 Putnam Seminar problem sets (OpenCourseWare)
-        url: https://ocw.mit.edu/courses/18-a34-mathematical-problem-solving-putnam-seminar-fall-2018/pages/assignments/
-  - id: pigeonhole-partial-sums
-    name: Pigeonhole on partial sums
-    level: 2
-    trigger: Form the partial sums of the sequence and compare their remainders to find a block with the property.
-    tracks: [combinatorics, number-theory]
-    prerequisites: [residues-and-orders]
-    example:
-      problem: Prove that among any $n$ integers $a_1,\dots,a_n$ there is a block of consecutive terms $a_{i+1},\dots,a_j$
-        whose sum is divisible by $n$.
-      solution: Form the partial sums $S_0=0$, $S_1=a_1$, $S_2=a_1+a_2$, ..., $S_n=a_1+\dots+a_n$. That is $n+1$
-        numbers, but only $n$ possible remainders modulo $n$. By pigeonhole two of them, $S_i$ and $S_j$ with $i<j$,
-        leave the same remainder. Then $S_j-S_i=a_{i+1}+\dots+a_j$ is divisible by $n$.
-    ladder:
-      apply: [own-pigeonhole-partial-sums-01, own-pigeonhole-partial-sums-02, own-pigeonhole-partial-sums-03]
-      choose: [own-pigeonhole-partial-sums-04, own-pigeonhole-partial-sums-05]
-      combine: [own-pigeonhole-partial-sums-06]
-      hidden: [putnam-1995-b1, putnam-2002-a2, putnam-2006-b2, putnam-1993-a4]
-    sources:
-      - title: Yufei Zhao, combinatorics handout (comb1)
-        url: https://yufeizhao.com/olympiad/comb1.pdf
-      - title: Lerma, Easy Putnam Problems (Northwestern)
-        url: https://putnam.math.northwestern.edu/easy_putnam_problems.pdf
-      - title: Evan Chen, OTIS Excerpts
-        url: https://web.evanchen.cc/excerpts.html
-  - id: induction-minimal-counterexample
-    name: Induction and minimal counterexample
-    level: 2
-    trigger: Strengthen the statement for induction, or take the smallest counterexample and shrink it.
-    tracks: [algebra, number-theory, combinatorics]
-    prerequisites: []
-    example:
-      problem: Prove that $\dfrac1{1^2}+\dfrac1{2^2}+\dots+\dfrac1{n^2}<2$ for every positive integer $n$.
-      solution: |-
-        Induction on the statement as written fails: assuming the sum is below $2$ gives no room to add $1/(n+1)^2$. Strengthen it to $S_n \le 2-\dfrac1n$.
-
-        For $n=1$ it says $1\le 1$. If $S_n\le 2-\frac1n$ then $S_{n+1}\le 2-\frac1n+\frac1{(n+1)^2}$, and this is at most $2-\frac1{n+1}$ because $\frac1{(n+1)^2}\le\frac1{n(n+1)}=\frac1n-\frac1{n+1}$. So the strong form holds for all $n$, and it implies $S_n<2$.
-    ladder:
-      apply: [own-induction-minimal-counterexample-01, own-proof-01, own-induction-minimal-counterexample-02]
-      choose: [own-induction-minimal-counterexample-03, own-induction-minimal-counterexample-04]
-      combine: [own-induction-minimal-counterexample-05]
-      hidden: [putnam-2002-b1, putnam-2005-a1, putnam-2009-b1, putnam-2014-b1]
-    sources:
-      - title: Lerma, Easy Putnam Problems (Northwestern)
-        url: https://putnam.math.northwestern.edu/easy_putnam_problems.pdf
-      - title: MIT 18.A34 Putnam Seminar problem sets (OpenCourseWare)
-        url: https://ocw.mit.edu/courses/18-a34-mathematical-problem-solving-putnam-seminar-fall-2018/pages/assignments/
-      - title: Evan Chen, OTIS Excerpts
-        url: https://web.evanchen.cc/excerpts.html
-  - id: am-gm
-    name: AM-GM
-    level: 2
-    trigger: Bound a sum below by the product of its terms when the terms are positive and the equality case is
-      symmetric.
-    tracks: [algebra]
-    prerequisites: []
-    example:
-      problem: Find the minimum value of $x^2+\dfrac2x$ for $x>0$.
-      solution: |-
-        Split $\frac2x$ into two equal parts so the product of the three terms has no $x$ left: $x^2+\frac1x+\frac1x$. By AM-GM, $x^2+\frac1x+\frac1x\ge 3\sqrt[3]{x^2\cdot\frac1x\cdot\frac1x}=3$. Equality needs $x^2=\frac1x$, that is $x=1$, which is allowed. The minimum is $3$.
-
-        The choice of how to split the term is dictated by the equality case: the three terms must be able to be equal.
-    ladder:
-      apply: [own-am-gm-01, own-proof-04, own-am-gm-02]
-      choose: [own-am-gm-03, own-am-gm-04]
-      combine: [own-alg-03]
-      hidden: [putnam-1998-b1, putnam-2003-a2, putnam-2007-a2, putnam-2021-b2]
-    sources:
-      - title: Yufei Zhao, inequalities handout
-        url: https://yufeizhao.com/olympiad/wc08/ineq.pdf
-      - title: Lerma, Easy Putnam Problems (Northwestern)
-        url: https://putnam.math.northwestern.edu/easy_putnam_problems.pdf
-      - title: Evan Chen, OTIS Excerpts
-        url: https://web.evanchen.cc/excerpts.html
-  - id: cauchy-schwarz-engel
-    name: Cauchy-Schwarz in Engel form
-    level: 2
-    trigger: Rewrite a sum of fractions as squares over positives, then bound it below by the square of the total
-      over the total.
-    tracks: [algebra]
-    prerequisites: [am-gm]
-    example:
-      problem: For positive reals $a,b,c$ prove $\dfrac{a^2}{b}+\dfrac{b^2}{c}+\dfrac{c^2}{a}\ge a+b+c$.
-      solution: |-
-        Each term is a square over a positive number, so Engel form applies: $\sum \frac{x_i^2}{y_i}\ge\frac{(\sum x_i)^2}{\sum y_i}$. With $x=(a,b,c)$ and $y=(b,c,a)$ we get
-        $$\frac{a^2}{b}+\frac{b^2}{c}+\frac{c^2}{a}\ge\frac{(a+b+c)^2}{b+c+a}=a+b+c.$$
-        The form itself comes from Cauchy-Schwarz applied to $\left(\sum \frac{x_i^2}{y_i}\right)\left(\sum y_i\right)\ge\left(\sum x_i\right)^2$.
-    ladder:
-      apply: [own-cauchy-schwarz-engel-01, amc12b-2013-17, own-cauchy-schwarz-engel-02]
-      choose: [own-cauchy-schwarz-engel-03, own-cauchy-schwarz-engel-04]
-      combine: [aime-2017-i-15]
-      hidden: [putnam-2005-b2, putnam-2010-b1, putnam-2012-b2, putnam-2005-a4]
-    sources:
-      - title: Yufei Zhao, inequalities handout
-        url: https://yufeizhao.com/olympiad/wc08/ineq.pdf
-      - title: Evan Chen, OTIS Excerpts
-        url: https://web.evanchen.cc/excerpts.html
-      - title: MIT 18.A34 Putnam Seminar problem sets (OpenCourseWare)
-        url: https://ocw.mit.edu/courses/18-a34-mathematical-problem-solving-putnam-seminar-fall-2018/pages/assignments/
-  - id: smoothing
-    name: Smoothing
-    level: 2
-    trigger: Move two variables toward each other, show the expression improves, and conclude the extreme sits at
-      equal values.
-    tracks: [algebra, analysis]
-    prerequisites: [am-gm]
-    example:
-      problem: Positive reals $a,b,c$ have $a+b+c=3$. Show $abc\le 1$ by smoothing.
-      solution: |-
-        The set of triples with $a,b,c\ge0$ and sum $3$ is closed and bounded, so $abc$ attains a maximum. Suppose a maximum triple is not $(1,1,1)$; then it has a term below $1$ and a term above $1$, say $a<1<b$. The maximum is positive (it is at least $1$), so $c>0$.
-
-        Replace $a,b$ by $a'=1$ and $b'=a+b-1$. The sum is unchanged, $b'>0$, and $a'b'-ab=(1-a)(b-1)>0$, so $a'b'c>abc$. That contradicts maximality, so the maximum is at $(1,1,1)$ and $abc\le1$ everywhere.
-    ladder:
-      apply: [own-smoothing-01, own-smoothing-02, own-smoothing-03]
-      choose: [own-smoothing-04, own-smoothing-06]
-      combine: [own-smoothing-05]
-      hidden: [putnam-1996-b3]
-    sources:
-      - title: Yufei Zhao, inequalities handout
-        url: https://yufeizhao.com/olympiad/wc08/ineq.pdf
-      - title: Evan Chen, OTIS Excerpts
-        url: https://web.evanchen.cc/excerpts.html
-      - title: Lerma, Putnam Training Problems (Northwestern)
-        url: https://putnam.math.northwestern.edu/training_problems-2023.pdf
-  - id: vieta
-    name: Vieta's formulas
-    level: 2
-    trigger: Replace the unknowns by roots of a polynomial and read their symmetric sums from its coefficients.
-    tracks: [algebra]
-    prerequisites: [polynomial-remainder]
-    example:
-      problem: The roots of $x^3-3x^2+5x-7$ are $a,b,c$. Find $a^2+b^2+c^2$.
-      solution: |-
-        By Vieta's formulas $a+b+c=3$ and $ab+bc+ca=5$. Then
-        $$a^2+b^2+c^2=(a+b+c)^2-2(ab+bc+ca)=9-10=-1.$$
-        The answer is negative because two of the roots are not real; Vieta needs no knowledge of the roots themselves.
-    ladder:
-      apply: [own-alg-01, amc12a-2015-18, own-vieta-01]
-      choose: [amc12a-2017-23, aime-2023-i-9]
-      combine: [aime-2011-i-15]
-      hidden: [putnam-2023-a2, putnam-2003-b4, putnam-2019-a3, putnam-2006-a5]
-    sources:
-      - title: Yufei Zhao, polynomials (olympiad handout)
-        url: https://yufeizhao.com/olympiad/imo2008/zhao-polynomials.pdf
-      - title: Lerma, Easy Putnam Problems (Northwestern)
-        url: https://putnam.math.northwestern.edu/easy_putnam_problems.pdf
-      - title: Evan Chen, OTIS Excerpts
-        url: https://web.evanchen.cc/excerpts.html
-  - id: roots-of-unity
-    name: Roots of unity
-    level: 3
-    trigger: Sum over the roots of unity to filter terms by residue class or to factor x^n - 1.
-    tracks: [algebra, combinatorics, number-theory]
-    prerequisites: [vieta, residues-and-orders]
-    example:
-      problem: How many subsets of $\{1,2,\dots,6\}$ have a size divisible by $3$ (the empty set included)?
-      solution: |-
-        Let $\omega=e^{2\pi i/3}$. For any integer $k$, $\frac13\left(1+\omega^k+\omega^{2k}\right)$ equals $1$ when $3\mid k$ and $0$ otherwise. So the count is
-        $$\frac13\sum_{j=0}^{2}\sum_k\binom6k\omega^{jk}=\frac13\left(2^6+(1+\omega)^6+(1+\omega^2)^6\right).$$
-        Since $1+\omega=-\omega^2$ and $1+\omega^2=-\omega$, we get $(1+\omega)^6=\omega^{12}=1$ and $(1+\omega^2)^6=\omega^6=1$. The count is $\frac{64+1+1}3=22$, which matches $\binom60+\binom63+\binom66=1+20+1$.
-    ladder:
-      apply: [own-roots-of-unity-01, amc12a-2019-21, own-roots-of-unity-02]
-      choose: [aime-2014-ii-10, aime-2009-ii-13]
-      combine: [aime-2024-ii-13]
-      hidden: [putnam-2013-b2, putnam-2026-b1, putnam-2015-a3, putnam-1999-b5]
-    sources:
-      - title: Yufei Zhao, combinatorics handout (algcomb)
-        url: https://yufeizhao.com/olympiad/algcomb.pdf
-      - title: Lerma, Putnam Training Problems (Northwestern)
-        url: https://putnam.math.northwestern.edu/training_problems-2023.pdf
-      - title: MIT 18.A34 Putnam Seminar problem sets (OpenCourseWare)
-        url: https://ocw.mit.edu/courses/18-a34-mathematical-problem-solving-putnam-seminar-fall-2018/pages/assignments/
-  - id: interpolation
-    name: Interpolation
-    level: 2
-    trigger: Fix a polynomial by its values at enough points, then compare it with a second polynomial that agrees
-      there.
-    tracks: [algebra]
-    prerequisites: [polynomial-remainder]
-    example:
-      problem: A polynomial $P$ of degree at most $3$ satisfies $P(k)=\dfrac{k}{k+1}$ for $k=0,1,2,3$. Find $P(4)$.
-      solution: 'Let $Q(x)=(x+1)P(x)-x$. It has degree at most $4$ and vanishes at $0,1,2,3$, so $Q(x)=c\,x(x-1)(x-2)(x-3)$
-        for some constant $c$. Put $x=-1$: $Q(-1)=0\cdot P(-1)+1=1$ and the right side is $c\cdot(-1)(-2)(-3)(-4)=24c$,
-        so $c=\frac1{24}$. Now $Q(4)=5P(4)-4=\frac1{24}\cdot 4\cdot3\cdot2\cdot1=1$, hence $P(4)=1$.'
-    ladder:
-      apply: [aime-2022-i-1, own-interpolation-03, own-interpolation-01]
-      choose: [amc12b-2014-16, own-interpolation-02]
-      combine: [own-interpolation-04]
-      hidden: [putnam-1999-a5, putnam-2019-b5]
-    sources:
-      - title: Yufei Zhao, integer polynomials (olympiad handout)
-        url: https://yufeizhao.com/olympiad/intpoly.pdf
-      - title: Lerma, Putnam Training Problems (Northwestern)
-        url: https://putnam.math.northwestern.edu/training_problems-2023.pdf
-      - title: Evan Chen, OTIS Excerpts
-        url: https://web.evanchen.cc/excerpts.html
-  - id: residues-and-orders
-    name: Residues and orders
-    level: 2
-    trigger: Pass to residues modulo a well-chosen number when a process repeats, then use the order of an element.
-    tracks: [number-theory]
-    prerequisites: [parity]
-    example:
-      problem: Prove that $13$ divides $2^{70}+3^{70}$.
-      solution: Modulo $13$ the powers of $3$ repeat with period $3$ because $3^3=27\equiv1$, so $3^{70}=3^{69}\cdot3\equiv3$.
-        The powers of $2$ repeat with period $12$ ($2^{12}\equiv1$ by Fermat), so $2^{70}=2^{60}\cdot2^{10}\equiv2^{10}=1024=13\cdot78+10\equiv10$.
-        The sum is $\equiv3+10=13\equiv0\pmod{13}$.
-    ladder:
-      apply: [aime-2017-i-2, amc12a-2019-21, aime-2013-ii-7, amc12b-2014-23]
-      choose: [aime-2017-i-9, aime-2011-i-11, aime-2025-ii-13]
-      combine: [aime-2017-i-14]
-      hidden: [putnam-2000-a2, putnam-2011-b2, putnam-2015-a2, putnam-2018-a1]
-    sources:
-      - title: Yufei Zhao, exponent lifting (olympiad handout)
-        url: https://yufeizhao.com/olympiad/exponent_lifting.pdf
-      - title: Lerma, Easy Putnam Problems (Northwestern)
-        url: https://putnam.math.northwestern.edu/easy_putnam_problems.pdf
-      - title: Evan Chen, The Napkin
-        url: https://web.evanchen.cc/napkin.html
-  - id: p-adic-valuation
-    name: p-adic valuation
-    level: 2
-    trigger: Compare the power of each prime on both sides, or count it with Legendre's formula.
-    tracks: [number-theory]
-    prerequisites: [residues-and-orders]
-    example:
-      problem: What is the largest $k$ such that $12^k$ divides $30!$?
-      solution: Since $12=2^2\cdot3$, we need the exponents of $2$ and $3$ in $30!$. By Legendre's formula $v_2(30!)=15+7+3+1=26$
-        and $v_3(30!)=10+3+1=14$. The power $12^k$ divides $30!$ exactly when $2k\le26$ and $k\le14$, so $k\le13$.
-        The largest $k$ is $13$.
-    ladder:
-      apply: [amc12b-2013-15, amc12b-2017-16, aime-2009-ii-7]
-      choose: [own-p-adic-valuation-01, amc12a-2019-24]
-      combine: [own-nt-03]
-      hidden: [putnam-2000-b2, putnam-2014-a1, putnam-2016-a1, putnam-2022-b1]
-    sources:
-      - title: Yufei Zhao, exponent lifting (olympiad handout)
-        url: https://yufeizhao.com/olympiad/exponent_lifting.pdf
-      - title: Lerma, Easy Putnam Problems (Northwestern)
-        url: https://putnam.math.northwestern.edu/easy_putnam_problems.pdf
-      - title: Evan Chen, OTIS Excerpts
-        url: https://web.evanchen.cc/excerpts.html
-  - id: descent
-    name: Infinite descent
-    level: 2
-    trigger: Assume a solution exists, build a smaller one from it, and contradict the minimum.
-    tracks: [number-theory]
-    prerequisites: [extremal-choice, residues-and-orders]
-    example:
-      problem: Show that $x^2+y^2=3z^2$ has no solution in positive integers.
-      solution: Suppose a solution exists and choose one with $z$ as small as possible. Squares are $0$ or $1$ modulo
-        $3$, and $x^2+y^2\equiv0\pmod3$ forces both $x^2\equiv y^2\equiv0$, so $3\mid x$ and $3\mid y$. Write $x=3x'$,
-        $y=3y'$. Then $9(x'^2+y'^2)=3z^2$, so $z^2=3(x'^2+y'^2)$, hence $3\mid z$; write $z=3z'$. Dividing by $9$
-        gives $x'^2+y'^2=3z'^2$ with $z'<z$, contradicting the minimal choice of $z$.
-    ladder:
-      apply: [own-descent-01, own-proof-02, own-descent-02]
-      choose: [own-descent-03, own-descent-04]
-      combine: [own-descent-05]
-      hidden: [putnam-2024-a1, putnam-2025-a1, putnam-2001-b4, putnam-2009-a4]
-    sources:
-      - title: Yufei Zhao, exponent lifting (olympiad handout)
-        url: https://yufeizhao.com/olympiad/exponent_lifting.pdf
-      - title: Lerma, Putnam Training Problems (Northwestern)
-        url: https://putnam.math.northwestern.edu/training_problems-2023.pdf
-      - title: Evan Chen, OTIS Excerpts
-        url: https://web.evanchen.cc/excerpts.html
-  - id: double-counting
-    name: Double counting
-    level: 2
-    trigger: Count the same set of pairs in two ways and equate the totals.
-    tracks: [combinatorics]
-    prerequisites: []
-    example:
-      problem: At a party some pairs of guests shake hands. Show that the number of guests who shook an odd number
-        of hands is even.
-      solution: Count the pairs (guest, handshake the guest took part in). Counting by guest gives $\sum_g d_g$,
-        where $d_g$ is the number of hands guest $g$ shook. Counting by handshake gives $2H$, because each handshake
-        involves two guests. So $\sum_g d_g=2H$ is even. A sum of integers is even only if an even number of the
-        terms are odd, so an even number of guests have odd $d_g$.
-    ladder:
-      apply: [own-double-counting-01, amc12a-2015-17, aime-2017-i-7]
-      choose: [own-double-counting-02, amc12a-2019-24]
-      combine: [aime-2022-i-12]
-      hidden: [putnam-2013-a1, putnam-2024-b1, putnam-1985-b3, putnam-2000-b6]
-    sources:
-      - title: Yufei Zhao, double counting (olympiad handout)
-        url: https://yufeizhao.com/olympiad/doublecounting_mop.pdf
-      - title: Lerma, Easy Putnam Problems (Northwestern)
-        url: https://putnam.math.northwestern.edu/easy_putnam_problems.pdf
-      - title: Evan Chen, OTIS Excerpts
-        url: https://web.evanchen.cc/excerpts.html
-  - id: bijections
-    name: Bijections
-    level: 2
-    trigger: Match the objects with a simpler family that is easy to count by an explicit reversible map.
-    tracks: [combinatorics]
-    prerequisites: []
-    example:
-      problem: Show that for $n\ge1$ the set $\{1,\dots,n\}$ has as many subsets of even size as of odd size.
-      solution: 'Define a map on subsets: if a subset contains $1$, remove $1$; otherwise add $1$. This changes
-        the size by exactly one, so it sends even-size subsets to odd-size subsets and the reverse. Doing it twice
-        returns the original subset, so the map is its own inverse and therefore a bijection. Hence the two families
-        have equal size, $2^{n-1}$ each.'
-    ladder:
-      apply: [own-bijections-01, own-bijections-02, own-bijections-03]
-      choose: [amc12a-2022-24, own-comb-03]
-      combine: [aime-2008-ii-12]
-      hidden: [putnam-1996-b1, putnam-2003-a1, putnam-2023-b1, putnam-1993-a3]
-    sources:
-      - title: Yufei Zhao, bijections (olympiad handout)
-        url: https://yufeizhao.com/olympiad/bijections.pdf
-      - title: Lerma, Easy Putnam Problems (Northwestern)
-        url: https://putnam.math.northwestern.edu/easy_putnam_problems.pdf
-      - title: MIT 18.A34 Putnam Seminar problem sets (OpenCourseWare)
-        url: https://ocw.mit.edu/courses/18-a34-mathematical-problem-solving-putnam-seminar-fall-2018/pages/assignments/
-  - id: inclusion-exclusion
-    name: Inclusion-exclusion
-    level: 2
-    trigger: Add the sizes of the single sets, subtract the overlaps, and alternate to count a union.
-    tracks: [combinatorics, number-theory]
-    prerequisites: [double-counting]
-    example:
-      problem: How many integers from $1$ to $100$ are divisible by at least one of $2,3,5$?
-      solution: 'Let $A_p$ be the multiples of $p$. Singles: $50+33+20=103$. Pairs (multiples of the product): $\lfloor100/6\rfloor+\lfloor100/10\rfloor+\lfloor100/15\rfloor=16+10+6=32$.
-        The triple (multiples of $30$): $3$. So $|A_2\cup A_3\cup A_5|=103-32+3=74$.'
-    ladder:
-      apply: [own-inclusion-exclusion-01, own-inclusion-exclusion-02, own-inclusion-exclusion-04]
-      choose: [own-inclusion-exclusion-03, aime-2013-ii-9]
-      combine: [aime-2022-i-13]
-      hidden: [putnam-2015-a5, putnam-2017-b6]
-    sources:
-      - title: Yufei Zhao, combinatorics handout (comb3)
-        url: https://yufeizhao.com/olympiad/comb3.pdf
-      - title: Lerma, Easy Putnam Problems (Northwestern)
-        url: https://putnam.math.northwestern.edu/easy_putnam_problems.pdf
-      - title: Evan Chen, OTIS Excerpts
-        url: https://web.evanchen.cc/excerpts.html
-  - id: generating-functions
-    name: Generating functions
-    level: 3
-    trigger: Encode the sequence as a power series and turn the counting rule into an equation for it.
-    tracks: [combinatorics, algebra]
-    prerequisites: [recurrences]
-    example:
-      problem: How many ordered triples $(a,b,c)$ of integers with $0\le a,b,c\le4$ have $a+b+c=10$?
-      solution: |-
-        The count is the coefficient of $x^{10}$ in $(1+x+x^2+x^3+x^4)^3=\left(\dfrac{1-x^5}{1-x}\right)^3$. Expand $(1-x^5)^3=1-3x^5+3x^{10}-x^{15}$ and use $(1-x)^{-3}=\sum\binom{m+2}{2}x^m$. The coefficient of $x^{10}$ is $\binom{12}2-3\binom72+3\binom22=66-63+3=6$.
-
-        Check: with $a'=4-a$ and so on, $a'+b'+c'=2$ has $\binom42=6$ solutions.
-    ladder:
-      apply: [own-generating-functions-01, own-generating-functions-02, own-generating-functions-03]
-      choose: [aime-2017-i-7, own-generating-functions-04]
-      combine: [own-generating-functions-05]
-      hidden: [putnam-1992-b2, putnam-2020-b1, putnam-1997-b4, putnam-2015-b4]
-    sources:
-      - title: Wilf, generatingfunctionology (free download page)
-        url: http://www.math.upenn.edu/~wilf/DownldGF.html
-      - title: Yufei Zhao, combinatorics handout (algcomb)
-        url: https://yufeizhao.com/olympiad/algcomb.pdf
-      - title: MIT 18.A34 Putnam Seminar problem sets (OpenCourseWare)
-        url: https://ocw.mit.edu/courses/18-a34-mathematical-problem-solving-putnam-seminar-fall-2018/pages/assignments/
-  - id: recurrences
-    name: Recurrences
-    level: 3
-    trigger: Split the objects by their last step to write a recurrence, then solve or iterate it.
-    tracks: [combinatorics, algebra]
-    prerequisites: [induction-minimal-counterexample]
-    example:
-      problem: $n$ lines in the plane, no two parallel and no three through one point, divide the plane into $R_n$
-        regions. Find $R_n$.
-      solution: Add the lines one at a time. The $n$-th line meets the previous $n-1$ lines in $n-1$ distinct points,
-        which cut it into $n$ pieces, and each piece splits one existing region in two. So $R_n=R_{n-1}+n$ with
-        $R_0=1$. Summing, $R_n=1+(1+2+\dots+n)=1+\dfrac{n(n+1)}2$. For $n=3$ this gives $7$, as expected.
-    ladder:
-      apply: [amc12a-2017-22, amc12b-2014-22, aime-2017-i-9, aime-2008-i-11, aime-2016-i-10]
-      choose: [amc12a-2019-25, aime-2016-i-13, aime-2025-ii-13]
-      combine: [aime-2009-ii-14]
-      hidden: [putnam-1990-a1, putnam-1993-a2, putnam-1996-b1, putnam-2002-a1]
-    sources:
-      - title: Wilf, generatingfunctionology (free download page)
-        url: http://www.math.upenn.edu/~wilf/DownldGF.html
-      - title: Lerma, Putnam Training Problems (Northwestern)
-        url: https://putnam.math.northwestern.edu/training_problems-2023.pdf
-      - title: Evan Chen, OTIS Excerpts
-        url: https://web.evanchen.cc/excerpts.html
-  - id: graph-encoding
-    name: Graph encoding
-    level: 2
-    trigger: Encode the situation as vertices and edges, then apply degree counts, connectivity or colouring.
-    tracks: [combinatorics]
-    prerequisites: [double-counting]
-    example:
-      problem: Among any six people, show there are three who all know each other or three who are all strangers
-        to each other.
-      solution: Draw the people as vertices and colour each pair red if they know each other and blue if they do
-        not. Pick one person $v$. Of the other five, at least three are joined to $v$ by the same colour, say red;
-        call them $A,B,C$. If any pair among $A,B,C$ is red, that pair with $v$ gives a red triangle. Otherwise
-        all three pairs are blue, a blue triangle. The blue case for $v$ is symmetric.
-    ladder:
-      apply: [own-graph-encoding-01, own-graph-encoding-02, own-graph-encoding-03]
-      choose: [own-graph-encoding-04, own-graph-encoding-05]
-      combine: [own-graph-encoding-06]
-      hidden: [putnam-2002-b2, putnam-2012-b3, putnam-2025-a3, putnam-2026-d3]
-    sources:
-      - title: Yufei Zhao, combinatorics handout (comb1)
-        url: https://yufeizhao.com/olympiad/comb1.pdf
-      - title: Lerma, Easy Putnam Problems (Northwestern)
-        url: https://putnam.math.northwestern.edu/easy_putnam_problems.pdf
-      - title: MIT 18.A34 Putnam Seminar problem sets (OpenCourseWare)
-        url: https://ocw.mit.edu/courses/18-a34-mathematical-problem-solving-putnam-seminar-fall-2018/pages/assignments/
-  - id: coordinates-and-vectors
-    name: Coordinates and vectors
-    level: 3
-    trigger: Place the figure in coordinates or vectors so the conditions become equations you can compute.
-    tracks: [geometry, linear-algebra]
-    prerequisites: []
-    example:
-      problem: Prove that the three medians of a triangle meet at one point that divides each median in the ratio
-        $2:1$ from the vertex.
-      solution: |-
-        Use position vectors $A,B,C$. The midpoint of $BC$ is $M=\frac{B+C}2$. The point $G=A+\frac23(M-A)$ lies on the median from $A$ at two thirds of the way, and
-        $$G=A+\frac{B+C-2A}3=\frac{A+B+C}3.$$
-        This expression is symmetric in $A,B,C$, so the same point lies on the other two medians at two thirds of the way from their vertices.
-    ladder:
-      apply: [own-coordinates-and-vectors-01, amc12a-2015-21, own-coordinates-and-vectors-02]
-      choose: [aime-2022-i-8, aime-2011-i-13]
-      combine: [aime-2017-i-15]
-      hidden: [putnam-1996-a2, putnam-1997-a1, putnam-2009-a1, putnam-2017-b1]
-    sources:
-      - title: Yufei Zhao, geometry lemmas (olympiad handout)
-        url: https://yufeizhao.com/olympiad/three_geometry_lemmas.pdf
-      - title: Evan Chen, OTIS Excerpts
-        url: https://web.evanchen.cc/excerpts.html
-      - title: Lerma, Easy Putnam Problems (Northwestern)
-        url: https://putnam.math.northwestern.edu/easy_putnam_problems.pdf
-  - id: complex-numbers-in-geometry
-    name: Complex numbers in geometry
-    level: 3
-    trigger: Put the figure in the complex plane so rotations and cyclic conditions become algebra.
-    tracks: [geometry, algebra]
-    prerequisites: [coordinates-and-vectors]
-    example:
-      problem: A triangle with complex vertices $a,b,c$ is equilateral. Prove $a^2+b^2+c^2=ab+bc+ca$.
-      solution: |-
-        Label the vertices counterclockwise and let $\zeta=e^{i\pi/3}$, so $\zeta^2=\zeta-1$. Rotating side $ab$ by $60^\circ$ about $a$ gives $c-a=\zeta(b-a)$. Put $x=b-a$. Then $c-a=\zeta x$ and $b-c=x-\zeta x=(1-\zeta)x=-\zeta^2x$.
-
-        Now $a^2+b^2+c^2-ab-bc-ca=\frac12\left[(a-b)^2+(b-c)^2+(c-a)^2\right]=\frac12x^2\left(1+\zeta^4+\zeta^2\right)$. Because $\zeta^2$ is a primitive cube root of unity, $1+\zeta^2+\zeta^4=0$, so the expression vanishes.
-    ladder:
-      apply:
-        - own-complex-numbers-in-geometry-01
-        - own-complex-numbers-in-geometry-02
-        - own-complex-numbers-in-geometry-03
-      choose: [own-complex-numbers-in-geometry-04, aime-2014-ii-10]
-      combine: [amc12a-2013-25]
-      hidden: [putnam-1987-a1, putnam-2001-b2, putnam-2004-b4, putnam-2008-a5]
-    sources:
-      - title: Yufei Zhao, geometry lemmas (olympiad handout)
-        url: https://yufeizhao.com/olympiad/three_geometry_lemmas.pdf
-      - title: Evan Chen, OTIS Excerpts
-        url: https://web.evanchen.cc/excerpts.html
-      - title: Evan Chen, The Napkin
-        url: https://web.evanchen.cc/napkin.html
-  - id: telescoping
-    name: Telescoping
-    level: 3
-    trigger: Rewrite each term as a difference of consecutive terms so the sum collapses.
-    tracks: [algebra, analysis]
-    prerequisites: []
-    example:
-      problem: Evaluate $\displaystyle\sum_{k=1}^{\infty}\frac1{k(k+2)}$.
-      solution: |-
-        Write $\frac1{k(k+2)}=\frac12\left(\frac1k-\frac1{k+2}\right)$. In the partial sum up to $n$, every term $\frac1j$ with $3\le j\le n$ appears once with a plus sign and once with a minus sign, so
-        $$\sum_{k=1}^n\frac1{k(k+2)}=\frac12\left(1+\frac12-\frac1{n+1}-\frac1{n+2}\right).$$
-        Letting $n\to\infty$ the sum is $\frac12\cdot\frac32=\frac34$.
-    ladder:
-      apply: [amc12b-2014-22, aime-2014-ii-7, amc12b-2014-23]
-      choose: [own-ana-05, aime-2016-i-13]
-      combine: [own-ana-14]
-      hidden: [putnam-1990-b2, putnam-1992-a2, putnam-2001-a2, putnam-2009-b2]
-    sources:
-      - title: Lerma, Easy Putnam Problems (Northwestern)
-        url: https://putnam.math.northwestern.edu/easy_putnam_problems.pdf
-      - title: Evan Chen, OTIS Excerpts
-        url: https://web.evanchen.cc/excerpts.html
-      - title: MIT 18.A34 Putnam Seminar problem sets (OpenCourseWare)
-        url: https://ocw.mit.edu/courses/18-a34-mathematical-problem-solving-putnam-seminar-fall-2018/pages/assignments/
-  - id: monotone-bounded-sequences
-    name: Monotone and bounded sequences
-    level: 5
-    trigger: Show the sequence is monotone and bounded, then name its limit from the recurrence.
-    tracks: [analysis]
-    prerequisites: [recurrences]
-    example:
-      problem: Let $a_1=\sqrt2$ and $a_{n+1}=\sqrt{2+a_n}$. Show the sequence converges and find its limit.
-      solution: 'Claim $a_n<2$ for all $n$: true for $n=1$, and if $a_n<2$ then $a_{n+1}<\sqrt4=2$. The sequence
-        is increasing: $a_{n+1}>a_n\iff2+a_n>a_n^2\iff(2-a_n)(a_n+1)>0$, which holds because $0<a_n<2$. An increasing
-        sequence bounded above converges, to some $L$. Letting $n\to\infty$ in the recurrence gives $L=\sqrt{2+L}$,
-        so $L^2-L-2=0$ and $L=2$ (the other root is negative).'
-    ladder:
-      apply: [own-monotone-bounded-sequences-01, own-monotone-bounded-sequences-02, own-ana-06]
-      choose: [own-monotone-bounded-sequences-03, own-monotone-bounded-sequences-04]
-      combine: [own-monotone-bounded-sequences-05]
-      hidden: [putnam-1992-b3, putnam-2020-a3, putnam-2020-a6]
-    sources:
-      - title: Lerma, Putnam Training Problems (Northwestern)
-        url: https://putnam.math.northwestern.edu/training_problems-2023.pdf
-      - title: MIT 18.A34 Putnam Seminar problem sets (OpenCourseWare)
-        url: https://ocw.mit.edu/courses/18-a34-mathematical-problem-solving-putnam-seminar-fall-2018/pages/assignments/
-      - title: Evan Chen, The Napkin
-        url: https://web.evanchen.cc/napkin.html
-  - id: mean-value-theorem
-    name: Mean value theorem
-    level: 5
-    trigger: Apply Rolle's or the mean value theorem to an auxiliary function built from the data.
-    tracks: [analysis]
-    prerequisites: [monotone-bounded-sequences]
-    example:
-      problem: A function $f$ is continuous on $[0,1]$ and differentiable on $(0,1)$ with $f(0)=f(1)=0$. Show there
-        is $c\in(0,1)$ with $f'(c)=f(c)$.
-      solution: The equation $f'=f$ suggests the function $g(x)=e^{-x}f(x)$, since $g'(x)=e^{-x}\left(f'(x)-f(x)\right)$.
-        It is continuous on $[0,1]$, differentiable on $(0,1)$, and $g(0)=g(1)=0$. By Rolle's theorem there is $c\in(0,1)$
-        with $g'(c)=0$, and since $e^{-c}\neq0$ this gives $f'(c)=f(c)$.
-    ladder:
-      apply: [own-mean-value-theorem-01, own-mean-value-theorem-02, own-mean-value-theorem-03]
-      choose: [own-ana-07, own-ana-09]
-      combine: [own-mean-value-theorem-04]
-      hidden: [putnam-1999-b2, putnam-2007-b2, putnam-2015-b1, putnam-1992-a4]
-    sources:
-      - title: Lerma, Putnam Training Problems (Northwestern)
-        url: https://putnam.math.northwestern.edu/training_problems-2023.pdf
-      - title: MIT 18.A34 Putnam Seminar problem sets (OpenCourseWare)
-        url: https://ocw.mit.edu/courses/18-a34-mathematical-problem-solving-putnam-seminar-fall-2018/pages/assignments/
-      - title: Evan Chen, The Napkin
-        url: https://web.evanchen.cc/napkin.html
-  - id: rank-and-determinant
-    name: Rank and determinant tricks
-    level: 5
-    trigger: Use rank, determinant or a nonzero kernel vector to turn a structural claim into a count of dimensions.
-    tracks: [linear-algebra]
-    prerequisites: [coordinates-and-vectors]
-    example:
-      problem: Let $A$ be a real $n\times n$ matrix with $A^T=-A$ and $n$ odd. Prove $\det A=0$.
-      solution: The determinant does not change under transposition, and scaling an $n\times n$ matrix by $-1$ multiplies
-        the determinant by $(-1)^n$. So $\det A=\det A^T=\det(-A)=(-1)^n\det A=-\det A$ because $n$ is odd. Hence
-        $2\det A=0$ and $\det A=0$.
-    ladder:
-      apply: [own-la-01, own-la-03, own-la-02]
-      choose: [own-la-14, own-la-10]
-      combine: [own-la-05]
-      hidden: [putnam-1991-a2, putnam-2003-b1, putnam-2008-a2, putnam-2014-a2]
-    sources:
-      - title: Yufei Zhao, linear algebra for the Putnam
-        url: https://yufeizhao.com/olympiad/putnam_linear_algebra.pdf
-      - title: Yufei Zhao, evaluating determinants
-        url: https://yufeizhao.com/olympiad/det_eval_man.pdf
-      - title: Evan Chen, The Napkin
-        url: https://web.evanchen.cc/napkin.html
-  - id: working-backward
-    name: Working backward
-    level: 2
-    trigger: Start from the target, ask what it needs one step earlier, and chain the answers into a proof.
-    tracks: [algebra, combinatorics, number-theory]
-    prerequisites: []
-    example:
-      problem: Prove that $\sqrt2+\sqrt7<\sqrt3+\sqrt6$.
-      solution: 'Start from the goal and ask what it needs. Both sides are positive, so the inequality is equivalent
-        to the one between their squares: $9+2\sqrt{14}<9+2\sqrt{18}$, that is $\sqrt{14}<\sqrt{18}$. This last
-        statement is true, and every step was reversible, so reading the chain from the end gives a proof.'
-    ladder:
-      apply: [own-working-backward-01, own-working-backward-02, own-working-backward-03]
-      choose: [amc12a-2013-22, own-working-backward-04]
-      combine: [own-working-backward-05]
-      hidden: [putnam-2023-b1, putnam-2006-a3]
-    sources:
-      - title: Lerma, Easy Putnam Problems (Northwestern)
-        url: https://putnam.math.northwestern.edu/easy_putnam_problems.pdf
-      - title: Evan Chen, OTIS Excerpts
-        url: https://web.evanchen.cc/excerpts.html
-      - title: MIT 18.A34 Putnam Seminar problem sets (OpenCourseWare)
-        url: https://ocw.mit.edu/courses/18-a34-mathematical-problem-solving-putnam-seminar-fall-2018/pages/assignments/
-  - id: parity
-    name: Parity
-    level: 2
-    trigger: Track evenness through the process to rule out an outcome or to split the cases.
-    tracks: [combinatorics, number-theory]
-    prerequisites: []
-    example:
-      problem: Can the signs in $\pm1\pm2\pm3\pm\dots\pm10$ be chosen so that the total is $0$?
-      solution: Changing a sign changes the total by an even number ($2k$), so the total has the same parity as
-        the sum with all plus signs, $1+2+\dots+10=55$, which is odd. A total of $0$ is even, so no choice of signs
-        works.
-    ladder:
-      apply: [own-parity-01, own-parity-02, own-parity-03]
-      choose: [own-parity-04, own-parity-05]
-      combine: [aime-2022-i-9]
-      hidden: [putnam-2010-b2, putnam-2017-b2, putnam-2018-b1, putnam-2021-a1]
-    sources:
-      - title: Yufei Zhao, working modulo 2 (olympiad handout)
-        url: https://yufeizhao.com/olympiad/mod2.pdf
-      - title: Lerma, Easy Putnam Problems (Northwestern)
-        url: https://putnam.math.northwestern.edu/easy_putnam_problems.pdf
-      - title: Evan Chen, OTIS Excerpts
-        url: https://web.evanchen.cc/excerpts.html
-  - id: linearity-of-expectation
-    name: Linearity of expectation
-    level: 2
-    trigger: Write the count as a sum of indicator variables and add their expectations without independence.
-    tracks: [combinatorics]
-    prerequisites: [double-counting]
-    example:
-      problem: $n$ guests leave their hats and each takes one back uniformly at random. What is the expected number
-        who get their own hat?
-      solution: Let $X_i=1$ if guest $i$ gets their own hat and $0$ otherwise. Each guest is equally likely to receive
-        any of the $n$ hats, so $E[X_i]=\frac1n$. The count is $X=X_1+\dots+X_n$, and expectation is linear even
-        though the $X_i$ are dependent, so $E[X]=n\cdot\frac1n=1$ for every $n$.
-    ladder:
-      apply:
-        - own-linearity-of-expectation-01
-        - own-linearity-of-expectation-02
-        - own-linearity-of-expectation-05
-      choose: [aime-2023-i-6, own-linearity-of-expectation-03]
-      combine: [own-linearity-of-expectation-04]
-      hidden: [putnam-2000-b1, putnam-2006-a4, putnam-2016-b4, putnam-2022-a4]
-    sources:
-      - title: Lerma, Putnam Training Problems (Northwestern)
-        url: https://putnam.math.northwestern.edu/training_problems-2023.pdf
-      - title: MIT 18.A34 Putnam Seminar problem sets (OpenCourseWare)
-        url: https://ocw.mit.edu/courses/18-a34-mathematical-problem-solving-putnam-seminar-fall-2018/pages/assignments/
-      - title: Evan Chen, OTIS Excerpts
-        url: https://web.evanchen.cc/excerpts.html
-  - id: symmetry-and-transformations
-    name: Symmetry and transformations
-    level: 3
-    trigger: Apply a reflection, rotation or relabelling that preserves the problem to cut the work in half.
-    tracks: [geometry, combinatorics]
-    prerequisites: [coordinates-and-vectors]
-    example:
-      problem: Points $A$ and $B$ lie on the same side of a line $\ell$. Find the point $P$ on $\ell$ that minimises
-        $AP+PB$.
-      solution: Reflect $B$ in $\ell$ to $B'$. For every $P$ on $\ell$ we have $PB=PB'$, so $AP+PB=AP+PB'\ge AB'$
-        by the triangle inequality. Equality holds exactly when $P$ lies on segment $AB'$, so $P$ is where $AB'$
-        crosses $\ell$. The reflection turned a broken path into a straight line.
-    ladder:
-      apply: [own-symmetry-and-transformations-01, amc12b-2017-15, own-symmetry-and-transformations-02]
-      choose: [amc12b-2014-18, amc12a-2017-22]
-      combine: [own-symmetry-and-transformations-03]
-      hidden: [putnam-1987-b1, putnam-1994-a2, putnam-1998-b2, putnam-1999-b1]
-    sources:
-      - title: Yufei Zhao, geometry lemmas (olympiad handout)
-        url: https://yufeizhao.com/olympiad/three_geometry_lemmas.pdf
-      - title: Evan Chen, OTIS Excerpts
-        url: https://web.evanchen.cc/excerpts.html
-      - title: MIT 18.A34 Putnam Seminar problem sets (OpenCourseWare)
-        url: https://ocw.mit.edu/courses/18-a34-mathematical-problem-solving-putnam-seminar-fall-2018/pages/assignments/
-  - id: polynomial-remainder
-    name: Polynomial remainder
-    level: 2
-    trigger: Divide by a linear or quadratic factor and read the remainder to get a condition on the coefficients.
-    tracks: [algebra]
-    prerequisites: []
-    example:
-      problem: A polynomial $P$ leaves remainder $2$ when divided by $x-1$ and remainder $3$ when divided by $x-2$.
-        What is its remainder when divided by $(x-1)(x-2)$?
-      solution: The remainder has degree below $2$, so write $P(x)=(x-1)(x-2)q(x)+ax+b$. By the remainder theorem
-        $P(1)=2$ and $P(2)=3$, so $a+b=2$ and $2a+b=3$. Subtracting gives $a=1$, then $b=1$. The remainder is $x+1$.
-    ladder:
-      apply: [own-polynomial-remainder-01, own-polynomial-remainder-02, own-polynomial-remainder-03]
-      choose: [amc12a-2017-23, own-polynomial-remainder-04]
-      combine: [own-polynomial-remainder-05]
-      hidden: [putnam-2007-b1, putnam-2024-a2, putnam-2000-a6, putnam-2014-a5]
-    sources:
-      - title: Yufei Zhao, integer polynomials (olympiad handout)
-        url: https://yufeizhao.com/olympiad/intpoly.pdf
-      - title: Yufei Zhao, polynomials (olympiad handout)
-        url: https://yufeizhao.com/olympiad/imo2008/zhao-polynomials.pdf
-      - title: Lerma, Easy Putnam Problems (Northwestern)
-        url: https://putnam.math.northwestern.edu/easy_putnam_problems.pdf
+- id: invariants-and-colouring
+  name: Invariants and colouring
+  level: 2
+  trigger: Colour the board or find a quantity that never changes, then compare it at the start and the goal.
+  tracks: [combinatorics, number-theory]
+  prerequisites: [parity]
+  teach:
+    title: 'Yufei Zhao, Tiling: Coloring and Weights'
+    url: https://yufeizhao.com/olympiad/tiling.pdf
+  example:
+    title: Kedlaya, Bhargava and Ng, Putnam 2016 solutions, problem A4 (colouring argument for a tiling bound)
+    url: https://kskedlaya.org/putnam-archive/2016s.pdf
+  ladder:
+    apply: [amc12b-2023-5, aime-2019-ii-4, amc12b-2026-19]
+    choose: [zhao-tiling-07, chen-otis-65]
+    combine: [chen-otis-64, zhao-tiling-15]
+    hidden: [putnam-2001-b1, putnam-2024-b2, putnam-2016-a4, putnam-2026-c3]
+  sources:
+  - title: Yufei Zhao, Tiling (olympiad handout)
+    url: https://yufeizhao.com/olympiad/tiling.pdf
+  - title: Lerma, Easy Putnam Problems (Northwestern)
+    url: https://putnam.math.northwestern.edu/easy_putnam_problems.pdf
+  - title: Evan Chen, OTIS Excerpts
+    url: https://web.evanchen.cc/excerpts.html
+- id: extremal-choice
+  name: Extremal choice
+  level: 2
+  trigger: Pick the largest, smallest or closest object in the configuration and show it forces a contradiction or a structure.
+  tracks: [combinatorics, algebra, geometry]
+  prerequisites: [induction-minimal-counterexample]
+  teach:
+    title: Extremal principle handout (MOP)
+    url: https://jpsaha.github.io/mop/assets/pdf/Combinatorics/Extremal.pdf
+  example:
+    title: Kedlaya, Bhargava and Ng, Putnam 2012 solutions, problem A4 (smallest elements of a set)
+    url: https://kskedlaya.org/putnam-archive/2012s.pdf
+  ladder:
+    apply: [amc12b-2008-3, amc12a-2019-3, amc12b-2015-5, amc12a-2026-8]
+    choose: [amc12b-2023-5, amc10b-2012-15, amc10b-2018-14]
+    combine: [amc10a-2018-17, amc8-2026-22, aime-2017-ii-5]
+    hidden: [putnam-2010-a1, putnam-1993-b4, putnam-2016-b3, putnam-1999-b6]
+  sources:
+  - title: Yufei Zhao, combinatorics handout (algcomb)
+    url: https://yufeizhao.com/olympiad/algcomb.pdf
+  - title: Lerma, Putnam Training Problems (Northwestern)
+    url: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  - title: MIT 18.A34 Putnam Seminar problem sets (OpenCourseWare)
+    url: https://ocw.mit.edu/courses/18-a34-mathematical-problem-solving-putnam-seminar-fall-2018/pages/assignments/
+- id: pigeonhole-partial-sums
+  name: Pigeonhole on partial sums
+  level: 2
+  trigger: Form the partial sums of the sequence and compare their remainders to find a block with the property.
+  tracks: [combinatorics, number-theory]
+  prerequisites: [residues-and-orders]
+  teach:
+    title: Yufei Zhao, Pigeonhole Principle lecture (AwesomeMath)
+    url: https://yufeizhao.com/olympiad/comb1.pdf
+  example:
+    title: Kedlaya, Bhargava and Ng, Putnam 2006 solutions, problem B2 (pigeonhole on sorted partial sums)
+    url: https://kskedlaya.org/putnam-archive/2006s.pdf
+  ladder:
+    apply: [amc12a-2019-3, amc10b-2011-11, amc8-2005-16, amc10a-2006-20]
+    choose: [amc12b-2018-10, amc10a-2018-17, amc8-2026-22]
+    combine: [amc12a-2018-12, lerma-train-9-9, lerma-train-9-2]
+    hidden: [putnam-1995-b1, putnam-2006-b2, putnam-2002-a2, putnam-1993-a4]
+  sources:
+  - title: Yufei Zhao, combinatorics handout (comb1)
+    url: https://yufeizhao.com/olympiad/comb1.pdf
+  - title: Lerma, Easy Putnam Problems (Northwestern)
+    url: https://putnam.math.northwestern.edu/easy_putnam_problems.pdf
+  - title: Evan Chen, OTIS Excerpts
+    url: https://web.evanchen.cc/excerpts.html
+- id: induction-minimal-counterexample
+  name: Induction and minimal counterexample
+  level: 2
+  trigger: Strengthen the statement for induction, or take the smallest counterexample and shrink it.
+  tracks: [algebra, number-theory, combinatorics]
+  prerequisites: []
+  teach:
+    title: Vojta, Three types of induction (Berkeley)
+    url: https://math.berkeley.edu/~vojta/115/ho2.pdf
+  example:
+    title: Kedlaya, Bhargava and Ng, Putnam 2005 solutions, problem A1 (strong induction)
+    url: https://kskedlaya.org/putnam-archive/2005s.pdf
+  ladder:
+    apply: [aime-2008-i-6, lerma-train-1-7, lerma-train-1-9, aime-2006-ii-11]
+    choose: [lerma-train-1-10, lerma-train-1-14, lerma-train-1-12]
+    combine: [lerma-train-1-11, aime-2026-i-15]
+    hidden: [putnam-2002-b1, putnam-2015-b2, putnam-2025-b3, putnam-2002-a5]
+  sources:
+  - title: Lerma, Easy Putnam Problems (Northwestern)
+    url: https://putnam.math.northwestern.edu/easy_putnam_problems.pdf
+  - title: MIT 18.A34 Putnam Seminar problem sets (OpenCourseWare)
+    url: https://ocw.mit.edu/courses/18-a34-mathematical-problem-solving-putnam-seminar-fall-2018/pages/assignments/
+  - title: Evan Chen, OTIS Excerpts
+    url: https://web.evanchen.cc/excerpts.html
+- id: am-gm
+  name: AM-GM
+  level: 2
+  trigger: Bound a sum below by the product of its terms when the terms are positive and the equality case is symmetric.
+  tracks: [algebra]
+  prerequisites: []
+  teach:
+    title: Evan Chen, A Brief Introduction to Olympiad Inequalities
+    url: https://web.evanchen.cc/handouts/Ineq/en.pdf
+  example:
+    title: Kedlaya, Bhargava and Ng, Putnam 2003 solutions, problem A2 (AM-GM)
+    url: https://kskedlaya.org/putnam-archive/2003s.pdf
+  ladder:
+    apply: [aime-2008-ii-3, lerma-train-2-2, lerma-train-2-1, amc12a-2016-24]
+    choose: [amc12a-2023-23, chen-ineq-ex-1-7, chen-otis-22]
+    combine: [lerma-train-2-32, lerma-train-2-33, chen-otis-18]
+    hidden: [putnam-1998-b1, putnam-2007-a2, putnam-2021-b2, putnam-2019-a3]
+  sources:
+  - title: Yufei Zhao, inequalities handout
+    url: https://yufeizhao.com/olympiad/wc08/ineq.pdf
+  - title: Lerma, Easy Putnam Problems (Northwestern)
+    url: https://putnam.math.northwestern.edu/easy_putnam_problems.pdf
+  - title: Evan Chen, OTIS Excerpts
+    url: https://web.evanchen.cc/excerpts.html
+- id: cauchy-schwarz-engel
+  name: Cauchy-Schwarz in Engel form
+  level: 2
+  trigger: Rewrite a sum of fractions as squares over positives, then bound it below by the square of the total over the
+    total.
+  tracks: [algebra]
+  prerequisites: [am-gm]
+  teach:
+    title: Yufei Zhao, Inequalities (Canadian training camp)
+    url: https://yufeizhao.com/olympiad/wc08/ineq.pdf
+  example:
+    title: Kedlaya, Bhargava and Ng, Putnam 2005 solutions, problem B2 (Cauchy-Schwarz)
+    url: https://kskedlaya.org/putnam-archive/2005s.pdf
+  ladder:
+    apply: [amc12b-2013-17, chen-otis-example-15, lerma-train-2-8, chen-ineq-ex-3-6]
+    choose: [chen-otis-25, aime-2017-i-15, aime-2016-ii-15]
+    combine: [chen-ineq-ex-3-7, chen-otis-19]
+    hidden: [putnam-2005-b2, putnam-2010-b1, putnam-2023-b4, putnam-2011-b5]
+  sources:
+  - title: Yufei Zhao, inequalities handout
+    url: https://yufeizhao.com/olympiad/wc08/ineq.pdf
+  - title: Evan Chen, OTIS Excerpts
+    url: https://web.evanchen.cc/excerpts.html
+  - title: MIT 18.A34 Putnam Seminar problem sets (OpenCourseWare)
+    url: https://ocw.mit.edu/courses/18-a34-mathematical-problem-solving-putnam-seminar-fall-2018/pages/assignments/
+- id: smoothing
+  name: Smoothing
+  level: 2
+  trigger: Move two variables toward each other, show the expression improves, and conclude the extreme sits at equal values.
+  tracks: [algebra, analysis]
+  prerequisites: [am-gm]
+  teach:
+    title: Kedlaya, Inequalities notes (smoothing and Jensen)
+    url: https://igor-kortchemski.perso.math.cnrs.fr/olympiades/Cours/ineqs-080299.pdf
+  example:
+    title: Kedlaya, Bhargava and Ng, Putnam 1996 solutions, problem B3 (exchange/smoothing argument)
+    url: https://kskedlaya.org/putnam-archive/1996s.pdf
+  ladder:
+    apply: [chen-ineq-ex-2-4, chen-ineq-ex-2-5, chen-ineq-ex-2-3]
+    choose: [chen-ineq-ex-2-10, chen-ineq-ex-2-9]
+    combine: [chen-otis-101]
+    hidden: [putnam-1996-b3]
+  sources:
+  - title: Yufei Zhao, inequalities handout
+    url: https://yufeizhao.com/olympiad/wc08/ineq.pdf
+  - title: Evan Chen, OTIS Excerpts
+    url: https://web.evanchen.cc/excerpts.html
+  - title: Lerma, Putnam Training Problems (Northwestern)
+    url: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+- id: vieta
+  name: Vieta's formulas
+  level: 2
+  trigger: Replace the unknowns by roots of a polynomial and read their symmetric sums from its coefficients.
+  tracks: [algebra]
+  prerequisites: [polynomial-remainder]
+  teach:
+    title: Vieta's formulas (AoPS Wiki)
+    url: https://artofproblemsolving.com/wiki/index.php/Vieta%27s_Formulas
+  example:
+    title: Kedlaya, Bhargava and Ng, Putnam 2003 solutions, problem B4 (symmetric sums of roots)
+    url: https://kskedlaya.org/putnam-archive/2003s.pdf
+  ladder:
+    apply: [amc10a-2003-18, amc12b-2025-8, amc12a-2002-12, aime-2026-i-6]
+    choose: [amc12a-2009-14, amc12a-2015-18, aime-2002-i-6]
+    combine: [aime-2003-ii-9, amc12a-2009-17, amc12a-2017-23]
+    hidden: [putnam-2023-a2, putnam-2003-b4, putnam-2019-a3, putnam-2006-a5]
+  sources:
+  - title: Yufei Zhao, polynomials (olympiad handout)
+    url: https://yufeizhao.com/olympiad/imo2008/zhao-polynomials.pdf
+  - title: Lerma, Easy Putnam Problems (Northwestern)
+    url: https://putnam.math.northwestern.edu/easy_putnam_problems.pdf
+  - title: Evan Chen, OTIS Excerpts
+    url: https://web.evanchen.cc/excerpts.html
+- id: roots-of-unity
+  name: Roots of unity
+  level: 3
+  trigger: Sum over the roots of unity to filter terms by residue class or to factor x^n - 1.
+  tracks: [algebra, combinatorics, number-theory]
+  prerequisites: [vieta, residues-and-orders]
+  teach:
+    title: Dylan Yu and Feng, Roots of unity filter
+    url: https://yu-dylan.github.io/files/handouts/filter.pdf
+  example:
+    title: Kedlaya, Bhargava and Ng, Putnam 2015 solutions, problem A3 (roots of unity product)
+    url: https://kskedlaya.org/putnam-archive/2015s.pdf
+  ladder:
+    apply: [amc12b-2022-11, amc12a-2017-17, amc12a-2021-15, amc12a-2019-21]
+    choose: [aime-2011-ii-8, aime-2019-ii-8, aime-2008-ii-9]
+    combine: [aime-2014-ii-10, amc12b-2011-24, aime-2004-i-13]
+    hidden: [putnam-2013-b2, putnam-2015-a3, putnam-2008-a5, putnam-2022-a6]
+  sources:
+  - title: Yufei Zhao, combinatorics handout (algcomb)
+    url: https://yufeizhao.com/olympiad/algcomb.pdf
+  - title: Lerma, Putnam Training Problems (Northwestern)
+    url: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  - title: MIT 18.A34 Putnam Seminar problem sets (OpenCourseWare)
+    url: https://ocw.mit.edu/courses/18-a34-mathematical-problem-solving-putnam-seminar-fall-2018/pages/assignments/
+- id: interpolation
+  name: Interpolation
+  level: 2
+  trigger: Fix a polynomial by its values at enough points, then compare it with a second polynomial that agrees there.
+  tracks: [algebra]
+  prerequisites: [polynomial-remainder]
+  teach:
+    title: Yufei Zhao, Polynomials (Canadian summer training)
+    url: https://yufeizhao.com/olympiad/imo2008/zhao-polynomials.pdf
+  example:
+    title: Kedlaya, Bhargava and Ng, Putnam 2016 solutions, problem A6 (Lagrange interpolation)
+    url: https://kskedlaya.org/putnam-archive/2016s.pdf
+  ladder:
+    apply: [aime-2022-i-1, aime-2003-ii-8, amc12b-2014-16, lerma-train-4-12]
+    choose: [amc12b-2010-21, lerma-train-4-2, lerma-train-4-6]
+    combine: [aime-2015-i-10, lerma-train-4-4, lerma-train-4-21]
+    hidden: [putnam-1999-a5, putnam-2019-b5]
+  sources:
+  - title: Yufei Zhao, integer polynomials (olympiad handout)
+    url: https://yufeizhao.com/olympiad/intpoly.pdf
+  - title: Lerma, Putnam Training Problems (Northwestern)
+    url: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  - title: Evan Chen, OTIS Excerpts
+    url: https://web.evanchen.cc/excerpts.html
+- id: residues-and-orders
+  name: Residues and orders
+  level: 2
+  trigger: Pass to residues modulo a well-chosen number when a process repeats, then use the order of an element.
+  tracks: [number-theory]
+  prerequisites: [parity]
+  teach:
+    title: Evan Chen, Orders Modulo a Prime
+    url: https://web.evanchen.cc/handouts/ORPR/ORPR.pdf
+  example:
+    title: Kedlaya, Bhargava and Ng, Putnam 2015 solutions, problem A2 (residues of a recurrence)
+    url: https://kskedlaya.org/putnam-archive/2015s.pdf
+  ladder:
+    apply: [aime-2017-i-2, aime-2013-ii-7, aime-2002-ii-7, amc12a-2019-21]
+    choose: [aime-2002-i-9, aime-2017-i-9, lerma-train-3-24]
+    combine: [amc12b-2014-23, amc12b-2016-25, chen-otis-132]
+    hidden: [putnam-2000-a2, putnam-2026-a1, putnam-2024-a4, putnam-1996-a5]
+  sources:
+  - title: Yufei Zhao, exponent lifting (olympiad handout)
+    url: https://yufeizhao.com/olympiad/exponent_lifting.pdf
+  - title: Lerma, Easy Putnam Problems (Northwestern)
+    url: https://putnam.math.northwestern.edu/easy_putnam_problems.pdf
+  - title: Evan Chen, The Napkin
+    url: https://web.evanchen.cc/napkin.html
+- id: p-adic-valuation
+  name: p-adic valuation
+  level: 2
+  trigger: Compare the power of each prime on both sides, or count it with Legendre's formula.
+  tracks: [number-theory]
+  prerequisites: [residues-and-orders]
+  teach:
+    title: Yufei Zhao, a^n +- 1 (lifting the exponent)
+    url: https://yufeizhao.com/olympiad/exponent_lifting.pdf
+  example:
+    title: Kedlaya, Bhargava and Ng, Putnam 2016 solutions, problem A1 (valuation of j!)
+    url: https://kskedlaya.org/putnam-archive/2016s.pdf
+  ladder:
+    apply: [amc8-2016-15, amc12b-2017-16, amc10b-2024-22, amc12b-2013-15]
+    choose: [aime-2006-i-9, aime-2019-i-7, amc10a-2010-24]
+    combine: [amc12a-2019-24, amc12b-2006-22, lerma-train-3-26]
+    hidden: [putnam-2000-b2, putnam-2026-c1, putnam-2003-b3, putnam-2025-a6]
+  sources:
+  - title: Yufei Zhao, exponent lifting (olympiad handout)
+    url: https://yufeizhao.com/olympiad/exponent_lifting.pdf
+  - title: Lerma, Easy Putnam Problems (Northwestern)
+    url: https://putnam.math.northwestern.edu/easy_putnam_problems.pdf
+  - title: Evan Chen, OTIS Excerpts
+    url: https://web.evanchen.cc/excerpts.html
+- id: descent
+  name: Infinite descent
+  level: 2
+  trigger: Assume a solution exists, build a smaller one from it, and contradict the minimum.
+  tracks: [number-theory]
+  prerequisites: [extremal-choice, residues-and-orders]
+  teach:
+    title: Proof by infinite descent (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Proof_by_infinite_descent
+  example:
+    title: Kedlaya, Bhargava and Ng, Putnam 2024 solutions, problem A1 (reduce a solution to a smaller one)
+    url: https://kskedlaya.org/putnam-archive/2024s.pdf
+  ladder:
+    apply: [lerma-train-14-4, chen-otis-132, chen-otis-133]
+    choose: [lerma-train-3-35, chen-otis-163]
+    combine: [chen-otis-165]
+    hidden: [putnam-2024-a1, putnam-2025-a1, putnam-2009-a4, putnam-1993-b6]
+  sources:
+  - title: Yufei Zhao, exponent lifting (olympiad handout)
+    url: https://yufeizhao.com/olympiad/exponent_lifting.pdf
+  - title: Lerma, Putnam Training Problems (Northwestern)
+    url: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  - title: Evan Chen, OTIS Excerpts
+    url: https://web.evanchen.cc/excerpts.html
+- id: double-counting
+  name: Double counting
+  level: 2
+  trigger: Count the same set of pairs in two ways and equate the totals.
+  tracks: [combinatorics]
+  prerequisites: []
+  teach:
+    title: Yufei Zhao, Counting in Two Ways
+    url: https://yufeizhao.com/olympiad/doublecounting_mop.pdf
+  example:
+    title: Kedlaya, Bhargava and Ng, Putnam 2013 solutions, problem A1 (count face-vertex incidences twice)
+    url: https://kskedlaya.org/putnam-archive/2013s.pdf
+  ladder:
+    apply: [amc8-2005-14, aime-2023-i-3, amc10a-2023-18, aime-2016-ii-4]
+    choose: [amc12a-2015-17, aime-2009-i-8, aime-2017-i-7]
+    combine: [amc12a-2019-24, aime-2022-i-12, aime-2015-i-12]
+    hidden: [putnam-2013-a1, putnam-1985-b3, putnam-2000-b6, putnam-2007-a6]
+  sources:
+  - title: Yufei Zhao, double counting (olympiad handout)
+    url: https://yufeizhao.com/olympiad/doublecounting_mop.pdf
+  - title: Lerma, Easy Putnam Problems (Northwestern)
+    url: https://putnam.math.northwestern.edu/easy_putnam_problems.pdf
+  - title: Evan Chen, OTIS Excerpts
+    url: https://web.evanchen.cc/excerpts.html
+- id: bijections
+  name: Bijections
+  level: 2
+  trigger: Match the objects with a simpler family that is easy to count by an explicit reversible map.
+  tracks: [combinatorics]
+  prerequisites: []
+  teach:
+    title: Yufei Zhao, Bijections
+    url: https://yufeizhao.com/olympiad/bijections.pdf
+  example:
+    title: Kedlaya, Bhargava and Ng, Putnam 2005 solutions, problem A2 (bijection with subsets)
+    url: https://kskedlaya.org/putnam-archive/2005s.pdf
+  ladder:
+    apply: [amc10a-2019-17, amc10a-2018-18, aime-2006-ii-4, aime-2009-ii-6]
+    choose: [amc12b-2012-18, amc12b-2004-25, amc12a-2022-24]
+    combine: [aime-2009-ii-9, amc12a-2006-25, aime-2008-ii-12]
+    hidden: [putnam-1996-b1, putnam-2002-a3, putnam-1997-a5, putnam-2024-b5]
+  sources:
+  - title: Yufei Zhao, bijections (olympiad handout)
+    url: https://yufeizhao.com/olympiad/bijections.pdf
+  - title: Lerma, Easy Putnam Problems (Northwestern)
+    url: https://putnam.math.northwestern.edu/easy_putnam_problems.pdf
+  - title: MIT 18.A34 Putnam Seminar problem sets (OpenCourseWare)
+    url: https://ocw.mit.edu/courses/18-a34-mathematical-problem-solving-putnam-seminar-fall-2018/pages/assignments/
+- id: inclusion-exclusion
+  name: Inclusion-exclusion
+  level: 2
+  trigger: Add the sizes of the single sets, subtract the overlaps, and alternate to count a union.
+  tracks: [combinatorics, number-theory]
+  prerequisites: [double-counting]
+  teach:
+    title: Principle of Inclusion-Exclusion (AoPS Wiki)
+    url: https://artofproblemsolving.com/wiki/index.php/Principle_of_Inclusion-Exclusion
+  example:
+    title: Kedlaya, Bhargava and Ng, Putnam 2017 solutions, problem B6 (inclusion-exclusion)
+    url: https://kskedlaya.org/putnam-archive/2017s.pdf
+  ladder:
+    apply: [amc10b-2017-13, aime-2024-ii-1, amc10a-2010-17, amc12b-2012-12]
+    choose: [aime-2021-ii-6, amc10b-2021-22, aime-2002-ii-9]
+    combine: [aime-2013-ii-9, aime-2009-ii-9, amc12a-2011-22]
+    hidden: [putnam-2015-a5, putnam-2017-b6]
+  sources:
+  - title: Yufei Zhao, combinatorics handout (comb3)
+    url: https://yufeizhao.com/olympiad/comb3.pdf
+  - title: Lerma, Easy Putnam Problems (Northwestern)
+    url: https://putnam.math.northwestern.edu/easy_putnam_problems.pdf
+  - title: Evan Chen, OTIS Excerpts
+    url: https://web.evanchen.cc/excerpts.html
+- id: generating-functions
+  name: Generating functions
+  level: 3
+  trigger: Encode the sequence as a power series and turn the counting rule into an equation for it.
+  tracks: [combinatorics, algebra]
+  prerequisites: [recurrences]
+  teach:
+    title: Wilf, generatingfunctionology
+    url: https://www2.math.upenn.edu/~wilf/gfology2.pdf
+  example:
+    title: Kedlaya, Bhargava and Ng, Putnam 2003 solutions, problem A6 (generating functions)
+    url: https://kskedlaya.org/putnam-archive/2003s.pdf
+  ladder:
+    apply: [aime-2017-i-7, lerma-train-6-2, lerma-train-6-1, lerma-train-6-6]
+    choose: [aime-2007-ii-13, lerma-train-6-5, lerma-train-6-7]
+    combine: [aime-2022-ii-13, aime-2026-i-13, chen-otis-183]
+    hidden: [putnam-1992-b2, putnam-2015-b4, putnam-2018-b6, putnam-2024-a6]
+  sources:
+  - title: Wilf, generatingfunctionology (free download page)
+    url: http://www.math.upenn.edu/~wilf/DownldGF.html
+  - title: Yufei Zhao, combinatorics handout (algcomb)
+    url: https://yufeizhao.com/olympiad/algcomb.pdf
+  - title: MIT 18.A34 Putnam Seminar problem sets (OpenCourseWare)
+    url: https://ocw.mit.edu/courses/18-a34-mathematical-problem-solving-putnam-seminar-fall-2018/pages/assignments/
+- id: recurrences
+  name: Recurrences
+  level: 3
+  trigger: Split the objects by their last step to write a recurrence, then solve or iterate it.
+  tracks: [combinatorics, algebra]
+  prerequisites: [induction-minimal-counterexample]
+  teach:
+    title: Po-Shen Loh, Recursions (CMU Putnam seminar 2026)
+    url: https://www.math.cmu.edu/~ploh/docs/math/2026-295/08-recursions.pdf
+  example:
+    title: Kedlaya, Bhargava and Ng, Putnam 1999 solutions, problem A3 (recurrence from a power series)
+    url: https://kskedlaya.org/putnam-archive/1999s.pdf
+  ladder:
+    apply: [amc8-2009-5, amc12b-2016-7, amc10a-2014-20, amc12a-2002-21]
+    choose: [amc12b-2011-17, amc10b-2024-23, amc12a-2017-22]
+    combine: [amc10b-2011-25, amc10b-2014-25, aime-2017-i-9]
+    hidden: [putnam-1996-b1, putnam-1999-a3, putnam-2020-a4, putnam-2021-b6]
+  sources:
+  - title: Wilf, generatingfunctionology (free download page)
+    url: http://www.math.upenn.edu/~wilf/DownldGF.html
+  - title: Lerma, Putnam Training Problems (Northwestern)
+    url: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  - title: Evan Chen, OTIS Excerpts
+    url: https://web.evanchen.cc/excerpts.html
+- id: graph-encoding
+  name: Graph encoding
+  level: 2
+  trigger: Encode the situation as vertices and edges, then apply degree counts, connectivity or colouring.
+  tracks: [combinatorics]
+  prerequisites: [double-counting]
+  teach:
+    title: Po-Shen Loh, Graph theory introduction (MOP 2009)
+    url: https://www.math.cmu.edu/~ploh/docs/math/mop2009/graph-theory-intro.pdf
+  example:
+    title: Po-Shen Loh, Graph theory with solutions (MOP 2008)
+    url: https://www.math.cmu.edu/~ploh/docs/math/mop2008/graph-theory-soln.pdf
+  ladder:
+    apply: [zhao-tiling-01, amc12a-2012-19, loh26-combinatorics-01]
+    choose: [loh26-combinatorics-10, aime-2018-i-10]
+    combine: [loh26-combinatorics-05, aime-2023-i-14]
+    hidden: [putnam-2002-b2, putnam-2025-a3, putnam-2026-d3]
+  sources:
+  - title: Yufei Zhao, combinatorics handout (comb1)
+    url: https://yufeizhao.com/olympiad/comb1.pdf
+  - title: Lerma, Easy Putnam Problems (Northwestern)
+    url: https://putnam.math.northwestern.edu/easy_putnam_problems.pdf
+  - title: MIT 18.A34 Putnam Seminar problem sets (OpenCourseWare)
+    url: https://ocw.mit.edu/courses/18-a34-mathematical-problem-solving-putnam-seminar-fall-2018/pages/assignments/
+- id: coordinates-and-vectors
+  name: Coordinates and vectors
+  level: 3
+  trigger: Place the figure in coordinates or vectors so the conditions become equations you can compute.
+  tracks: [geometry, linear-algebra]
+  prerequisites: []
+  teach:
+    title: Waterloo CEMC, Analytic geometry
+    url: https://cemc.uwaterloo.ca/sites/default/files/documents/2024/AnalyticGeometry.pdf
+  example:
+    title: Kedlaya, Bhargava and Ng, Putnam 2017 solutions, problem B1 (vectors and dilation)
+    url: https://kskedlaya.org/putnam-archive/2017s.pdf
+  ladder:
+    apply: [aime-2005-i-1, aime-2002-ii-2, amc12b-2025-10, amc12b-2026-10]
+    choose: [aime-2020-ii-2, amc10b-2025-20, aime-2012-ii-4]
+    combine: [aime-2026-i-5, amc12a-2026-18, amc10a-2003-22]
+    hidden: [putnam-1997-a1, putnam-2021-b1, putnam-2008-b3, putnam-2018-a6]
+  sources:
+  - title: Yufei Zhao, geometry lemmas (olympiad handout)
+    url: https://yufeizhao.com/olympiad/three_geometry_lemmas.pdf
+  - title: Evan Chen, OTIS Excerpts
+    url: https://web.evanchen.cc/excerpts.html
+  - title: Lerma, Easy Putnam Problems (Northwestern)
+    url: https://putnam.math.northwestern.edu/easy_putnam_problems.pdf
+- id: complex-numbers-in-geometry
+  name: Complex numbers in geometry
+  level: 3
+  trigger: Put the figure in the complex plane so rotations and cyclic conditions become algebra.
+  tracks: [geometry, algebra]
+  prerequisites: [coordinates-and-vectors]
+  teach:
+    title: Evan Chen, Bashing Geometry with Complex Numbers
+    url: https://web.evanchen.cc/handouts/cmplx/en-cmplx.pdf
+  example:
+    title: Kedlaya, Bhargava and Ng, Putnam 2020 solutions, problem B5 (unit complex numbers)
+    url: https://kskedlaya.org/putnam-archive/2020s.pdf
+  ladder:
+    apply: [aime-2026-i-5, amc12a-2020-15, amc12b-2021-18, aime-2005-ii-9]
+    choose: [aime-2011-ii-8, aime-2019-ii-8, amc12b-2005-22]
+    combine: [amc12b-2025-22, aime-2008-ii-9, aime-2012-ii-8]
+    hidden: [putnam-1987-a1, putnam-2001-b2, putnam-2004-b4, putnam-2008-a5]
+  sources:
+  - title: Yufei Zhao, geometry lemmas (olympiad handout)
+    url: https://yufeizhao.com/olympiad/three_geometry_lemmas.pdf
+  - title: Evan Chen, OTIS Excerpts
+    url: https://web.evanchen.cc/excerpts.html
+  - title: Evan Chen, The Napkin
+    url: https://web.evanchen.cc/napkin.html
+- id: telescoping
+  name: Telescoping
+  level: 3
+  trigger: Rewrite each term as a difference of consecutive terms so the sum collapses.
+  tracks: [algebra, analysis]
+  prerequisites: []
+  teach:
+    title: Evan Chen, Summations (telescoping and partial fractions)
+    url: https://web.evanchen.cc/handouts/Summation/Summation.pdf
+  example:
+    title: Kedlaya, Bhargava and Ng, Putnam 2019 solutions, problem B2 (telescoping sum)
+    url: https://kskedlaya.org/putnam-archive/2019s.pdf
+  ladder:
+    apply: [amc10a-2011-4, amc8-2018-2, amc8-2016-8, amc8-2019-17]
+    choose: [amc10b-2022-9, amc12b-2026-6, aime-2002-ii-6]
+    combine: [aime-2014-ii-7, amc10b-2024-23, aime-2009-i-8]
+    hidden: [putnam-2001-a2, putnam-1992-a2, putnam-2019-b2, putnam-2016-b6]
+  sources:
+  - title: Lerma, Easy Putnam Problems (Northwestern)
+    url: https://putnam.math.northwestern.edu/easy_putnam_problems.pdf
+  - title: Evan Chen, OTIS Excerpts
+    url: https://web.evanchen.cc/excerpts.html
+  - title: MIT 18.A34 Putnam Seminar problem sets (OpenCourseWare)
+    url: https://ocw.mit.edu/courses/18-a34-mathematical-problem-solving-putnam-seminar-fall-2018/pages/assignments/
+- id: monotone-bounded-sequences
+  name: Monotone and bounded sequences
+  level: 5
+  trigger: Show the sequence is monotone and bounded, then name its limit from the recurrence.
+  tracks: [analysis]
+  prerequisites: [recurrences]
+  teach:
+    title: Po-Shen Loh, Convergence (CMU Putnam seminar 2026)
+    url: https://www.math.cmu.edu/~ploh/docs/math/2026-295/07-convergence.pdf
+  example:
+    title: Kedlaya, Bhargava and Ng, Putnam 2016 solutions, problem B1 (monotone sequence and telescoping)
+    url: https://kskedlaya.org/putnam-archive/2016s.pdf
+  ladder:
+    apply: [amc12b-2026-19, amc12a-2009-24, lerma-train-calc-8-2]
+    choose: [loh26-convergence-03, loh26-convergence-05]
+    combine: [loh26-convergence-06, loh26-convergence-02]
+    hidden: [putnam-1992-b3, putnam-2020-a3, putnam-2020-a6]
+  sources:
+  - title: Lerma, Putnam Training Problems (Northwestern)
+    url: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  - title: MIT 18.A34 Putnam Seminar problem sets (OpenCourseWare)
+    url: https://ocw.mit.edu/courses/18-a34-mathematical-problem-solving-putnam-seminar-fall-2018/pages/assignments/
+  - title: Evan Chen, The Napkin
+    url: https://web.evanchen.cc/napkin.html
+- id: mean-value-theorem
+  name: Mean value theorem
+  level: 5
+  trigger: Apply Rolle's or the mean value theorem to an auxiliary function built from the data.
+  tracks: [analysis]
+  prerequisites: [monotone-bounded-sequences]
+  teach:
+    title: Rolle's and the Mean Value Theorems (Cut-the-knot)
+    url: https://www.cut-the-knot.org/Curriculum/Calculus/MVT.shtml
+  example:
+    title: Kedlaya, Bhargava and Ng, Putnam 2015 solutions, problem B1 (Rolle's theorem on an auxiliary function)
+    url: https://kskedlaya.org/putnam-archive/2015s.pdf
+  ladder:
+    apply: [lerma-poly-4-17, loh26-inequalities-06, zhao-analysis-22]
+    choose: [zhao-ineq-14, loh26-calculus-04]
+    combine: [zhao-analysis-23, zhao-polynomials-10]
+    hidden: [putnam-1999-b2, putnam-2015-b1, putnam-2000-b3, putnam-2019-a6]
+  sources:
+  - title: Lerma, Putnam Training Problems (Northwestern)
+    url: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  - title: MIT 18.A34 Putnam Seminar problem sets (OpenCourseWare)
+    url: https://ocw.mit.edu/courses/18-a34-mathematical-problem-solving-putnam-seminar-fall-2018/pages/assignments/
+  - title: Evan Chen, The Napkin
+    url: https://web.evanchen.cc/napkin.html
+- id: rank-and-determinant
+  name: Rank and determinant tricks
+  level: 5
+  trigger: Use rank, determinant or a nonzero kernel vector to turn a structural claim into a count of dimensions.
+  tracks: [linear-algebra]
+  prerequisites: [coordinates-and-vectors]
+  teach:
+    title: Yufei Zhao, Linear algebra tricks for the Putnam
+    url: https://yufeizhao.com/olympiad/putnam_linear_algebra.pdf
+  example:
+    title: Kedlaya, Bhargava and Ng, Putnam 2018 solutions, problem A2 (determinant of a subset matrix)
+    url: https://kskedlaya.org/putnam-archive/2018s.pdf
+  ladder:
+    apply: [loh26-linear-01, loh26-linear-02, zhao-a34-linalg-25, aime-2011-ii-11]
+    choose: [loh26-linear-03, loh26-linear-04, loh26-linear-05]
+    combine: [loh26-linear-07, zhao-a34-linalg-03, zhao-a34-linalg-11]
+    hidden: [putnam-2008-a2, putnam-2011-a4, putnam-2002-b6, putnam-2024-a6]
+  sources:
+  - title: Yufei Zhao, linear algebra for the Putnam
+    url: https://yufeizhao.com/olympiad/putnam_linear_algebra.pdf
+  - title: Yufei Zhao, evaluating determinants
+    url: https://yufeizhao.com/olympiad/det_eval_man.pdf
+  - title: Evan Chen, The Napkin
+    url: https://web.evanchen.cc/napkin.html
+- id: working-backward
+  name: Working backward
+  level: 2
+  trigger: Start from the target, ask what it needs one step earlier, and chain the answers into a proof.
+  tracks: [algebra, combinatorics, number-theory]
+  prerequisites: []
+  teach:
+    title: Math Kangaroo, Work Backwards handout
+    url: https://mathkangaroo.org/mks/wp-content/uploads/2026/07/Lesson-8-Level-3-4-Work-Backwards-Handout.pdf
+  example:
+    title: Kedlaya, Bhargava and Ng, Putnam 2006 solutions, problem A3 (run the recursion backwards)
+    url: https://kskedlaya.org/putnam-archive/2006s.pdf
+  ladder:
+    apply: [amc8-2005-1, amc12b-2004-1, amc10b-2017-1, amc10a-2016-8]
+    choose: [amc12b-2021-5, aime-2020-ii-5, amc12b-2012-18]
+    combine: [amc12b-2005-22, amc12a-2013-22, aime-2020-ii-14]
+    hidden: [putnam-2023-b1, putnam-2006-a3]
+  sources:
+  - title: Lerma, Easy Putnam Problems (Northwestern)
+    url: https://putnam.math.northwestern.edu/easy_putnam_problems.pdf
+  - title: Evan Chen, OTIS Excerpts
+    url: https://web.evanchen.cc/excerpts.html
+  - title: MIT 18.A34 Putnam Seminar problem sets (OpenCourseWare)
+    url: https://ocw.mit.edu/courses/18-a34-mathematical-problem-solving-putnam-seminar-fall-2018/pages/assignments/
+- id: parity
+  name: Parity
+  level: 2
+  trigger: Track evenness through the process to rule out an outcome or to split the cases.
+  tracks: [combinatorics, number-theory]
+  prerequisites: []
+  teach:
+    title: Cornell Putnam seminar, Parity
+    url: https://pi.math.cornell.edu/~rperez/Putnam/parity.pdf
+  example:
+    title: Kedlaya, Bhargava and Ng, Putnam 2022 solutions, problem B1 (parity of coefficients)
+    url: https://kskedlaya.org/putnam-archive/2022s.pdf
+  ladder:
+    apply: [amc8-2002-2, amc10a-2024-3, amc8-2018-19, amc12a-2002-12]
+    choose: [aime-2019-ii-4, aime-2022-i-9, aime-2008-i-6]
+    combine: [amc12a-2006-24, aime-2005-i-12, aime-2006-i-15]
+    hidden: [putnam-2010-b2, putnam-1990-a3, putnam-1992-a5, putnam-2023-a6]
+  sources:
+  - title: Yufei Zhao, working modulo 2 (olympiad handout)
+    url: https://yufeizhao.com/olympiad/mod2.pdf
+  - title: Lerma, Easy Putnam Problems (Northwestern)
+    url: https://putnam.math.northwestern.edu/easy_putnam_problems.pdf
+  - title: Evan Chen, OTIS Excerpts
+    url: https://web.evanchen.cc/excerpts.html
+- id: linearity-of-expectation
+  name: Linearity of expectation
+  level: 2
+  trigger: Write the count as a sum of indicator variables and add their expectations without independence.
+  tracks: [combinatorics]
+  prerequisites: [double-counting]
+  teach:
+    title: Evan Chen, Expected Uses of Probability
+    url: https://web.evanchen.cc/handouts/ProbabilisticMethod/ProbabilisticMethod.pdf
+  example:
+    title: Kedlaya, Bhargava and Ng, Putnam 2006 solutions, problem A4 (linearity of expectation)
+    url: https://kskedlaya.org/putnam-archive/2006s.pdf
+  ladder:
+    apply: [amc10b-2015-18, amc10b-2007-22, amc12b-2025-18, amc10b-2026-23]
+    choose: [aime-2023-i-6, lerma-train-13-7, chen-otis-81]
+    combine: [chen-expected-6-1, chen-expected-3-6, chen-expected-6-5]
+    hidden: [putnam-2000-b1, putnam-2022-a4, putnam-2024-b4, putnam-2006-a6]
+  sources:
+  - title: Lerma, Putnam Training Problems (Northwestern)
+    url: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  - title: MIT 18.A34 Putnam Seminar problem sets (OpenCourseWare)
+    url: https://ocw.mit.edu/courses/18-a34-mathematical-problem-solving-putnam-seminar-fall-2018/pages/assignments/
+  - title: Evan Chen, OTIS Excerpts
+    url: https://web.evanchen.cc/excerpts.html
+- id: symmetry-and-transformations
+  name: Symmetry and transformations
+  level: 3
+  trigger: Apply a reflection, rotation or relabelling that preserves the problem to cut the work in half.
+  tracks: [geometry, combinatorics]
+  prerequisites: [coordinates-and-vectors]
+  teach:
+    title: Stankova, Reflection Across a Line Does It! (Berkeley Math Circle)
+    url: https://mathcircle.berkeley.edu/sites/default/files/archivedocs/2012_2013/lectures/1213lecturespdf/BMC_Beg_Nov20_2012_PlaneGeometry.pdf
+  example:
+    title: Kedlaya, Bhargava and Ng, Putnam 1998 solutions, problem B2 (reflections for a shortest path)
+    url: https://kskedlaya.org/putnam-archive/1998s.pdf
+  ladder:
+    apply: [amc10b-2012-3, amc12b-2021-5, amc12a-2007-8, amc10a-2024-13]
+    choose: [amc10a-2018-20, amc10b-2023-19, aime-2021-ii-3]
+    combine: [aime-2017-ii-5, amc12b-2017-15, amc12a-2020-11]
+    hidden: [putnam-1987-b1, putnam-2024-b2, putnam-2026-d2, putnam-2017-b6]
+  sources:
+  - title: Yufei Zhao, geometry lemmas (olympiad handout)
+    url: https://yufeizhao.com/olympiad/three_geometry_lemmas.pdf
+  - title: Evan Chen, OTIS Excerpts
+    url: https://web.evanchen.cc/excerpts.html
+  - title: MIT 18.A34 Putnam Seminar problem sets (OpenCourseWare)
+    url: https://ocw.mit.edu/courses/18-a34-mathematical-problem-solving-putnam-seminar-fall-2018/pages/assignments/
+- id: polynomial-remainder
+  name: Polynomial remainder
+  level: 2
+  trigger: Divide by a linear or quadratic factor and read the remainder to get a condition on the coefficients.
+  tracks: [algebra]
+  prerequisites: []
+  teach:
+    title: Remainder theorem (AoPS Wiki)
+    url: https://artofproblemsolving.com/wiki/index.php/Remainder_Theorem
+  example:
+    title: Kedlaya, Bhargava and Ng, Putnam 2007 solutions, problem B1 (polynomial congruence)
+    url: https://kskedlaya.org/putnam-archive/2007s.pdf
+  ladder:
+    apply: [aime-2003-ii-9, amc10b-2010-25, amc12a-2017-23]
+    choose: [lerma-train-4-12, amc12b-2010-21]
+    combine: [lerma-train-4-2, lerma-train-4-9, lerma-train-4-4]
+    hidden: [putnam-2007-b1, putnam-2024-a2, putnam-2000-a6]
+  sources:
+  - title: Yufei Zhao, integer polynomials (olympiad handout)
+    url: https://yufeizhao.com/olympiad/intpoly.pdf
+  - title: Yufei Zhao, polynomials (olympiad handout)
+    url: https://yufeizhao.com/olympiad/imo2008/zhao-polynomials.pdf
+  - title: Lerma, Easy Putnam Problems (Northwestern)
+    url: https://putnam.math.northwestern.edu/easy_putnam_problems.pdf
+- id: counting-principles
+  name: Counting principles
+  level: 1
+  trigger: Count by building each outcome in steps and multiplying the choices, then divide out any order you ignored.
+  tracks: [combinatorics]
+  prerequisites: []
+  teach:
+    title: Constructive counting (AoPS Wiki)
+    url: https://artofproblemsolving.com/wiki/index.php/Constructive_counting
+  example:
+    title: Combination (AoPS Wiki)
+    url: https://artofproblemsolving.com/wiki/index.php/Combination
+  ladder:
+    apply: [amc10a-2017-1, amc10a-2020-2, amc12b-2012-1, amc12b-2021-1]
+    choose: [amc8-2002-1, amc8-2010-1, amc12b-2007-1]
+    combine: [amc10a-2026-1, amc10b-2010-3, amc12b-2008-1]
+    hidden: [aime-2026-ii-14]
+  sources: []
+- id: casework-and-complement
+  name: Casework and complementary counting
+  level: 2
+  trigger: Split the count into disjoint cases, or count the unwanted outcomes and subtract them from the total.
+  tracks: [combinatorics]
+  prerequisites: [counting-principles]
+  teach:
+    title: Complementary counting (AoPS Wiki)
+    url: https://artofproblemsolving.com/wiki/index.php/Complementary_counting
+  example:
+    title: 1983 AIME Problem 10 (AoPS Wiki)
+    url: https://artofproblemsolving.com/wiki/index.php/1983_AIME_Problems/Problem_10
+  ladder:
+    apply: [amc8-2019-1, amc8-2002-2, amc10b-2011-8, amc10b-2021-5]
+    choose: [amc10b-2019-2, amc8-2026-6, amc8-2015-7]
+    combine: [amc8-2020-10, amc10b-2016-6, amc10b-2022-11]
+    hidden: [aime-2026-ii-15]
+  sources: []
+- id: divisibility-and-primes
+  name: Divisibility and primes
+  level: 1
+  trigger: Factor each number into primes and compare the prime powers to decide what divides what.
+  tracks: [number-theory]
+  prerequisites: []
+  teach:
+    title: Prime factorization (AoPS Wiki)
+    url: https://artofproblemsolving.com/wiki/index.php/Prime_factorization
+  example:
+    title: Divisibility rules (AoPS Wiki)
+    url: https://artofproblemsolving.com/wiki/index.php/Divisibility_rules
+  ladder:
+    apply: [amc8-2003-2, amc10a-2019-2, amc8-2017-5, amc10a-2016-5]
+    choose: [amc10b-2020-7, amc12a-2003-8, amc10a-2007-17]
+    combine: [aime-2015-i-3, aime-2010-i-1, amc12a-2010-14]
+    hidden: [aime-2023-i-15]
+  sources: []
+- id: modular-arithmetic
+  name: Modular arithmetic
+  level: 2
+  trigger: Replace each number by its remainder modulo a well-chosen number and compute with the remainders.
+  tracks: [number-theory]
+  prerequisites: [divisibility-and-primes]
+  teach:
+    title: 'Modular arithmetic: introduction (AoPS Wiki)'
+    url: https://artofproblemsolving.com/wiki/index.php/Modular_arithmetic/Introduction
+  example:
+    title: Modular arithmetic (AoPS Wiki)
+    url: https://artofproblemsolving.com/wiki/index.php/Modular_arithmetic
+  ladder:
+    apply: [amc12b-2009-1, amc10b-2009-1, amc10b-2012-4, amc8-2008-3]
+    choose: [amc8-2018-7, aime-2012-i-1, aime-2013-i-2]
+    combine: [amc8-2018-21, amc10b-2003-25, aime-2021-ii-3]
+    hidden: [aime-2026-ii-15]
+  sources: []
+- id: factoring-and-quadratics
+  name: Factoring and quadratics
+  level: 1
+  trigger: Factor the expression or complete the square so that a product or a perfect square reveals the solutions.
+  tracks: [algebra]
+  prerequisites: []
+  teach:
+    title: Factoring (AoPS Wiki)
+    url: https://artofproblemsolving.com/wiki/index.php/Factoring
+  example:
+    title: 2015 AMC 10A Problem 23 (AoPS Wiki)
+    url: https://artofproblemsolving.com/wiki/index.php/2015_AMC_10A_Problems/Problem_23
+  ladder:
+    apply: [amc10a-2016-1, amc10a-2013-3, amc12a-2005-2, amc10b-2014-2]
+    choose: [amc8-2014-7, amc8-2020-15, amc10a-2025-1]
+    combine: [amc12a-2002-1, amc10b-2002-4, amc10a-2022-3]
+    hidden: [aime-2011-ii-15]
+  sources: []
+- id: similar-triangles-pythagoras
+  name: Similar triangles and the Pythagorean theorem
+  level: 1
+  trigger: Find equal angles to get similar triangles, or a right angle to apply the Pythagorean theorem, and then compare
+    lengths.
+  tracks: [geometry]
+  prerequisites: []
+  teach:
+    title: Pythagorean theorem (AoPS Wiki)
+    url: https://artofproblemsolving.com/wiki/index.php/Pythagorean_Theorem
+  example:
+    title: 2021 AMC 12A Problem 17 (AoPS Wiki)
+    url: https://artofproblemsolving.com/wiki/index.php/2021_AMC_12A_Problems/Problem_17
+  ladder:
+    apply: [amc12b-2022-2, amc10a-2010-2, amc12a-2010-7, amc10b-2014-13]
+    choose: [amc10a-2018-9, amc10b-2025-19, aime-2011-ii-4]
+    combine: [amc12a-2010-14, aime-2012-ii-4, amc12a-2026-18]
+    hidden: [aime-2014-i-15]
+  sources: []
