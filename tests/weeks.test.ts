@@ -477,4 +477,21 @@ describe("practice coverage", () => {
     for (const id of ["amc10a-2024-15", "amc10b-2024-1", "amc10b-2025-1", "aime-2024-i-3", "amc8-2025-1", "putnam-2012-a1"]) expect(reserved.has(sittingOf(id) ?? ""), id).toBe(true);
     for (const id of ["amc10a-2025-1", "aime-2024-ii-3", "amc8-2022-1", "putnam-2013-a1", "amc12a-2025-1"]) expect(reserved.has(sittingOf(id) ?? ""), id).toBe(false);
   });
+
+  // Source: PUT-23's plan, "from years not used in practice": a contest family reserves a year as a whole, so the opposite sitting of that year
+  // (AIME II beside a reserved AIME I, AMC 12A beside a reserved 12B) is out too, while another contest in the same calendar year is not.
+  const familyYear = (id: string): string | undefined => {
+    const m = /^(amc8|amc10[ab]|amc12[ab]|aime|putnam)-(\d{4})-/.exec(id);
+    return m ? `${m[1]?.replace(/^(amc)(?:10|12)[ab]$/, "$1")}:${m[2]}` : undefined;
+  };
+  const reservedFamilyYears = (): Set<string> => new Set(shipped.problems.filter((p) => p.exam).map((p) => familyYear(p.id)).filter((x): x is string => !!x));
+
+  it("keeps a reserved year of a contest family out of practice, in either sitting, and leaves other contests of that year open", () => {
+    const reserved = reservedFamilyYears();
+    expect([...reserved].sort()).toEqual(["aime:2024", "aime:2025", "amc8:2023", "amc8:2024", "amc8:2025", "amc:2024", "amc:2025", "putnam:2012", "putnam:2014"]);
+    // A retired stub only keeps an old log replaying; it is offered nowhere.
+    for (const p of shipped.problems) if (!p.exam && p.source !== "retired") expect(reserved.has(familyYear(p.id) ?? ""), `${p.id} is practice in a reserved ${familyYear(p.id)}`).toBe(false);
+    for (const id of ["aime-2024-ii-3", "amc12a-2025-1", "amc10a-2025-1", "amc12b-2024-5", "amc8-2024-2"]) expect(reserved.has(familyYear(id) ?? ""), id).toBe(true);
+    for (const id of ["aime-2023-i-1", "amc10a-2023-1", "amc8-2022-1", "putnam-2013-a1", "chen-otis-22"]) expect(reserved.has(familyYear(id) ?? ""), id).toBe(false);
+  });
 });
