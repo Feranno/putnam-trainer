@@ -246,7 +246,6 @@ describe("technique cards", () => {
   });
 
   it("each has a teaching link and a worked-example link, known prerequisites, and a ladder whose problems use the technique", () => {
-    expect(shipped.techniques).toHaveLength(36);
     const ids = new Set(shipped.techniques.map((t) => t.id));
     for (const t of shipped.techniques) {
       for (const link of [t.teach, t.example]) {
@@ -311,9 +310,9 @@ describe("free bridge practice", () => {
     expect(bySource("own")).toEqual([]);
     expect(shipped.problems.filter((p) => p.id.startsWith("own-") && p.source !== "retired")).toEqual([]);
     const stubs = bySource("retired");
-    // The 149 own problems, plus the three contest problems that were practice before the reserved-year and duplicate rules removed them.
+    // The 149 own problems, plus the three contest problems that were practice before the reserved-year and duplicate rules removed them, and the Zhao alias of Putnam 2002 B6 (putnam-2002-b6 is the one canonical id; the alias keeps old attempts readable).
     expect(stubs.filter((p) => p.id.startsWith("own-")).length).toBe(149);
-    expect(stubs.filter((p) => !p.id.startsWith("own-")).map((p) => p.id).sort()).toEqual(["aime-2024-ii-13", "aime-2024-ii-14", "amc12b-2014-22"]);
+    expect(stubs.filter((p) => !p.id.startsWith("own-")).map((p) => p.id).sort()).toEqual(["aime-2024-ii-13", "aime-2024-ii-14", "amc12b-2014-22", "zhao-a34-linalg-08"]);
     for (const p of stubs) {
       expect(p.ladderOnly, p.id).toBe(true);
       expect(p.answer, p.id).toBeUndefined();

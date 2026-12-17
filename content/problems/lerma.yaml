@@ -97,12 +97,12 @@ problems:
 - id: lerma-train-calc-8-11
   source: lerma
   label: Lerma Putnam Training Problems 2023, 8.11 (Calculus), p. 14
-  where: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  where: https://putnam.math.northwestern.edu/training_problems-2023.pdf#page=14
   kind: proof
   tracks: [analysis]
   level: 5
   rating: 1675
-  techniques: []
+  techniques: [taylor-series-remainders]
   solutionUrl: https://putnam.math.northwestern.edu/training_problems-2023.pdf
   hints:
   - Both sides are even functions equal to 1 at x = 0; compare their power series in x.
@@ -126,12 +126,12 @@ problems:
 - id: lerma-train-calc-8-12
   source: lerma
   label: Lerma Putnam Training Problems 2023, 8.12 (Calculus), p. 14
-  where: https://putnam.math.northwestern.edu/training_problems-2023.pdf
+  where: https://putnam.math.northwestern.edu/training_problems-2023.pdf#page=14
   kind: proof
   tracks: [analysis]
   level: 5
   rating: 1675
-  techniques: []
+  techniques: [convergence-tests]
   solutionUrl: https://putnam.math.northwestern.edu/training_problems-2023.pdf
   hints:
   - Suppose both series converged and think about what that says about their sum.

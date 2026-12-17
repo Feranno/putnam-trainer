@@ -833,3 +833,143 @@ techniques:
     combine: [amc12a-2026-18, amc12b-2007-14, amc12b-2002-20]
     hidden: [aime-2014-i-15]
   sources: []
+- id: groups-orders-cosets
+  name: Groups, orders and cosets
+  level: 5
+  trigger: Count with a subgroup or with the order of an element, so that cosets partition the group, Lagrange divides its order and powers of one element repeat.
+  tracks: [linear-algebra, algebra, number-theory]
+  prerequisites: [residues-and-orders]
+  teach:
+    title: 'Judson, Abstract Algebra: Theory and Applications, ch. 6 Cosets and Lagrange''s Theorem'
+    url: https://judsonbooks.org/aata-files/aata-20260811.pdf#page=89
+  example:
+    title: 'Judson, Abstract Algebra: Theory and Applications, 6.3 Euler''s and Fermat''s theorems from Lagrange'
+    url: https://judsonbooks.org/aata-files/aata-20260811.pdf#page=93
+  ladder:
+    apply: [zhao-a34-alg-03, zhao-a34-alg-02, zhao-a34-alg-01]
+    choose: [zhao-a34-alg-33a, zhao-a34-alg-31, zhao-a34-alg-40]
+    combine: [zhao-a34-alg-07, zhao-a34-alg-34]
+    hidden: [putnam-1989-b2, putnam-1990-b4, putnam-2009-a5, putnam-2007-a5, putnam-2016-a5, putnam-2018-a4]
+  sources:
+  - title: Yufei Zhao, MIT 18.A34 problems on abstract algebra
+    url: https://yufeizhao.com/a34/algebra.pdf
+  - title: 'Thomas Judson, Abstract Algebra: Theory and Applications'
+    url: https://judsonbooks.org/abstract-algebra-theory-and-applications/
+- id: finite-fields-mod-p
+  name: Finite fields and arithmetic mod p
+  level: 5
+  trigger: Work in F_p or another finite field, where Fermat and the Frobenius map apply, polynomials have few roots, squares come in pairs and parity becomes linear algebra over F_2.
+  tracks: [linear-algebra, algebra, number-theory]
+  prerequisites: [groups-orders-cosets, roots-of-unity]
+  teach:
+    title: 'Judson, Abstract Algebra: Theory and Applications, 22.1 Structure of a finite field'
+    url: https://judsonbooks.org/aata-files/aata-20260811.pdf#page=303
+  example:
+    title: 'Judson, Abstract Algebra: Theory and Applications, Example 22.1.13 (the field with sixteen elements)'
+    url: https://judsonbooks.org/aata-files/aata-20260811.pdf#page=306
+  ladder:
+    apply: [zhao-a34-linalg-19, zhao-a34-cong-07, zhao-a34-alg-10]
+    choose: [zhao-a34-linalg-22, zhao-a34-linalg-21]
+    combine: [zhao-a34-alg-38]
+    hidden: [putnam-2008-b4, putnam-1991-b4, putnam-1991-b5, putnam-1996-a5, putnam-2011-b6, putnam-2002-b6]
+  sources:
+  - title: Yufei Zhao, MIT 18.A34 problems on abstract algebra
+    url: https://yufeizhao.com/a34/algebra.pdf
+  - title: Yufei Zhao, MIT 18.A34 problems on linear algebra
+    url: https://yufeizhao.com/a34/linalg.pdf
+  - title: Yufei Zhao, MIT 18.A34 problems on congruences and divisibility
+    url: https://yufeizhao.com/a34/cong.pdf
+  - title: 'Thomas Judson, Abstract Algebra: Theory and Applications'
+    url: https://judsonbooks.org/abstract-algebra-theory-and-applications/
+- id: convergence-tests
+  name: Series convergence tests
+  level: 5
+  trigger: Decide whether a series or an improper integral converges by comparing it with a known one, using the integral, ratio or alternating test, or Abel summation.
+  tracks: [analysis]
+  prerequisites: [monotone-bounded-sequences]
+  teach:
+    title: OpenStax Calculus Volume 2, 5.4 Comparison tests
+    url: https://openstax.org/books/calculus-volume-2/pages/5-4-comparison-tests
+  example:
+    title: OpenStax Calculus Volume 2, 5.6 Ratio and root tests
+    url: https://openstax.org/books/calculus-volume-2/pages/5-6-ratio-and-root-tests
+  ladder:
+    apply: [loh26-convergence-01, loh12-convergence-01, loh12-convergence-02, lerma-train-calc-8-12]
+    choose: [loh12-convergence-03, loh26-convergence-04]
+    combine: [loh26-convergence-07, loh12-convergence-04, loh12-convergence-05]
+    hidden: [putnam-2002-a6, putnam-2008-a4]
+  sources:
+  - title: OpenStax, Calculus Volume 2, chapter 5
+    url: https://openstax.org/books/calculus-volume-2/pages/5-introduction
+  - title: Po-Shen Loh, Convergence (CMU Putnam seminar 2012)
+    url: https://www.math.cmu.edu/~ploh/docs/math/2012-295/07-convergence.pdf
+  - title: Po-Shen Loh, Convergence (CMU Putnam seminar 2026)
+    url: https://www.math.cmu.edu/~ploh/docs/math/2026-295/07-convergence.pdf
+- id: taylor-series-remainders
+  name: Taylor and power series with remainder bounds
+  level: 5
+  trigger: Expand in a Taylor or power series, then bound the error with Lagrange's remainder or compare coefficients, to prove an identity, an inequality or an asymptotic.
+  tracks: [analysis]
+  prerequisites: [mean-value-theorem]
+  teach:
+    title: OpenStax Calculus Volume 2, 6.3 Taylor and Maclaurin series
+    url: https://openstax.org/books/calculus-volume-2/pages/6-3-taylor-and-maclaurin-series
+  example:
+    title: OpenStax Calculus Volume 2, 6.2 Properties of power series
+    url: https://openstax.org/books/calculus-volume-2/pages/6-2-properties-of-power-series
+  ladder:
+    apply: [zhao-a34-analysis-02, zhao-a34-analysis-04, lerma-train-calc-8-11]
+    choose: [zhao-sumint-06, zhao-sumint-07]
+    combine: [zhao-sumint-10, zhao-analysis-23]
+    hidden: [putnam-2021-a2, putnam-2022-b1, putnam-2023-a1]
+  sources:
+  - title: OpenStax, Calculus Volume 2, chapter 6
+    url: https://openstax.org/books/calculus-volume-2/pages/6-introduction
+  - title: Yufei Zhao, MIT 18.A34 analysis problems
+    url: https://yufeizhao.com/a34/analysis.pdf
+- id: eigenvalues-and-trace
+  name: Eigenvalues, trace and similarity
+  level: 5
+  trigger: Replace a matrix by its eigenvalues, since the trace is their sum, the determinant their product, a polynomial in the matrix moves them and similar matrices share them.
+  tracks: [linear-algebra]
+  prerequisites: [rank-and-determinant]
+  teach:
+    title: 'Axler, Linear Algebra Done Right (4th ed.), 8D Trace: a connection between matrices and operators'
+    url: https://linear.axler.net/LADR4e.pdf#page=341
+  example:
+    title: 'Hartman, Fundamentals of Matrix Algebra (Lethbridge edition), 7.2 Properties of eigenvalues and eigenvectors: trace and determinant worked on two matrices'
+    url: https://opentext.uleth.ca/Math1410/sec-eigen_prop.html
+  ladder:
+    apply: [axler-8d-07, axler-8d-01, loh26-linear-06]
+    choose: [zhao-a34-linalg-16, loh12-linear-05, loh12-linear-07, loh12-linear-06]
+    combine: [zhao-a34-linalg-30, zhao-a34-linalg-14]
+    hidden: [putnam-1985-b6, putnam-2015-a6, putnam-2019-b3, putnam-1996-b4]
+  sources:
+  - title: Sheldon Axler, Linear Algebra Done Right
+    url: https://linear.axler.net/
+  - title: Po-Shen Loh, Linear Algebra (CMU Putnam seminar 2012)
+    url: https://www.math.cmu.edu/~ploh/docs/math/2012-295/09-linear.pdf
+  - title: Yufei Zhao, MIT 18.A34 problems on linear algebra
+    url: https://yufeizhao.com/a34/linalg.pdf
+- id: cayley-hamilton-matrix-powers
+  name: Cayley-Hamilton and polynomial relations on matrices
+  level: 6
+  trigger: When a matrix satisfies a polynomial, given or from its characteristic polynomial, reduce its powers, restrict its eigenvalues or invert it.
+  tracks: [linear-algebra]
+  prerequisites: [eigenvalues-and-trace]
+  teach:
+    title: 'Axler, Linear Algebra Done Right (4th ed.), 8.29 Cayley-Hamilton theorem'
+    url: https://linear.axler.net/LADR4e.pdf#page=326
+  example:
+    title: 'Wikipedia, Cayley-Hamilton theorem, worked examples'
+    url: https://en.wikipedia.org/wiki/Cayley%E2%80%93Hamilton_theorem#Examples
+  ladder:
+    apply: [axler-8b-15, axler-8d-02, loh12-linear-03, axler-8d-03]
+    choose: [loh12-linear-04, axler-8b-19]
+    combine: [loh12-linear-08]
+    hidden: [putnam-1990-a5, putnam-2010-b6, putnam-2015-a6]
+  sources:
+  - title: Sheldon Axler, Linear Algebra Done Right
+    url: https://linear.axler.net/
+  - title: Po-Shen Loh, Linear Algebra (CMU Putnam seminar 2012)
+    url: https://www.math.cmu.edu/~ploh/docs/math/2012-295/09-linear.pdf

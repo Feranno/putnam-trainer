@@ -1,4 +1,4 @@
-# Problems an earlier version of this trainer shipped (own-* ids, and three contest ids the reserved-year and duplicate rules later removed), kept as bare records (no statement, answer or hints) so an old attempt log
+# Problems an earlier version of this trainer shipped (own-* ids, three contest ids the reserved-year and duplicate rules later removed, and one Zhao handout problem that is a Putnam problem under its own id), kept as bare records (no statement, answer or hints) so an old attempt log
 # replays with its attempts, journals and credit intact. They are ladderOnly and in no ladder, so nothing offers them again.
 source: retired
 problems:
@@ -1521,4 +1521,14 @@ problems:
   level: 3
   rating: 1375
   techniques: [recurrences, telescoping]
+  ladderOnly: true
+- id: zhao-a34-linalg-08
+  source: retired
+  label: Zhao MIT 18.A34, Problems on Linear Algebra, problem 8 (this is Putnam 2002 B6, putnam-2002-b6)
+  where: content/problems/retired.yaml
+  kind: proof
+  tracks: [linear-algebra]
+  level: 6
+  rating: 1825
+  techniques: []
   ladderOnly: true

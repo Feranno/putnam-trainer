@@ -1,0 +1,148 @@
+# Problems from Po-Shen Loh's CMU 2012 Putnam seminar handouts: label, link and hints only; the statements live in the linked PDF.
+# rating is the prior placed from the AoPS difficulty I gave the problem inside its handout's range. Putnam problems before 1985 are named in the label; later ones reuse the putnam ids.
+# Hints are original.
+source: loh12
+problems:
+- id: loh12-convergence-01
+  source: loh12
+  label: Loh CMU Putnam Seminar 2012, 7. Convergence, Putnam 1940 A7, p. 1
+  where: https://www.math.cmu.edu/~ploh/docs/math/2012-295/07-convergence.pdf
+  kind: proof
+  tracks: [analysis]
+  level: 5
+  rating: 1625
+  techniques: [convergence-tests]
+  hints:
+  - "Both sums of squares converge, so a_i and b_i tend to 0, and therefore |a_i - b_i| < 1 for all large i."
+  - "For such i and every p >= 2, |a_i - b_i|^p <= (a_i - b_i)^2."
+  - "Since (a_i - b_i)^2 <= 2 a_i^2 + 2 b_i^2, the series of pth powers is bounded termwise by a convergent series; use the comparison test."
+- id: loh12-convergence-02
+  source: loh12
+  label: Loh CMU Putnam Seminar 2012, 7. Convergence, Putnam 1951 A7, p. 1
+  where: https://www.math.cmu.edu/~ploh/docs/math/2012-295/07-convergence.pdf
+  kind: proof
+  tracks: [analysis]
+  level: 5
+  rating: 1650
+  techniques: [convergence-tests]
+  hints:
+  - "Let A_n = a_1 + ... + a_n. These partial sums converge, so they are bounded."
+  - "Apply Abel summation with weights 1/i: the sum of a_i / i for i up to n equals A_n / n plus the sum of A_i (1/i - 1/(i+1)) for i below n."
+  - "The first term tends to 0, and the second series converges absolutely by comparison with the telescoping series of 1/i - 1/(i+1), because the A_i are bounded."
+- id: loh12-convergence-03
+  source: loh12
+  label: Loh CMU Putnam Seminar 2012, 7. Convergence, Putnam 1952 B5, p. 1
+  where: https://www.math.cmu.edu/~ploh/docs/math/2012-295/07-convergence.pdf
+  kind: proof
+  tracks: [analysis]
+  level: 6
+  rating: 1700
+  techniques: [convergence-tests]
+  hints:
+  - "Rearrange the partial sum: the sum of i (a_i - a_{i+1}) for i up to n equals a_1 + ... + a_n - n a_{n+1}."
+  - "Because a is decreasing, (n/2) a_n is at most the sum of the a_i with n/2 < i <= n, which tends to 0 by the Cauchy criterion for the convergent series."
+  - "So n a_{n+1} tends to 0 and the partial sums of the new series converge to the sum of the a_i."
+- id: loh12-convergence-04
+  source: loh12
+  label: Loh CMU Putnam Seminar 2012, 7. Convergence, Putnam 1949 A3, p. 2
+  where: https://www.math.cmu.edu/~ploh/docs/math/2012-295/07-convergence.pdf#page=2
+  kind: proof
+  tracks: [analysis]
+  level: 6
+  rating: 1775
+  techniques: [convergence-tests]
+  hints:
+  - "The discs of radius 1/2 around the z_i are pairwise disjoint, so the number of z_i with |z| <= r is at most about 4 (r + 1/2)^2."
+  - "Group the terms by annuli k <= |z| < k + 1: each annulus holds at most C k of the z_i, and each term there has absolute value at most 1/k^3."
+  - "So each annulus contributes at most C/k^2, and the series is dominated by a convergent p-series with p = 2."
+- id: loh12-convergence-05
+  source: loh12
+  label: Loh CMU Putnam Seminar 2012, 7. Convergence, VTRMC 1998 problem 5, p. 2
+  where: https://www.math.cmu.edu/~ploh/docs/math/2012-295/07-convergence.pdf#page=2
+  kind: proof
+  tracks: [analysis]
+  level: 6
+  rating: 1800
+  techniques: [convergence-tests]
+  hints:
+  - "Apply Cauchy-Schwarz with weights i: (a_1 + ... + a_n)(1^2/a_1 + 2^2/a_2 + ... + n^2/a_n) >= (1 + 2 + ... + n)^2."
+  - "Since 1/b_n = n/(a_1 + ... + a_n), this gives 1/b_n <= 4 (sum of i^2/a_i for i <= n) / n^3."
+  - "Sum over n and swap the order of summation: the coefficient of 1/a_i is i^2 times the tail of the sum of 1/n^3 from n = i, which is at most about C/i^2, so the whole series is bounded by C times the sum of 1/a_i."
+- id: loh12-linear-03
+  source: loh12
+  label: Loh CMU Putnam Seminar 2012, 9. Linear Algebra, Apostol 2.21.4, p. 1
+  where: https://www.math.cmu.edu/~ploh/docs/math/2012-295/09-linear.pdf
+  kind: proof
+  tracks: [linear-algebra]
+  level: 5
+  rating: 1575
+  techniques: [cayley-hamilton-matrix-powers]
+  hints:
+  - "For a 2 by 2 matrix A, the Cayley-Hamilton theorem reads A^2 - (tr A) A + (det A) I = 0."
+  - "Subtract A^2 = A from that relation to get (tr A - 1) A = (det A) I."
+  - "If tr A is not 1, A is a scalar multiple of I and A^2 = A forces A = 0 or A = I. If tr A = 1, then det A = 0, which is x(1 - x) - yz = 0 for A = [[x, y], [z, 1 - x]]."
+- id: loh12-linear-04
+  source: loh12
+  label: Loh CMU Putnam Seminar 2012, 9. Linear Algebra, VTRMC 2000 problem 2, p. 2
+  where: https://www.math.cmu.edu/~ploh/docs/math/2012-295/09-linear.pdf#page=2
+  kind: proof
+  tracks: [linear-algebra]
+  level: 5
+  rating: 1650
+  techniques: [cayley-hamilton-matrix-powers]
+  hints:
+  - "A satisfies 4x^4 + 1, which factors over the reals as (2x^2 + 2x + 1)(2x^2 - 2x + 1), so every eigenvalue of A is a root of one of these quadratics."
+  - "The four roots are (1 + i)/2, (1 - i)/2, (-1 + i)/2 and (-1 - i)/2, all distinct, so each eigenvalue of A is one of them."
+  - "Complex eigenvalues of a real matrix come in conjugate pairs with equal multiplicity. A pair of the first kind adds 1 to the trace and a pair of the second kind adds -1, so the trace is an integer."
+- id: loh12-linear-05
+  source: loh12
+  label: Loh CMU Putnam Seminar 2012, 9. Linear Algebra, Trace (regular graph), p. 2
+  where: https://www.math.cmu.edu/~ploh/docs/math/2012-295/09-linear.pdf#page=2
+  kind: proof
+  tracks: [linear-algebra]
+  level: 5
+  rating: 1675
+  techniques: [eigenvalues-and-trace]
+  hints:
+  - "The adjacency matrix is real symmetric, so its eigenvalues are real, and their sum is its trace."
+  - "No vertex is joined to itself, so every diagonal entry is 0 and the eigenvalues sum to 0."
+  - "Every vertex has an edge, so the matrix is not zero. A nonzero symmetric matrix cannot have all eigenvalues 0, so some eigenvalue is positive, and since the sum is 0, some eigenvalue is negative."
+- id: loh12-linear-06
+  source: loh12
+  label: Loh CMU Putnam Seminar 2012, 9. Linear Algebra, Putnam 1951 A1, p. 2
+  where: https://www.math.cmu.edu/~ploh/docs/math/2012-295/09-linear.pdf#page=2
+  kind: proof
+  tracks: [linear-algebra]
+  level: 6
+  rating: 1700
+  techniques: [eigenvalues-and-trace]
+  hints:
+  - "A real skew-symmetric matrix has purely imaginary eigenvalues, and because the matrix is real the nonzero ones come in conjugate pairs i b and -i b."
+  - "The determinant is the product of the eigenvalues. Each conjugate pair contributes (i b)(-i b) = b^2, which is nonnegative."
+  - "If 0 is an eigenvalue the determinant is 0; otherwise the four eigenvalues form two conjugate pairs, and the determinant is a product of two squares."
+- id: loh12-linear-07
+  source: loh12
+  label: Loh CMU Putnam Seminar 2012, 9. Linear Algebra, VTRMC 1999 problem 3, p. 2
+  where: https://www.math.cmu.edu/~ploh/docs/math/2012-295/09-linear.pdf#page=2
+  kind: proof
+  tracks: [linear-algebra]
+  level: 5
+  rating: 1675
+  techniques: [eigenvalues-and-trace]
+  hints:
+  - "Every eigenvalue satisfies |lambda| <= M: take an eigenvector and a coordinate of largest absolute value, and bound that row's sum."
+  - "The characteristic polynomial has integer coefficients, so the product of the nonzero eigenvalues is, up to sign, its lowest nonzero coefficient, a nonzero integer of absolute value at least 1."
+  - "Suppose k >= c n of the nonzero eigenvalues had absolute value below d, with d < 1. Their product with the rest is at most d^k max(1,M)^n in absolute value, which is below 1 once d^c max(1,M) < 1; choose such a d to contradict the second step."
+- id: loh12-linear-08
+  source: loh12
+  label: Loh CMU Putnam Seminar 2012, 9. Linear Algebra, Putnam 1940 B6, p. 2
+  where: https://www.math.cmu.edu/~ploh/docs/math/2012-295/09-linear.pdf#page=2
+  kind: proof
+  tracks: [linear-algebra]
+  level: 6
+  rating: 1750
+  techniques: [cayley-hamilton-matrix-powers]
+  hints:
+  - "Write the matrix as k I + a a^T, where a is the column vector of the a_i: the off-diagonal entries are a_i a_j and the diagonal entries are a_i^2 + k."
+  - "The matrix B = a a^T satisfies B^2 = (a . a) B, so its eigenvalues are a . a once and 0 with multiplicity n - 1."
+  - "Adding k I shifts every eigenvalue by k, so the determinant is k^(n-1) (k + a_1^2 + ... + a_n^2); the first factor is the divisibility claim and the second is the other factor."

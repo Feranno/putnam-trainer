@@ -8,9 +8,9 @@ app themed as the Konoha Field Manual, where four scenes are unlocked by milesto
 Two inputs, everything else derived:
 
 - **Content** (`content/`, YAML, versioned): `roadmap.yaml` (nine AoPS levels, 46 track-by-level nodes, eight absent, a 12-problem
-  `placement` set and the eight `weeks`), `techniques.yaml` (36 technique cards with `prerequisites`, a `teach` link, an `example` link
+  `placement` set and the eight `weeks`), `techniques.yaml` (42 technique cards with `prerequisites`, a `teach` link, an `example` link
   and a four-rung `ladder`), `exams.yaml` (eleven exam papers) and `problems/<source>.yaml` (one file per source: `amc8`, `amc10`, `amc12`, `aime`,
-  `putnam`, and the handouts `lerma`, `loh26`, `zhao` and `chen`). A problem is a label, a link to its page, an answer key or a proof kind, three
+  `putnam`, and the handouts `lerma`, `loh26`, `loh12`, `axler`, `zhao` and `chen`). A problem is a label, a link to its page, an answer key or a proof kind, three
   original hints and a rating; it carries no statement.
   Validated with zod on load, including unknown or cyclic prerequisites and unknown placement problems.
 - **Attempt log** (`attempts.jsonl`, one JSON event per line, append-only, never in this repo).
@@ -148,7 +148,7 @@ No problem statement is stored; each problem links to where it lives for free.
   per-problem rating with one linear map per section (`loh.rating` and `loh.read` record the input and the day it was read).
 - Putnam: `where` is Kedlaya's archive PDF of the year, `solutionUrl` its solutions PDF (from 1995), and `officialUrl` the MAA's own PDF for 2018-2025. Kedlaya's certificate does not verify, so each of those PDFs also has a Web Archive copy of itself (`archiveUrl`, `solutionArchiveUrl`; the Web Archive holds no snapshot of Kedlaya's 2017 solutions PDF, so that copy is of the MAA's own 2017 PDF) shown beside the original; the 2026 papers have no snapshot. An exam problem's solution links stay hidden until its whole exam packet is finished. The twelve 2026 problems are marked `withheld: true`: they keep their IDs and any saved work, but nothing new offers them (practice, placement, quizzes, lessons, exams) and they leave the Level Map list; remove the flag once a trusted link to that paper exists. The two exam papers (2012, 2014) carry a second statements-only copy instead, one that opens with a valid certificate (a Web Archive snapshot of the archive's 2012 PDF and a university mirror of 2014).
   Slots 1-2, 3-4 and 5-6 sit at AoPS 7, 8 and 9, moved by half a point where half or more of the top scorers had full marks, or 2% or fewer.
-- Handouts (Lerma, Loh's 2026 seminar, Zhao, Chen): `where` is the handout PDF at the problem's page; proofs outside analysis and linear algebra are `ladderOnly`.
+- Handouts and texts (Lerma, Loh's 2026 and 2012 seminars (`loh26`, `loh12`), Zhao, Chen, and Axler's *Linear Algebra Done Right* (`axler`), whose exercises link the free PDF): `where` is the handout PDF at the problem's page; proofs outside analysis and linear algebra are `ladderOnly`.
 - Technique cards link a page that teaches the idea and a page that works an example. `scripts/check-links.ts` opens every link once with a browser
   user agent; run it by hand when content changes, since third-party sites can fail without any change here.
 - `scripts/check-links.ts` prints one row per committed problem and technique link: status, address, final address and a note. Only a 200 at a trusted
@@ -165,7 +165,7 @@ No problem statement is stored; each problem links to where it lives for free.
   earlier keeps the result it had; and an old attempt on one opens as a record with no source, checker, hint or solution link, showing its saved proof
   versions, any draft kept on the device and its saved journal text.
 - A lesson is mastered from solves only once its level is open and its exercises are reached, and a knowledge miss on a locked lesson's problem sends no one to it. A locked technique shows its name and what it needs: no trigger, links, exercises or recognition card, and Today never offers it as a prerequisite.
-- `content/problems/retired.yaml` holds bare stubs for the removed own problems so a log written before the links keeps its attempts and credit.
+- `content/problems/retired.yaml` holds bare stubs for the removed own problems, the three removed contest problems and `zhao-a34-linalg-08` (the same problem as Putnam 2002 B6, whose one live id is `putnam-2002-b6`) so a log written before the links keeps its attempts and credit.
   They have no answer or hints, are `ladderOnly`, and appear in no ladder or listing. A `problem.added` record that still carries a `statement` replays with the text dropped.
 - A beginner at 1000 has no problem in the 55-75% band, because every shipped level 1 prior is 1000 or more. The plan then offers the easiest
   unattempted AMC 8 problem as the first task (reason `easy-start`), and the published scale and bands are unchanged.
