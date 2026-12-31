@@ -3,3 +3,7 @@ dist
 *.log
 .DS_Store
 content/private
+# Learner event logs: personal data, kept on disk only
+fixtures/week2.jsonl
+fixtures/added-problems.jsonl
+fixtures/approved-sources.jsonl
